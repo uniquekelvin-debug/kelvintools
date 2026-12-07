@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGX Daily Updates | Top Movers</title>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card-bg: #151a23;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --gain: #2ea043;
+            --loss: #f85149;
+            --border: #30363d;
+            --accent: #58a6ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container { max-width: 900px; width: 100%; }
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+        h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; }
+        h1 span { color: var(--accent); }
+        .date { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-header h2 { font-size: 1.1rem; font-weight: 500; }
+        .gain-title { color: var(--gain); }
+        .loss-title { color: var(--loss); }
+
+        .stock-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+        }
+        .stock-row:last-child { border-bottom: none; }
+        
+        .stock-info { display: flex; flex-direction: column; }
+        .stock-ticker { font-weight: 600; font-size: 0.95rem; }
+        .stock-name { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        
+        .stock-price { text-align: right; }
+        .price-val { font-weight: 500; font-size: 0.95rem; }
+        .price-change { font-size: 0.8rem; margin-top: 2px; font-weight: 500; }
+        
+        .pos { color: var(--gain); }
+        .neg { color: var(--loss); }
+        .neutral { color: var(--text-muted); }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .disclaimer { font-style: italic; margin-top: 0.5rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(88, 166, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">SGX • Singapore Exchange</div>
+            <h1>Daily <span>Top Movers</span></h1>
+            <div class="date" id="currentDate">Loading date...</div>
+        </header>
+
+        <div class="grid">
+            <!-- TOP GAINERS -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="gain-title">🚀 Top 5 Gainers</h2>
+                    <span class="pos" style="font-size: 0.8rem;">% Change</span>
+                </div>
+                <div id="gainersList">
+                    <!-- Data populated by JS -->
+                </div>
+            </div>
+
+            <!-- TOP LOSERS -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="loss-title">📉 Top 5 Losers</h2>
+                    <span class="neg" style="font-size: 0.8rem;">% Change</span>
+                </div>
+                <div id="losersList">
+                    <!-- Data populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data refreshed daily after market close (SGT).</p>
+            <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Set the current date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-SG', dateOptions);
+
+        // 2. Placeholder Data (Realistic SGX Stock Codes and Names)
+        // In a production environment, this data would be fetched from a JSON file or API.
+        const gainers = [
+            { ticker: "Y92", name: "Thai Beverage", price: "0.510", change: "+4.08%" },
+            { ticker: "S63", name: "ST Engineering", price: "4.120", change: "+3.52%" },
+            { ticker: "Z74", name: "Singtel", price: "2.450", change: "+2.94%" },
+            { ticker: "C6L", name: "SIA", price: "6.850", change: "+2.70%" },
+            { ticker: "G13", name: "Genting Sing", price: "0.960", change: "+2.13%" }
+        ];
+
+        const losers = [
+            { ticker: "D05", name: "DBS Group", price: "34.200", change: "-2.15%" },
+            { ticker: "U11", name: "UOB", price: "29.850", change: "-1.88%" },
+            { ticker: "O39", name: "OCBC Bank", price: "14.120", change: "-1.74%" },
+            { ticker: "A17U", name: "CapitaLand Ascendas REIT", price: "2.780", change: "-1.42%" },
+            { ticker: "H78", name: "Hongkong Land", price: "3.950", change: "-1.25%" }
+        ];
+
+        // 3. Render Functions
+        function renderList(data, elementId, isGain) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = ''; // Clear existing
+
+            data.forEach(stock => {
+                const row = document.createElement('div');
+                row.className = 'stock-row';
+
+                // Determine color class
+                const colorClass = isGain ? 'pos' : 'neg';
+
+                row.innerHTML = `
+                    <div class="stock-info">
+                        <span class="stock-ticker">${stock.ticker}</span>
+                        <span class="stock-name">${stock.name}</span>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price-val">SGD ${stock.price}</div>
+                        <div class="price-change ${colorClass}">${stock.change}</div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // 4. Initialize
+        renderList(gainers, 'gainersList', true);
+        renderList(losers, 'losersList', false);
+
+        // Optional: Console log to confirm script ran
+        console.log("SGX Daily Updates loaded successfully.");
+    </script>
+</body>
+</html>
