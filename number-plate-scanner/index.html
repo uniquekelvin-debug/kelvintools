@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANPR Vision — Precision Number Plate & Timestamp Scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .font-mono-plate {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+      box-shadow: 0 0 12px #38bdf8;
+      animation: scan 2s linear infinite;
+    }
+    @keyframes scan {
+      0% { top: 0%; }
+      50% { top: 98%; }
+      100% { top: 0%; }
+    }
+    .plate-badge {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      color: #0f172a;
+      border: 3px solid #1e293b;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    #cropOverlay {
+      cursor: crosshair;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
+          <i data-lucide="scan-line" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-white">ANPR Vision <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 ml-1">V3</span></h1>
+          <p class="text-xs text-slate-400">Multi-Threshold OCR + Checksum Validation + Timestamp Scanner</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="engineStatus" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Loading OCR Engine...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- Left Column: Upload & Media Preview (7 cols) -->
+    <div class="lg:col-span-7 flex flex-col gap-6">
+      
+      <!-- Dropzone -->
+      <div id="dropZone" class="relative border-2 border-dashed border-slate-700 hover:border-sky-500/70 bg-slate-900/60 hover:bg-slate-900 rounded-2xl p-8 text-center transition-all cursor-pointer group">
+        <input type="file" id="fileInput" accept="image/*,video/*,.jpg,.jpeg,.png,.mp4,.webm,.mov" class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-800 group-hover:bg-sky-500/10 border border-slate-700 group-hover:border-sky-500/30 flex items-center justify-center text-slate-400 group-hover:text-sky-400 transition-colors">
+          <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+        </div>
+        <h2 class="text-base font-semibold text-white mb-1">Upload Image or Video</h2>
+        <p class="text-sm text-slate-400 mb-4">Drag and drop or select a JPG, PNG, MP4, WebM, or MOV file</p>
+        
+        <button type="button" id="browseBtn" class="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-sm">
+          <i data-lucide="folder-open" class="w-4 h-4"></i>
+          <span>Choose File</span>
+        </button>
+
+        <div class="block">
+          <div class="inline-flex items-center gap-2 text-xs text-slate-500 bg-slate-800/80 px-3 py-1.5 rounded-lg">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            <span>100% browser-based processing — media never leaves your device</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media Viewer & Controls -->
+      <div id="mediaContainer" class="hidden bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+          <div class="flex items-center gap-2 truncate">
+            <i id="mediaTypeIcon" data-lucide="image" class="w-4 h-4 text-sky-400 shrink-0"></i>
+            <span id="fileName" class="text-sm font-medium text-slate-200 truncate">filename.jpg</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="resetBoxBtn" class="hidden text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-800 transition-colors">
+              <i data-lucide="maximize" class="w-3.5 h-3.5"></i> Clear Box
+            </button>
+            <button type="button" id="clearBtn" class="text-xs text-slate-400 hover:text-rose-400 flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-800 transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Accuracy Guide Banner -->
+        <div class="px-4 py-2.5 bg-amber-950/40 border-b border-amber-900/40 text-xs text-amber-200 flex items-center gap-2">
+          <i data-lucide="crosshair" class="w-4 h-4 shrink-0 text-amber-400"></i>
+          <span><strong>Step 1:</strong> Drag a tight box around the number plate below so the scanner doesn't pick up road signs, dashcam timestamps, or bumper text.</span>
+        </div>
+
+        <!-- Preview Stage with Interactive Crop Box -->
+        <div id="stageWrapper" class="relative bg-black flex items-center justify-center min-h-[280px] max-h-[480px] overflow-hidden select-none">
+          <img id="imagePreview" class="hidden max-h-[480px] w-auto object-contain pointer-events-none" alt="Uploaded vehicle" />
+          <video id="videoPreview" class="hidden max-h-[480px] w-full object-contain" controls playsinline muted></video>
+          
+          <!-- Interactive Selection Overlay -->
+          <div id="cropOverlay" class="absolute inset-0 z-10">
+            <div id="selectionBox" class="hidden absolute border-2 border-emerald-400 bg-emerald-400/15 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] pointer-events-none">
+              <span class="absolute -top-5 left-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded-t">
+                TARGET PLATE
+              </span>
+            </div>
+          </div>
+
+          <div id="scanOverlay" class="hidden absolute inset-0 bg-sky-950/20 pointer-events-none z-20">
+            <div class="scan-line"></div>
+          </div>
+        </div>
+
+        <!-- Preprocessing & Scan Controls -->
+        <div class="p-4 bg-slate-900 border-t border-slate-800 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Plate Format Preset -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Plate Format Rules</label>
+              <select id="plateFormatMode" class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-2 focus:ring-sky-500 focus:border-sky-500">
+                <option value="sg" selected>Singapore (Checksum Verified)</option>
+                <option value="my">Malaysia / Regional</option>
+                <option value="global">Global (Any Format)</option>
+              </select>
+            </div>
+
+            <!-- Plate Color Mode -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Plate Color Style</label>
+              <select id="plateColorMode" class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-2 focus:ring-sky-500 focus:border-sky-500">
+                <option value="auto" selected>Auto (Test Dark & Light)</option>
+                <option value="dark">Black / Dark Plate (White Text)</option>
+                <option value="light">White / Yellow Plate (Black Text)</option>
+              </select>
+            </div>
+
+            <!-- Plate Layout -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Text Layout</label>
+              <select id="plateLayoutMode" class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-2 focus:ring-sky-500 focus:border-sky-500">
+                <option value="single" selected>Single-Line Plate (Standard)</option>
+                <option value="multi">Two-Line / Square Plate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="cropStatusText" class="text-xs text-slate-400">
+              Mode: <strong class="text-amber-400">Full Frame</strong> (draw a box for best accuracy)
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="autoScanVideoBtn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm">
+                <i data-lucide="film" class="w-4 h-4"></i>
+                <span>Auto-Scan Video</span>
+              </button>
+
+              <button type="button" id="scanNowBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-sm">
+                <i data-lucide="scan" class="w-4 h-4"></i>
+                <span id="scanBtnLabel">Scan Plate</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progressWrapper" class="hidden px-4 pb-4 bg-slate-900">
+          <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+            <span id="progressStatus">Analyzing plate...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-sky-400 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="processCanvas" class="hidden"></canvas>
+    </div>
+
+    <!-- Right Column: Detection Results & History (5 cols) -->
+    <div class="lg:col-span-5 flex flex-col gap-6">
+      
+      <!-- Latest Detection Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Latest Detection</h3>
+          <span id="checksumBadge" class="hidden text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            Valid Checksum
+          </span>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyResultState" class="py-10 text-center border border-dashed border-slate-800 rounded-xl">
+          <i data-lucide="car" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+          <p class="text-sm text-slate-400">No plate scanned yet</p>
+          <p class="text-xs text-slate-500 mt-1">Upload an image/video and drag a box over the plate</p>
+        </div>
+
+        <!-- Active Result State -->
+        <div id="activeResultState" class="hidden space-y-4">
+          <!-- License Plate Visual (Editable if 1 char needs quick tweak) -->
+          <div class="flex flex-col items-center justify-center p-5 bg-slate-950/70 rounded-xl border border-slate-800">
+            <span class="text-[10px] uppercase tracking-widest text-slate-500 mb-2">Detected License Plate (Click to Edit)</span>
+            <div class="plate-badge px-5 py-2 rounded-lg flex items-center gap-3">
+              <div class="w-2.5 h-7 bg-blue-700 rounded-sm flex flex-col justify-between p-0.5 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              </div>
+              <input id="detectedPlateInput" type="text" value="---" class="font-mono-plate text-2xl sm:text-3xl font-bold tracking-wider uppercase bg-transparent border-none text-center w-44 focus:outline-none focus:ring-2 focus:ring-sky-500 rounded" />
+            </div>
+
+            <div class="mt-3 flex items-center gap-4">
+              <button type="button" id="copyPlateBtn" class="inline-flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Plate</span>
+              </button>
+              <button type="button" id="saveEditedBtn" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Log Plate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Alternative Candidates (if OCR saw close variants) -->
+          <div id="alternativesWrapper" class="hidden">
+            <span class="text-[11px] text-slate-400 block mb-1.5">Other Candidate Reads (click to use):</span>
+            <div id="alternativesList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Preprocessed Crop Preview -->
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center">
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5 self-start">Best Threshold Image Sent to OCR</span>
+            <img id="ocrDebugPreview" class="max-h-16 object-contain rounded border border-slate-800" alt="Processed plate crop" />
+          </div>
+
+          <!-- Metadata Grid (Date / Time & Source Info) -->
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 mt-0.5">
+                <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs text-slate-400">Date & Time (Available Metadata)</p>
+                <p id="detectedDateTime" class="text-sm font-semibold text-white mt-0.5 break-words">Not available</p>
+                <p id="dateTimeSource" class="text-[11px] text-slate-500 mt-0.5">Source: --</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-800/50 border border-slate-800">
+              <p class="text-[11px] text-slate-400 mb-1">Raw Multi-Pass OCR Output</p>
+              <p id="rawOcrText" class="text-xs font-mono text-slate-300 bg-slate-950 p-2 rounded border border-slate-800/80 max-h-20 overflow-y-auto whitespace-pre-wrap">--</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detection Log / History -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Scan Log (<span id="logCount">0</span>)</h3>
+          <button type="button" id="exportCsvBtn" class="hidden text-xs text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+        </div>
+
+        <div id="logList" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
+          <p id="emptyLogMsg" class="text-xs text-slate-500 text-center py-6">Scanned plates will be logged here.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function safeCreateIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+    safeCreateIcons();
+
+    // DOM Elements
+    const dropZone = document.getElementById('dropZone');
+    const browseBtn = document.getElementById('browseBtn');
+    const fileInput = document.getElementById('fileInput');
+    const mediaContainer = document.getElementById('mediaContainer');
+    const stageWrapper = document.getElementById('stageWrapper');
+    const imagePreview = document.getElementById('imagePreview');
+    const videoPreview = document.getElementById('videoPreview');
+    const cropOverlay = document.getElementById('cropOverlay');
+    const selectionBox = document.getElementById('selectionBox');
+    const resetBoxBtn = document.getElementById('resetBoxBtn');
+    const cropStatusText = document.getElementById('cropStatusText');
+    const fileNameEl = document.getElementById('fileName');
+    const mediaTypeIcon = document.getElementById('mediaTypeIcon');
+    const clearBtn = document.getElementById('clearBtn');
+    const scanNowBtn = document.getElementById('scanNowBtn');
+    const scanBtnLabel = document.getElementById('scanBtnLabel');
+    const autoScanVideoBtn = document.getElementById('autoScanVideoBtn');
+    const scanOverlay = document.getElementById('scanOverlay');
+    const plateColorMode = document.getElementById('plateColorMode');
+    const plateFormatMode = document.getElementById('plateFormatMode');
+    const plateLayoutMode = document.getElementById('plateLayoutMode');
+    const processCanvas = document.getElementById('processCanvas');
+    const ocrDebugPreview = document.getElementById('ocrDebugPreview');
+
+    const progressWrapper = document.getElementById('progressWrapper');
+    const progressStatus = document.getElementById('progressStatus');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressBar = document.getElementById('progressBar');
+
+    const engineStatus = document.getElementById('engineStatus');
+    const emptyResultState = document.getElementById('emptyResultState');
+    const activeResultState = document.getElementById('activeResultState');
+    const detectedPlateInput = document.getElementById('detectedPlateInput');
+    const checksumBadge = document.getElementById('checksumBadge');
+    const alternativesWrapper = document.getElementById('alternativesWrapper');
+    const alternativesList = document.getElementById('alternativesList');
+    const detectedDateTime = document.getElementById('detectedDateTime');
+    const dateTimeSource = document.getElementById('dateTimeSource');
+    const rawOcrText = document.getElementById('rawOcrText');
+    const copyPlateBtn = document.getElementById('copyPlateBtn');
+    const saveEditedBtn = document.getElementById('saveEditedBtn');
+
+    const logList = document.getElementById('logList');
+    const logCount = document.getElementById('logCount');
+    const emptyLogMsg = document.getElementById('emptyLogMsg');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+    // State
+    let ocrWorker = null;
+    let ocrReady = false;
+    let currentFile = null;
+    let currentMediaType = null;
+    let extractedMetadataDate = null;
+    let lastDateTimeDisplay = 'Not available';
+    let isScanning = false;
+    let isAutoScanningVideo = false;
+    const scanHistory = [];
+
+    let cropRegion = null;
+    let isDraggingBox = false;
+    let dragStart = { x: 0, y: 0 };
+
+    // 1. Initialize Tesseract.js Worker
+    async function initOCR() {
+      try {
+        if (!window.Tesseract) throw new Error('Tesseract library not loaded');
+
+        const worker = await Tesseract.createWorker({
+          workerPath: 'https://unpkg.com/tesseract.js@4.1.1/dist/worker.min.js',
+          corePath: 'https://unpkg.com/tesseract.js-core@4.0.4/tesseract-core.wasm.js',
+          langPath: 'https://tessdata.projectnaptha.com/4.0.0'
+        });
+
+        await worker.loadLanguage('eng');
+        await worker.initialize('eng');
+        await worker.setParameters({
+          tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+          load_system_dawg: '0',
+          load_freq_dawg: '0'
+        });
+
+        ocrWorker = worker;
+        ocrReady = true;
+        engineStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> OCR Ready`;
+        engineStatus.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+
+        if (currentFile && currentMediaType === 'image' && imagePreview.complete) {
+          runSingleScan();
+        }
+      } catch (err) {
+        console.error("OCR init error:", err);
+        engineStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> OCR Error`;
+        engineStatus.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20";
+      }
+    }
+    initOCR();
+
+    // 2. Interactive Region Selection
+    function getMediaDisplayedRect() {
+      const el = currentMediaType === 'image' ? imagePreview : videoPreview;
+      return el.getBoundingClientRect();
+    }
+
+    function clearCropRegion() {
+      cropRegion = null;
+      selectionBox.classList.add('hidden');
+      resetBoxBtn.classList.add('hidden');
+      cropStatusText.innerHTML = `Mode: <strong class="text-amber-400">Full Frame</strong> (draw a box around plate for highest accuracy)`;
+    }
+
+    resetBoxBtn.addEventListener('click', () => {
+      clearCropRegion();
+    });
+
+    cropOverlay.addEventListener('pointerdown', (e) => {
+      if (currentMediaType === 'video') {
+        const rect = cropOverlay.getBoundingClientRect();
+        if (e.clientY > rect.bottom - 45) return;
+      }
+
+      const mediaRect = getMediaDisplayedRect();
+      if (mediaRect.width === 0 || mediaRect.height === 0) return;
+
+      isDraggingBox = true;
+      cropOverlay.setPointerCapture(e.pointerId);
+
+      const wrapperRect = stageWrapper.getBoundingClientRect();
+      dragStart = {
+        x: Math.max(mediaRect.left, Math.min(e.clientX, mediaRect.right)) - wrapperRect.left,
+        y: Math.max(mediaRect.top, Math.min(e.clientY, mediaRect.bottom)) - wrapperRect.top
+      };
+
+      selectionBox.style.left = `${dragStart.x}px`;
+      selectionBox.style.top = `${dragStart.y}px`;
+      selectionBox.style.width = '0px';
+      selectionBox.style.height = '0px';
+      selectionBox.classList.remove('hidden');
+    });
+
+    cropOverlay.addEventListener('pointermove', (e) => {
+      if (!isDraggingBox) return;
+      const mediaRect = getMediaDisplayedRect();
+      const wrapperRect = stageWrapper.getBoundingClientRect();
+
+      const currX = Math.max(mediaRect.left, Math.min(e.clientX, mediaRect.right)) - wrapperRect.left;
+      const currY = Math.max(mediaRect.top, Math.min(e.clientY, mediaRect.bottom)) - wrapperRect.top;
+
+      const left = Math.min(dragStart.x, currX);
+      const top = Math.min(dragStart.y, currY);
+      const width = Math.abs(currX - dragStart.x);
+      const height = Math.abs(currY - dragStart.y);
+
+      selectionBox.style.left = `${left}px`;
+      selectionBox.style.top = `${top}px`;
+      selectionBox.style.width = `${width}px`;
+      selectionBox.style.height = `${height}px`;
+    });
+
+    cropOverlay.addEventListener('pointerup', (e) => {
+      if (!isDraggingBox) return;
+      isDraggingBox = false;
+      cropOverlay.releasePointerCapture(e.pointerId);
+
+      const boxRect = selectionBox.getBoundingClientRect();
+      const mediaRect = getMediaDisplayedRect();
+
+      if (boxRect.width < 15 || boxRect.height < 10) {
+        clearCropRegion();
+        return;
+      }
+
+      cropRegion = {
+        x: Math.max(0, (boxRect.left - mediaRect.left) / mediaRect.width),
+        y: Math.max(0, (boxRect.top - mediaRect.top) / mediaRect.height),
+        w: Math.min(1, boxRect.width / mediaRect.width),
+        h: Math.min(1, boxRect.height / mediaRect.height)
+      };
+
+      // Auto-detect if user drew a square/tall box (two-line plate) vs wide box (single-line plate)
+      const aspect = boxRect.width / boxRect.height;
+      plateLayoutMode.value = aspect < 2.1 ? 'multi' : 'single';
+
+      resetBoxBtn.classList.remove('hidden');
+      cropStatusText.innerHTML = `Mode: <strong class="text-emerald-400">Cropped Plate Region Locked</strong>`;
+      if (ocrReady) runSingleScan();
+    });
+
+    // 3. File Upload Handling
+    dropZone.addEventListener('click', (e) => {
+      if (e.target !== fileInput) fileInput.click();
+    });
+    browseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-sky-400', 'bg-slate-900');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-sky-400', 'bg-slate-900');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-sky-400', 'bg-slate-900');
+      if (e.dataTransfer?.files?.length > 0) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.length > 0) handleFile(e.target.files[0]);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      stopVideoAutoScan();
+      clearCropRegion();
+      currentFile = null;
+      currentMediaType = null;
+      extractedMetadataDate = null;
+      fileInput.value = '';
+      imagePreview.src = '';
+      videoPreview.src = '';
+      mediaContainer.classList.add('hidden');
+      dropZone.classList.remove('hidden');
+    });
+
+    function handleFile(file) {
+      stopVideoAutoScan();
+      clearCropRegion();
+      currentFile = file;
+      fileNameEl.textContent = file.name;
+      dropZone.classList.add('hidden');
+      mediaContainer.classList.remove('hidden');
+
+      const objectUrl = URL.createObjectURL(file);
+      const lowerName = file.name.toLowerCase();
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|bmp)$/.test(lowerName);
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov|avi|mkv)$/.test(lowerName);
+
+      if (isImage) {
+        currentMediaType = 'image';
+        mediaTypeIcon.setAttribute('data-lucide', 'image');
+        imagePreview.src = objectUrl;
+        imagePreview.classList.remove('hidden');
+        videoPreview.classList.add('hidden');
+        autoScanVideoBtn.classList.add('hidden');
+        scanBtnLabel.textContent = 'Scan Plate';
+
+        extractImageDateTime(file).then(meta => {
+          extractedMetadataDate = meta;
+          if (imagePreview.complete) {
+            if (ocrReady) runSingleScan();
+          } else {
+            imagePreview.onload = () => {
+              if (ocrReady) runSingleScan();
+            };
+          }
+        });
+      } else if (isVideo) {
+        currentMediaType = 'video';
+        mediaTypeIcon.setAttribute('data-lucide', 'video');
+        videoPreview.src = objectUrl;
+        videoPreview.classList.remove('hidden');
+        imagePreview.classList.add('hidden');
+        autoScanVideoBtn.classList.remove('hidden');
+        scanBtnLabel.textContent = 'Scan Current Frame';
+
+        extractVideoDateTime(file).then(meta => {
+          extractedMetadataDate = meta;
+        });
+      } else {
+        alert('Unsupported file type. Please upload a JPG, PNG, or Video file.');
+        clearBtn.click();
+      }
+      safeCreateIcons();
+    }
+
+    // 4. Date & Time Metadata Extraction
+    function formatExifDate(exifStr) {
+      if (!exifStr || typeof exifStr !== 'string') return null;
+      const parts = exifStr.trim().split(' ');
+      if (parts.length === 2) {
+        const datePart = parts[0].replace(/:/g, '-');
+        const parsed = new Date(`${datePart}T${parts[1]}`);
+        if (!isNaN(parsed.getTime())) {
+          return parsed.toLocaleString(undefined, {
+            year: 'numeric', month: 'short', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          });
+        }
+        return `${datePart} ${parts[1]}`;
+      }
+      return exifStr;
+    }
+
+    function extractImageDateTime(file) {
+      return new Promise((resolve) => {
+        const fallbackDate = file.lastModified
+          ? {
+              value: new Date(file.lastModified).toLocaleString(undefined, {
+                year: 'numeric', month: 'short', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+              }),
+              source: 'File Last Modified Timestamp (No EXIF found)'
+            }
+          : { value: 'Not available', source: 'No embedded timestamp' };
+
+        if (!window.EXIF) return resolve(fallbackDate);
+
+        try {
+          EXIF.getData(file, function () {
+            const rawExif = EXIF.getTag(this, 'DateTimeOriginal') || EXIF.getTag(this, 'DateTimeDigitized') || EXIF.getTag(this, 'DateTime');
+            if (rawExif) {
+              resolve({ value: formatExifDate(rawExif), source: 'EXIF Camera Capture Metadata' });
+            } else {
+              resolve(fallbackDate);
+            }
+          });
+        } catch (e) {
+          resolve(fallbackDate);
+        }
+      });
+    }
+
+    async function extractVideoDateTime(file) {
+      try {
+        const slice = file.slice(0, 1024 * 256);
+        const buffer = await slice.arrayBuffer();
+        const view = new DataView(buffer);
+        for (let i = 0; i < view.byteLength - 20; i++) {
+          if (view.getUint32(i) === 0x6D766864) {
+            const version = view.getUint8(i + 4);
+            let creationTimeMac = version === 0 ? view.getUint32(i + 8) : Number(view.getBigUint64(i + 8));
+            const unixSeconds = creationTimeMac - 2082844800;
+            if (unixSeconds > 946684800 && unixSeconds < 2524608000) {
+              const dt = new Date(unixSeconds * 1000);
+              return {
+                value: dt.toLocaleString(undefined, {
+                  year: 'numeric', month: 'short', day: '2-digit',
+                  hour: '2-digit', minute: '2-digit', second: '2-digit'
+                }),
+                source: 'Video Container Creation Metadata (mvhd)'
+              };
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (file.lastModified) {
+        return {
+          value: new Date(file.lastModified).toLocaleString(undefined, {
+            year: 'numeric', month: 'short', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          }),
+          source: 'Video File Timestamp'
+        };
+      }
+      return { value: 'Not available', source: 'No embedded timestamp' };
+    }
+
+    // 5. Image Preprocessing with Multi-Thresholding & Sharpness Filter
+    function renderProcessedCanvas({ invert = false, thresholdBias = 0, useGrayscaleOnly = false }) {
+      const ctx = processCanvas.getContext('2d');
+      let srcWidth, srcHeight, sourceEl;
+
+      if (currentMediaType === 'image') {
+        sourceEl = imagePreview;
+        srcWidth = imagePreview.naturalWidth;
+        srcHeight = imagePreview.naturalHeight;
+      } else {
+        sourceEl = videoPreview;
+        srcWidth = videoPreview.videoWidth;
+        srcHeight = videoPreview.videoHeight;
+      }
+
+      if (!srcWidth || !srcHeight) return null;
+
+      let sx = 0, sy = 0, sw = srcWidth, sh = srcHeight;
+      if (cropRegion) {
+        sx = Math.round(cropRegion.x * srcWidth);
+        sy = Math.round(cropRegion.y * srcHeight);
+        sw = Math.max(10, Math.round(cropRegion.w * srcWidth));
+        sh = Math.max(10, Math.round(cropRegion.h * srcHeight));
+      }
+
+      // Normalize height to ~110px for cropped plates (sweet spot for Tesseract LSTM character height)
+      let scale = 1;
+      if (cropRegion) {
+        scale = Math.min(4.0, Math.max(1.2, 110 / sh));
+      } else if (Math.max(sw, sh) > 1600) {
+        scale = 1600 / Math.max(sw, sh);
+      }
+
+      const targetW = Math.round(sw * scale);
+      const targetH = Math.round(sh * scale);
+      const pad = 28;
+
+      processCanvas.width = targetW + pad * 2;
+      processCanvas.height = targetH + pad * 2;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, processCanvas.width, processCanvas.height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(sourceEl, sx, sy, sw, sh, pad, pad, targetW, targetH);
+
+      const imgData = ctx.getImageData(pad, pad, targetW, targetH);
+      const data = imgData.data;
+      const grayArr = new Uint8Array(targetW * targetH);
+      const hist = new Uint32Array(256);
+
+      for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+        const g = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+        grayArr[p] = g;
+        hist[g]++;
+      }
+
+      if (useGrayscaleOnly) {
+        // High-contrast grayscale without hard binary cutoff (preserves anti-aliased strokes)
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          let g = grayArr[p];
+          if (invert) g = 255 - g;
+          // Stretch contrast
+          g = Math.min(255, Math.max(0, Math.round((g - 128) * 1.45 + 128)));
+          data[i] = g;
+          data[i + 1] = g;
+          data[i + 2] = g;
+        }
+        ctx.putImageData(imgData, pad, pad);
+        return processCanvas;
+      }
+
+      // Compute Otsu threshold
+      const total = targetW * targetH;
+      let sum = 0;
+      for (let t = 0; t < 256; t++) sum += t * hist[t];
+
+      let sumB = 0, wB = 0, wF = 0, maxVar = 0, otsuThresh = 128;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (wB === 0) continue;
+        wF = total - wB;
+        if (wF === 0) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB;
+        const mF = (sum - sumB) / wF;
+        const varBetween = wB * wF * (mB - mF) * (mB - mF);
+        if (varBetween > maxVar) {
+          maxVar = varBetween;
+          otsuThresh = t;
+        }
+      }
+
+      const finalThresh = Math.min(245, Math.max(10, otsuThresh + thresholdBias));
+
+      for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+        let isForeground = grayArr[p] < finalThresh;
+        if (invert) isForeground = !isForeground;
+        const val = isForeground ? 0 : 255;
+        data[i] = val;
+        data[i + 1] = val;
+        data[i + 2] = val;
+      }
+
+      ctx.putImageData(imgData, pad, pad);
+      return processCanvas;
+    }
+
+    // 6. Singapore LTA Checksum Validator + Smart Positional Correction
+    function verifySingaporeChecksum(plate) {
+      // Standard SG plate: [1-3 Prefix Letters] + [1-4 Digits] + [1 Checksum Letter]
+      const m = plate.match(/^([A-Z]{1,3})([0-9]{1,4})([A-Z])$/);
+      if (!m) return false;
+
+      const prefix = m[1];
+      const digitsStr = m[2].padStart(4, '0');
+      const checksumChar = m[3];
+
+      // Exclude invalid SG checksum letters (F, I, N, O, Q, V, W are never used as checksums)
+      const checksumTable = ['A', 'Z', 'Y', 'X', 'U', 'T', 'S', 'R', 'P', 'M', 'L', 'K', 'J', 'H', 'G', 'E', 'D', 'C', 'B'];
+      if (!checksumTable.includes(checksumChar)) return false;
+
+      // Determine the 2 letters used in LTA checksum formula
+      let l1 = 0, l2 = 0;
+      if (prefix.length === 3) {
+        // Use last 2 letters of 3-letter prefix (e.g., SBA -> B, A)
+        l1 = prefix.charCodeAt(1) - 64;
+        l2 = prefix.charCodeAt(2) - 64;
+      } else if (prefix.length === 2) {
+        l1 = prefix.charCodeAt(0) - 64;
+        l2 = prefix.charCodeAt(1) - 64;
+      } else if (prefix.length === 1) {
+        l1 = 0;
+        l2 = prefix.charCodeAt(0) - 64;
+      }
+
+      const d1 = parseInt(digitsStr[0], 10);
+      const d2 = parseInt(digitsStr[1], 10);
+      const d3 = parseInt(digitsStr[2], 10);
+      const d4 = parseInt(digitsStr[3], 10);
+
+      // Official LTA weights: [9, 4, 5, 4, 3, 2]
+      const total = (l1 * 9) + (l2 * 4) + (d1 * 5) + (d2 * 4) + (d3 * 3) + (d4 * 2);
+      const expectedChar = checksumTable[total % 19];
+      return checksumChar === expectedChar;
+    }
+
+    function fixLetterAmbiguities(str) {
+      return str
+        .replace(/0/g, 'O')
+        .replace(/1/g, 'I')
+        .replace(/2/g, 'Z')
+        .replace(/5/g, 'S')
+        .replace(/8/g, 'B')
+        .replace(/6/g, 'G');
+    }
+
+    function fixDigitAmbiguities(str) {
+      return str
+        .replace(/O/g, '0')
+        .replace(/Q/g, '0')
+        .replace(/D/g, '0')
+        .replace(/I/g, '1')
+        .replace(/L/g, '1')
+        .replace(/Z/g, '2')
+        .replace(/S/g, '5')
+        .replace(/G/g, '6')
+        .replace(/B/g, '8');
+    }
+
+    function normalizeAndScoreCandidate(rawCand, formatMode, ocrConf) {
+      const clean = rawCand.replace(/[^A-Z0-9]/g, '');
+      if (clean.length < 4 || clean.length > 9) return null;
+
+      if (formatMode === 'sg') {
+        // Try parsing into Prefix (1-3 letters) + Number (1-4 digits) + Checksum (1 letter)
+        const m = clean.match(/^([A-Z0-9]{1,3})([0-9OILSBZQG]{1,4})([A-Z0-9])$/);
+        if (m) {
+          const prefix = fixLetterAmbiguities(m[1]);
+          const numbers = fixDigitAmbiguities(m[2]);
+          const suffix = fixLetterAmbiguities(m[3]);
+
+          if (/^[A-Z]{1,3}$/.test(prefix) && /^[0-9]{1,4}$/.test(numbers) && /^[A-Z]$/.test(suffix)) {
+            const plate = `${prefix}${numbers}${suffix}`;
+            const validChecksum = verifySingaporeChecksum(plate);
+            // Massive score boost if the Singapore LTA checksum mathematically matches!
+            const score = ocrConf + (validChecksum ? 100 : 25) + plate.length;
+            return { plate, validChecksum, score };
+          }
+        }
+      }
+
+      // General / Malaysia fallback
+      const hasLetters = /[A-Z]/.test(clean);
+      const hasNumbers = /[0-9]/.test(clean);
+      if (hasLetters && hasNumbers) {
+        return {
+          plate: clean,
+          validChecksum: false,
+          score: ocrConf + 15 + clean.length
+        };
+      }
+      return null;
+    }
+
+    function extractCandidatesFromText(rawText, formatMode) {
+      if (!rawText) return [];
+      const lines = rawText
+        .toUpperCase()
+        .split(/\r?\n/)
+        .map(l => l.replace(/[^A-Z0-9]/g, ''))
+        .filter(l => l.length >= 2 && l.length <= 12);
+
+      const tokens = [...lines];
+      // Also merge adjacent lines for 2-row plates
+      for (let i = 0; i < lines.length - 1; i++) {
+        const merged = lines[i] + lines[i + 1];
+        if (merged.length >= 4 && merged.length <= 9) {
+          tokens.push(merged);
+        }
+      }
+
+      const results = [];
+      for (const tok of tokens) {
+        // Extract substrings matching plate structure
+        const subMatches = tok.match(/[A-Z0-9]{4,9}/g) || [];
+        for (const sub of subMatches) {
+          const scored = normalizeAndScoreCandidate(sub, formatMode, 50);
+          if (scored) results.push(scored);
+        }
+      }
+      return results;
+    }
+
+    // 7. Multi-Pass Ensemble Scan (Tests Grayscale + Multiple Thresholds + Light/Dark)
+    async function runSingleScan() {
+      if (!ocrReady || !ocrWorker) {
+        alert('OCR engine is still initializing. Please wait a moment.');
+        return;
+      }
+      if (isScanning) return;
+
+      isScanning = true;
+      scanOverlay.classList.remove('hidden');
+      progressWrapper.classList.remove('hidden');
+
+      const colorMode = plateColorMode.value;
+      const formatMode = plateFormatMode.value;
+      const layoutMode = plateLayoutMode.value;
+
+      // Single-line (PSM 7) when cropped single-line plate, block (PSM 6) for 2-line, sparse (PSM 11) for full image
+      const psm = !cropRegion ? '11' : (layoutMode === 'single' ? '7' : '6');
+
+      // Build ensemble of preprocessing passes to overcome glare, shadows, and dark vs light plates
+      const passConfigs = [];
+      if (colorMode === 'dark' || colorMode === 'auto') {
+        passConfigs.push({ label: 'Dark Plate (Grayscale)', invert: true, useGrayscaleOnly: true, thresholdBias: 0 });
+        passConfigs.push({ label: 'Dark Plate (Otsu)', invert: true, useGrayscaleOnly: false, thresholdBias: 0 });
+        passConfigs.push({ label: 'Dark Plate (High Bias)', invert: true, useGrayscaleOnly: false, thresholdBias: 22 });
+      }
+      if (colorMode === 'light' || colorMode === 'auto') {
+        passConfigs.push({ label: 'Light Plate (Grayscale)', invert: false, useGrayscaleOnly: true, thresholdBias: 0 });
+        passConfigs.push({ label: 'Light Plate (Otsu)', invert: false, useGrayscaleOnly: false, thresholdBias: 0 });
+        passConfigs.push({ label: 'Light Plate (Low Bias)', invert: false, useGrayscaleOnly: false, thresholdBias: -22 });
+      }
+
+      const candidateVotes = new Map(); // plate -> { plate, votes, maxScore, validChecksum, debugUrl }
+      const rawLogs = [];
+
+      try {
+        await ocrWorker.setParameters({ tessedit_pageseg_mode: psm });
+
+        for (let i = 0; i < passConfigs.length; i++) {
+          const cfg = passConfigs[i];
+          const pct = Math.round(((i + 1) / passConfigs.length) * 90);
+          updateProgress(`Scanning (${cfg.label})...`, pct);
+
+          const canvas = renderProcessedCanvas(cfg);
+          if (!canvas) continue;
+
+          const dataUrl = canvas.toDataURL('image/png');
+          const { data } = await ocrWorker.recognize(dataUrl);
+          const cleanRaw = data.text.replace(/\s+/g, ' ').trim();
+          if (cleanRaw) rawLogs.push(`[${cfg.label}]: ${cleanRaw}`);
+
+          const cands = extractCandidatesFromText(data.text, formatMode);
+          for (const c of cands) {
+            const weightedScore = c.score + Math.round(data.confidence || 0);
+            const existing = candidateVotes.get(c.plate);
+            if (existing) {
+              existing.votes += 1;
+              if (weightedScore > existing.maxScore) {
+                existing.maxScore = weightedScore;
+                existing.debugUrl = dataUrl;
+              }
+            } else {
+              candidateVotes.set(c.plate, {
+                plate: c.plate,
+                votes: 1,
+                maxScore: weightedScore,
+                validChecksum: c.validChecksum,
+                debugUrl: dataUrl
+              });
+            }
+          }
+
+          // Early exit if a mathematically verified Singapore checksum plate gets 2+ votes
+          const verifiedWinner = Array.from(candidateVotes.values()).find(v => v.validChecksum && v.votes >= 2);
+          if (verifiedWinner) break;
+        }
+
+        updateProgress('Ranking candidates...', 100);
+
+        // Sort candidates: Valid Checksum > Most Votes > Highest OCR Confidence Score
+        const ranked = Array.from(candidateVotes.values()).sort((a, b) => {
+          if (a.validChecksum !== b.validChecksum) return b.validChecksum - a.validChecksum;
+          if (a.votes !== b.votes) return b.votes - a.votes;
+          return b.maxScore - a.maxScore;
+        });
+
+        const winner = ranked[0] || null;
+
+        let dateTimeStr = extractedMetadataDate?.value || 'Not available';
+        let sourceStr = extractedMetadataDate?.source || 'Unknown';
+        if (currentMediaType === 'video') {
+          const vidTime = formatSeconds(videoPreview.currentTime);
+          dateTimeStr = `${dateTimeStr} (Video @ ${vidTime})`;
+        }
+        lastDateTimeDisplay = dateTimeStr;
+
+        if (winner?.debugUrl) {
+          ocrDebugPreview.src = winner.debugUrl;
+        } else {
+          const fallbackCanvas = renderProcessedCanvas({ invert: colorMode === 'dark', useGrayscaleOnly: true });
+          if (fallbackCanvas) ocrDebugPreview.src = fallbackCanvas.toDataURL('image/png');
+        }
+
+        displayResult({
+          plate: winner ? winner.plate : 'NO PLATE',
+          found: Boolean(winner),
+          validChecksum: Boolean(winner?.validChecksum),
+          alternatives: ranked.slice(1, 5),
+          dateTime: dateTimeStr,
+          source: sourceStr,
+          rawText: rawLogs.length > 0 ? rawLogs.join('\n') : '(No readable characters detected)'
+        });
+
+        if (winner) {
+          addToLog({
+            plate: winner.plate,
+            validChecksum: winner.validChecksum,
+            dateTime: dateTimeStr,
+            fileName: currentFile.name
+          });
+        }
+      } catch (err) {
+        console.error('Scan error:', err);
+      } finally {
+        isScanning = false;
+        scanOverlay.classList.add('hidden');
+        setTimeout(() => progressWrapper.classList.add('hidden'), 400);
+      }
+    }
+
+    function stopVideoAutoScan() {
+      isAutoScanningVideo = false;
+      autoScanVideoBtn.innerHTML = `<i data-lucide="film" class="w-4 h-4"></i><span>Auto-Scan Video</span>`;
+      autoScanVideoBtn.classList.replace('bg-rose-600', 'bg-indigo-600');
+      autoScanVideoBtn.classList.replace('hover:bg-rose-500', 'hover:bg-indigo-500');
+      safeCreateIcons();
+    }
+
+    autoScanVideoBtn.addEventListener('click', async () => {
+      if (isAutoScanningVideo) {
+        stopVideoAutoScan();
+        videoPreview.pause();
+        return;
+      }
+
+      isAutoScanningVideo = true;
+      autoScanVideoBtn.innerHTML = `<i data-lucide="square" class="w-4 h-4"></i><span>Stop Auto-Scan</span>`;
+      autoScanVideoBtn.classList.replace('bg-indigo-600', 'bg-rose-600');
+      autoScanVideoBtn.classList.replace('hover:bg-indigo-500', 'hover:bg-rose-500');
+      safeCreateIcons();
+
+      if (videoPreview.ended) videoPreview.currentTime = 0;
+      videoPreview.play();
+
+      while (isAutoScanningVideo && !videoPreview.paused && !videoPreview.ended) {
+        await runSingleScan();
+        await new Promise(r => setTimeout(r, 900));
+      }
+      stopVideoAutoScan();
+    });
+
+    scanNowBtn.addEventListener('click', runSingleScan);
+
+    // 8. UI Updaters
+    function updateProgress(text, pct) {
+      progressStatus.textContent = text;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function displayResult(res) {
+      emptyResultState.classList.add('hidden');
+      activeResultState.classList.remove('hidden');
+
+      detectedPlateInput.value = res.plate;
+      detectedDateTime.textContent = res.dateTime;
+      dateTimeSource.textContent = `Source: ${res.source}`;
+      rawOcrText.textContent = res.rawText;
+
+      if (res.found) {
+        detectedPlateInput.classList.remove('text-rose-600');
+        checksumBadge.classList.remove('hidden');
+        if (res.validChecksum) {
+          checksumBadge.textContent = '✓ LTA Checksum Verified';
+          checksumBadge.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        } else {
+          checksumBadge.textContent = 'Unverified / Non-SG Format';
+          checksumBadge.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        }
+      } else {
+        detectedPlateInput.classList.add('text-rose-600');
+        checksumBadge.classList.add('hidden');
+      }
+
+      // Render alternative reads
+      alternativesList.innerHTML = '';
+      if (res.alternatives && res.alternatives.length > 0) {
+        alternativesWrapper.classList.remove('hidden');
+        res.alternatives.forEach(alt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'font-mono-plate text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors';
+          btn.textContent = `${alt.plate}${alt.validChecksum ? ' ✓' : ''}`;
+          btn.onclick = () => {
+            detectedPlateInput.value = alt.plate;
+            detectedPlateInput.classList.remove('text-rose-600');
+          };
+          alternativesList.appendChild(btn);
+        });
+      } else {
+        alternativesWrapper.classList.add('hidden');
+      }
+    }
+
+    function addToLog(entry) {
+      if (scanHistory.length > 0 && scanHistory[0].plate === entry.plate && scanHistory[0].fileName === entry.fileName) {
+        return;
+      }
+      scanHistory.unshift(entry);
+      logCount.textContent = scanHistory.length;
+      emptyLogMsg.classList.add('hidden');
+      exportCsvBtn.classList.remove('hidden');
+
+      const item = document.createElement('div');
+      item.className = 'p-3 rounded-xl bg-slate-800/60 border border-slate-800 flex items-center justify-between gap-3';
+      item.innerHTML = `
+        <div>
+          <span class="font-mono-plate font-bold text-sm text-white bg-slate-950 px-2.5 py-1 rounded border border-slate-700 inline-block">${entry.plate}</span>
+          <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+            <i data-lucide="clock" class="w-3 h-3 text-sky-400"></i> ${entry.dateTime}
+          </p>
+        </div>
+        <span class="text-[11px] font-medium ${entry.validChecksum ? 'text-emerald-400 bg-emerald-500/10' : 'text-slate-400 bg-slate-700/40'} px-2 py-0.5 rounded-full shrink-0">
+          ${entry.validChecksum ? 'Verified' : 'Logged'}
+        </span>
+      `;
+      logList.prepend(item);
+      safeCreateIcons();
+    }
+
+    copyPlateBtn.addEventListener('click', () => {
+      const text = detectedPlateInput.value.trim().toUpperCase();
+      if (text && text !== '---' && text !== 'NO PLATE') {
+        navigator.clipboard.writeText(text);
+        const orig = copyPlateBtn.innerHTML;
+        copyPlateBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400">Copied!</span>`;
+        safeCreateIcons();
+        setTimeout(() => {
+          copyPlateBtn.innerHTML = orig;
+          safeCreateIcons();
+        }, 1500);
+      }
+    });
+
+    saveEditedBtn.addEventListener('click', () => {
+      const text = detectedPlateInput.value.trim().toUpperCase();
+      if (text && text !== '---' && text !== 'NO PLATE') {
+        addToLog({
+          plate: text,
+          validChecksum: verifySingaporeChecksum(text),
+          dateTime: lastDateTimeDisplay,
+          fileName: currentFile ? currentFile.name : 'Manual Entry'
+        });
+      }
+    });
+
+    exportCsvBtn.addEventListener('click', () => {
+      if (scanHistory.length === 0) return;
+      const headers = ['Plate Number', 'Date and Time', 'Checksum Verified', 'Source File'];
+      const rows = scanHistory.map(r => [
+        `"${r.plate}"`,
+        `"${r.dateTime}"`,
+        r.validChecksum ? 'Yes' : 'No',
+        `"${r.fileName}"`
+      ]);
+      const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `anpr_scan_log_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    });
+
+    function formatSeconds(sec) {
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+  </script>
+</body>
+</html>
