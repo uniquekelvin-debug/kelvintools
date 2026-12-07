@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Cover Letter Generator · Cloudflare Pages</title>
+  <!-- Google Font & simple styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      padding: 2rem 2rem 2rem 2rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .subhead {
+      color: #64748b;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .container {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #334155;
+    }
+
+    .field label span {
+      color: #ef4444;
+      margin-left: 0.2rem;
+    }
+
+    input, textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      transition: all 0.2s;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: white;
+      color: #1e293b;
+      border: 1.5px solid #e2e8f0;
+      flex: 1 1 auto;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      border: none;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #4338ca);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -8px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .output-panel {
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1.5px solid #e9eef3;
+      min-height: 400px;
+      height: 100%;
+      transition: all 0.2s;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .output-header h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    #coverLetterOutput {
+      background: white;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      flex: 1;
+      border: 1.5px dashed #cbd5e1;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-y: auto;
+      max-height: 500px;
+      transition: all 0.2s;
+    }
+
+    .placeholder-text {
+      color: #94a3b8;
+      font-style: italic;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 0.75rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .placeholder-text svg {
+      opacity: 0.5;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar .btn {
+      flex: 1 1 0;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      border-radius: 1.5rem;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      margin-right: 0.4rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 3rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline;">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M2 17L12 22L22 17" stroke="url(#grad)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="url(#grad)" stroke-width="1.8" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      AI Cover Letter Generator
+    </h1>
+    <div class="subhead">Fill in the details and generate a personalized cover letter instantly.</div>
+
+    <div class="grid">
+      <!-- LEFT: FORM -->
+      <div class="form-panel">
+        <div class="field">
+          <label>Your Name <span>*</span></label>
+          <input type="text" id="fullName" placeholder="e.g. Alex Morgan" value="Alex Morgan">
+        </div>
+        <div class="field">
+          <label>Job Title <span>*</span></label>
+          <input type="text" id="jobTitle" placeholder="e.g. Frontend Developer" value="Frontend Developer">
+        </div>
+        <div class="field">
+          <label>Company <span>*</span></label>
+          <input type="text" id="company" placeholder="e.g. Cloudflare" value="Cloudflare">
+        </div>
+        <div class="field">
+          <label>Key Skills / Experience <span>*</span></label>
+          <textarea id="skills" placeholder="e.g. React, TypeScript, 5+ years building scalable UIs...">React, TypeScript, 5+ years building scalable UIs, performance optimization, team collaboration</textarea>
+        </div>
+        <div class="field">
+          <label>Why this role? (optional)</label>
+          <textarea id="motivation" placeholder="e.g. I'm passionate about edge computing and web performance...">I'm passionate about edge computing and web performance, and Cloudflare's mission to build a better Internet resonates with me.</textarea>
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="generateBtn">
+            <span id="generateBtnText">✨ Generate Cover Letter</span>
+          </button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: OUTPUT -->
+      <div class="output-panel">
+        <div class="output-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
+              <path d="M14 2v6h6" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+              <path d="M10 9H8" />
+            </svg>
+            Your Cover Letter
+          </h2>
+          <span class="badge">AI-Powered</span>
+        </div>
+        <div id="coverLetterOutput">
+          <div class="placeholder-text">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>Your generated cover letter will appear here.<br>Fill the form and click <strong>Generate</strong>.</span>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-secondary" id="copyBtn" disabled>📋 Copy</button>
+          <button class="btn btn-secondary" id="downloadBtn" disabled>⬇ Download .txt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ⚡ Runs fully in your browser — no data is sent to any server. Crafted for Cloudflare Pages.
+    </div>
+  </div>
+
+  <!-- Toast for notifications -->
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const fullNameInput = document.getElementById('fullName');
+      const jobTitleInput = document.getElementById('jobTitle');
+      const companyInput = document.getElementById('company');
+      const skillsInput = document.getElementById('skills');
+      const motivationInput = document.getElementById('motivation');
+      const generateBtn = document.getElementById('generateBtn');
+      const generateBtnText = document.getElementById('generateBtnText');
+      const clearBtn = document.getElementById('clearBtn');
+      const outputDiv = document.getElementById('coverLetterOutput');
+      const copyBtn = document.getElementById('copyBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const toastEl = document.getElementById('toast');
+
+      let currentLetterText = '';
+      let isGenerating = false;
+
+      // Helper: show toast
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      // Helper: enable/disable toolbar buttons
+      function setToolbarState(enabled) {
+        copyBtn.disabled = !enabled;
+        downloadBtn.disabled = !enabled;
+      }
+
+      // Generate letter logic
+      function generateCoverLetter() {
+        // Validation
+        const name = fullNameInput.value.trim();
+        const job = jobTitleInput.value.trim();
+        const comp = companyInput.value.trim();
+        const skills = skillsInput.value.trim();
+        const motivation = motivationInput.value.trim();
+
+        if (!name || !job || !comp || !skills) {
+          showToast('Please fill all required fields (*)');
+          return;
+        }
+
+        // Show loading state
+        isGenerating = true;
+        generateBtn.disabled = true;
+        generateBtnText.innerHTML = '<span class="spinner"></span> Generating...';
+
+        // Simulate short AI thinking delay for UX
+        setTimeout(() => {
+          try {
+            // Build the cover letter with dynamic content
+            const letter = buildCoverLetter(name, job, comp, skills, motivation);
+            currentLetterText = letter;
+
+            // Display with nice formatting
+            outputDiv.textContent = letter;
+            outputDiv.style.color = '#0f172a';
+            outputDiv.style.fontStyle = 'normal';
+            outputDiv.style.border = '1.5px solid #e2e8f0';
+
+            // Enable copy/download
+            setToolbarState(true);
+          } catch (e) {
+            console.error(e);
+            outputDiv.textContent = 'Something went wrong. Please try again.';
+          } finally {
+            // Reset button state
+            isGenerating = false;
+            generateBtn.disabled = false;
+            generateBtnText.innerHTML = '✨ Generate Cover Letter';
+          }
+        }, 600); // subtle delay for AI feel
+      }
+
+      // Build the actual cover letter text
+      function buildCoverLetter(name, job, comp, skills, motivation) {
+        const today = new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+
+        // Clean up skills: ensure it reads naturally
+        const skillsPhrase = skills.endsWith('.') ? skills.slice(0, -1) : skills;
+
+        // motivation block
+        let motivationBlock = '';
+        if (motivation) {
+          motivationBlock = `\n\n${motivation}`;
+        } else {
+          motivationBlock = `\n\nI am particularly drawn to ${comp}'s innovative culture and the opportunity to contribute to meaningful projects. My background aligns perfectly with the team's goals.`;
+        }
+
+        // Composed letter
+        return `Dear Hiring Manager,
+
+I am writing to express my enthusiastic interest in the ${job} position at ${comp}. With a strong background in ${skillsPhrase}, I am confident in my ability to make an immediate and positive impact on your team.
+
+${motivationBlock}
+
+Throughout my career, I have consistently delivered results by leveraging my expertise in ${skillsPhrase}. I thrive in collaborative environments and am always eager to learn new technologies and methodologies. My ability to adapt quickly and communicate effectively makes me a valuable asset to any cross-functional team.
+
+I am excited about the possibility of bringing my skills and passion to ${comp}. I would welcome the opportunity to discuss how my experience aligns with your needs and how I can contribute to the continued success of your organization.
+
+Thank you for considering my application. I look forward to the possibility of speaking with you soon.
+
+Sincerely,
+${name}
+
+---
+${today}
+`;
+      }
+
+      // Clear form and reset output
+      function clearForm() {
+        fullNameInput.value = '';
+        jobTitleInput.value = '';
+        companyInput.value = '';
+        skillsInput.value = '';
+        motivationInput.value = '';
+        // Reset output
+        currentLetterText = '';
+        outputDiv.innerHTML = `
+          <div class="placeholder-text">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>Your generated cover letter will appear here.<br>Fill the form and click <strong>Generate</strong>.</span>
+          </div>
+        `;
+        outputDiv.style.color = '#94a3b8';
+        outputDiv.style.fontStyle = 'italic';
+        outputDiv.style.border = '1.5px dashed #cbd5e1';
+        setToolbarState(false);
+        // Optional: focus on first field
+        fullNameInput.focus();
+        showToast('Form cleared');
+      }
+
+      // Copy to clipboard
+      async function copyToClipboard() {
+        if (!currentLetterText) return;
+        try {
+          await navigator.clipboard.writeText(currentLetterText);
+          showToast('✅ Cover letter copied!');
+        } catch (err) {
+          showToast('❌ Copy failed. Please select and copy manually.');
+        }
+      }
+
+      // Download as .txt
+      function downloadTxt() {
+        if (!currentLetterText) return;
+        const blob = new Blob([currentLetterText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Cover_Letter_${fullNameInput.value.trim().replace(/\s+/g, '_') || 'generated'}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📄 Downloaded as .txt');
+      }
+
+      // Event listeners
+      generateBtn.addEventListener('click', generateCoverLetter);
+      clearBtn.addEventListener('click', clearForm);
+      copyBtn.addEventListener('click', copyToClipboard);
+      downloadBtn.addEventListener('click', downloadTxt);
+
+      // Initial state for output
+      outputDiv.style.color = '#94a3b8';
+      outputDiv.style.fontStyle = 'italic';
+      outputDiv.style.border = '1.5px dashed #cbd5e1';
+
+      // Pre-fill with demo data on load? Already prefilled via value attributes.
+      // But we don't want to auto-generate on load, let user click.
+      // Ensure toolbar disabled on load
+      setToolbarState(false);
+
+      // Optional: allow Ctrl+Enter to generate
+      document.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            generateCoverLetter();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Writer · Cloudflare Pages</title>
+    <!-- Minimal, clean style with a friendly AI vibe -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fe 0%, #edf2f9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            max-width: 920px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25), 0 8px 24px -8px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+            padding: 2rem 2rem 2.2rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b2b4b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #0057ff, #6b4eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subhead {
+            font-size: 1.05rem;
+            color: #43648b;
+            margin-bottom: 1.8rem;
+            font-weight: 400;
+            border-left: 4px solid #0057ff;
+            padding-left: 1rem;
+        }
+
+        .email-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .row label {
+            font-weight: 500;
+            color: #1e3b5c;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .row label i {
+            font-style: normal;
+            font-size: 1.1rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            border: 1.5px solid #d9e2ef;
+            border-radius: 1rem;
+            transition: all 0.2s;
+            color: #102a41;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0057ff;
+            box-shadow: 0 0 0 4px rgba(0, 87, 255, 0.15);
+            background: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.5;
+        }
+
+        .tone-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tone-row select {
+            flex: 2 1 220px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2343648b" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 2.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0057ff, #3c3eff);
+            color: white;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 8px 18px -6px rgba(0, 87, 255, 0.4);
+            flex: 1 1 220px;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -8px rgba(0, 87, 255, 0.5);
+            background: linear-gradient(135deg, #0046d4, #2e2eff);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+            box-shadow: 0 6px 12px -6px rgba(0, 87, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1.5px solid #cbd9eb;
+            color: #1e3b5c;
+            padding: 1rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 0 1 auto;
+        }
+
+        .btn-secondary:hover {
+            background: #f2f7ff;
+            border-color: #98b4db;
+        }
+
+        .output-area {
+            margin-top: 2rem;
+            background: #f3f8ff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #d9e8fc;
+            transition: 0.15s;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .output-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b2b4b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: #d4e6ff;
+            color: #0057ff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.8rem;
+            border-radius: 50px;
+            letter-spacing: 0.02em;
+        }
+
+        .email-output {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #102a41;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: 1px solid #e2edff;
+            min-height: 180px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+            overflow-x: auto;
+        }
+
+        .placeholder-text {
+            color: #8aa0bb;
+            font-style: italic;
+            font-family: inherit;
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid #b7cef0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e3b5c;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .copy-btn:hover {
+            background: #e4efff;
+            border-color: #0057ff;
+            color: #0057ff;
+        }
+
+        .copy-btn:active {
+            background: #d0e2ff;
+        }
+
+        .spinner {
+            display: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 0.2rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading .spinner {
+            display: inline-block;
+        }
+
+        .loading .btn-text {
+            opacity: 0.9;
+        }
+
+        .footer-note {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6a85a6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .error-message {
+            color: #c53b3b;
+            background: #ffe9e9;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            border-left: 4px solid #c53b3b;
+            display: none;
+        }
+
+        /* small screens */
+        @media (max-width: 550px) {
+            .card {
+                padding: 1.5rem;
+                border-radius: 1.8rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>✍️ AI Email Writer</span>
+        </h1>
+        <div class="subhead">
+            Draft polished, professional emails in seconds — no prompt engineering needed.
+        </div>
+
+        <div class="email-builder">
+            <!-- Recipient / context -->
+            <div class="row">
+                <label><i>👤</i> Recipient & context</label>
+                <input type="text" id="recipientContext" placeholder="e.g., 'Hiring manager at a tech startup' or 'Marketing team regarding Q4 campaign'">
+            </div>
+
+            <!-- Subject hint (optional) -->
+            <div class="row">
+                <label><i>📌</i> Subject / purpose (optional)</label>
+                <input type="text" id="subjectHint" placeholder="e.g., 'Follow-up after interview' or 'Request for project update'">
+            </div>
+
+            <!-- Key points -->
+            <div class="row">
+                <label><i>💬</i> Key points / details</label>
+                <textarea id="keyPoints" placeholder="What should the email include?&#10;• Mention my availability for next week&#10;• Attach the report&#10;• Ask about budget approval"></textarea>
+            </div>
+
+            <!-- Tone selection -->
+            <div class="row">
+                <label><i>🎭</i> Tone</label>
+                <div class="tone-row">
+                    <select id="toneSelect">
+                        <option value="Professional" selected>💼 Professional</option>
+                        <option value="Friendly">😊 Friendly & warm</option>
+                        <option value="Formal">🎩 Formal & respectful</option>
+                        <option value="Concise">⚡ Concise & direct</option>
+                        <option value="Persuasive">🎯 Persuasive</option>
+                        <option value="Apologetic">🙏 Apologetic</option>
+                        <option value="Enthusiastic">🚀 Enthusiastic</option>
+                    </select>
+                    <button class="btn-secondary" id="clearBtn" type="button" style="flex: 0 0 auto;">
+                        <span>🗑️</span> Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generate button -->
+            <div class="button-group">
+                <button class="btn-primary" id="generateBtn" type="button">
+                    <span class="spinner"></span>
+                    <span class="btn-text">✨ Generate email</span>
+                </button>
+            </div>
+
+            <!-- Error display -->
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <!-- Output area -->
+        <div class="output-area">
+            <div class="output-header">
+                <h3>
+                    <span>📧</span> Your AI email
+                    <span class="badge" id="emailStatusBadge">ready</span>
+                </h3>
+                <button class="copy-btn" id="copyBtn" type="button">
+                    <span>📋</span> Copy
+                </button>
+            </div>
+            <div class="email-output" id="emailOutput">
+                <span class="placeholder-text">Your generated email will appear here. Fill in the fields above and hit "Generate".</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span>⚡ Powered by a local AI demo · ready for Cloudflare Pages</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // --- DOM elements ---
+            const recipientInput = document.getElementById('recipientContext');
+            const subjectInput = document.getElementById('subjectHint');
+            const keyPointsInput = document.getElementById('keyPoints');
+            const toneSelect = document.getElementById('toneSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const emailOutput = document.getElementById('emailOutput');
+            const copyBtn = document.getElementById('copyBtn');
+            const errorDiv = document.getElementById('errorMessage');
+            const statusBadge = document.getElementById('emailStatusBadge');
+
+            // --- Helper: show error ---
+            function showError(msg) {
+                errorDiv.textContent = msg;
+                errorDiv.style.display = 'block';
+                // auto-hide after 5 sec
+                setTimeout(() => {
+                    if (errorDiv.style.display === 'block') {
+                        errorDiv.style.display = 'none';
+                    }
+                }, 5000);
+            }
+
+            // --- Helper: clear error ---
+            function clearError() {
+                errorDiv.style.display = 'none';
+                errorDiv.textContent = '';
+            }
+
+            // --- Set loading state ---
+            function setLoading(isLoading) {
+                if (isLoading) {
+                    generateBtn.classList.add('loading');
+                    generateBtn.disabled = true;
+                    generateBtn.querySelector('.btn-text').textContent = 'Drafting...';
+                } else {
+                    generateBtn.classList.remove('loading');
+                    generateBtn.disabled = false;
+                    generateBtn.querySelector('.btn-text').textContent = '✨ Generate email';
+                }
+            }
+
+            // --- Update status badge ---
+            function setStatus(text, isError = false) {
+                statusBadge.textContent = text;
+                statusBadge.style.background = isError ? '#ffe0e0' : '#d4e6ff';
+                statusBadge.style.color = isError ? '#b32b2b' : '#0057ff';
+            }
+
+            // --- Validate inputs and return clean data ---
+            function getFormData() {
+                const recipient = recipientInput.value.trim();
+                const subject = subjectInput.value.trim();
+                const keyPoints = keyPointsInput.value.trim();
+                const tone = toneSelect.value;
+
+                if (!recipient && !keyPoints) {
+                    showError('Please add at least a recipient/context or some key points.');
+                    return null;
+                }
+                return { recipient, subject, keyPoints, tone };
+            }
+
+            // --- Core AI email generation (simulated, but structured & intelligent) ---
+            function generateEmailContent(data) {
+                const { recipient, subject, keyPoints, tone } = data;
+
+                // Helper to capitalize first letter
+                const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+                // ----- Build greeting / opening -----
+                let greeting = '';
+                if (recipient) {
+                    // Extract a plausible name from recipient context (simple heuristic)
+                    const lowerRec = recipient.toLowerCase();
+                    if (lowerRec.includes('hiring manager')) greeting = 'Dear Hiring Manager,';
+                    else if (lowerRec.includes('team')) greeting = 'Dear Team,';
+                    else if (lowerRec.includes('manager')) greeting = 'Dear Manager,';
+                    else if (lowerRec.includes('colleague') || lowerRec.includes('coworker')) greeting = 'Hi there,';
+                    else if (lowerRec.includes('client')) greeting = 'Dear Client,';
+                    else if (lowerRec.includes('customer')) greeting = 'Dear Customer,';
+                    else if (lowerRec.includes('professor') || lowerRec.includes('dr.')) greeting = 'Dear Professor,';
+                    else if (lowerRec.includes('recruiter')) greeting = 'Dear Recruiter,';
+                    else {
+                        // try to grab first word as name if it looks like a name (no @, not too long)
+                        const words = recipient.split(' ');
+                        if (words.length > 0 && words[0].length > 1 && !words[0].includes('@') && words[0].length < 15) {
+                            greeting = `Dear ${cap(words[0])},`;
+                        } else {
+                            greeting = 'Dear Recipient,';
+                        }
+                    }
+                } else {
+                    greeting = 'Hello,';
+                }
+
+                // ----- Opening line (varies by tone) -----
+                let opening = '';
+                if (tone === 'Friendly') opening = 'I hope you\'re having a great week!';
+                else if (tone === 'Formal') opening = 'I trust this message finds you well.';
+                else if (tone === 'Concise') opening = '';
+                else if (tone === 'Persuasive') opening = 'I\'m reaching out with an exciting opportunity.';
+                else if (tone === 'Apologetic') opening = 'I want to sincerely apologize for any inconvenience.';
+                else if (tone === 'Enthusiastic') opening = 'I\'m thrilled to connect with you!';
+                else opening = 'I hope this email finds you well.';
+
+                // ----- Body based on key points -----
+                let body = '';
+                if (keyPoints) {
+                    // Split into bullet points or sentences
+                    const points = keyPoints.split(/\n|•|;/).map(p => p.trim()).filter(p => p.length > 0);
+                    if (points.length > 1) {
+                        body = 'I wanted to share the following details:\n\n' + points.map(p => `• ${cap(p)}`).join('\n');
+                    } else {
+                        body = cap(keyPoints);
+                        if (!body.endsWith('.')) body += '.';
+                    }
+                } else {
+                    body = 'I have a few updates I\'d like to share with you.';
+                }
+
+                // Adjust body length based on tone
+                if (tone === 'Concise') {
+                    // Shorten body: take first sentence only if multiple
+                    const firstSentence = body.split('. ')[0];
+                    body = firstSentence.length > 0 ? (firstSentence.endsWith('.') ? firstSentence : firstSentence + '.') : body;
+                }
+
+                // ----- Subject line: use provided or auto-generate -----
+                let finalSubject = subject;
+                if (!finalSubject) {
+                    if (keyPoints) {
+                        const firstWords = keyPoints.split(/\s+/).slice(0, 4).join(' ');
+                        finalSubject = cap(firstWords) + (keyPoints.length > 40 ? '...' : '');
+                    } else if (recipient) {
+                        finalSubject = `Regarding ${recipient}`;
+                    } else {
+                        finalSubject = 'Quick update';
+                    }
+                }
+
+                // ----- Closing & sign-off -----
+                let closing = '';
+                if (tone === 'Formal') closing = 'Sincerely,';
+                else if (tone === 'Friendly') closing = 'Warm regards,';
+                else if (tone === 'Concise') closing = 'Best,';
+                else if (tone === 'Apologetic') closing = 'With apologies,';
+                else if (tone === 'Enthusiastic') closing = 'Best wishes,';
+                else closing = 'Best regards,';
+
+                // ----- Compose final email -----
+                let email = `Subject: ${finalSubject}\n\n`;
+                email += `${greeting}\n\n`;
+
+                if (opening && tone !== 'Concise') {
+                    email += `${opening}\n\n`;
+                }
+
+                // Add body (with slight tone based modifiers)
+                if (tone === 'Persuasive' && !body.toLowerCase().includes('benefit') && !body.toLowerCase().includes('opportunity')) {
+                    body += ' I believe this could be a great benefit to you.';
+                }
+                if (tone === 'Apologetic' && !body.toLowerCase().includes('sorry')) {
+                    body = 'I apologize for any inconvenience this may have caused. ' + body;
+                }
+                email += `${body}\n\n`;
+
+                // Add a polite request / call to action if tone appropriate
+                if (tone === 'Professional' || tone === 'Formal' || tone === 'Persuasive') {
+                    email += `Please let me know if you have any questions or need further information.\n\n`;
+                } else if (tone === 'Friendly' || tone === 'Enthusiastic') {
+                    email += `Looking forward to hearing from you!\n\n`;
+                } else if (tone === 'Concise') {
+                    email += `Please advise if you need anything else.\n\n`;
+                } else if (tone === 'Apologetic') {
+                    email += `Thank you for your understanding.\n\n`;
+                }
+
+                email += `${closing}\n[Your Name]`;
+
+                return email;
+            }
+
+            // --- Main generate handler ---
+            function handleGenerate() {
+                clearError();
+                const data = getFormData();
+                if (!data) {
+                    setStatus('missing fields', true);
+                    return;
+                }
+
+                setLoading(true);
+                setStatus('drafting...');
+                // Simulate AI generation delay (feels authentic)
+                setTimeout(() => {
+                    try {
+                        const emailText = generateEmailContent(data);
+                        // display with nice formatting
+                        emailOutput.textContent = emailText;
+                        setStatus('generated');
+                    } catch (e) {
+                        console.error(e);
+                        showError('Something went wrong while drafting. Please try again.');
+                        setStatus('error', true);
+                    } finally {
+                        setLoading(false);
+                    }
+                }, 600); // slight delay for realism
+            }
+
+            // --- Clear all fields and output ---
+            function handleClear() {
+                recipientInput.value = '';
+                subjectInput.value = '';
+                keyPointsInput.value = '';
+                toneSelect.value = 'Professional';
+                emailOutput.innerHTML = '<span class="placeholder-text">Your generated email will appear here. Fill in the fields above and hit "Generate".</span>';
+                clearError();
+                setStatus('ready');
+                // focus on first field
+                recipientInput.focus();
+            }
+
+            // --- Copy to clipboard ---
+            function handleCopy() {
+                const text = emailOutput.textContent;
+                if (!text || text.includes('Your generated email will appear here')) {
+                    showError('Nothing to copy yet. Generate an email first.');
+                    return;
+                }
+                navigator.clipboard.writeText(text).then(() => {
+                    // temporary feedback
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<span>✅</span> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 1500);
+                }).catch(() => {
+                    showError('Could not copy. Please select and copy manually.');
+                });
+            }
+
+            // --- Event listeners ---
+            generateBtn.addEventListener('click', handleGenerate);
+            clearBtn.addEventListener('click', handleClear);
+            copyBtn.addEventListener('click', handleCopy);
+
+            // --- Optional: Enter key from subject field triggers generate (nice UX) ---
+            subjectInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleGenerate();
+                }
+            });
+
+            // Initialize status
+            setStatus('ready');
+        })();
+    </script>
+</body>
+</html>

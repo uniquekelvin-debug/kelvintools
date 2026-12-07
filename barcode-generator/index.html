@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode Studio · Cloudflare Pages</title>
+    <!-- JsBarcode lightweight CDN library -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 40px -12px rgba(0, 20, 40, 0.25), 0 8px 18px -6px rgba(0, 0, 0, 0.1);
+            padding: 2rem 2rem 2.5rem;
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b2d4b;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.35rem;
+        }
+
+        h1 span {
+            background: #1e6f9f;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, #1d7cbb, #0f5b8c);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .subhead {
+            color: #3f5e7a;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            border-left: 4px solid #6aa6d4;
+            padding-left: 0.9rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 0 8px 8px 0;
+            line-height: 1.4;
+        }
+
+        .input-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .field-group {
+            flex: 1 1 240px;
+            min-width: 200px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            color: #205a85;
+            margin-bottom: 0.4rem;
+        }
+
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            font-size: 1rem;
+            border-radius: 2rem;
+            border: 1.5px solid #cbdde9;
+            background: white;
+            outline: none;
+            transition: all 0.15s;
+            font-family: inherit;
+            color: #153e5a;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: #1e6f9f;
+            box-shadow: 0 0 0 4px rgba(30, 111, 159, 0.15);
+        }
+
+        .field-group input::placeholder {
+            color: #9eb7cb;
+            font-weight: 300;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            background: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #d3e3ef;
+            color: #174a6b;
+            flex: 1 0 auto;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #0d3e5c;
+            border-color: #0d3e5c;
+            color: white;
+            box-shadow: 0 8px 16px -6px rgba(13, 62, 92, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #14547a;
+            border-color: #14547a;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 20px -8px rgba(13, 62, 92, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            pointer-events: none;
+            filter: grayscale(0.3);
+        }
+
+        .barcode-preview {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px dashed #b8d1e3;
+            min-height: 180px;
+            transition: all 0.2s;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        #barcodeSvg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.02));
+        }
+
+        .barcode-caption {
+            font-size: 0.85rem;
+            color: #517d9e;
+            margin-top: 1.2rem;
+            letter-spacing: 0.3px;
+            font-weight: 400;
+            text-align: center;
+            border-top: 1px solid #e3eef6;
+            padding-top: 0.9rem;
+            width: 100%;
+        }
+
+        .error-msg {
+            background: #fff2f0;
+            color: #bc3b2c;
+            padding: 0.8rem 1.2rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            border: 1px solid #ffcdc5;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-msg.visible {
+            display: flex;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #7d9bb3;
+            font-size: 0.75rem;
+            margin-top: 1.8rem;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 1.5rem 1.2rem 2rem;
+                border-radius: 2rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+                flex-wrap: wrap;
+            }
+            .btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+            }
+            .barcode-preview {
+                padding: 1.2rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>
+        📊 Barcode Studio
+        <span>Cloudflare</span>
+    </h1>
+    <div class="subhead">
+        Generate & download barcodes — ready for labels, inventory, or products.
+    </div>
+
+    <!-- input controls -->
+    <div class="input-panel">
+        <div class="field-group">
+            <label for="barcodeValue">Barcode value</label>
+            <input type="text" id="barcodeValue" placeholder="e.g. 123456789012" value="CLOUDFLARE2025" autocomplete="off">
+        </div>
+        <div class="field-group">
+            <label for="barcodeFormat">Format</label>
+            <select id="barcodeFormat">
+                <option value="CODE128" selected>CODE128 (universal)</option>
+                <option value="EAN13">EAN13 (13 digits)</option>
+                <option value="EAN8">EAN8 (8 digits)</option>
+                <option value="UPC">UPC (12 digits)</option>
+                <option value="CODE39">CODE39</option>
+                <option value="ITF14">ITF14 (14 digits)</option>
+                <option value="MSI">MSI</option>
+                <option value="pharmacode">Pharmacode</option>
+                <option value="codabar">Codabar</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- actions -->
+    <div class="actions">
+        <button class="btn btn-primary" id="generateBtn">
+            ⚡ Generate barcode
+        </button>
+        <button class="btn" id="downloadBtn" disabled>
+            ⬇ Download SVG
+        </button>
+        <button class="btn" id="downloadPngBtn" disabled>
+            🖼️ Download PNG
+        </button>
+    </div>
+
+    <!-- barcode display area -->
+    <div class="barcode-preview" id="barcodePreview">
+        <svg id="barcodeSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="barcode-caption" id="barcodeCaption">
+            Enter a value and click Generate
+        </div>
+    </div>
+
+    <!-- error message -->
+    <div class="error-msg" id="errorMsg">
+        <span>⚠️</span>
+        <span id="errorText"></span>
+    </div>
+
+    <div class="footer-note">
+        Barcodes generated with JsBarcode • Works offline after first load
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const barcodeValueInput = document.getElementById('barcodeValue');
+        const formatSelect = document.getElementById('barcodeFormat');
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadSvgBtn = document.getElementById('downloadBtn');
+        const downloadPngBtn = document.getElementById('downloadPngBtn');
+        const barcodeSvg = document.getElementById('barcodeSvg');
+        const barcodeCaption = document.getElementById('barcodeCaption');
+        const errorMsgDiv = document.getElementById('errorMsg');
+        const errorTextSpan = document.getElementById('errorText');
+
+        // State
+        let currentBarcodeValue = 'CLOUDFLARE2025';
+        let currentFormat = 'CODE128';
+        let barcodeIsValid = false;
+
+        // Helper: show error
+        function showError(message) {
+            errorTextSpan.textContent = message;
+            errorMsgDiv.classList.add('visible');
+            // Auto-hide after 5 seconds? but keep visible until next action is fine
+        }
+
+        // Helper: clear error
+        function clearError() {
+            errorMsgDiv.classList.remove('visible');
+            errorTextSpan.textContent = '';
+        }
+
+        // Helper: set caption
+        function setCaption(text) {
+            barcodeCaption.textContent = text;
+        }
+
+        // Disable download buttons
+        function disableDownloads(disabled = true) {
+            downloadSvgBtn.disabled = disabled;
+            downloadPngBtn.disabled = disabled;
+        }
+
+        // Generate barcode using JsBarcode
+        function generateBarcode(value, format) {
+            // clear any prior error
+            clearError();
+
+            // Basic validation: if value is empty -> error
+            if (!value.trim()) {
+                showError('Please enter a value for the barcode.');
+                barcodeSvg.innerHTML = ''; // clear SVG
+                setCaption('No barcode – value required');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+
+            // Special format sanity checks (optional, but helpful)
+            // We'll try-catch the JsBarcode call, so format errors will be caught.
+            // But we can pre-check digit counts for common ones, to give friendlier messages.
+            const trimmed = value.trim();
+            if (format === 'EAN13' && !/^\d{12,13}$/.test(trimmed)) {
+                // EAN13 can accept 12 or 13 digits (JsBarcode adds checksum if 12)
+                showError('EAN13 requires 12 or 13 digits (only numbers).');
+                barcodeSvg.innerHTML = '';
+                setCaption('Invalid EAN13 format');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+            if (format === 'EAN8' && !/^\d{7,8}$/.test(trimmed)) {
+                showError('EAN8 requires 7 or 8 digits.');
+                barcodeSvg.innerHTML = '';
+                setCaption('Invalid EAN8 format');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+            if (format === 'UPC' && !/^\d{11,12}$/.test(trimmed)) {
+                showError('UPC requires 11 or 12 digits.');
+                barcodeSvg.innerHTML = '';
+                setCaption('Invalid UPC format');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+            if (format === 'ITF14' && !/^\d{13,14}$/.test(trimmed)) {
+                showError('ITF14 requires 13 or 14 digits.');
+                barcodeSvg.innerHTML = '';
+                setCaption('Invalid ITF14 format');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+
+            try {
+                // JsBarcode options for clean SVG
+                const options = {
+                    format: format,
+                    lineColor: "#0b2d4b",
+                    width: 2.2,
+                    height: 100,
+                    displayValue: true,
+                    fontSize: 16,
+                    font: "monospace",
+                    textMargin: 8,
+                    margin: 10,
+                    background: "transparent",
+                };
+
+                // For small formats adjust width slightly
+                if (format === 'EAN13' || format === 'EAN8' || format === 'UPC') {
+                    options.width = 2.0;
+                }
+                if (format === 'CODE39') {
+                    options.width = 2.2;
+                }
+
+                // Generate barcode into the existing SVG element
+                JsBarcode(barcodeSvg, trimmed, options);
+
+                // If we reach here, barcode is valid
+                barcodeIsValid = true;
+                disableDownloads(false);
+                setCaption(`${format} • ${trimmed}`);
+
+                // store last used values for download
+                currentBarcodeValue = trimmed;
+                currentFormat = format;
+
+                return true;
+            } catch (err) {
+                // JsBarcode throws on invalid input for given format
+                console.warn('Barcode error:', err);
+                // Show a clean error message
+                let userMsg = err.message || 'Invalid value for selected barcode format.';
+                // Truncate if too long
+                if (userMsg.length > 120) userMsg = userMsg.slice(0, 120) + '…';
+                showError(userMsg);
+                barcodeSvg.innerHTML = ''; // clear broken svg
+                setCaption('Barcode generation failed');
+                barcodeIsValid = false;
+                disableDownloads(true);
+                return false;
+            }
+        }
+
+        // Refresh barcode with current input values
+        function refreshBarcode() {
+            const value = barcodeValueInput.value.trim();
+            const format = formatSelect.value;
+            generateBarcode(value, format);
+        }
+
+        // Download SVG
+        function downloadSvg() {
+            if (!barcodeIsValid) {
+                showError('No valid barcode to download. Generate one first.');
+                return;
+            }
+            // Clone the SVG node to serialize
+            const svgElement = barcodeSvg.cloneNode(true);
+            // Ensure the clone has proper xmlns (already present)
+            // Serialize
+            const serializer = new XMLSerializer();
+            let svgString = serializer.serializeToString(svgElement);
+            // Add XML declaration
+            svgString = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgString;
+
+            const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            // sanitize filename
+            const safeValue = currentBarcodeValue.replace(/[^a-z0-9]/gi, '_').substring(0, 30);
+            link.download = `barcode_${currentFormat}_${safeValue}.svg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Download PNG (render SVG to canvas)
+        function downloadPng() {
+            if (!barcodeIsValid) {
+                showError('No valid barcode to download. Generate one first.');
+                return;
+            }
+
+            // Get the SVG element dimensions
+            const svgElement = barcodeSvg;
+            const svgRect = svgElement.getBoundingClientRect();
+            // If the SVG has no intrinsic size, fallback
+            let width = svgRect.width;
+            let height = svgRect.height;
+
+            // Better: use the viewBox or attributes if available
+            // For JsBarcode-created SVG, it sets width/height attributes.
+            // Let's use those directly.
+            const widthAttr = svgElement.getAttribute('width');
+            const heightAttr = svgElement.getAttribute('height');
+            if (widthAttr && heightAttr) {
+                width = parseFloat(widthAttr);
+                height = parseFloat(heightAttr);
+            } else {
+                // fallback to viewBox
+                const viewBox = svgElement.getAttribute('viewBox');
+                if (viewBox) {
+                    const parts = viewBox.split(' ');
+                    if (parts.length === 4) {
+                        width = parseFloat(parts[2]);
+                        height = parseFloat(parts[3]);
+                    }
+                }
+            }
+
+            // Make sure width/height are reasonable, and not zero
+            if (!width || width <= 0) width = 400;
+            if (!height || height <= 0) height = 160;
+
+            // Add some padding? not needed, JsBarcode includes margin.
+            // Serialize current SVG
+            const serializer = new XMLSerializer();
+            let svgString = serializer.serializeToString(svgElement);
+            svgString = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgString;
+
+            const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const img = new Image();
+            img.onload = function() {
+                // Create canvas with padding for crispness
+                const canvas = document.createElement('canvas');
+                // For high resolution, scale up by 2 (retina)
+                const scale = 2;
+                canvas.width = width * scale;
+                canvas.height = height * scale;
+                const ctx = canvas.getContext('2d');
+
+                // White background (since PNG transparency might look odd)
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Draw image scaled
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                // Convert to PNG and download
+                const pngUrl = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.href = pngUrl;
+                const safeValue = currentBarcodeValue.replace(/[^a-z0-9]/gi, '_').substring(0, 30);
+                link.download = `barcode_${currentFormat}_${safeValue}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Clean up
+                URL.revokeObjectURL(url);
+            };
+            img.onerror = function() {
+                showError('PNG conversion failed. Try SVG download instead.');
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        }
+
+        // Initialize: generate default barcode after page load
+        function initialize() {
+            // Set initial input value and format
+            barcodeValueInput.value = 'CLOUDFLARE2025';
+            formatSelect.value = 'CODE128';
+            refreshBarcode();
+        }
+
+        // Event listeners
+        generateBtn.addEventListener('click', refreshBarcode);
+
+        // Also generate on Enter in input field
+        barcodeValueInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                refreshBarcode();
+            }
+        });
+
+        // Optional: auto-regenerate when format changes? Better to let user click generate.
+        // But we can do it automatically if there's a valid value and barcode already exists.
+        // However, we want to keep it explicit; we'll just clear error when format changes.
+        formatSelect.addEventListener('change', () => {
+            clearError();
+            // Optionally auto-regenerate if a barcode is already present
+            if (barcodeIsValid) {
+                // but only if value is not empty
+                if (barcodeValueInput.value.trim()) {
+                    refreshBarcode();
+                }
+            }
+        });
+
+        // Download handlers
+        downloadSvgBtn.addEventListener('click', downloadSvg);
+        downloadPngBtn.addEventListener('click', downloadPng);
+
+        // Initialize on DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initialize);
+        } else {
+            initialize();
+        }
+    })();
+</script>
+</body>
+</html>

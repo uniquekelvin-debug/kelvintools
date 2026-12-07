@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Builder SG · Cloudflare Pages</title>
+  <!-- Font Awesome for icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f3f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .builder-container {
+      max-width: 1300px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0b1e3a 0%, #1d3b6b 100%);
+      color: white;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: rgba(255, 255, 255, 0.15);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .logo-text h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      opacity: 0.8;
+      letter-spacing: 0.3px;
+    }
+
+    .ai-badge {
+      background: #6c8cff;
+      color: #0b1e3a;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 12px;
+    }
+
+    .cloudflare-note {
+      background: #f48120;
+      color: #1e1e1e;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 6px 16px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff1e0;
+      color: #b45309;
+    }
+
+    .cloudflare-note i {
+      font-size: 1rem;
+    }
+
+    .main-panel {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .editor-section {
+      flex: 1.2;
+      min-width: 380px;
+      padding: 2rem 2rem 2rem 2.5rem;
+      background: #ffffff;
+      border-right: 1px solid #e9eef4;
+    }
+
+    .preview-section {
+      flex: 1;
+      min-width: 380px;
+      background: #f8fafd;
+      padding: 2rem 2.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0b1e3a;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title i {
+      color: #3b6eff;
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #5e6f8d;
+      margin-bottom: 0.4rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #dfe7f0;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: white;
+      transition: all 0.15s;
+      color: #0b1e3a;
+      font-weight: 500;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b6eff;
+      box-shadow: 0 0 0 3px rgba(59, 110, 255, 0.1);
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    .ai-enhance-btn {
+      background: #eef3ff;
+      border: none;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: all 0.2s;
+      border: 1px solid #cddcff;
+    }
+
+    .ai-enhance-btn:hover {
+      background: #d9e5ff;
+      border-color: #a0bfff;
+    }
+
+    .ai-enhance-btn i {
+      font-size: 0.7rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: #1d4ed8;
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1e3fa6;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 22px -8px rgba(29, 78, 216, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1d4ed8;
+      border: 1.5px solid #cddcff;
+    }
+
+    .btn-secondary:hover {
+      background: #f0f5ff;
+      border-color: #a0bfff;
+    }
+
+    .btn-download {
+      background: #0b1e3a;
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(11, 30, 58, 0.3);
+    }
+
+    .btn-download:hover {
+      background: #112b4e;
+      transform: translateY(-2px);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .preview-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b1e3a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-header h2 i {
+      color: #3b6eff;
+    }
+
+    .resume-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.1);
+      padding: 2rem 1.8rem;
+      border: 1px solid #e9eef4;
+      transition: all 0.2s;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resume-name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #0b1e3a;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+      word-break: break-word;
+    }
+
+    .resume-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #3b6eff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid #eef3ff;
+      padding-bottom: 0.75rem;
+    }
+
+    .resume-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      font-size: 0.8rem;
+      color: #5e6f8d;
+      margin-bottom: 1.5rem;
+      background: #f8fafd;
+      padding: 0.75rem 1rem;
+      border-radius: 16px;
+      word-break: break-word;
+    }
+
+    .resume-contact span i {
+      width: 16px;
+      color: #3b6eff;
+      margin-right: 6px;
+    }
+
+    .resume-summary {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #2b3b55;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .resume-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #5e6f8d;
+      margin-bottom: 0.75rem;
+      border-bottom: 1.5px solid #eef3ff;
+      padding-bottom: 0.3rem;
+    }
+
+    .resume-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: #eef3ff;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 40px;
+      border: 1px solid #d9e5ff;
+    }
+
+    .empty-placeholder {
+      color: #a0b3cc;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: #8a9bb8;
+      text-align: center;
+      border-top: 1px solid #e2eaf2;
+      padding-top: 1rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b1e3a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 850px) {
+      .main-panel {
+        flex-direction: column;
+      }
+      .editor-section {
+        border-right: none;
+        border-bottom: 1px solid #e9eef4;
+        padding: 2rem 1.5rem;
+      }
+      .preview-section {
+        padding: 2rem 1.5rem;
+      }
+      .header {
+        padding: 1.25rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .builder-container {
+        border-radius: 24px;
+      }
+      .resume-name {
+        font-size: 1.5rem;
+      }
+      .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="builder-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="logo-text">
+          <h1>AI Resume Builder <span class="ai-badge"><i class="fas fa-bolt"></i> AI</span></h1>
+          <span>Singapore edition · Smart & professional</span>
+        </div>
+      </div>
+      <div class="cloudflare-note">
+        <i class="fab fa-cloudflare"></i> Cloudflare Pages ready
+      </div>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+      <!-- Editor Section -->
+      <div class="editor-section">
+        <div class="section-title">
+          <i class="fas fa-pen"></i> Edit your details
+        </div>
+
+        <div class="form-group">
+          <label>Full name (as per NRIC / Passport)</label>
+          <input type="text" id="fullName" placeholder="e.g., Tan Wei Ming" value="Tan Wei Ming">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Job title</label>
+            <input type="text" id="jobTitle" placeholder="e.g., Product Manager" value="Senior Product Manager">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="weiming.tan@example.sg" value="weiming.tan@example.sg">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone (SG)</label>
+            <input type="text" id="phone" placeholder="+65 9123 4567" value="+65 9123 4567">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Singapore" value="Singapore">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Professional summary</label>
+          <textarea id="summary" placeholder="Briefly describe your experience and goals...">Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors. Proven track record of launching successful digital products and leading cross-functional teams to deliver user-centric solutions that drive business growth.</textarea>
+          <button class="ai-enhance-btn" id="aiSummaryBtn"><i class="fas fa-magic"></i> AI enhance summary</button>
+        </div>
+
+        <div class="form-group">
+          <label>Skills (comma separated)</label>
+          <textarea id="skills" placeholder="Product Strategy, Agile, Data Analytics, Stakeholder Management">Product Strategy, Agile, Data Analytics, Stakeholder Management, UI/UX, SQL, Jira, Confluence</textarea>
+          <button class="ai-enhance-btn" id="aiSkillsBtn"><i class="fas fa-magic"></i> AI suggest skills</button>
+        </div>
+
+        <div class="form-group">
+          <label>Experience highlights</label>
+          <textarea id="experience" placeholder="Key achievements and roles...">• Lead Product Manager at FinTech SG (2021–Present): Launched mobile payments feature adopted by 200K+ users, increasing transaction volume by 45%.
+• Product Manager at E-Commerce Asia (2018–2021): Spearheaded regional expansion into Malaysia and Indonesia, driving 30% revenue growth.</textarea>
+          <button class="ai-enhance-btn" id="aiExperienceBtn"><i class="fas fa-magic"></i> AI enhance experience</button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="generateBtn"><i class="fas fa-robot"></i> AI generate resume</button>
+          <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+      </div>
+
+      <!-- Preview Section -->
+      <div class="preview-section">
+        <div class="preview-header">
+          <h2><i class="fas fa-eye"></i> Live preview</h2>
+          <button class="btn btn-download" id="downloadBtn"><i class="fas fa-download"></i> Download PDF</button>
+        </div>
+
+        <div class="resume-card" id="resumePreview">
+          <!-- Dynamic content will be rendered here -->
+          <div class="resume-name" id="previewName">Tan Wei Ming</div>
+          <div class="resume-title" id="previewTitle">Senior Product Manager</div>
+          <div class="resume-contact" id="previewContact">
+            <span><i class="fas fa-envelope"></i> weiming.tan@example.sg</span>
+            <span><i class="fas fa-phone"></i> +65 9123 4567</span>
+            <span><i class="fas fa-map-pin"></i> Singapore</span>
+          </div>
+          <div class="resume-summary" id="previewSummary">
+            Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors...
+          </div>
+          <div class="resume-section">
+            <div class="resume-section-title">Skills</div>
+            <div class="resume-skills" id="previewSkills">
+              <span class="skill-tag">Product Strategy</span>
+              <span class="skill-tag">Agile</span>
+              <span class="skill-tag">Data Analytics</span>
+            </div>
+          </div>
+          <div class="resume-section">
+            <div class="resume-section-title">Experience</div>
+            <div id="previewExperience" style="font-size: 0.9rem; line-height: 1.6; color: #2b3b55; white-space: pre-wrap;">
+              • Lead Product Manager at FinTech SG (2021–Present)...
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">
+          <i class="fas fa-cloud"></i> Ready for Cloudflare Pages — just save as index.html
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✨ AI magic applied!</div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const fullNameInput = document.getElementById('fullName');
+      const jobTitleInput = document.getElementById('jobTitle');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const locationInput = document.getElementById('location');
+      const summaryInput = document.getElementById('summary');
+      const skillsInput = document.getElementById('skills');
+      const experienceInput = document.getElementById('experience');
+
+      const previewName = document.getElementById('previewName');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewContact = document.getElementById('previewContact');
+      const previewSummary = document.getElementById('previewSummary');
+      const previewSkills = document.getElementById('previewSkills');
+      const previewExperience = document.getElementById('previewExperience');
+
+      const generateBtn = document.getElementById('generateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      const aiSummaryBtn = document.getElementById('aiSummaryBtn');
+      const aiSkillsBtn = document.getElementById('aiSkillsBtn');
+      const aiExperienceBtn = document.getElementById('aiExperienceBtn');
+
+      const toastEl = document.getElementById('toast');
+
+      // Show toast
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // Update preview from inputs
+      function updatePreview() {
+        // Name
+        const name = fullNameInput.value.trim() || 'Your Name';
+        previewName.textContent = name;
+
+        // Title
+        const title = jobTitleInput.value.trim() || 'Professional Title';
+        previewTitle.textContent = title;
+
+        // Contact
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const location = locationInput.value.trim();
+        let contactHTML = '';
+        if (email) contactHTML += `<span><i class="fas fa-envelope"></i> ${escapeHTML(email)}</span>`;
+        if (phone) contactHTML += `<span><i class="fas fa-phone"></i> ${escapeHTML(phone)}</span>`;
+        if (location) contactHTML += `<span><i class="fas fa-map-pin"></i> ${escapeHTML(location)}</span>`;
+        if (!contactHTML) contactHTML = '<span class="empty-placeholder"><i class="fas fa-info-circle"></i> Add contact info</span>';
+        previewContact.innerHTML = contactHTML;
+
+        // Summary
+        const summary = summaryInput.value.trim();
+        previewSummary.textContent = summary || 'Your professional summary will appear here.';
+        if (!summary) previewSummary.classList.add('empty-placeholder');
+        else previewSummary.classList.remove('empty-placeholder');
+
+        // Skills
+        const skillsRaw = skillsInput.value.trim();
+        const skillsArray = skillsRaw.split(',').map(s => s.trim()).filter(s => s.length > 0);
+        if (skillsArray.length > 0) {
+          previewSkills.innerHTML = skillsArray.map(skill => `<span class="skill-tag">${escapeHTML(skill)}</span>`).join('');
+        } else {
+          previewSkills.innerHTML = '<span class="empty-placeholder">No skills added yet.</span>';
+        }
+
+        // Experience
+        const experience = experienceInput.value.trim();
+        previewExperience.textContent = experience || 'Your experience details will appear here.';
+        if (!experience) previewExperience.classList.add('empty-placeholder');
+        else previewExperience.classList.remove('empty-placeholder');
+      }
+
+      // Simple escape for HTML (prevent XSS)
+      function escapeHTML(str) {
+        return str.replace(/[&<>"]/g, function(m) {
+          if (m === '&') return '&amp;';
+          if (m === '<') return '&lt;';
+          if (m === '>') return '&gt;';
+          if (m === '"') return '&quot;';
+          return m;
+        });
+      }
+
+      // AI magic simulation - summary (Singapore context)
+      function enhanceSummary() {
+        const current = summaryInput.value.trim();
+        if (!current) {
+          summaryInput.value = "Adaptable and results-oriented professional with extensive experience in Singapore's dynamic business environment. Skilled in cross-functional leadership, strategic planning, and driving digital transformation. Committed to delivering excellence and innovation in a fast-paced Asian market.";
+        } else {
+          // Add some "AI" flair with Singapore context
+          summaryInput.value = current + " Adept at navigating Singapore's multicultural business landscape, with a proven ability to build strong stakeholder relationships and drive measurable outcomes.";
+        }
+        updatePreview();
+        showToast('✨ Summary enhanced for SG market');
+      }
+
+      // AI magic - skills (Singapore relevant)
+      function enhanceSkills() {
+        const current = skillsInput.value.trim();
+        const extraSkills = ['Cross-cultural Communication', 'Regional Market Knowledge (SEA)', 'Digital Transformation', 'Stakeholder Management', 'Data-driven Decision Making'];
+        if (!current) {
+          skillsInput.value = extraSkills.join(', ');
+        } else {
+          const existing = current.split(',').map(s => s.trim().toLowerCase());
+          const toAdd = extraSkills.filter(s => !existing.includes(s.toLowerCase())).slice(0, 3);
+          if (toAdd.length > 0) {
+            skillsInput.value = current + ', ' + toAdd.join(', ');
+          } else {
+            skillsInput.value = current + ', Strategic Thinking, Problem Solving';
+          }
+        }
+        updatePreview();
+        showToast('✨ Skills enhanced for Singapore roles');
+      }
+
+      // AI magic - experience (Singapore context)
+      function enhanceExperience() {
+        const current = experienceInput.value.trim();
+        if (!current) {
+          experienceInput.value = "• Spearheaded a cross-departmental initiative at a leading Singapore-based MNC, improving operational efficiency by 25%.\n• Mentored junior team members and led training sessions on best practices, contributing to a high-performance culture.\n• Collaborated with regional stakeholders across Southeast Asia to define project scope and deliver on time.";
+        } else {
+          experienceInput.value = current + "\n• Implemented process improvements aligned with Singapore's Smart Nation initiatives, reducing turnaround time by 20%.\n• Recognised with 'Innovation Award' for exceptional contributions to the company's digital roadmap.";
+        }
+        updatePreview();
+        showToast('✨ Experience enhanced with SG context');
+      }
+
+      // Reset all fields to Singapore defaults
+      function resetToDefaults() {
+        fullNameInput.value = 'Tan Wei Ming';
+        jobTitleInput.value = 'Senior Product Manager';
+        emailInput.value = 'weiming.tan@example.sg';
+        phoneInput.value = '+65 9123 4567';
+        locationInput.value = 'Singapore';
+        summaryInput.value = "Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors. Proven track record of launching successful digital products and leading cross-functional teams to deliver user-centric solutions that drive business growth.";
+        skillsInput.value = 'Product Strategy, Agile, Data Analytics, Stakeholder Management, UI/UX, SQL, Jira, Confluence';
+        experienceInput.value = '• Lead Product Manager at FinTech SG (2021–Present): Launched mobile payments feature adopted by 200K+ users, increasing transaction volume by 45%.\n• Product Manager at E-Commerce Asia (2018–2021): Spearheaded regional expansion into Malaysia and Indonesia, driving 30% revenue growth.';
+        updatePreview();
+        showToast('↻ Reset to Singapore sample data');
+      }
+
+      // Generate resume (simulate AI generation - populate with polished Singapore-context content)
+      function generateAIResume() {
+        // Use current inputs, but if some are empty, fill with AI-generated placeholders
+        if (!fullNameInput.value.trim()) fullNameInput.value = 'Lim Jia Hui';
+        if (!jobTitleInput.value.trim()) jobTitleInput.value = 'Senior Software Engineer';
+        if (!emailInput.value.trim()) emailInput.value = 'jiahui.lim@example.sg';
+        if (!phoneInput.value.trim()) phoneInput.value = '+65 9876 5432';
+        if (!locationInput.value.trim()) locationInput.value = 'Singapore';
+
+        // Enhance summary with AI style (Singapore context)
+        if (!summaryInput.value.trim() || summaryInput.value.length < 30) {
+          summaryInput.value = "Innovative software engineer with 7+ years of experience building scalable web applications in Singapore's tech ecosystem. Expert in JavaScript, React, and cloud architecture. Proven ability to lead projects from concept to deployment, consistently delivering high-quality solutions that exceed expectations in a fast-paced environment.";
+        } else {
+          summaryInput.value = summaryInput.value.trim() + ' Known for strong problem-solving skills and a collaborative approach, with experience working in Singapore\'s diverse and dynamic tech landscape.';
+        }
+
+        // Enhance skills
+        const skills = skillsInput.value.trim();
+        if (!skills) {
+          skillsInput.value = 'JavaScript, TypeScript, React, Node.js, Python, AWS, Docker, Kubernetes, GraphQL, Agile';
+        } else {
+          const existing = skills.split(',').map(s => s.trim().toLowerCase());
+          const extras = ['Cloud Architecture', 'Microservices', 'CI/CD', 'Agile Methodologies', 'Singapore PDPA Compliance'];
+          const toAdd = extras.filter(e => !existing.includes(e.toLowerCase())).slice(0, 2);
+          if (toAdd.length) skillsInput.value = skills + ', ' + toAdd.join(', ');
+        }
+
+        // Enhance experience
+        const exp = experienceInput.value.trim();
+        if (!exp) {
+          experienceInput.value = '• Senior Software Engineer at CloudScale SG (2021–Present): Led migration to microservices architecture, improving system reliability by 40%.\n• Software Engineer at DataFlow Asia (2018–2021): Developed RESTful APIs serving 1M+ requests daily across Southeast Asia.';
+        } else {
+          if (!exp.includes('•')) {
+            experienceInput.value = '• ' + exp.replace(/\n/g, '\n• ');
+          }
+        }
+
+        updatePreview();
+        showToast('🤖 AI resume generated (Singapore context)');
+      }
+
+      // Download resume as PDF (actually uses browser print for PDF)
+      function downloadPDF() {
+        const originalTitle = document.title;
+        document.title = `${fullNameInput.value.trim() || 'resume'}_resume`;
+
+        const style = document.createElement('style');
+        style.id = 'print-style';
+        style.innerHTML = `
+          @media print {
+            body * {
+              visibility: hidden;
+            }
+            #resumePreview, #resumePreview * {
+              visibility: visible;
+            }
+            #resumePreview {
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 100%;
+              max-width: 800px;
+              margin: 0 auto;
+              padding: 2rem;
+              box-shadow: none;
+              border: none;
+              background: white;
+              border-radius: 0;
+            }
+            .resume-card {
+              box-shadow: none;
+              border: none;
+            }
+            .preview-header, .header, .editor-section, .footer-note, .action-buttons, .toast {
+              display: none !important;
+            }
+            .preview-section {
+              padding: 0;
+              background: white;
+            }
+            .builder-container {
+              box-shadow: none;
+              border-radius: 0;
+              background: white;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+
+        window.print();
+
+        setTimeout(() => {
+          const printStyle = document.getElementById('print-style');
+          if (printStyle) printStyle.remove();
+          document.title = originalTitle;
+        }, 100);
+
+        showToast('📄 Download ready (print to PDF)');
+      }
+
+      // Attach event listeners
+      function attachListeners() {
+        const inputs = [fullNameInput, jobTitleInput, emailInput, phoneInput, locationInput, summaryInput, skillsInput, experienceInput];
+        inputs.forEach(input => {
+          input.addEventListener('input', updatePreview);
+        });
+
+        generateBtn.addEventListener('click', generateAIResume);
+        resetBtn.addEventListener('click', resetToDefaults);
+        downloadBtn.addEventListener('click', downloadPDF);
+
+        aiSummaryBtn.addEventListener('click', enhanceSummary);
+        aiSkillsBtn.addEventListener('click', enhanceSkills);
+        aiExperienceBtn.addEventListener('click', enhanceExperience);
+      }
+
+      // Initial render
+      updatePreview();
+      attachListeners();
+    })();
+  </script>
+</body>
+</html>
