@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEIC to JPG Converter</title>
+  <!-- External libraries: heic-to and jszip from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 650px;
+      margin: 25px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #00000012;
+    }
+    h1 {
+      text-align: center;
+      color: #2563eb;
+    }
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+    }
+    .upload {
+      display: block;
+      border: 2px dashed #94a3b8;
+      padding: 35px 15px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      margin: 25px 0;
+      background: #f8fafc;
+    }
+    .upload:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    input[type=file] {
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .zip {
+      background: #16a34a;
+    }
+    .clear {
+      background: #64748b;
+    }
+    #status {
+      margin: 20px 0;
+      text-align: center;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    .result {
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+    }
+    .result a {
+      display: inline-block;
+      color: #2563eb;
+      font-weight: bold;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+    .success {
+      color: #15803d;
+    }
+    .failure {
+      color: #dc2626;
+    }
+    .note {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📸 HEIC to JPG</h1>
+    <p class="subtitle">Convert iPhone HEIC photos into JPG images</p>
+
+    <label class="upload" for="files">
+      <div style="font-size:45px">📁</div>
+      <strong>Select HEIC / HEIF Photos</strong>
+      <p>Click here to select multiple photos</p>
+      <small>HEIC and HEIF files supported</small>
+    </label>
+
+    <input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple>
+
+    <p id="fileInfo" style="text-align:center">No files selected</p>
+
+    <button id="convert">CONVERT TO JPG</button>
+    <button id="downloadZip" class="zip" disabled>⬇ DOWNLOAD ALL JPG AS ZIP</button>
+
+    <div id="status">Ready to convert.</div>
+    <div id="results"></div>
+
+    <button id="clear" class="clear">CLEAR ALL</button>
+
+    <p class="note">Your photos are processed locally in your browser. They are not uploaded to any server.</p>
+  </div>
+
+  <script>
+    (function() {
+      // DOM references
+      const filesInput = document.getElementById("files");
+      const convertBtn = document.getElementById("convert");
+      const zipBtn = document.getElementById("downloadZip");
+      const clearBtn = document.getElementById("clear");
+      const statusBox = document.getElementById("status");
+      const results = document.getElementById("results");
+      const fileInfo = document.getElementById("fileInfo");
+
+      // State
+      let selectedFiles = [];
+      let convertedFiles = [];
+      let downloadUrls = [];
+
+      // ---- Helper functions ----
+
+      function cleanName(name) {
+        // Remove .heic or .heif extension (case-insensitive) and append .jpg
+        return name.replace(/\.(heic|heif)$/i, "") + ".jpg";
+      }
+
+      function addResult(name, blob) {
+        const url = URL.createObjectURL(blob);
+        downloadUrls.push(url);
+
+        const item = document.createElement("div");
+        item.className = "result";
+
+        const title = document.createElement("strong");
+        title.className = "success";
+        title.textContent = "✓ " + name;
+
+        const size = document.createElement("p");
+        size.textContent = (blob.size / 1024 / 1024).toFixed(2) + " MB";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        link.textContent = "⬇ Download JPG";
+
+        item.appendChild(title);
+        item.appendChild(size);
+        item.appendChild(link);
+        results.appendChild(item);
+      }
+
+      function addError(name, message) {
+        const item = document.createElement("div");
+        item.className = "result";
+
+        const error = document.createElement("strong");
+        error.className = "failure";
+        error.textContent = "✗ Failed: " + name;
+
+        const detail = document.createElement("p");
+        detail.textContent = message;
+
+        item.appendChild(error);
+        item.appendChild(detail);
+        results.appendChild(item);
+      }
+
+      function resetUI() {
+        results.innerHTML = "";
+        statusBox.textContent = "Ready to convert.";
+        zipBtn.disabled = true;
+        convertBtn.disabled = false;
+        fileInfo.textContent = selectedFiles.length ? selectedFiles.length + " photo(s) selected" : "No files selected";
+      }
+
+      // ---- Event listeners ----
+
+      filesInput.addEventListener("change", function() {
+        selectedFiles = Array.from(filesInput.files || []);
+        convertedFiles = [];
+        results.innerHTML = "";
+        statusBox.textContent = "Ready to convert.";
+        zipBtn.disabled = true;
+        fileInfo.textContent = selectedFiles.length ? selectedFiles.length + " photo(s) selected" : "No files selected";
+      });
+
+      convertBtn.addEventListener("click", async function() {
+        if (!selectedFiles.length) {
+          statusBox.textContent = "Please select HEIC photos first.";
+          return;
+        }
+
+        if (typeof HeicTo !== "function") {
+          statusBox.textContent = "HEIC converter failed to load. Refresh the page and try again.";
+          return;
+        }
+
+        convertBtn.disabled = true;
+        zipBtn.disabled = true;
+
+        convertedFiles = [];
+        results.innerHTML = "";
+
+        let success = 0;
+        let failed = 0;
+
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const file = selectedFiles[i];
+
+          statusBox.textContent = "Converting " + (i + 1) + " of " + selectedFiles.length + "\n" + file.name;
+
+          try {
+            const valid = await HeicTo.isHeic(file);
+            if (!valid) {
+              throw new Error("File is not a supported HEIC/HEIF image.");
+            }
+
+            const jpgBlob = await HeicTo({
+              blob: file,
+              type: "image/jpeg",
+              quality: 0.92
+            });
+
+            if (!jpgBlob || jpgBlob.size === 0) {
+              throw new Error("Empty JPG output.");
+            }
+
+            const jpgName = cleanName(file.name);
+            convertedFiles.push({ name: jpgName, blob: jpgBlob });
+            addResult(jpgName, jpgBlob);
+            success++;
+          } catch (error) {
+            failed++;
+            addError(file.name, error.message || "Conversion failed.");
+          }
+        }
+
+        statusBox.textContent = "CONVERSION COMPLETED\n\nSuccessful: " + success + "\nFailed: " + failed;
+        zipBtn.disabled = success === 0;
+        convertBtn.disabled = false;
+      });
+
+      zipBtn.addEventListener("click", async function() {
+        if (!convertedFiles.length) return;
+
+        if (typeof JSZip === "undefined") {
+          statusBox.textContent = "ZIP library failed to load.";
+          return;
+        }
+
+        zipBtn.disabled = true;
+        convertBtn.disabled = true;
+        statusBox.textContent = "Creating ZIP file...";
+
+        try {
+          const zip = new JSZip();
+          convertedFiles.forEach(function(file) {
+            zip.file(file.name, file.blob);
+          });
+
+          const zipBlob = await zip.generateAsync(
+            { type: "blob", compression: "STORE" },
+            function(metadata) {
+              statusBox.textContent = "Creating ZIP: " + Math.round(metadata.percent) + "%";
+            }
+          );
+
+          const url = URL.createObjectURL(zipBlob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "Converted_JPG_Photos.zip";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(function() {
+            URL.revokeObjectURL(url);
+          }, 60000);
+
+          statusBox.textContent = "ZIP READY!\n" + convertedFiles.length + " JPG photo(s) included.";
+        } catch (error) {
+          statusBox.textContent = "ZIP creation failed: " + error.message;
+        }
+
+        zipBtn.disabled = false;
+        convertBtn.disabled = false;
+      });
+
+      clearBtn.addEventListener("click", function() {
+        // Revoke all object URLs to free memory
+        downloadUrls.forEach(function(url) {
+          URL.revokeObjectURL(url);
+        });
+
+        downloadUrls = [];
+        selectedFiles = [];
+        convertedFiles = [];
+
+        filesInput.value = "";
+        results.innerHTML = "";
+        fileInfo.textContent = "No files selected";
+        statusBox.textContent = "Ready to convert.";
+
+        zipBtn.disabled = true;
+        convertBtn.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>

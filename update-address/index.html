@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Change of Address</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small base tweaks (optional) */
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div id="app"></div>
+
+  <script>
+    // ----- Start of clientAppScript (formerly served as /app.js) -----
+    (function() {
+      const ORGANIZATIONS = [
+        {
+          id: "ica",
+          category: "Government & Utilities",
+          name: "ICA (One-Stop NRIC Address Change)",
+          method: "digital",
+          url: "https://www.ica.gov.sg/documents/ic/update_residential_address",
+          note: "Updates NRIC and notifies participating statutory boards via Singpass."
+        },
+        {
+          id: "spgroup",
+          category: "Government & Utilities",
+          name: "SP Group (Electricity, Gas & Water)",
+          method: "digital",
+          url: "https://www.spgroup.com.sg/",
+          note: "Close old premises utilities and open your new premises account in the SP App."
+        },
+        {
+          id: "dbs",
+          category: "Banks & Cards",
+          name: "DBS / POSB Bank",
+          method: "digital",
+          url: "https://www.dbs.com.sg/personal/support/bank-account-update-particulars.html",
+          note: "Update particulars in digibank or iBanking."
+        },
+        {
+          id: "ocbc",
+          category: "Banks & Cards",
+          name: "OCBC Bank",
+          method: "digital",
+          url: "https://www.ocbc.com/personal-banking/help-and-support/accounts/update-particulars",
+          note: "Update particulars in OCBC Digital."
+        },
+        {
+          id: "uob",
+          category: "Banks & Cards",
+          name: "UOB Bank",
+          method: "digital",
+          url: "https://www.uob.com.sg/personal/customer-service/update-particulars.page",
+          note: "Update mailing and residential address in UOB TMRW."
+        },
+        {
+          id: "singtel",
+          category: "Telcos & Broadband",
+          name: "Singtel",
+          method: "digital",
+          url: "https://www.singtel.com/personal/support/account-billing/update-details",
+          note: "Update billing details or schedule fibre relocation."
+        },
+        {
+          id: "starhub",
+          category: "Telcos & Broadband",
+          name: "StarHub",
+          method: "digital",
+          url: "https://www.starhub.com/personal/support/article.html?id=update-particulars",
+          note: "Update billing address or book broadband relocation."
+        },
+        {
+          id: "m1",
+          category: "Telcos & Broadband",
+          name: "M1",
+          method: "digital",
+          url: "https://www.m1.com.sg/support/account-and-billing",
+          note: "Update account details or submit fibre relocation."
+        },
+        {
+          id: "employer",
+          category: "Others",
+          name: "Employer / HR Department",
+          method: "letter",
+          email: "",
+          note: "Update payroll, tax, and employee benefit records."
+        }
+      ];
+
+      const state = {
+        step: 1,
+        search: "",
+        selectedIds: new Set(["ica", "spgroup", "dbs"]),
+        customOrgs: [],
+        accountRefs: {},
+        client: {
+          fullName: "",
+          nricLast4: "",
+          email: "",
+          phone: "",
+          moveDate: new Date().toISOString().split("T")[0],
+          oldBlk: "",
+          oldStreet: "",
+          oldUnit: "",
+          oldPostal: "",
+          newBlk: "",
+          newStreet: "",
+          newUnit: "",
+          newPostal: ""
+        }
+      };
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        Object.entries(attrs).forEach(([key, val]) => {
+          if (val === false || val === null || val === undefined) return;
+          if (key === "className") {
+            node.className = val;
+          } else if (key.startsWith("on") && typeof val === "function") {
+            node.addEventListener(key.slice(2).toLowerCase(), val);
+          } else if (key === "checked") {
+            node.checked = Boolean(val);
+          } else if (key === "readonly") {
+            node.readOnly = Boolean(val);
+          } else if (key === "value") {
+            node.value = val;
+          } else {
+            node.setAttribute(key, String(val));
+          }
+        });
+        (Array.isArray(children) ? children : [children]).forEach((child) => {
+          if (child === null || child === undefined || child === false) return;
+          if (tag === "textarea" && typeof child === "string") {
+            node.value = child;
+          } else {
+            node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+          }
+        });
+        return node;
+      }
+
+      function formatAddress(blk, street, unit, postal) {
+        const unitPart = unit ? " " + unit.trim() : "";
+        return "Blk " + blk.trim() + " " + street.trim() + unitPart + ", Singapore " + postal.trim();
+      }
+
+      function getAddresses() {
+        const c = state.client;
+        return {
+          oldFull: formatAddress(c.oldBlk, c.oldStreet, c.oldUnit, c.oldPostal),
+          newFull: formatAddress(c.newBlk, c.newStreet, c.newUnit, c.newPostal),
+          moveDateLabel: c.moveDate
+            ? new Date(c.moveDate).toLocaleDateString("en-SG", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              })
+            : "Immediate Effect"
+        };
+      }
+
+      function buildLetter(org) {
+        const c = state.client;
+        const addr = getAddresses();
+        const ref = (state.accountRefs[org.id] || "").trim() || "[Account / Policy No.]";
+        const today = new Date().toLocaleDateString("en-SG", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+
+        return [
+          "Date: " + today,
+          "To: Customer Service / Records Department, " + org.name,
+          "Subject: Change of Residential & Mailing Address - " + c.fullName,
+          "",
+          "Dear Sir / Madam,",
+          "",
+          "Please update my residential and mailing address with effect from " + addr.moveDateLabel + ".",
+          "",
+          "Full Name: " + c.fullName,
+          "NRIC / FIN (Last 4): XXXXX" + (c.nricLast4 || "____"),
+          "Account / Policy Ref: " + ref,
+          "Phone: " + (c.phone || "-"),
+          "Email: " + (c.email || "-"),
+          "",
+          "Previous Address: " + addr.oldFull,
+          "New Address: " + addr.newFull,
+          "",
+          "Yours faithfully,",
+          c.fullName
+        ].join("\n");
+      }
+
+      function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => alert("Copied to clipboard."));
+      }
+
+      function allOrgs() {
+        return [...ORGANIZATIONS, ...state.customOrgs];
+      }
+
+      function renderStep1() {
+        const c = state.client;
+        const field = (label, key, placeholder = "", type = "text") =>
+          el("label", { className: "block text-xs font-medium text-slate-700" }, [
+            label,
+            el("input", {
+              type,
+              value: c[key],
+              placeholder,
+              className: "mt-1 w-full rounded border border-slate-300 px-3 py-2 text-sm bg-white",
+              onInput: (e) => {
+                c[key] = key === "nricLast4" ? e.target.value.toUpperCase() : e.target.value;
+              }
+            })
+          ]);
+
+        return el("div", { className: "space-y-4" }, [
+          el("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" }, [
+            field("Full Name *", "fullName", "Tan Wei Ming"),
+            field("NRIC / FIN Last 4 *", "nricLast4", "567A"),
+            field("Email", "email", "name@example.com", "email"),
+            field("Mobile", "phone", "+65 9123 4567", "tel"),
+            field("Effective Move Date *", "moveDate", "", "date")
+          ]),
+          el("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-2" }, [
+            el("div", { className: "bg-white border border-slate-200 rounded-lg p-4 space-y-2" }, [
+              el("h3", { className: "font-semibold text-sm" }, "Old Address"),
+              field("Blk / House No. *", "oldBlk", "123"),
+              field("Street *", "oldStreet", "Tampines Street 11"),
+              field("Unit", "oldUnit", "#08-456"),
+              field("Postal Code *", "oldPostal", "521123")
+            ]),
+            el("div", { className: "bg-white border border-slate-200 rounded-lg p-4 space-y-2" }, [
+              el("h3", { className: "font-semibold text-sm" }, "New Address"),
+              field("Blk / House No. *", "newBlk", "88"),
+              field("Street *", "newStreet", "Bishan Street 22"),
+              field("Unit", "newUnit", "#12-34"),
+              field("Postal Code *", "newPostal", "570088")
+            ])
+          ]),
+          el("div", { className: "flex justify-end pt-2" }, [
+            el(
+              "button",
+              {
+                type: "button",
+                className: "bg-slate-900 text-white text-sm px-5 py-2 rounded-lg",
+                onClick: () => {
+                  if (!c.fullName || !c.oldBlk || !c.oldStreet || !c.oldPostal || !c.newBlk || !c.newStreet || !c.newPostal) {
+                    alert("Please fill in your name, old address, and new address.");
+                    return;
+                  }
+                  state.step = 2;
+                  render();
+                }
+              },
+              "Next: Select Companies ->"
+            )
+          ])
+        ]);
+      }
+
+      function renderStep2() {
+        let customName = "";
+        let customEmail = "";
+
+        const filtered = allOrgs().filter((o) =>
+          o.name.toLowerCase().includes(state.search.toLowerCase().trim())
+        );
+
+        return el("div", { className: "space-y-4" }, [
+          el("input", {
+            type: "search",
+            value: state.search,
+            placeholder: "Filter companies...",
+            className: "w-full sm:w-72 rounded border border-slate-300 px-3 py-2 text-sm bg-white",
+            onInput: (e) => {
+              state.search = e.target.value;
+              render();
+            }
+          }),
+          el(
+            "div",
+            { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" },
+            filtered.map((org) => {
+              const checked = state.selectedIds.has(org.id);
+              return el("label", { className: "bg-white flex items-start gap-2.5 border border-slate-200 rounded-lg p-3 cursor-pointer" }, [
+                el("input", {
+                  type: "checkbox",
+                  checked,
+                  onChange: () => {
+                    if (state.selectedIds.has(org.id)) state.selectedIds.delete(org.id);
+                    else state.selectedIds.add(org.id);
+                    render();
+                  }
+                }),
+                el("div", { className: "text-xs" }, [
+                  el("div", { className: "font-semibold text-slate-900" }, org.name),
+                  el("div", { className: "text-slate-500 mt-0.5" }, org.note)
+                ])
+              ]);
+            })
+          ),
+          el("div", { className: "flex flex-wrap gap-2 pt-2 border-t border-slate-200" }, [
+            el("input", {
+              type: "text",
+              placeholder: "Custom company name",
+              className: "rounded border border-slate-300 px-3 py-1.5 text-sm bg-white",
+              onInput: (e) => { customName = e.target.value; }
+            }),
+            el("input", {
+              type: "email",
+              placeholder: "Email (optional)",
+              className: "rounded border border-slate-300 px-3 py-1.5 text-sm bg-white",
+              onInput: (e) => { customEmail = e.target.value; }
+            }),
+            el(
+              "button",
+              {
+                type: "button",
+                className: "bg-slate-800 text-white text-xs px-4 py-2 rounded-lg",
+                onClick: () => {
+                  if (!customName.trim()) return;
+                  const id = "custom_" + Date.now();
+                  state.customOrgs.push({
+                    id,
+                    category: "Custom",
+                    name: customName.trim(),
+                    method: "letter",
+                    email: customEmail.trim(),
+                    note: "Custom organization"
+                  });
+                  state.selectedIds.add(id);
+                  render();
+                }
+              },
+              "Add Company"
+            )
+          ]),
+          el("div", { className: "flex justify-between items-center pt-3" }, [
+            el(
+              "button",
+              {
+                type: "button",
+                className: "text-sm text-slate-600",
+                onClick: () => { state.step = 1; render(); }
+              },
+              "<- Back"
+            ),
+            el(
+              "button",
+              {
+                type: "button",
+                className: "bg-slate-900 text-white text-sm px-5 py-2 rounded-lg",
+                onClick: () => {
+                  if (!state.selectedIds.size) {
+                    alert("Select at least one company.");
+                    return;
+                  }
+                  state.step = 3;
+                  render();
+                }
+              },
+              "Generate Notices (" + state.selectedIds.size + ") ->"
+            )
+          ])
+        ]);
+      }
+
+      function renderStep3() {
+        const selected = allOrgs().filter((o) => state.selectedIds.has(o.id));
+        const addr = getAddresses();
+
+        return el("div", { className: "space-y-4" }, [
+          el("div", { className: "bg-slate-200 rounded-lg p-3 text-xs space-y-1" }, [
+            el("div", {}, "From: " + addr.oldFull),
+            el("div", {}, "To: " + addr.newFull)
+          ]),
+          el(
+            "div",
+            { className: "space-y-4" },
+            selected.map((org) => {
+              const text = buildLetter(org);
+              const mailHref =
+                "mailto:" +
+                encodeURIComponent(org.email || "") +
+                "?subject=" +
+                encodeURIComponent("Change of Address - " + state.client.fullName) +
+                "&body=" +
+                encodeURIComponent(text);
+
+              return el("div", { className: "bg-white border border-slate-200 rounded-lg p-4 space-y-2" }, [
+                el("div", { className: "flex flex-wrap items-center justify-between gap-2" }, [
+                  el("strong", { className: "text-sm" }, org.name),
+                  el("div", { className: "flex flex-wrap gap-2" }, [
+                    el("input", {
+                      type: "text",
+                      value: state.accountRefs[org.id] || "",
+                      placeholder: "Account / Policy No.",
+                      className: "border border-slate-300 rounded px-2 py-1 text-xs",
+                      onInput: (e) => { state.accountRefs[org.id] = e.target.value; }
+                    }),
+                    org.url
+                      ? el(
+                          "a",
+                          {
+                            href: org.url,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                            className: "bg-slate-900 text-white text-xs px-3 py-1 rounded"
+                          },
+                          "Portal"
+                        )
+                      : null,
+                    el(
+                      "button",
+                      {
+                        type: "button",
+                        className: "bg-slate-200 text-slate-900 text-xs px-3 py-1 rounded",
+                        onClick: () => copyText(buildLetter(org))
+                      },
+                      "Copy Notice"
+                    ),
+                    el(
+                      "a",
+                      {
+                        href: mailHref,
+                        className: "bg-indigo-600 text-white text-xs px-3 py-1 rounded"
+                      },
+                      "Email"
+                    )
+                  ])
+                ]),
+                el(
+                  "textarea",
+                  {
+                    rows: "12",
+                    readonly: true,
+                    className: "w-full font-mono text-xs bg-slate-50 border border-slate-200 rounded p-2.5"
+                  },
+                  text
+                )
+              ]);
+            })
+          ),
+          el("div", { className: "pt-2" }, [
+            el(
+              "button",
+              {
+                type: "button",
+                className: "text-sm text-slate-600",
+                onClick: () => { state.step = 2; render(); }
+              },
+              "<- Back to Companies"
+            )
+          ])
+        ]);
+      }
+
+      function render() {
+        const root = document.getElementById("app");
+        root.innerHTML = "";
+        root.appendChild(
+          el("div", { className: "max-w-4xl mx-auto p-6 space-y-6 font-sans text-slate-800" }, [
+            el("h1", { className: "text-xl font-bold" }, "Client Change of Address"),
+            state.step === 1 ? renderStep1() : state.step === 2 ? renderStep2() : renderStep3()
+          ])
+        );
+      }
+
+      render();
+    })();
+    // ----- End of clientAppScript -----
+  </script>
+</body>
+</html>
