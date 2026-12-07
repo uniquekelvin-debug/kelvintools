@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar Card · Cloudflare Pages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:linear-gradient(145deg,#f6f9fc,#eef2f6);
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;color:#1e293b}
+  .avatar-card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:3rem;
+    box-shadow:0 25px 40px -12px rgba(0,20,30,.25),inset 0 1px 0 rgba(255,255,255,.8);
+    padding:2.5rem 2rem 2rem;max-width:480px;width:100%;border:1px solid rgba(255,255,255,.6);text-align:center}
+  .avatar-wrapper{position:relative;width:140px;height:140px;margin:0 auto 1rem;border-radius:50%;
+    background:linear-gradient(135deg,#a0d8ff,#7bb3f0);padding:5px;
+    box-shadow:0 12px 24px -8px rgba(24,80,140,.4)}
+  .avatar-img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #fff;background:#fff;display:block}
+  .status-dot{position:absolute;bottom:6px;right:8px;width:22px;height:22px;background:#22c55e;
+    border-radius:50%;border:3.5px solid #fff;box-shadow:0 2px 8px rgba(34,197,94,.5)}
+  h1{font-size:1.9rem;font-weight:700;letter-spacing:-.025em;color:#0b1e32;margin-bottom:.25rem}
+  .handle{display:inline-block;font-size:1rem;font-weight:500;color:#4b6584;
+    background:rgba(120,150,190,.1);padding:.3rem 1rem;border-radius:40px;margin-bottom:1rem}
+  .bio{font-size:1rem;color:#334e68;margin:1rem 0 1.25rem;line-height:1.6}
+  .stats{display:flex;justify-content:center;gap:2.5rem;margin:1.5rem 0;
+    padding:.75rem 0;border-top:1px solid rgba(148,179,206,.25);border-bottom:1px solid rgba(148,179,206,.25)}
+  .stat-item{display:flex;flex-direction:column;align-items:center}
+  .stat-value{font-size:1.5rem;font-weight:700;color:#0b1e32}
+  .stat-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600;color:#54708f}
+
+  .picker-title{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+    color:#54708f;margin:1.25rem 0 .75rem}
+  .avatar-picker{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:1rem}
+  .avatar-option{width:52px;height:52px;border-radius:50%;padding:2px;border:2px solid transparent;
+    background:linear-gradient(135deg,#a0d8ff,#7bb3f0);cursor:pointer;transition:.2s;overflow:hidden;
+    position:relative;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+  .avatar-option img{width:100%;height:100%;border-radius:50%;display:block;background:#fff;object-fit:cover}
+  .avatar-option:hover{transform:translateY(-2px)}
+  .avatar-option.active{border-color:#0b1e32;box-shadow:0 0 0 3px rgba(11,30,50,.15)}
+
+  /* upload tile */
+  .upload-tile{background:#0b1e32;color:#fff;border-color:#0b1e32}
+  .upload-tile:hover{background:#132a44}
+  #fileInput{display:none}
+
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.5rem}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.1rem;border-radius:40px;
+    font-size:.85rem;font-weight:600;cursor:pointer;border:1px solid rgba(160,200,240,.5);
+    background:#fff;color:#2d4b6e;text-decoration:none;transition:.2s;
+    box-shadow:0 4px 12px rgba(0,20,30,.08);font-family:inherit}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(0,80,160,.35);color:#0a66c2}
+  .btn.primary{background:#0b1e32;color:#fff;border-color:#0b1e32}
+  .btn.primary:hover{background:#132a44;color:#fff}
+
+  .social-links{display:flex;justify-content:center;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .social-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+    border-radius:50%;background:#fff;color:#2d4b6e;box-shadow:0 4px 12px rgba(0,20,30,.08);
+    transition:.2s;border:1px solid rgba(255,255,255,.8);text-decoration:none}
+  .social-link:hover{transform:translateY(-3px);color:#0a66c2;box-shadow:0 10px 20px -8px rgba(0,80,160,.4)}
+  .social-link svg{width:22px;height:22px;fill:currentColor}
+  .cloudflare-note{margin-top:1.5rem;font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;
+    color:#6b7f94;display:flex;align-items:center;justify-content:center;gap:.4rem;opacity:.75}
+  .cloudflare-note span{font-weight:600;color:#f38020}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0b1e32;color:#fff;padding:.7rem 1.2rem;border-radius:40px;font-size:.85rem;
+    opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:480px){
+    .avatar-card{padding:2rem 1.25rem 1.5rem;border-radius:2.5rem}
+    .avatar-wrapper{width:120px;height:120px}
+    h1{font-size:1.7rem}.stats{gap:1.8rem}
+  }
+</style>
+</head>
+<body>
+<div class="avatar-card">
+  <div class="avatar-wrapper">
+    <img id="mainAvatar" class="avatar-img" alt="Avatar">
+    <div class="status-dot"></div>
+  </div>
+
+  <h1>Alex Rivera</h1>
+  <div class="handle">@alex.rivera</div>
+  <p class="bio">Digital architect & creative explorer. Building delightful things for the web. Always curious, always learning.</p>
+
+  <div class="stats">
+    <div class="stat-item"><span class="stat-value">1.2k</span><span class="stat-label">Followers</span></div>
+    <div class="stat-item"><span class="stat-value">348</span><span class="stat-label">Following</span></div>
+    <div class="stat-item"><span class="stat-value">194</span><span class="stat-label">Posts</span></div>
+  </div>
+
+  <div class="picker-title">Choose an avatar or upload your own</div>
+  <div class="avatar-picker" id="avatarPicker"></div>
+
+  <div class="actions">
+    <button class="btn primary" id="downloadPng">⬇ Download PNG</button>
+    <button class="btn" id="downloadVcf">⬇ Save vCard</button>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*">
+
+  <div class="social-links">
+    <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="X" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C0.792 0 0 0.774 0 1.729v20.542C0 23.227 0.792 24 1.771 24h20.451c.979 0 1.771-.773 1.771-1.729V1.729C24 0.774 23.204 0 22.225 0z"/></svg>
+    </a>
+  </div>
+
+  <div class="cloudflare-note">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#f38020"><path d="M16.5 8.25c-.27 0-.53.03-.79.09C15.27 5.28 12.9 3 10 3 6.98 3 4.5 5.48 4.5 8.5c0 .18.01.36.04.53C2.54 9.43 1 11.23 1 13.5 1 16.54 3.46 19 6.5 19h10c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+    <span>Deployed on Cloudflare Pages</span>
+  </div>
+</div>
+
+<div class="toast" id="toast">Done</div>
+
+<script>
+  /* ---------- Build SVG data URIs SAFELY ----------
+     Key fix: colors use plain hex (#) inside the markup.
+     We run encodeURIComponent ONCE on the whole string. */
+  const makeSvg = (inner) => {
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${inner}</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+  };
+
+  const AVATARS = [
+    // 0 – friendly face
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#c6e2ff"/>
+      <circle cx="100" cy="75" r="35" fill="#f5d0b0"/>
+      <circle cx="75" cy="65" r="8" fill="#2b2b2b"/>
+      <circle cx="125" cy="65" r="8" fill="#2b2b2b"/>
+      <path d="M80 95 Q100 120 120 95" stroke="#2b2b2b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="185" r="30" fill="#4a7ea8"/>
+      <path d="M65 170 L100 130 L135 170" fill="#4a7ea8"/>`),
+    // 1 – gradient sun
+    makeSvg(`<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff9a9e"/><stop offset="1" stop-color="#fad0c4"/>
+      </linearGradient></defs>
+      <circle cx="100" cy="100" r="100" fill="url(#g1)"/>
+      <circle cx="100" cy="80" r="30" fill="#ffffff" opacity="0.9"/>
+      <circle cx="100" cy="150" r="45" fill="#ffffff" opacity="0.5"/>`),
+    // 2 – robot
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#d0e4ff"/>
+      <rect x="55" y="55" width="90" height="90" rx="18" fill="#334e68"/>
+      <circle cx="80" cy="90" r="10" fill="#00e0ff"/>
+      <circle cx="120" cy="90" r="10" fill="#00e0ff"/>
+      <rect x="80" y="115" width="40" height="8" rx="4" fill="#00e0ff"/>`),
+    // 3 – cat
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#ffe4c4"/>
+      <path d="M60 60 L75 30 L95 60 Z" fill="#b08968"/>
+      <path d="M140 60 L125 30 L105 60 Z" fill="#b08968"/>
+      <circle cx="100" cy="105" r="45" fill="#b08968"/>
+      <circle cx="85" cy="95" r="6" fill="#2b2b2b"/>
+      <circle cx="115" cy="95" r="6" fill="#2b2b2b"/>
+      <path d="M100 110 l-6 6 h12 z" fill="#ff8fab"/>`),
+    // 4 – astronaut
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#1a1a2e"/>
+      <circle cx="100" cy="100" r="45" fill="#e0e0e0"/>
+      <circle cx="100" cy="100" r="35" fill="#304a6e"/>
+      <circle cx="85" cy="95" r="4" fill="#ffffff"/>
+      <circle cx="115" cy="95" r="4" fill="#ffffff"/>
+      <path d="M90 115 Q100 125 110 115" stroke="#ffffff" stroke-width="3" fill="none"/>`),
+    // 5 – flower
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#e8f5e9"/>
+      <g fill="#ff8fab">
+        <circle cx="100" cy="55" r="22"/><circle cx="145" cy="100" r="22"/>
+        <circle cx="100" cy="145" r="22"/><circle cx="55" cy="100" r="22"/>
+      </g>
+      <circle cx="100" cy="100" r="25" fill="#ffd166"/>`),
+    // 6 – retro pixel
+    makeSvg(`<circle cx="100" cy="100" r="100" fill="#2b2b2b"/>
+      <rect x="55" y="55" width="90" height="90" fill="#ffd166"/>
+      <rect x="70" y="75" width="15" height="15" fill="#2b2b2b"/>
+      <rect x="115" y="75" width="15" height="15" fill="#2b2b2b"/>
+      <rect x="80" y="115" width="40" height="10" fill="#2b2b2b"/>`),
+    // 7 – gradient wave
+    makeSvg(`<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6a11cb"/><stop offset="1" stop-color="#2575f5"/>
+      </linearGradient></defs>
+      <circle cx="100" cy="100" r="100" fill="url(#g2)"/>
+      <circle cx="100" cy="80" r="28" fill="#ffffff" opacity="0.95"/>
+      <path d="M50 150 Q100 110 150 150 L150 200 L50 200 Z" fill="#ffffff" opacity="0.3"/>`),
+  ];
+
+  const mainAvatar = document.getElementById('mainAvatar');
+  const picker = document.getElementById('avatarPicker');
+  const fileInput = document.getElementById('fileInput');
+  const toastEl = document.getElementById('toast');
+
+  let currentSrc = AVATARS[0];
+  let currentIndex = 0;
+
+  /* Build picker thumbnails */
+  AVATARS.forEach((src, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'avatar-option' + (i === 0 ? ' active' : '');
+    btn.setAttribute('aria-label', `Avatar option ${i + 1}`);
+    btn.innerHTML = `<img src="${src}" alt="Avatar ${i + 1}">`;
+    btn.addEventListener('click', () => selectBuiltIn(i));
+    picker.appendChild(btn);
+  });
+
+  /* Upload tile appended after the built-in ones */
+  const uploadTile = document.createElement('button');
+  uploadTile.type = 'button';
+  uploadTile.className = 'avatar-option upload-tile';
+  uploadTile.setAttribute('aria-label', 'Upload your own avatar');
+  uploadTile.title = 'Upload your own';
+  uploadTile.textContent = '+';
+  uploadTile.addEventListener('click', () => fileInput.click());
+  picker.appendChild(uploadTile);
+
+  function clearActive() {
+    document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('active'));
+  }
+
+  function selectBuiltIn(i) {
+    currentIndex = i;
+    currentSrc = AVATARS[i];
+    mainAvatar.src = currentSrc;
+    clearActive();
+    picker.children[i].classList.add('active');
+  }
+
+  mainAvatar.src = currentSrc;
+
+  /* Upload handler */
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Please choose an image file');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentSrc = reader.result;      // data URL of uploaded image
+      currentIndex = -1;               // not a built-in
+      mainAvatar.src = currentSrc;
+      clearActive();
+      uploadTile.classList.add('active');
+      // preview inside the tile
+      uploadTile.innerHTML = `<img src="${currentSrc}" alt="Uploaded avatar">`;
+      showToast('Avatar updated');
+    };
+    reader.onerror = () => showToast('Could not read that file');
+    reader.readAsDataURL(file);
+    e.target.value = '';               // allow re-selecting same file
+  });
+
+  /* Toast */
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  /* Download current avatar as PNG (works for both built-in SVG + uploaded images) */
+  document.getElementById('downloadPng').addEventListener('click', () => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // cover-fit the image into the square canvas
+      const scale = Math.max(size / img.width, size / img.height);
+      const w = img.width * scale, h = img.height * scale;
+      ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+
+      canvas.toBlob((blob) => {
+        if (!blob) { showToast('Export failed'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'avatar.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('PNG downloaded');
+      }, 'image/png');
+    };
+    img.onerror = () => showToast('Could not export PNG');
+    img.src = currentSrc;
+  });
+
+  /* Download vCard */
+  document.getElementById('downloadVcf').addEventListener('click', () => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Alex Rivera',
+      'N:Rivera;Alex;;;',
+      'NICKNAME:alex.rivera',
+      'TITLE:Digital Architect',
+      'NOTE:Digital architect & creative explorer.',
+      'END:VCARD',
+    ].join('\r\n');
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'alex-rivera.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('vCard downloaded');
+  });
+</script>
+</body>
+</html>

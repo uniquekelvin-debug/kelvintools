@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pixel art generator · cloudflare pages</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: #1a1e2c;
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        min-height: 100vh;
+        display: flex; justify-content: center; align-items: center;
+        padding: 1.5rem;
+    }
+    .container {
+        background: #0f121b; border-radius: 2.5rem; padding: 2rem 2rem 1.8rem;
+        box-shadow: 0 25px 40px -12px rgba(0,0,0,0.8), inset 0 1px 2px rgba(255,255,255,0.06);
+        border: 1px solid #2e3549; max-width: 1000px; width: fit-content; margin: 0 auto;
+    }
+    .app-header {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; margin-bottom: 1.6rem; flex-wrap: wrap;
+    }
+    .title-badge { display: flex; align-items: center; gap: 0.6rem; }
+    .title-badge h1 {
+        font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em;
+        color: #ebf0fa; text-shadow: 0 2px 3px rgba(0,0,0,0.5);
+        display: flex; align-items: center; gap: 8px;
+    }
+    .title-badge h1 span {
+        background: linear-gradient(135deg, #b7a6ff, #7c6df2);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; font-weight: 700;
+    }
+    .cf-badge {
+        background: #1f2537; border-radius: 30px; padding: 0.25rem 1rem;
+        font-size: 0.8rem; font-weight: 500; color: #9aa7c7;
+        border: 1px solid #353e58; letter-spacing: 0.3px;
+        box-shadow: inset 0 1px 1px rgba(255,255,255,0.04); white-space: nowrap;
+    }
+    .canvas-wrapper {
+        display: flex; flex-wrap: wrap; justify-content: center;
+        align-items: flex-start; gap: 2rem;
+    }
+    .canvas-panel {
+        background: #171c28; padding: 1rem; border-radius: 2rem;
+        border: 1px solid #2e3549;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 8px 18px -6px black;
+    }
+    canvas {
+        display: block; width: 480px; height: 480px; border-radius: 1.2rem;
+        box-shadow: 0 0 0 2px #0b0e14, 0 12px 28px -8px #000000aa;
+        image-rendering: crisp-edges; image-rendering: pixelated;
+        cursor: crosshair; background: #202432; transition: filter 0.1s;
+    }
+    canvas:active { filter: brightness(0.98); }
+    .controls-panel {
+        display: flex; flex-direction: column; gap: 1.6rem;
+        min-width: 220px; flex: 1; max-width: 280px;
+    }
+    .control-group {
+        background: #11161f; border-radius: 1.6rem;
+        padding: 1.2rem 1.2rem 1.4rem; border: 1px solid #2a3144;
+        box-shadow: inset 0 1px 2px rgba(255,255,255,0.02), 0 6px 12px -6px #00000080;
+    }
+    .control-group h3 {
+        font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px;
+        font-weight: 500; color: #8492b0; margin-bottom: 0.9rem;
+        display: flex; align-items: center; gap: 0.4rem;
+    }
+    .color-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .color-preview {
+        width: 52px; height: 52px; border-radius: 14px; background: #4a9e8c;
+        box-shadow: 0 0 0 2px #2b3348, 0 8px 14px -6px black;
+        transition: background 0.1s; border: 1px solid #4c5672;
+    }
+    input[type="color"] {
+        width: 48px; height: 48px; border: none; background: transparent;
+        cursor: pointer; border-radius: 14px; padding: 0; outline: none;
+        border: 2px solid #333e58;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 12px; }
+    .color-label {
+        font-size: 0.7rem; color: #6a7899; text-align: center;
+        margin-top: 0.4rem; letter-spacing: 0.3px;
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.2rem; }
+    .slider-item {
+        display: flex; align-items: center; gap: 0.8rem; justify-content: space-between;
+    }
+    .slider-item label {
+        font-size: 0.9rem; color: #b3c0dd; font-weight: 400;
+        display: flex; align-items: center; gap: 0.3rem;
+    }
+    .slider-item span {
+        font-size: 0.85rem; background: #1d2332; padding: 0.15rem 0.6rem;
+        border-radius: 20px; color: #beccee; border: 1px solid #303952;
+        min-width: 45px; text-align: center; font-weight: 500;
+    }
+    input[type="range"] {
+        width: 100%; height: 6px; border-radius: 10px;
+        background: #1e2536; -webkit-appearance: none; appearance: none; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 18px; height: 18px; border-radius: 50%;
+        background: #b7a6ff; border: 2px solid #0f121b;
+        box-shadow: 0 2px 6px black; cursor: pointer; transition: 0.1s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+        background: #cdc0ff; transform: scale(1.15);
+    }
+    .button-group { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.4rem; }
+    .btn {
+        background: #1f2638; border: 1px solid #353f58; color: #dde3f5;
+        font-weight: 500; padding: 0.8rem 1rem; border-radius: 40px;
+        font-size: 0.95rem; display: flex; align-items: center;
+        justify-content: center; gap: 0.5rem; cursor: pointer;
+        transition: all 0.15s; box-shadow: 0 4px 8px -4px black;
+        letter-spacing: 0.2px;
+    }
+    .btn:hover {
+        background: #2a3249; border-color: #4f5b7a;
+        transform: translateY(-1px); color: white;
+    }
+    .btn:active { transform: translateY(1px); box-shadow: none; }
+    .btn-primary {
+        background: #5b4fcf; border-color: #7a6ef0; color: white;
+        font-weight: 600; box-shadow: 0 8px 16px -6px #4a3fb0;
+    }
+    .btn-primary:hover { background: #6b5de0; border-color: #948aff; }
+    .btn-secondary { background: #1b212f; }
+    .footer-note {
+        text-align: center; color: #5f6b85; font-size: 0.75rem;
+        margin-top: 1.8rem; letter-spacing: 0.3px;
+    }
+    .grid-indicator {
+        display: flex; align-items: center; gap: 0.4rem;
+        color: #b1bddb; font-size: 0.8rem; margin-top: 0.2rem;
+    }
+    .grid-indicator input { accent-color: #7c6df2; width: 16px; height: 16px; }
+    .pattern-label {
+        font-size: 0.75rem; color: #7c8aa8; text-align: center;
+        margin-top: 0.4rem; min-height: 1.1em; font-style: italic; letter-spacing: 0.2px;
+    }
+    /* --- status toast --- */
+    #statusToast {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+        background: #2a3249; color: #fff; padding: 0.8rem 1.5rem;
+        border-radius: 40px; font-size: 0.9rem; font-family: system-ui, sans-serif;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 1px solid #4f5b7a;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s;
+        z-index: 99999; max-width: 90vw; text-align: center;
+    }
+    #statusToast.show { opacity: 1; }
+    #statusToast.error { background: #7a2a2a; border-color: #a04a4a; }
+    @media (max-width: 850px) {
+        .container { padding: 1.5rem; }
+        canvas { width: 380px; height: 380px; }
+        .controls-panel { max-width: 100%; flex-direction: row; flex-wrap: wrap; }
+        .control-group { flex: 1 1 180px; }
+    }
+    @media (max-width: 520px) {
+        canvas { width: 300px; height: 300px; }
+        .container { padding: 1.2rem; }
+        .title-badge h1 { font-size: 1.4rem; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="app-header">
+        <div class="title-badge">
+            <h1>🎨 <span>pixel</span> forge</h1>
+        </div>
+        <div class="cf-badge">⚡ Cloudflare Pages ready</div>
+    </div>
+
+    <div class="canvas-wrapper">
+        <div class="canvas-panel">
+            <canvas id="pixelCanvas" width="16" height="16"></canvas>
+        </div>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <h3>🖌️ color & brush</h3>
+                <div class="color-row">
+                    <div class="color-preview" id="colorPreview" style="background: #4a9e8c;"></div>
+                    <input type="color" id="colorPicker" value="#e06c6c">
+                </div>
+                <div class="color-label">preview = active paint color · picker = new color</div>
+                <div class="slider-row" style="margin-top: 1rem;">
+                    <div class="slider-item">
+                        <label>🖍️ brush size</label>
+                        <span id="brushSizeLabel">1</span>
+                    </div>
+                    <input type="range" id="brushSizeSlider" min="1" max="4" value="1" step="1">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>⚙️ canvas</h3>
+                <div class="slider-row">
+                    <div class="slider-item">
+                        <label>🔲 grid size</label>
+                        <span id="gridSizeLabel">16 × 16</span>
+                    </div>
+                    <input type="range" id="gridSizeSlider" min="8" max="32" value="16" step="4">
+                </div>
+                <div class="grid-indicator">
+                    <input type="checkbox" id="showGridCheckbox" checked>
+                    <label for="showGridCheckbox">show grid lines</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>✨ actions</h3>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="downloadBtn">⬇️ download PNG</button>
+                    <button class="btn btn-secondary" id="randomBtn">🎲 random design</button>
+                    <button class="btn btn-secondary" id="clearBtn">🧹 clear canvas</button>
+                </div>
+                <div class="pattern-label" id="patternLabel">🎲 click random for a design</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">click / drag on the canvas · grid updates instantly · pixel-perfect export</div>
+</div>
+
+<div id="statusToast"></div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ---- tiny status helper so we can SEE what's happening ----
+    var toastTimer = null;
+    function showToast(msg, isError) {
+        var t = document.getElementById('statusToast');
+        if (!t) return;
+        t.textContent = msg;
+        t.className = 'show' + (isError ? ' error' : '');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { t.className = ''; }, 3500);
+        console.log('[pixel-forge]', msg);
+    }
+
+    // ---- DOM ----
+    var canvas = document.getElementById('pixelCanvas');
+    var ctx = canvas.getContext('2d');
+    var colorPicker = document.getElementById('colorPicker');
+    var colorPreview = document.getElementById('colorPreview');
+    var brushSizeSlider = document.getElementById('brushSizeSlider');
+    var brushSizeLabel = document.getElementById('brushSizeLabel');
+    var gridSizeSlider = document.getElementById('gridSizeSlider');
+    var gridSizeLabel = document.getElementById('gridSizeLabel');
+    var showGridCheckbox = document.getElementById('showGridCheckbox');
+    var patternLabel = document.getElementById('patternLabel');
+    var downloadBtn = document.getElementById('downloadBtn');
+    var clearBtn = document.getElementById('clearBtn');
+    var randomBtn = document.getElementById('randomBtn');
+
+    // ---- state ----
+    var gridSize = 16;
+    var brushSize = 1;
+    var showGrid = true;
+    var currentColor = '#4a9e8c';   // active paint color (teal) — different from picker default
+    var pixels = [];
+    var isPainting = false;
+    var lastCell = { x: -1, y: -1 };
+
+    // ---- helpers ----
+    function initPixels(size) {
+        var arr = [];
+        for (var y = 0; y < size; y++) {
+            var row = [];
+            for (var x = 0; x < size; x++) row.push(null);
+            arr.push(row);
+        }
+        return arr;
+    }
+    function randomHex() {
+        var l = '0123456789ABCDEF', c = '#';
+        for (var i = 0; i < 6; i++) c += l[Math.floor(Math.random() * 16)];
+        return c;
+    }
+    function randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // ---- render ----
+    function renderCanvas() {
+        ctx.clearRect(0, 0, gridSize, gridSize);
+        for (var y = 0; y < gridSize; y++) {
+            for (var x = 0; x < gridSize; x++) {
+                var c = pixels[y][x];
+                if (c) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); }
+            }
+        }
+        if (showGrid) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+            ctx.lineWidth = 0.08;
+            for (var i = 0; i <= gridSize; i++) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, gridSize);
+                ctx.moveTo(0, i); ctx.lineTo(gridSize, i);
+            }
+            ctx.stroke();
+        }
+    }
+
+    // ---- grid size ----
+    function setGridSize(newSize) {
+        if (newSize === gridSize) return;
+        gridSize = newSize;
+        gridSizeLabel.textContent = gridSize + ' × ' + gridSize;
+        canvas.width = gridSize;
+        canvas.height = gridSize;
+        pixels = initPixels(gridSize);
+        lastCell = { x: -1, y: -1 };
+        renderCanvas();
+    }
+
+    // ---- painting ----
+    function paintCell(x, y) {
+        if (x < 0 || y < 0 || x >= gridSize || y >= gridSize) return;
+        var half = Math.floor(brushSize / 2);
+        var x0 = Math.max(0, x - half), x1 = Math.min(gridSize - 1, x + half);
+        var y0 = Math.max(0, y - half), y1 = Math.min(gridSize - 1, y + half);
+        var changed = false;
+        for (var py = y0; py <= y1; py++) {
+            for (var px = x0; px <= x1; px++) {
+                if (pixels[py][px] !== currentColor) {
+                    pixels[py][px] = currentColor;
+                    changed = true;
+                }
+            }
+        }
+        if (changed) renderCanvas();
+    }
+
+    function getCellFromEvent(e) {
+        var rect = canvas.getBoundingClientRect();
+        var sx = canvas.width / rect.width;
+        var sy = canvas.height / rect.height;
+        var cx = Math.floor((e.clientX - rect.left) * sx);
+        var cy = Math.floor((e.clientY - rect.top) * sy);
+        return {
+            x: Math.min(gridSize - 1, Math.max(0, cx)),
+            y: Math.min(gridSize - 1, Math.max(0, cy))
+        };
+    }
+
+    function handlePointerDown(e) {
+        e.preventDefault();
+        isPainting = true;
+        var cell = getCellFromEvent(e);
+        lastCell = cell;
+        paintCell(cell.x, cell.y);
+        if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+    }
+    function handlePointerMove(e) {
+        if (!isPainting) return;
+        e.preventDefault();
+        var cell = getCellFromEvent(e);
+        if (brushSize === 1 && lastCell.x === cell.x && lastCell.y === cell.y) return;
+        paintCell(cell.x, cell.y);
+        lastCell = cell;
+    }
+    function handlePointerUp(e) {
+        if (isPainting) {
+            isPainting = false;
+            lastCell = { x: -1, y: -1 };
+            if (e.pointerId && canvas.releasePointerCapture) {
+                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+            }
+        }
+    }
+
+    // ---- patterns ----
+    var PATTERNS = [
+        { name: '🌈 random noise', generate: function(size) {
+            var out = initPixels(size);
+            for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                    out[y][x] = Math.random() < 0.7 ? randomHex() : null;
+            return out;
+        }},
+        { name: '🏁 checkerboard', generate: function(size) {
+            var out = initPixels(size), c1 = randomHex(), c2 = randomHex();
+            for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                    out[y][x] = (x + y) % 2 === 0 ? c1 : c2;
+            return out;
+        }},
+        { name: '📏 vertical stripes', generate: function(size) {
+            var out = initPixels(size);
+            var colors = [randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                    out[y][x] = colors[x % colors.length];
+            return out;
+        }},
+        { name: '📐 horizontal stripes', generate: function(size) {
+            var out = initPixels(size);
+            var colors = [randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                    out[y][x] = colors[y % colors.length];
+            return out;
+        }},
+        { name: '🌅 diagonal gradient', generate: function(size) {
+            var out = initPixels(size);
+            var base = [Math.floor(Math.random()*200)+30, Math.floor(Math.random()*200)+30, Math.floor(Math.random()*200)+30];
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < size; x++) {
+                    var t = (x + y) / (2 * size);
+                    var r = Math.min(255, Math.floor(base[0] + t * 120));
+                    var g = Math.min(255, Math.floor(base[1] + t * 100));
+                    var b = Math.min(255, Math.floor(base[2] + t * 80));
+                    out[y][x] = 'rgb(' + r + ',' + g + ',' + b + ')';
+                }
+            }
+            return out;
+        }},
+        { name: '🪞 mirror symmetry', generate: function(size) {
+            var out = initPixels(size);
+            var half = Math.floor(size / 2);
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < half; x++) {
+                    var c = Math.random() < 0.8 ? randomHex() : null;
+                    out[y][x] = c;
+                    out[y][size - 1 - x] = c;
+                }
+                if (size % 2 === 1) out[y][half] = Math.random() < 0.8 ? randomHex() : null;
+            }
+            return out;
+        }},
+        { name: '🎯 concentric rings', generate: function(size) {
+            var out = initPixels(size);
+            var cx = (size - 1) / 2, cy = (size - 1) / 2;
+            var maxR = Math.sqrt(cx * cx + cy * cy);
+            var palette = [randomHex(), randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < size; x++) {
+                    var dx = x - cx, dy = y - cy;
+                    var r = Math.sqrt(dx * dx + dy * dy) / maxR;
+                    out[y][x] = palette[Math.floor(r * 5) % palette.length];
+                }
+            }
+            return out;
+        }},
+        { name: '🐍 random walk', generate: function(size) {
+            var out = initPixels(size);
+            var x = Math.floor(size/2), y = Math.floor(size/2);
+            var steps = size * size * 2, color = randomHex();
+            for (var i = 0; i < steps; i++) {
+                if (x >= 0 && x < size && y >= 0 && y < size) out[y][x] = color;
+                var dir = Math.floor(Math.random() * 4);
+                if (dir === 0) x++; else if (dir === 1) x--;
+                else if (dir === 2) y++; else y--;
+                x = Math.max(0, Math.min(size - 1, x));
+                y = Math.max(0, Math.min(size - 1, y));
+            }
+            return out;
+        }},
+        { name: '💎 diamond pattern', generate: function(size) {
+            var out = initPixels(size);
+            var cx = (size - 1) / 2, cy = (size - 1) / 2;
+            var palette = [randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < size; x++) {
+                    var d = Math.abs(x - cx) + Math.abs(y - cy);
+                    out[y][x] = palette[Math.floor(d) % palette.length];
+                }
+            }
+            return out;
+        }},
+        { name: '🧩 quadrant mirror', generate: function(size) {
+            var out = initPixels(size);
+            var half = Math.floor(size / 2);
+            var palette = [randomHex(), randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < half; y++) {
+                for (var x = 0; x < half; x++) {
+                    var c = Math.random() < 0.85 ? randomFrom(palette) : null;
+                    out[y][x] = c;
+                    out[y][size - 1 - x] = c;
+                    out[size - 1 - y][x] = c;
+                    out[size - 1 - y][size - 1 - x] = c;
+                }
+            }
+            return out;
+        }},
+        { name: '🟦 big blocks', generate: function(size) {
+            var out = initPixels(size);
+            var block = Math.max(2, Math.floor(size / 4));
+            var palette = [randomHex(), randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < size; x++) {
+                    var bx = Math.floor(x / block), by = Math.floor(y / block);
+                    out[y][x] = palette[(bx + by) % palette.length];
+                }
+            }
+            return out;
+        }},
+        { name: '🔮 kaleidoscope', generate: function(size) {
+            var out = initPixels(size);
+            var palette = [randomHex(), randomHex(), randomHex(), randomHex(), randomHex()];
+            for (var y = 0; y < size; y++) {
+                for (var x = 0; x < size; x++) {
+                    var c = randomFrom(palette);
+                    out[y][x] = c;
+                    if (x < size - 1 - y) out[size - 1 - y][size - 1 - x] = c;
+                }
+            }
+            return out;
+        }}
+    ];
+
+    function randomizeCanvas() {
+        var pattern = randomFrom(PATTERNS);
+        pixels = pattern.generate(gridSize);
+        renderCanvas();
+        patternLabel.textContent = '🎲 ' + pattern.name;
+    }
+
+    // =========================================================
+    // DOWNLOAD — simple and bulletproof
+    // =========================================================
+    function downloadPNG() {
+        try {
+            showToast('Preparing download…');
+
+            // Build a clean grid canvas (no grid lines, transparency preserved)
+            var clean = document.createElement('canvas');
+            clean.width = gridSize;
+            clean.height = gridSize;
+            var cctx = clean.getContext('2d');
+            cctx.clearRect(0, 0, gridSize, gridSize);
+            for (var y = 0; y < gridSize; y++) {
+                for (var x = 0; x < gridSize; x++) {
+                    var c = pixels[y][x];
+                    if (c) { cctx.fillStyle = c; cctx.fillRect(x, y, 1, 1); }
+                }
+            }
+
+            // Scale to 512×512 with nearest-neighbour
+            var exportSize = 512;
+            var out = document.createElement('canvas');
+            out.width = exportSize;
+            out.height = exportSize;
+            var octx = out.getContext('2d');
+            octx.imageSmoothingEnabled = false;
+            octx.clearRect(0, 0, exportSize, exportSize);
+            octx.drawImage(clean, 0, 0, gridSize, gridSize, 0, 0, exportSize, exportSize);
+
+            // Convert to data URL (most compatible)
+            var dataURL;
+            try {
+                dataURL = out.toDataURL('image/png');
+            } catch (e) {
+                showToast('toDataURL failed: ' + e.message, true);
+                return;
+            }
+
+            if (!dataURL || dataURL === 'data:,' || dataURL.length < 50) {
+                showToast('Image generation failed (empty data).', true);
+                return;
+            }
+
+            var filename = 'pixel-art-' + gridSize + 'x' + gridSize + '.png';
+
+            // Try anchor download
+            var a = document.createElement('a');
+            a.href = dataURL;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            // remove after a tick
+            setTimeout(function() {
+                if (a.parentNode) a.parentNode.removeChild(a);
+            }, 100);
+
+            showToast('✅ Download started: ' + filename);
+        } catch (err) {
+            console.error('Download error:', err);
+            showToast('❌ Error: ' + (err.message || err), true);
+        }
+    }
+
+    // ---- UI wiring ----
+    colorPicker.addEventListener('input', function() {
+        currentColor = colorPicker.value;
+        colorPreview.style.backgroundColor = currentColor;
+    });
+    colorPicker.addEventListener('change', function() {
+        currentColor = colorPicker.value;
+        colorPreview.style.backgroundColor = currentColor;
+    });
+
+    brushSizeSlider.addEventListener('input', function(e) {
+        brushSize = parseInt(e.target.value, 10);
+        brushSizeLabel.textContent = brushSize;
+    });
+
+    gridSizeSlider.addEventListener('change', function(e) {
+        var s = parseInt(e.target.value, 10);
+        if (s !== gridSize) setGridSize(s);
+    });
+
+    showGridCheckbox.addEventListener('change', function(e) {
+        showGrid = e.target.checked;
+        renderCanvas();
+    });
+
+    clearBtn.addEventListener('click', function() {
+        pixels = initPixels(gridSize);
+        renderCanvas();
+        patternLabel.textContent = '🧹 cleared';
+    });
+
+    randomBtn.addEventListener('click', randomizeCanvas);
+    downloadBtn.addEventListener('click', downloadPNG);
+
+    canvas.addEventListener('pointerdown', handlePointerDown);
+    canvas.addEventListener('pointermove', handlePointerMove);
+    canvas.addEventListener('pointerup', handlePointerUp);
+    canvas.addEventListener('pointercancel', handlePointerUp);
+    canvas.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+    // ---- init ----
+    gridSize = parseInt(gridSizeSlider.value, 10);
+    gridSizeLabel.textContent = gridSize + ' × ' + gridSize;
+    canvas.width = gridSize;
+    canvas.height = gridSize;
+    pixels = initPixels(gridSize);
+    colorPreview.style.backgroundColor = currentColor;
+    brushSize = parseInt(brushSizeSlider.value, 10);
+    brushSizeLabel.textContent = brushSize;
+    showGrid = showGridCheckbox.checked;
+    renderCanvas();
+
+    console.log('[pixel-forge] ready — colorPicker=' + colorPicker.value + ' activeColor=' + currentColor);
+})();
+</script>
+</body>
+</html>

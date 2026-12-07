@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster Maker + Templates · Cloudflare Pages</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(145deg, #f8faff 0%, #eef2f9 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      padding: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e1b4b, #2d2a5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      color: #4b5563;
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #ffffffcc;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e1b4b;
+      border: 1px solid #d1d5db;
+    }
+
+    .main-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    /* LEFT COLUMN: CONTROLS + TEMPLATES */
+    .left-column {
+      flex: 1 1 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* CONTROLS */
+    .controls-panel {
+      background: #ffffffd9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.5rem 1.4rem;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1), inset 0 1px 2px white;
+      border: 1px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .control-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 44px;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 5px;
+      background: white;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      background: linear-gradient(90deg, #cbd5e1, #3b82f6);
+      border-radius: 20px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      border: 3px solid #3b82f6;
+      cursor: pointer;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      background: white;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px #3b82f620;
+    }
+
+    .btn {
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: #1e1b4b;
+      color: white;
+      box-shadow: 0 10px 20px -8px #1e1b4b80;
+    }
+
+    .btn-primary:hover {
+      background: #2d2a5e;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-secondary:hover { background: #f9fafb; }
+
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-row .btn { flex: 1 1 120px; }
+
+    /* TEMPLATE PANEL — PROMINENT, ABOVE FOLD */
+    .template-panel {
+      background: #ffffffd9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.25rem 1.25rem 1rem;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1), inset 0 1px 2px white;
+      border: 1px solid #ffffff;
+    }
+
+    .template-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .template-panel-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .template-panel-header .hint {
+      font-size: 0.72rem;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .template-card {
+      background: white;
+      border-radius: 0.9rem;
+      padding: 0.4rem 0.4rem 0.5rem;
+      border: 2px solid #e5e7eb;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .template-card:hover {
+      border-color: #3b82f6;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px -6px rgba(59, 130, 246, 0.35);
+    }
+
+    .template-card:active { transform: scale(0.97); }
+
+    .template-preview {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.6rem;
+      text-align: center;
+      padding: 0.2rem;
+      overflow: hidden;
+      line-height: 1.1;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .template-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    /* RIGHT: POSTER PREVIEW */
+    .poster-preview-area {
+      flex: 2 1 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border-radius: 2.5rem;
+      padding: 1.5rem;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.02), 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ffffff;
+      min-height: 500px;
+    }
+
+    .poster-wrapper {
+      background: #ffffff;
+      border-radius: 1.2rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+      padding: 0.25rem;
+      max-width: 100%;
+    }
+
+    #posterCanvas {
+      display: block;
+      border-radius: 1rem;
+      max-width: 100%;
+      height: auto;
+      background: white;
+      width: 100%;
+    }
+
+    .poster-footer {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 900px) {
+      .app-container { padding: 1rem; border-radius: 2rem; }
+      .main-panel { flex-direction: column-reverse; }
+      .poster-preview-area { min-height: 380px; padding: 1rem; }
+      h1 { font-size: 1.6rem; }
+      .template-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .template-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #1e1b4b;">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#1e1b4b" />
+          <line x1="21" y1="15" x2="15" y2="9" />
+          <line x1="15" y1="15" x2="21" y2="21" />
+        </svg>
+        Poster Maker
+      </h1>
+      <div class="subhead">
+        <span class="badge">100% browser-based</span>
+        <span class="badge" style="background:#dbeafe;color:#1e40af;border-color:#93c5fd;">✨ 12 templates inside</span>
+        <span class="badge" style="background:#dcfce7;color:#166534;border-color:#86efac;">⬇️ PNG export</span>
+      </div>
+    </header>
+
+    <div class="main-panel">
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
+
+        <!-- TEMPLATE SUGGESTIONS — RIGHT AT THE TOP -->
+        <div class="template-panel">
+          <div class="template-panel-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><line x1="21" y1="15" x2="15" y2="9"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+              Suggested templates
+            </h2>
+            <span class="hint">tap to apply</span>
+          </div>
+          <div class="template-grid" id="templateGrid"></div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+              Background color
+            </label>
+            <input type="color" id="bgColorPicker" value="#ffffff">
+          </div>
+
+          <div class="control-group">
+            <label>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+              Poster text
+            </label>
+            <textarea id="posterText" class="text-input" placeholder="Type your message..." rows="3">YOUR POSTER</textarea>
+          </div>
+
+          <div style="display:flex;gap:0.9rem;flex-wrap:wrap;">
+            <div class="control-group" style="flex:1 1 110px;">
+              <label>Text color</label>
+              <input type="color" id="textColorPicker" value="#1e1b4b">
+            </div>
+            <div class="control-group" style="flex:1 1 110px;">
+              <label>Font size <span id="sizeValue" style="font-weight:400;color:#6b7280;font-size:0.78rem;margin-left:auto;">48px</span></label>
+              <input type="range" id="fontSizeSlider" min="16" max="120" value="48" step="1">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="downloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PNG
+            </button>
+            <button class="btn btn-secondary" id="resetBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9z"/><path d="M9 12h6"/></svg>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PREVIEW -->
+      <div class="poster-preview-area">
+        <div class="poster-wrapper">
+          <canvas id="posterCanvas" width="800" height="600"></canvas>
+        </div>
+        <div class="poster-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Live preview · 800×600 · exactly what you download
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('posterCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 800, H = 600;
+
+      const bgColorPicker = document.getElementById('bgColorPicker');
+      const textColorPicker = document.getElementById('textColorPicker');
+      const posterText = document.getElementById('posterText');
+      const fontSizeSlider = document.getElementById('fontSizeSlider');
+      const sizeValue = document.getElementById('sizeValue');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const templateGrid = document.getElementById('templateGrid');
+
+      const defaultState = {
+        bgColor: '#ffffff',
+        textColor: '#1e1b4b',
+        fontSize: 48,
+        text: 'YOUR POSTER'
+      };
+
+      let state = { ...defaultState };
+
+      // 12 template suggestions, each with a self-contained state
+      const templates = [
+        { name: 'SALE',   bg: '#dc2626', fg: '#ffffff', size: 76, text: 'SALE\n50% OFF' },
+        { name: 'Dark',   bg: '#111827', fg: '#f9fafb', size: 60, text: 'MINIMAL' },
+        { name: 'Pastel', bg: '#fce7f3', fg: '#831843', size: 78, text: 'hello' },
+        { name: 'Event',  bg: '#1e1b4b', fg: '#fbbf24', size: 66, text: 'EVENT\n2025' },
+        { name: 'Quote',  bg: '#fef3c7', fg: '#92400e', size: 52, text: '"Be\ncreative."' },
+        { name: 'Ocean',  bg: '#0c4a6e', fg: '#7dd3fc', size: 82, text: 'DEEP' },
+        { name: 'Neon',   bg: '#000000', fg: '#a3e635', size: 78, text: 'NEON' },
+        { name: 'Fresh',  bg: '#d1fae5', fg: '#065f46', size: 74, text: 'fresh' },
+        { name: 'Retro',  bg: '#fef2f2', fg: '#b91c1c', size: 70, text: 'RETRO\nVIBES' },
+        { name: 'Sunset', bg: '#fb923c', fg: '#ffffff', size: 68, text: 'SUNSET' },
+        { name: 'Grape',  bg: '#6d28d9', fg: '#fde68a', size: 72, text: 'PURPLE\nDAY' },
+        { name: 'Mint',   bg: '#a7f3d0', fg: '#065f46', size: 80, text: 'MINT' }
+      ];
+
+      function drawPoster() {
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+
+        const fontSize = state.fontSize;
+        ctx.font = `bold ${fontSize}px 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = state.textColor;
+
+        const lines = state.text.split('\n');
+        const lineHeight = fontSize * 1.25;
+        const totalHeight = (lines.length - 1) * lineHeight;
+        const startY = (H - totalHeight) / 2;
+
+        ctx.shadowColor = 'rgba(0,0,0,0.08)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+
+        lines.forEach((line, i) => {
+          ctx.fillText(line || ' ', W / 2, startY + i * lineHeight);
+        });
+
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+      }
+
+      function readUIState() {
+        state.bgColor = bgColorPicker.value;
+        state.textColor = textColorPicker.value;
+        state.fontSize = Number(fontSizeSlider.value);
+        state.text = posterText.value.trim() || ' ';
+      }
+
+      function updateSizeLabel() {
+        sizeValue.textContent = fontSizeSlider.value + 'px';
+      }
+
+      function syncUIFromState() {
+        bgColorPicker.value = state.bgColor;
+        textColorPicker.value = state.textColor;
+        fontSizeSlider.value = state.fontSize;
+        posterText.value = state.text;
+        updateSizeLabel();
+      }
+
+      function updateFromUI() {
+        readUIState();
+        updateSizeLabel();
+        drawPoster();
+      }
+
+      function applyTemplate(tpl) {
+        state = {
+          bgColor: tpl.bg,
+          textColor: tpl.fg,
+          fontSize: tpl.size,
+          text: tpl.text
+        };
+        syncUIFromState();
+        drawPoster();
+      }
+
+      function resetToDefaults() {
+        state = { ...defaultState };
+        syncUIFromState();
+        drawPoster();
+      }
+
+      function downloadPoster() {
+        readUIState();
+        drawPoster();
+        const link = document.createElement('a');
+        link.download = `poster-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+
+      function renderTemplates() {
+        templateGrid.innerHTML = '';
+        templates.forEach((tpl) => {
+          const card = document.createElement('div');
+          card.className = 'template-card';
+          card.title = 'Apply "' + tpl.name + '" template';
+
+          const preview = document.createElement('div');
+          preview.className = 'template-preview';
+          preview.style.backgroundColor = tpl.bg;
+          preview.style.color = tpl.fg;
+          // show first line of text so card is readable
+          preview.textContent = tpl.text.split('\n')[0];
+
+          const label = document.createElement('div');
+          label.className = 'template-name';
+          label.textContent = tpl.name;
+
+          card.appendChild(preview);
+          card.appendChild(label);
+          card.addEventListener('click', () => applyTemplate(tpl));
+          templateGrid.appendChild(card);
+        });
+      }
+
+      bgColorPicker.addEventListener('input', updateFromUI);
+      textColorPicker.addEventListener('input', updateFromUI);
+      posterText.addEventListener('input', updateFromUI);
+      fontSizeSlider.addEventListener('input', () => { updateSizeLabel(); updateFromUI(); });
+      downloadBtn.addEventListener('click', downloadPoster);
+      resetBtn.addEventListener('click', resetToDefaults);
+
+      // Init
+      renderTemplates();
+      syncUIFromState();
+      drawPoster();
+    })();
+  </script>
+</body>
+</html>

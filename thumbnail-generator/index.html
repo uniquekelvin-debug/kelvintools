@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnail Generator · Cloudflare Pages ready</title>
+    <!-- Simple, clean, modern styling -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #e9eef3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            max-width: 1100px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .subhead {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 1.8rem;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.85rem;
+            font-weight: 400;
+        }
+        .generator-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        @media (max-width: 800px) {
+            .generator-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            h1 { font-size: 1.7rem; }
+        }
+        .input-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #334155;
+        }
+        .field input[type="text"],
+        .field input[type="color"],
+        .field select {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            padding: 0.8rem 1.1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            outline: none;
+            color: #0f172a;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .field input[type="text"]:focus,
+        .field select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+        }
+        .field input[type="color"] {
+            padding: 0.35rem 0.5rem;
+            height: 3.2rem;
+            cursor: pointer;
+            border-radius: 1rem;
+        }
+        .row-2cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+        .size-selector {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .size-option {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.12s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .size-option.active {
+            background: #1e293b;
+            border-color: #1e293b;
+            color: white;
+            box-shadow: 0 8px 14px -6px rgba(0,0,0,0.2);
+        }
+        .size-option:hover {
+            border-color: #94a3b8;
+        }
+        .preview-panel {
+            background: #f1f5f9;
+            border-radius: 1.8rem;
+            padding: 1.3rem 1.3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0 0.2rem;
+        }
+        .canvas-wrapper {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 0.5rem;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.2);
+            max-width: 100%;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        canvas {
+            display: block;
+            border-radius: 0.7rem;
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .actions {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            margin-top: 0.6rem;
+        }
+        .btn {
+            border: none;
+            border-radius: 2rem;
+            padding: 0.85rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: white;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .btn-primary {
+            background: #0f172a;
+            color: white;
+            border: 1px solid #0f172a;
+            box-shadow: 0 8px 14px -6px rgba(15, 23, 42, 0.3);
+        }
+        .btn-primary:hover {
+            background: #1e293b;
+            transform: scale(1.01);
+        }
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .badge {
+            background: #e2e8f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #334155;
+        }
+        .footer-note {
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+        }
+        .desc-text {
+            font-size: 0.85rem;
+            color: #475569;
+            padding: 0 0.2rem;
+        }
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .color-row input[type="color"] {
+            width: 60px;
+        }
+        .color-row span {
+            font-size: 0.9rem;
+            color: #1e293b;
+            font-family: monospace;
+            background: #eef2f6;
+            padding: 0.25rem 0.7rem;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>🖼️</span> Thumbnail Generator
+        </h1>
+        <div class="subhead">Design & download — ready for Cloudflare Pages</div>
+
+        <div class="generator-grid">
+            <!-- LEFT: Controls -->
+            <div class="input-panel">
+                <div class="field">
+                    <label for="titleInput">Main Title</label>
+                    <input type="text" id="titleInput" value="YOUR BIG IDEA" placeholder="e.g. MASTERING CSS" maxlength="30" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="subtitleInput">Subtitle / Tagline</label>
+                    <input type="text" id="subtitleInput" value="Create stunning visuals" placeholder="e.g. in minutes" maxlength="40" autocomplete="off">
+                </div>
+
+                <div class="row-2cols">
+                    <div class="field">
+                        <label>Background</label>
+                        <div class="color-row">
+                            <input type="color" id="bgColor" value="#1e293b">
+                            <span id="bgColorLabel">#1e293b</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Text Color</label>
+                        <div class="color-row">
+                            <input type="color" id="textColor" value="#ffffff">
+                            <span id="textColorLabel">#ffffff</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Accent / Highlight</label>
+                    <div class="color-row">
+                        <input type="color" id="accentColor" value="#f97316">
+                        <span id="accentColorLabel">#f97316</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Thumbnail Size</label>
+                    <div class="size-selector" id="sizeSelector">
+                        <div class="size-option active" data-width="1280" data-height="720">📺 1280×720</div>
+                        <div class="size-option" data-width="1080" data-height="1080">📱 1080×1080</div>
+                        <div class="size-option" data-width="1200" data-height="630">🔗 1200×630</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="downloadBtn">
+                        ⬇️ Download PNG
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        ↻ Reset
+                    </button>
+                </div>
+                <div class="desc-text">Live preview updates as you type. All rendering is client‑side.</div>
+            </div>
+
+            <!-- RIGHT: Preview -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <span>Live preview</span>
+                    <span class="badge" id="dimensionsLabel">1280 × 720</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="thumbnailCanvas" width="1280" height="720"></canvas>
+                </div>
+                <div class="footer-note">Canvas is scaled for display — downloaded image is full resolution.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // --- DOM elements ---
+            const canvas = document.getElementById('thumbnailCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const titleInput = document.getElementById('titleInput');
+            const subtitleInput = document.getElementById('subtitleInput');
+            const bgColorInput = document.getElementById('bgColor');
+            const textColorInput = document.getElementById('textColor');
+            const accentColorInput = document.getElementById('accentColor');
+
+            const bgColorLabel = document.getElementById('bgColorLabel');
+            const textColorLabel = document.getElementById('textColorLabel');
+            const accentColorLabel = document.getElementById('accentColorLabel');
+            const dimensionsLabel = document.getElementById('dimensionsLabel');
+
+            const sizeOptions = document.querySelectorAll('.size-option');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // --- State ---
+            let currentWidth = 1280;
+            let currentHeight = 720;
+
+            // --- Helper: update color labels ---
+            function updateColorLabels() {
+                bgColorLabel.textContent = bgColorInput.value;
+                textColorLabel.textContent = textColorInput.value;
+                accentColorLabel.textContent = accentColorInput.value;
+            }
+
+            // --- Draw the thumbnail ---
+            function drawThumbnail() {
+                const w = currentWidth;
+                const h = currentHeight;
+
+                // Set canvas dimensions (actual pixel size)
+                canvas.width = w;
+                canvas.height = h;
+
+                // Get current values
+                const title = titleInput.value.trim() || 'YOUR BIG IDEA';
+                const subtitle = subtitleInput.value.trim() || '';
+                const bgColor = bgColorInput.value;
+                const textColor = textColorInput.value;
+                const accentColor = accentColorInput.value;
+
+                // 1. Background with subtle gradient / texture
+                ctx.clearRect(0, 0, w, h);
+
+                // Base gradient: use bgColor and slightly darker/lighter variation
+                const gradient = ctx.createLinearGradient(0, 0, w, h);
+                gradient.addColorStop(0, bgColor);
+                // create a slightly darker tone
+                const darker = shadeColor(bgColor, -25);
+                gradient.addColorStop(1, darker);
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, w, h);
+
+                // 2. Subtle geometric accent (diagonal stripe) using accentColor
+                ctx.save();
+                ctx.globalAlpha = 0.12;
+                ctx.fillStyle = accentColor;
+                ctx.beginPath();
+                ctx.moveTo(w * 0.7, 0);
+                ctx.lineTo(w, 0);
+                ctx.lineTo(w, h * 0.5);
+                ctx.lineTo(w * 0.45, h * 0.5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // 3. Accent circle / glow behind text
+                ctx.save();
+                ctx.shadowColor = accentColor;
+                ctx.shadowBlur = Math.min(w, h) * 0.06;
+                ctx.globalAlpha = 0.9;
+                ctx.fillStyle = accentColor;
+                // small accent orb in top-left-ish area
+                const orbX = w * 0.08;
+                const orbY = h * 0.15;
+                const orbR = Math.min(w, h) * 0.04;
+                ctx.beginPath();
+                ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // 4. Title text (big, bold)
+                const titleFontSize = Math.min(w, h) * 0.18; // relative to min dimension
+                ctx.font = `900 ${titleFontSize}px 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Text shadow for readability
+                ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                ctx.shadowBlur = Math.min(w, h) * 0.015;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = Math.min(w, h) * 0.01;
+
+                // Wrap title text if needed (max width 85% of canvas)
+                const maxTitleWidth = w * 0.85;
+                const titleLines = wrapText(ctx, title, maxTitleWidth);
+                const titleLineHeight = titleFontSize * 1.15;
+                const totalTitleHeight = titleLines.length * titleLineHeight;
+
+                // Subtitle properties
+                const subtitleFontSize = Math.min(w, h) * 0.075;
+                ctx.font = `500 ${subtitleFontSize}px 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+                const maxSubWidth = w * 0.8;
+                const subLines = subtitle ? wrapText(ctx, subtitle, maxSubWidth) : [];
+                const subLineHeight = subtitleFontSize * 1.3;
+                const totalSubHeight = subLines.length * subLineHeight;
+
+                // Calculate total content height (with gap between title and subtitle)
+                const gapBetween = (titleLines.length > 0 && subLines.length > 0) ? subtitleFontSize * 1.1 : 0;
+                const totalContentHeight = totalTitleHeight + gapBetween + totalSubHeight;
+
+                // Starting Y to center the whole block
+                let startY = (h - totalContentHeight) / 2;
+
+                // Draw title lines
+                ctx.font = `900 ${titleFontSize}px 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+                ctx.fillStyle = textColor;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i < titleLines.length; i++) {
+                    const lineY = startY + (i + 0.5) * titleLineHeight;
+                    // subtle text shadow
+                    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                    ctx.shadowBlur = Math.min(w, h) * 0.012;
+                    ctx.shadowOffsetY = Math.min(w, h) * 0.006;
+                    ctx.fillText(titleLines[i], w / 2, lineY);
+                }
+
+                // Draw subtitle lines (if any)
+                if (subLines.length > 0) {
+                    startY += totalTitleHeight + gapBetween;
+                    ctx.font = `500 ${subtitleFontSize}px 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+                    ctx.fillStyle = textColor;
+                    ctx.globalAlpha = 0.92;
+                    ctx.shadowColor = 'rgba(0,0,0,0.4)';
+                    ctx.shadowBlur = Math.min(w, h) * 0.008;
+                    ctx.shadowOffsetY = Math.min(w, h) * 0.004;
+
+                    for (let i = 0; i < subLines.length; i++) {
+                        const lineY = startY + (i + 0.5) * subLineHeight;
+                        ctx.fillText(subLines[i], w / 2, lineY);
+                    }
+                    ctx.globalAlpha = 1.0;
+                }
+
+                // Reset shadow
+                ctx.shadowColor = 'transparent';
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetY = 0;
+
+                // 5. small accent line at bottom (optional)
+                ctx.save();
+                ctx.fillStyle = accentColor;
+                ctx.globalAlpha = 0.9;
+                const lineWidth = w * 0.12;
+                const lineHeight = h * 0.008;
+                ctx.fillRect((w - lineWidth) / 2, h * 0.88, lineWidth, lineHeight);
+                ctx.restore();
+
+                // Update dimensions label
+                dimensionsLabel.textContent = `${w} × ${h}`;
+            }
+
+            // --- Helper: wrap text (returns array of lines) ---
+            function wrapText(ctx, text, maxWidth) {
+                const words = text.split(' ');
+                if (words.length === 0) return [text];
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    const word = words[i];
+                    const testLine = currentLine + ' ' + word;
+                    const metrics = ctx.measureText(testLine);
+                    if (metrics.width <= maxWidth) {
+                        currentLine = testLine;
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+
+            // --- Helper: shade color (lighten/darken) ---
+            function shadeColor(hex, percent) {
+                // percent: -100 to 100
+                let R = parseInt(hex.substring(1, 3), 16);
+                let G = parseInt(hex.substring(3, 5), 16);
+                let B = parseInt(hex.substring(5, 7), 16);
+
+                R = Math.min(255, Math.max(0, R + (R * percent / 100)));
+                G = Math.min(255, Math.max(0, G + (G * percent / 100)));
+                B = Math.min(255, Math.max(0, B + (B * percent / 100)));
+
+                const componentToHex = (c) => {
+                    const val = Math.round(c);
+                    const hex = val.toString(16);
+                    return hex.length === 1 ? '0' + hex : hex;
+                };
+
+                return `#${componentToHex(R)}${componentToHex(G)}${componentToHex(B)}`;
+            }
+
+            // --- Update canvas and labels ---
+            function updateAll() {
+                updateColorLabels();
+                drawThumbnail();
+            }
+
+            // --- Size selection ---
+            sizeOptions.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    // remove active class from all
+                    sizeOptions.forEach(o => o.classList.remove('active'));
+                    // add to clicked
+                    opt.classList.add('active');
+
+                    // update dimensions
+                    currentWidth = parseInt(opt.dataset.width, 10);
+                    currentHeight = parseInt(opt.dataset.height, 10);
+
+                    // redraw
+                    drawThumbnail();
+                    updateColorLabels();
+                });
+            });
+
+            // --- Event listeners for live preview ---
+            titleInput.addEventListener('input', drawThumbnail);
+            subtitleInput.addEventListener('input', drawThumbnail);
+
+            bgColorInput.addEventListener('input', () => {
+                updateColorLabels();
+                drawThumbnail();
+            });
+            textColorInput.addEventListener('input', () => {
+                updateColorLabels();
+                drawThumbnail();
+            });
+            accentColorInput.addEventListener('input', () => {
+                updateColorLabels();
+                drawThumbnail();
+            });
+
+            // --- Download PNG ---
+            downloadBtn.addEventListener('click', () => {
+                // Make sure canvas is drawn with current state (already is, but just in case)
+                drawThumbnail();
+
+                // Create download link
+                const link = document.createElement('a');
+                link.download = `thumbnail-${currentWidth}x${currentHeight}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+
+            // --- Reset to defaults ---
+            resetBtn.addEventListener('click', () => {
+                titleInput.value = 'YOUR BIG IDEA';
+                subtitleInput.value = 'Create stunning visuals';
+                bgColorInput.value = '#1e293b';
+                textColorInput.value = '#ffffff';
+                accentColorInput.value = '#f97316';
+
+                // Reset size to 1280x720 (first option)
+                currentWidth = 1280;
+                currentHeight = 720;
+                sizeOptions.forEach((opt, index) => {
+                    if (index === 0) opt.classList.add('active');
+                    else opt.classList.remove('active');
+                });
+
+                // Update everything
+                updateColorLabels();
+                drawThumbnail();
+            });
+
+            // --- initial render ---
+            updateColorLabels();
+            drawThumbnail();
+
+            // Ensure that color inputs always sync with labels
+            [bgColorInput, textColorInput, accentColorInput].forEach(inp => {
+                inp.addEventListener('input', updateColorLabels);
+            });
+
+            // Also handle window resize? Not needed for canvas fixed pixel size, but display scaling fine.
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Exam Score Predictor · Cloudflare Pages</title>
+  <style>
+    /* Modern, clean, cloud-friendly design */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f0f4ff 0%, #e6ecfe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 20, 50, 0.25),
+                  0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e3a;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #2b4b9a, #102a5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #2d3e5e;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b6eff;
+      padding-left: 1rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0f2649;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    label i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-size: 1.1rem;
+      background: white;
+      border: 1.5px solid #cdddf7;
+      border-radius: 1.5rem;
+      outline: none;
+      transition: 0.2s;
+      color: #10213d;
+      font-weight: 500;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    input:focus {
+      border-color: #3b6eff;
+      box-shadow: 0 0 0 4px rgba(59, 110, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder {
+      color: #a0b3d4;
+      font-weight: 400;
+    }
+
+    .range-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #5a6f94;
+      margin-top: 0.35rem;
+      padding: 0 0.3rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      background: white;
+      color: #1a2f4f;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 0 0 1px #d0def5 inset;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2f5bdc, #1c3f9e);
+      color: white;
+      box-shadow: 0 8px 18px -6px #1c3f9e80, 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1f4bc9, #11357d);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px -4px #1c3f9ecc;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f9ff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), 0 0 0 1.5px #b7ccf0 inset;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .result-card {
+      margin-top: 2rem;
+      padding: 1.5rem 1.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 28px -12px rgba(23, 45, 89, 0.2);
+      transition: all 0.2s;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      color: #4b638b;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .predicted-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #0b1e3a;
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+
+    .predicted-score small {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #4b638b;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 0.35rem 1.2rem;
+      border-radius: 3rem;
+      background: #d9e8ff;
+      color: #103a7a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .error-msg {
+      color: #b22234;
+      background: #ffe9ec;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 1.5rem;
+      border: 1px solid #ffbfc9;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .error-msg i {
+      font-style: normal;
+      font-size: 1.3rem;
+    }
+
+    .footer-note {
+      margin-top: 1.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7f9e;
+      border-top: 1px dashed #cad9f0;
+      padding-top: 1.2rem;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .predicted-score {
+        font-size: 2.8rem;
+      }
+      .btn {
+        padding: 0.9rem 1rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* subtle cloud/emoji decorations */
+    .bg-icon {
+      position: fixed;
+      font-size: 8rem;
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .bg-icon-1 {
+      top: -1rem;
+      left: -1rem;
+      transform: rotate(-15deg);
+    }
+    .bg-icon-2 {
+      bottom: -1rem;
+      right: -1rem;
+      transform: rotate(10deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- decorative background icons -->
+  <div class="bg-icon bg-icon-1">📖</div>
+  <div class="bg-icon bg-icon-2">🧮</div>
+
+  <main class="card">
+    <h1>
+      <span>📊 Exam Score Predictor</span>
+    </h1>
+    <div class="subhead">
+      Estimate your final exam score based on study hours & previous test performance.
+    </div>
+
+    <!-- Input fields -->
+    <div class="input-group">
+      <label for="studyHours">
+        <i>⏳</i> Study hours (per week)
+      </label>
+      <input type="number" id="studyHours" placeholder="e.g. 15" min="0" max="80" step="0.5" value="12">
+      <div class="range-hint">
+        <span>0h</span>
+        <span>recommended: 10–25h</span>
+        <span>80h</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="prevScore">
+        <i>📝</i> Previous test score (%)
+      </label>
+      <input type="number" id="prevScore" placeholder="e.g. 78" min="0" max="100" step="0.1" value="72">
+      <div class="range-hint">
+        <span>0%</span>
+        <span>average: 65–85%</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-primary" id="predictBtn">
+        <span>🔮</span> Predict score
+      </button>
+      <button class="btn btn-secondary" id="resetBtn">
+        <span>↻</span> Reset
+      </button>
+    </div>
+
+    <!-- Prediction result area (dynamic) -->
+    <div id="resultContainer" class="result-card" style="display: none;">
+      <div class="result-label">
+        <span>🎯</span> PREDICTED FINAL EXAM SCORE
+      </div>
+      <div class="predicted-score" id="predictedScoreDisplay">—</div>
+      <div class="grade-badge" id="gradeBadge">—</div>
+    </div>
+
+    <!-- error message (hidden by default) -->
+    <div id="errorBox" class="error-msg" style="display: none;">
+      <i>⚠️</i> <span id="errorText">Please enter valid numbers.</span>
+    </div>
+
+    <div class="footer-note">
+      ⚡ Based on a simple linear model · For entertainment / guidance only
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // ------------------ DOM elements ------------------
+      const studyHoursInput = document.getElementById('studyHours');
+      const prevScoreInput = document.getElementById('prevScore');
+      const predictBtn = document.getElementById('predictBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const predictedScoreDisplay = document.getElementById('predictedScoreDisplay');
+      const gradeBadge = document.getElementById('gradeBadge');
+      const errorBox = document.getElementById('errorBox');
+      const errorText = document.getElementById('errorText');
+
+      // ------------------ Prediction model ------------------
+      // Simple, interpretable linear model:
+      // exam_score = base + (studyHours * 0.7) + (prevScore * 0.45)
+      // base chosen so that with 12h study and 72% previous → around 68.5
+      // Also clamp between 0 and 100.
+      const BASE = 12.5;          // baseline
+      const HOURS_WEIGHT = 0.72;  // each study hour adds ~0.72 points
+      const PREV_WEIGHT = 0.48;   // previous score weight
+
+      // Grade mapping (with plus/minus nuance for realism)
+      function getGrade(score) {
+        if (score >= 93) return 'A (Excellent)';
+        if (score >= 90) return 'A-';
+        if (score >= 87) return 'B+';
+        if (score >= 83) return 'B (Good)';
+        if (score >= 80) return 'B-';
+        if (score >= 77) return 'C+';
+        if (score >= 73) return 'C (Average)';
+        if (score >= 70) return 'C-';
+        if (score >= 67) return 'D+';
+        if (score >= 63) return 'D (Pass)';
+        if (score >= 60) return 'D-';
+        return 'F (Below 60)';
+      }
+
+      // Helper to clear error and hide result (optional)
+      function clearError() {
+        errorBox.style.display = 'none';
+        errorText.textContent = '';
+      }
+
+      // Show error with custom message
+      function showError(message) {
+        errorText.textContent = message;
+        errorBox.style.display = 'flex';
+        // also hide result? we can keep or hide. Better hide for clarity
+        resultContainer.style.display = 'none';
+      }
+
+      // Main prediction function
+      function predictScore() {
+        clearError();
+
+        // Get raw values
+        const hoursRaw = studyHoursInput.value.trim();
+        const prevRaw = prevScoreInput.value.trim();
+
+        // Validate: not empty
+        if (hoursRaw === '') {
+          showError('Please enter study hours (0–80).');
+          return;
+        }
+        if (prevRaw === '') {
+          showError('Please enter previous test score (0–100).');
+          return;
+        }
+
+        const hours = Number(hoursRaw);
+        const prev = Number(prevRaw);
+
+        // Validate: finite numbers
+        if (!isFinite(hours) || isNaN(hours)) {
+          showError('Study hours must be a valid number.');
+          return;
+        }
+        if (!isFinite(prev) || isNaN(prev)) {
+          showError('Previous score must be a valid number.');
+          return;
+        }
+
+        // Validate ranges
+        if (hours < 0) {
+          showError('Study hours cannot be negative.');
+          return;
+        }
+        if (hours > 80) {
+          showError('Study hours above 80 are unrealistic. Please cap at 80.');
+          return;
+        }
+        if (prev < 0) {
+          showError('Previous test score cannot be negative.');
+          return;
+        }
+        if (prev > 100) {
+          showError('Previous test score cannot exceed 100%.');
+          return;
+        }
+
+        // --- compute predicted score ---
+        let rawPrediction = BASE + (hours * HOURS_WEIGHT) + (prev * PREV_WEIGHT);
+        // clamp between 0 and 100
+        let finalScore = Math.min(100, Math.max(0, rawPrediction));
+        // round to one decimal place for readability
+        const roundedScore = Math.round(finalScore * 10) / 10;
+
+        // Display result
+        predictedScoreDisplay.innerHTML = `${roundedScore.toFixed(1)}<small>/100</small>`;
+        const grade = getGrade(roundedScore);
+        gradeBadge.textContent = grade;
+
+        // Show result card
+        resultContainer.style.display = 'block';
+        errorBox.style.display = 'none';
+      }
+
+      // Reset everything to default state
+      function resetForm() {
+        // Set default values (as in HTML)
+        studyHoursInput.value = '12';
+        prevScoreInput.value = '72';
+        // Hide results and errors
+        resultContainer.style.display = 'none';
+        errorBox.style.display = 'none';
+        // Clear any error text
+        errorText.textContent = '';
+        // Optionally set focus to first input
+        studyHoursInput.focus();
+      }
+
+      // ------------------ Event listeners ------------------
+      predictBtn.addEventListener('click', predictScore);
+      resetBtn.addEventListener('click', resetForm);
+
+      // Allow pressing Enter in any input to trigger prediction
+      [studyHoursInput, prevScoreInput].forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            predictScore();
+          }
+        });
+      });
+
+      // Optional: when user changes input, hide previous error (but keep result if shown)
+      [studyHoursInput, prevScoreInput].forEach(input => {
+        input.addEventListener('input', () => {
+          // hide error only – keep result visible if it was shown, to not flicker
+          if (errorBox.style.display !== 'none') {
+            clearError();
+          }
+        });
+      });
+
+      // Run a prediction on page load? We won't auto-show result, but we can set initial values.
+      // But we want the page to be ready; maybe we keep result hidden.
+      // Also set focus for convenience
+      window.addEventListener('load', () => {
+        // Focus study hours field for quick access
+        studyHoursInput.focus();
+        // Prefill values are already set in HTML
+      });
+
+      // Extra: ensure inputs can't go crazy with manual letters, but number input handles it.
+    })();
+  </script>
+  <!-- Ensure that even if JS fails, inputs are still visible -->
+  <noscript>
+    <div style="background: #fff3cd; padding: 1rem; border-radius: 1rem; margin-top: 1.5rem; color: #856404; text-align: center;">
+      ⚠️ JavaScript is required for predictions. Please enable it.
+    </div>
+  </noscript>
+</body>
+</html>

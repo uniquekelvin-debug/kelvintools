@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚗️ Chemistry Equation Balancer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #1e2b3c 0%, #0f1a26 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            max-width: 1000px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #b7e4ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.4rem;
+            text-shadow: 0 2px 5px rgba(0, 20, 40, 0.7);
+        }
+        h1 i {
+            font-size: 2rem;
+            color: #6ec8ff;
+            filter: drop-shadow(0 0 6px #3d9eff);
+        }
+        .subhead {
+            color: #9bbad6;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            border-left: 4px solid #3d9eff;
+            padding-left: 16px;
+            font-weight: 300;
+            background: linear-gradient(90deg, rgba(61, 158, 255, 0.15), transparent);
+            border-radius: 0 8px 8px 0;
+        }
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .equation-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .field {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .field label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            color: #9bbad6;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .field label i {
+            font-size: 0.9rem;
+            color: #3d9eff;
+        }
+        input, textarea, select {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #2f4b66;
+            border-radius: 18px;
+            padding: 1rem 1.4rem;
+            font-size: 1.1rem;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            color: #e2f0ff;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+            resize: vertical;
+            width: 100%;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #3d9eff;
+            box-shadow: 0 0 0 3px rgba(61, 158, 255, 0.3), inset 0 2px 8px #000;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #4d6b85;
+            font-style: italic;
+        }
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239bbad6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 1.2rem;
+        }
+        select option {
+            background: #162433;
+            color: #e2f0ff;
+            padding: 0.6rem;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        button {
+            background: linear-gradient(135deg, #1b3a57, #0e253a);
+            border: 1px solid #3a6d99;
+            color: #d0ecff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 0 #0a1620, 0 10px 20px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+            flex: 1 1 180px;
+        }
+        button i {
+            font-size: 1.2rem;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #25507a, #143349);
+            border-color: #5b9bd5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #0a1620, 0 15px 25px rgba(0, 0, 0, 0.5);
+        }
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #0a1620, 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .clear-btn {
+            background: linear-gradient(135deg, #3a2e3f, #221a26);
+            border-color: #6b4f6b;
+        }
+        .clear-btn:hover {
+            background: linear-gradient(135deg, #554a5a, #2f2533);
+            border-color: #9f7b9f;
+        }
+        .result-panel {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            border: 1px solid #2c4b66;
+            margin-top: 1.8rem;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #6ec8ff;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #2f5a7a;
+            padding-bottom: 0.8rem;
+        }
+        .balanced-equation {
+            font-size: 1.8rem;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-weight: 600;
+            color: #b7e4ff;
+            background: #0b1a28;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            word-break: break-word;
+            line-height: 1.4;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 4px 10px rgba(0, 0, 0, 0.6);
+            border: 1px solid #1e4b6b;
+            letter-spacing: 0.5px;
+            min-height: 80px;
+        }
+        .error-message {
+            color: #ff9e9e;
+            background: rgba(180, 40, 40, 0.25);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            font-family: 'Fira Code', monospace;
+            border-left: 6px solid #ff5e5e;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .error-message i {
+            font-size: 1.4rem;
+            color: #ff7b7b;
+        }
+        .footer-note {
+            margin-top: 1.8rem;
+            font-size: 0.8rem;
+            color: #647e94;
+            text-align: center;
+            letter-spacing: 0.3px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.5rem;
+        }
+        .syntax-hint {
+            font-size: 0.8rem;
+            color: #6d8aa8;
+            margin-top: 4px;
+            font-family: monospace;
+        }
+        .syntax-hint code {
+            background: #0b1a28;
+            padding: 2px 8px;
+            border-radius: 30px;
+            color: #b0d4ff;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            .balanced-equation { font-size: 1.3rem; }
+            button { padding: 0.9rem 1rem; font-size: 1rem; }
+        }
+        .suggestion-box {
+            background: rgba(61, 158, 255, 0.08);
+            border: 1px dashed #2f5a7a;
+            border-radius: 18px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 1rem;
+        }
+        .suggestion-box label {
+            font-size: 0.85rem;
+            color: #9bbad6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .suggestion-box select {
+            background-color: #0e1d2b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <i class="fas fa-flask"></i> 
+            Equation Balancer
+        </h1>
+        <div class="subhead">
+            <i class="fas fa-atom"></i> Enter reactants and products — get the balanced equation instantly
+        </div>
+
+        <div class="input-area">
+            <!-- Suggestion dropdown for auto-generating results -->
+            <div class="suggestion-box">
+                <label><i class="fas fa-lightbulb"></i> Try a common reaction (auto-balances)</label>
+                <select id="suggestionSelect">
+                    <option value="">— Choose a reaction to auto-fill —</option>
+                    <option value="H2 + O2|H2O">💧 Hydrogen + Oxygen → Water</option>
+                    <option value="Fe + O2|Fe2O3">🔥 Iron + Oxygen → Iron(III) oxide</option>
+                    <option value="CH4 + O2|CO2 + H2O">⛽ Methane combustion</option>
+                    <option value="C3H8 + O2|CO2 + H2O">🔥 Propane combustion</option>
+                    <option value="N2 + H2|NH3">🧪 Haber process (Ammonia)</option>
+                    <option value="Na + Cl2|NaCl">🧂 Sodium + Chlorine → Salt</option>
+                    <option value="Al + O2|Al2O3">🔩 Aluminum + Oxygen → Alumina</option>
+                    <option value="CaCO3|CaO + CO2">🪨 Limestone decomposition</option>
+                    <option value="KClO3|KCl + O2">💥 Potassium chlorate decomposition</option>
+                    <option value="C2H6 + O2|CO2 + H2O">🔥 Ethane combustion</option>
+                    <option value="C4H10 + O2|CO2 + H2O">🔥 Butane combustion</option>
+                    <option value="Fe + HCl|FeCl2 + H2">🧪 Iron + Hydrochloric acid</option>
+                    <option value="Zn + HCl|ZnCl2 + H2">🔬 Zinc + Hydrochloric acid</option>
+                    <option value="Mg + O2|MgO">✨ Magnesium + Oxygen → Magnesium oxide</option>
+                    <option value="H2SO4 + NaOH|Na2SO4 + H2O">🧪 Sulfuric acid + Sodium hydroxide</option>
+                    <option value="CuSO4·5H2O|CuSO4 + H2O">🧪 Copper sulfate hydrate decomposition</option>
+                </select>
+            </div>
+
+            <div class="equation-row">
+                <div class="field">
+                    <label><i class="fas fa-arrow-right-to-bracket"></i> Reactants</label>
+                    <input type="text" id="reactants" placeholder="e.g. H2 + O2" value="H2 + O2" spellcheck="false">
+                    <div class="syntax-hint">Use <code>+</code> between formulas, e.g. <code>Fe + O2</code></div>
+                </div>
+                <div class="field">
+                    <label><i class="fas fa-arrow-right-from-bracket"></i> Products</label>
+                    <input type="text" id="products" placeholder="e.g. H2O" value="H2O" spellcheck="false">
+                    <div class="syntax-hint">Same syntax: <code>CO2 + H2O</code></div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="balanceBtn"><i class="fas fa-scale-balanced"></i> Balance</button>
+                <button id="clearBtn" class="clear-btn"><i class="fas fa-eraser"></i> Clear</button>
+            </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+            <div class="result-header">
+                <i class="fas fa-check-circle"></i> Balanced Equation
+            </div>
+            <div id="outputEquation" class="balanced-equation">
+                Loading...
+            </div>
+            <div id="errorContainer" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-calculator"></i> Balancer uses a matrix-solving algorithm. Supports elements, parentheses, and hydrates.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- chemistry utilities ----------
+            const VALID_SYMBOLS = new Set(['H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr','Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn','Sb','Te','I','Xe','Cs','Ba','La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Tl','Pb','Bi','Po','At','Rn','Fr','Ra','Ac','Th','Pa','U','Np','Pu','Am','Cm','Bk','Cf','Es','Fm','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']);
+
+            // parse a single formula (like "Fe2(SO4)3") -> { Fe:2, S:3, O:12 } or throws
+            function parseFormula(formula) {
+                formula = formula.trim().replace(/\s+/g, '');
+                if (formula === '') throw new Error('Empty formula');
+                // handle hydrate notation: e.g. CuSO4·5H2O or CuSO4.5H2O
+                const hydrateMatch = formula.match(/^([^.·]+)[·.](.+)$/);
+                if (hydrateMatch) {
+                    const main = hydrateMatch[1];
+                    const waterPart = hydrateMatch[2];
+                    const coeffMatch = waterPart.match(/^(\d+)(.+)$/);
+                    let multiplier = 1;
+                    let waterFormula = waterPart;
+                    if (coeffMatch) {
+                        multiplier = parseInt(coeffMatch[1], 10);
+                        waterFormula = coeffMatch[2];
+                    }
+                    const mainAtoms = parseFormulaHelper(main);
+                    const waterAtoms = parseFormulaHelper(waterFormula);
+                    const result = { ...mainAtoms };
+                    for (let el in waterAtoms) {
+                        result[el] = (result[el] || 0) + waterAtoms[el] * multiplier;
+                    }
+                    return result;
+                }
+                return parseFormulaHelper(formula);
+            }
+
+            // helper for parseFormula (handles parentheses, no dot)
+            function parseFormulaHelper(formula) {
+                if (formula === '') throw new Error('Empty formula');
+                const stack = [];
+                let i = 0;
+                const n = formula.length;
+                let current = {};
+
+                function addAtom(atom, count) {
+                    if (count === undefined) count = 1;
+                    current[atom] = (current[atom] || 0) + count;
+                }
+
+                while (i < n) {
+                    const ch = formula[i];
+                    if (ch === '(') {
+                        stack.push({ ...current });
+                        current = {};
+                        i++;
+                        continue;
+                    }
+                    if (ch === ')') {
+                        i++;
+                        let multiplier = 1;
+                        let numStr = '';
+                        while (i < n && /\d/.test(formula[i])) {
+                            numStr += formula[i];
+                            i++;
+                        }
+                        if (numStr !== '') multiplier = parseInt(numStr, 10);
+                        if (stack.length === 0) throw new Error('Unmatched parenthesis');
+                        const saved = stack.pop();
+                        for (let el in current) {
+                            saved[el] = (saved[el] || 0) + current[el] * multiplier;
+                        }
+                        current = saved;
+                        continue;
+                    }
+                    if (/[A-Z]/.test(ch)) {
+                        let symbol = ch;
+                        i++;
+                        if (i < n && /[a-z]/.test(formula[i])) {
+                            symbol += formula[i];
+                            i++;
+                        }
+                        if (!VALID_SYMBOLS.has(symbol)) {
+                            throw new Error(`Unknown element: ${symbol}`);
+                        }
+                        let count = 1;
+                        let numStr = '';
+                        while (i < n && /\d/.test(formula[i])) {
+                            numStr += formula[i];
+                            i++;
+                        }
+                        if (numStr !== '') count = parseInt(numStr, 10);
+                        addAtom(symbol, count);
+                        continue;
+                    }
+                    if (/\d/.test(ch)) {
+                        throw new Error(`Unexpected digit '${ch}' at position ${i}`);
+                    }
+                    throw new Error(`Unexpected character '${ch}' at position ${i}`);
+                }
+                if (stack.length > 0) throw new Error('Unclosed parenthesis');
+                return current;
+            }
+
+            // parse side (e.g. "H2 + O2") -> array of { formula, atoms }
+            function parseSide(sideStr) {
+                sideStr = sideStr.trim();
+                if (sideStr === '') throw new Error('Side cannot be empty');
+                const parts = sideStr.split('+').map(s => s.trim()).filter(s => s !== '');
+                if (parts.length === 0) throw new Error('No species found');
+                return parts.map(part => {
+                    let coeff = 1;
+                    let formula = part;
+                    const coeffMatch = part.match(/^(\d+)(.+)$/);
+                    if (coeffMatch) {
+                        coeff = parseInt(coeffMatch[1], 10);
+                        formula = coeffMatch[2].trim();
+                    }
+                    const atoms = parseFormula(formula);
+                    return { coeff, formula, atoms };
+                });
+            }
+
+            // balance equation: reactants and products are arrays from parseSide
+            function balanceEquation(reactants, products) {
+                const elementsSet = new Set();
+                reactants.forEach(spec => Object.keys(spec.atoms).forEach(el => elementsSet.add(el)));
+                products.forEach(spec => Object.keys(spec.atoms).forEach(el => elementsSet.add(el)));
+                const elements = Array.from(elementsSet);
+                
+                const nReact = reactants.length;
+                const nProd = products.length;
+                const totalSpecies = nReact + nProd;
+                const rows = elements.length;
+                
+                const A = Array.from({ length: rows }, () => new Array(totalSpecies).fill(0));
+                
+                for (let r = 0; r < rows; r++) {
+                    const el = elements[r];
+                    for (let i = 0; i < nReact; i++) {
+                        A[r][i] = reactants[i].atoms[el] || 0;
+                    }
+                    for (let j = 0; j < nProd; j++) {
+                        A[r][nReact + j] = -(products[j].atoms[el] || 0);
+                    }
+                }
+                
+                function nullspaceVectorWithOneSetToOne(setIndex) {
+                    const n = totalSpecies;
+                    const varIndices = [];
+                    for (let j = 0; j < n; j++) if (j !== setIndex) varIndices.push(j);
+                    const m = varIndices.length;
+                    const B = Array.from({ length: rows }, (_, r) => varIndices.map(j => A[r][j]));
+                    const rhs = A.map((row, r) => -row[setIndex]);
+                    
+                    const augMat = B.map((row, i) => [...row, rhs[i]]);
+                    const nRows = augMat.length;
+                    const nCols = m;
+                    
+                    let pivotRow = 0;
+                    const pivotCols = [];
+                    for (let col = 0; col < nCols && pivotRow < nRows; col++) {
+                        let maxRow = pivotRow;
+                        for (let r = pivotRow; r < nRows; r++) {
+                            if (Math.abs(augMat[r][col]) > Math.abs(augMat[maxRow][col])) maxRow = r;
+                        }
+                        if (Math.abs(augMat[maxRow][col]) < 1e-12) continue;
+                        [augMat[pivotRow], augMat[maxRow]] = [augMat[maxRow], augMat[pivotRow]];
+                        const pivotVal = augMat[pivotRow][col];
+                        for (let c = col; c <= nCols; c++) augMat[pivotRow][c] /= pivotVal;
+                        for (let r = 0; r < nRows; r++) {
+                            if (r === pivotRow) continue;
+                            const factor = augMat[r][col];
+                            if (Math.abs(factor) < 1e-12) continue;
+                            for (let c = col; c <= nCols; c++) augMat[r][c] -= factor * augMat[pivotRow][c];
+                        }
+                        pivotCols.push(col);
+                        pivotRow++;
+                    }
+                    
+                    for (let r = pivotRow; r < nRows; r++) {
+                        let allZero = true;
+                        for (let c = 0; c < nCols; c++) {
+                            if (Math.abs(augMat[r][c]) > 1e-9) allZero = false;
+                        }
+                        if (allZero && Math.abs(augMat[r][nCols]) > 1e-9) return null;
+                    }
+                    
+                    const solution = new Array(m).fill(1);
+                    const freeIndices = [];
+                    for (let c = 0; c < nCols; c++) if (!pivotCols.includes(c)) freeIndices.push(c);
+                    for (let fi of freeIndices) solution[fi] = 1;
+                    
+                    for (let pi = pivotCols.length - 1; pi >= 0; pi--) {
+                        const col = pivotCols[pi];
+                        let rowIdx = -1;
+                        for (let r = 0; r < nRows; r++) {
+                            if (Math.abs(augMat[r][col]) > 1e-9) { rowIdx = r; break; }
+                        }
+                        if (rowIdx === -1) continue;
+                        let sum = 0;
+                        for (let c = 0; c < nCols; c++) {
+                            if (c === col) continue;
+                            if (Math.abs(augMat[rowIdx][c]) > 1e-12) sum += augMat[rowIdx][c] * solution[c];
+                        }
+                        solution[col] = augMat[rowIdx][nCols] - sum;
+                    }
+                    
+                    const fullSolution = new Array(n).fill(0);
+                    fullSolution[setIndex] = 1;
+                    for (let i = 0; i < m; i++) fullSolution[varIndices[i]] = solution[i];
+                    
+                    for (let val of fullSolution) {
+                        if (!isFinite(val) || val < -1e-9) return null;
+                    }
+                    
+                    const eps = 1e-9;
+                    function rationalize(x) {
+                        if (Math.abs(x - Math.round(x)) < eps) return { num: Math.round(x), den: 1 };
+                        for (let den = 2; den <= 100; den++) {
+                            const num = x * den;
+                            if (Math.abs(num - Math.round(num)) < eps) return { num: Math.round(num), den };
+                        }
+                        return null;
+                    }
+                    
+                    const rationals = fullSolution.map(rationalize);
+                    if (rationals.some(r => r === null)) return null;
+                    
+                    function gcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+                    function lcm(a, b) { return a * b / gcd(a, b); }
+                    let lcmDen = 1;
+                    for (let r of rationals) lcmDen = lcm(lcmDen, r.den);
+                    
+                    let intVec = rationals.map((r, idx) => r.num * (lcmDen / r.den));
+                    if (intVec.some(v => v <= 0)) return null;
+                    
+                    let gcdAll = intVec[0];
+                    for (let v of intVec) gcdAll = gcd(gcdAll, v);
+                    if (gcdAll > 1) intVec = intVec.map(v => v / gcdAll);
+                    
+                    return intVec;
+                }
+                
+                let bestSolution = null;
+                for (let setIdx = 0; setIdx < totalSpecies; setIdx++) {
+                    const sol = nullspaceVectorWithOneSetToOne(setIdx);
+                    if (sol) { bestSolution = sol; break; }
+                }
+                
+                if (!bestSolution) throw new Error('Could not balance the equation. Check formulas and try again.');
+                
+                const reactCoeffs = bestSolution.slice(0, nReact);
+                const prodCoeffs = bestSolution.slice(nReact);
+                
+                function formatSide(species, coeffs) {
+                    return species.map((s, i) => {
+                        const c = coeffs[i];
+                        return (c === 1 ? '' : c) + s.formula;
+                    }).join(' + ');
+                }
+                
+                const leftStr = formatSide(reactants, reactCoeffs);
+                const rightStr = formatSide(products, prodCoeffs);
+                return leftStr + ' → ' + rightStr;
+            }
+
+            // ----- UI logic -----
+            const reactantsInput = document.getElementById('reactants');
+            const productsInput = document.getElementById('products');
+            const balanceBtn = document.getElementById('balanceBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const outputEquation = document.getElementById('outputEquation');
+            const errorContainer = document.getElementById('errorContainer');
+            const suggestionSelect = document.getElementById('suggestionSelect');
+
+            function displayError(msg) {
+                errorContainer.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i> ${msg}</div>`;
+                outputEquation.textContent = '—';
+            }
+
+            function clearError() {
+                errorContainer.innerHTML = '';
+            }
+
+            function performBalance() {
+                clearError();
+                const reactStr = reactantsInput.value.trim();
+                const prodStr = productsInput.value.trim();
+                if (reactStr === '' || prodStr === '') {
+                    displayError('Please enter both reactants and products.');
+                    return;
+                }
+                try {
+                    const reactants = parseSide(reactStr);
+                    const products = parseSide(prodStr);
+                    const balanced = balanceEquation(reactants, products);
+                    outputEquation.textContent = balanced;
+                } catch (e) {
+                    displayError(e.message);
+                }
+            }
+
+            // Handle suggestion selection: auto-fill and balance
+            suggestionSelect.addEventListener('change', function() {
+                const val = this.value;
+                if (!val) return;
+                const [react, prod] = val.split('|');
+                reactantsInput.value = react.trim();
+                productsInput.value = prod.trim();
+                // Auto-balance after filling
+                performBalance();
+                // Optionally reset the select to placeholder to allow re-selection of same option?
+                // But keeping it selected is fine. We'll leave it.
+            });
+
+            balanceBtn.addEventListener('click', performBalance);
+
+            clearBtn.addEventListener('click', () => {
+                reactantsInput.value = '';
+                productsInput.value = '';
+                outputEquation.textContent = '—';
+                clearError();
+                suggestionSelect.value = ''; // reset suggestion selection
+                reactantsInput.focus();
+            });
+
+            // Set defaults on page load
+            window.addEventListener('load', () => {
+                // If inputs are empty, set to default
+                if (!reactantsInput.value.trim()) reactantsInput.value = 'H2 + O2';
+                if (!productsInput.value.trim()) productsInput.value = 'H2O';
+                // Perform initial balance
+                performBalance();
+            });
+        })();
+    </script>
+</body>
+</html>
