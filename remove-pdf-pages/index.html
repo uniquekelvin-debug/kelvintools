@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Page Remover · Cloudflare Pages</title>
+    <!-- PDF-lib for page manipulation, pdf.js for rendering previews -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f1f5f9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+        .card {
+            background: white;
+            max-width: 1100px;
+            width: 100%;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            padding: 2rem 2rem 2rem 2rem;
+            transition: all 0.2s;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h1 span {
+            background: #e11d48;
+            color: white;
+            font-size: 1rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1.5rem;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: 0.2s;
+            margin-bottom: 1.5rem;
+        }
+        .upload-area:hover {
+            border-color: #e11d48;
+            background: #fff1f2;
+        }
+        .upload-area input {
+            display: none;
+        }
+        .upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #334155;
+            font-weight: 500;
+        }
+        .upload-label svg {
+            color: #e11d48;
+        }
+        .file-info {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+        .pages-container {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .pages-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .pages-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .select-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .select-actions button {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            padding: 0.45rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .select-actions button:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 0.5rem 0.25rem 0.5rem 0.25rem;
+            border-radius: 1rem;
+            background: #f8fafc;
+            padding: 1rem;
+        }
+        .page-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            border-radius: 1rem;
+            padding: 0.75rem 0.25rem 0.5rem 0.25rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 2px solid transparent;
+            transition: 0.1s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .page-item.selected {
+            border-color: #e11d48;
+            background: #fff1f2;
+            box-shadow: 0 0 0 2px #fecdd3;
+        }
+        .page-item canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            display: block;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .page-number {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+        }
+        .page-item.selected .page-number {
+            background: #e11d48;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            padding: 0.7rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .btn-primary {
+            background: #e11d48;
+            border: 1px solid #e11d48;
+            color: white;
+            box-shadow: 0 8px 18px -6px #fecdd3;
+        }
+        .btn-primary:hover {
+            background: #be123c;
+            border-color: #be123c;
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            pointer-events: none;
+            filter: grayscale(0.4);
+        }
+        .btn:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #be123c;
+            border-color: #be123c;
+        }
+        .message {
+            font-size: 0.9rem;
+            padding: 0.75rem 1rem;
+            border-radius: 2rem;
+            background: #f1f5f9;
+            color: #334155;
+            text-align: center;
+        }
+        .message.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .footer-note {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>
+            ✂️ PDF Page Remover
+            <span>remove pages</span>
+        </h1>
+
+        <!-- Upload -->
+        <div class="upload-area" id="uploadArea">
+            <label for="fileInput" class="upload-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="12" y1="18" x2="12" y2="12" />
+                    <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+                <span style="font-size:1.1rem;">Click to select a PDF</span>
+                <span class="file-info" id="fileInfo">or drag & drop · max 50 MB</span>
+            </label>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf">
+        </div>
+
+        <!-- Pages panel (hidden by default) -->
+        <div class="pages-container" id="pagesContainer">
+            <div class="pages-header">
+                <h2>📄 Select pages to <span style="color:#e11d48;">remove</span></h2>
+                <div class="select-actions">
+                    <button id="selectAllBtn" type="button">Select all</button>
+                    <button id="clearAllBtn" type="button">Clear all</button>
+                </div>
+            </div>
+            <div class="page-grid" id="pageGrid"></div>
+        </div>
+
+        <!-- Status message -->
+        <div id="statusMessage" class="message" style="display: none;"></div>
+
+        <!-- Action buttons -->
+        <div class="action-buttons">
+            <button class="btn" id="resetBtn" disabled>Reset</button>
+            <button class="btn btn-primary" id="removePagesBtn" disabled>
+                <span id="removeBtnText">Remove selected pages</span>
+                <span id="removeBtnSpinner" class="spinner" style="display: none;"></span>
+            </button>
+        </div>
+        <div class="footer-note">
+            All processing happens in your browser · no file uploaded to a server
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- DOM elements -----
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileInfo = document.getElementById('fileInfo');
+            const pagesContainer = document.getElementById('pagesContainer');
+            const pageGrid = document.getElementById('pageGrid');
+            const selectAllBtn = document.getElementById('selectAllBtn');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const removePagesBtn = document.getElementById('removePagesBtn');
+            const removeBtnText = document.getElementById('removeBtnText');
+            const removeBtnSpinner = document.getElementById('removeBtnSpinner');
+            const statusMessage = document.getElementById('statusMessage');
+
+            // ----- State -----
+            let currentFile = null;            // File object
+            let currentPdfBytes = null;       // ArrayBuffer of original PDF
+            let pageCount = 0;
+            let selectedPages = new Set();     // 0-indexed page numbers
+            let pdfDocForRendering = null;     // pdf.js document
+            let isProcessing = false;
+
+            // ----- Helper: show status message -----
+            function showMessage(text, type = 'info') {
+                statusMessage.style.display = 'block';
+                statusMessage.textContent = text;
+                statusMessage.className = 'message ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+                if (type === 'error' || type === 'success') {
+                    // Auto-hide after 8 seconds for success/error
+                    if (window.messageTimeout) clearTimeout(window.messageTimeout);
+                    window.messageTimeout = setTimeout(() => {
+                        statusMessage.style.display = 'none';
+                    }, 8000);
+                }
+            }
+
+            function hideMessage() {
+                statusMessage.style.display = 'none';
+                if (window.messageTimeout) clearTimeout(window.messageTimeout);
+            }
+
+            // ----- Reset UI to initial state -----
+            function resetAll() {
+                if (isProcessing) return;
+                // Clean up pdf.js document if exists
+                if (pdfDocForRendering) {
+                    pdfDocForRendering.destroy();
+                    pdfDocForRendering = null;
+                }
+                currentFile = null;
+                currentPdfBytes = null;
+                pageCount = 0;
+                selectedPages.clear();
+                fileInput.value = '';
+                fileInfo.textContent = 'or drag & drop · max 50 MB';
+                pagesContainer.style.display = 'none';
+                pageGrid.innerHTML = '';
+                resetBtn.disabled = true;
+                removePagesBtn.disabled = true;
+                hideMessage();
+                // Remove any highlight
+                uploadArea.style.borderColor = '#cbd5e1';
+            }
+
+            // ----- Render page thumbnails using pdf.js -----
+            async function renderPageThumbnails(pdfDoc) {
+                pageGrid.innerHTML = '';
+                const total = pdfDoc.numPages;
+                pageCount = total;
+
+                // For very large PDFs, we still render all pages (but could limit)
+                for (let i = 1; i <= total; i++) {
+                    const page = await pdfDoc.getPage(i);
+                    const viewport = page.getViewport({ scale: 0.4 }); // small thumbnails
+
+                    const pageItem = document.createElement('div');
+                    pageItem.className = 'page-item';
+                    pageItem.dataset.pageIndex = i - 1; // 0-indexed
+                    if (selectedPages.has(i - 1)) {
+                        pageItem.classList.add('selected');
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+
+                    // Render page on canvas
+                    await page.render({
+                        canvasContext: context,
+                        viewport: viewport
+                    }).promise;
+
+                    const pageNumberSpan = document.createElement('span');
+                    pageNumberSpan.className = 'page-number';
+                    pageNumberSpan.textContent = `Page ${i}`;
+
+                    pageItem.appendChild(canvas);
+                    pageItem.appendChild(pageNumberSpan);
+
+                    // Toggle selection on click
+                    pageItem.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (isProcessing) return;
+                        const idx = parseInt(pageItem.dataset.pageIndex, 10);
+                        if (selectedPages.has(idx)) {
+                            selectedPages.delete(idx);
+                            pageItem.classList.remove('selected');
+                        } else {
+                            selectedPages.add(idx);
+                            pageItem.classList.add('selected');
+                        }
+                        updateRemoveButtonState();
+                    });
+
+                    pageGrid.appendChild(pageItem);
+                }
+                // update button state after all pages rendered
+                updateRemoveButtonState();
+            }
+
+            // ----- Update remove button and reset button states -----
+            function updateRemoveButtonState() {
+                // Remove button enabled if at least one page is selected AND not all pages are selected (can't delete all)
+                const canRemove = selectedPages.size > 0 && selectedPages.size < pageCount;
+                removePagesBtn.disabled = !canRemove || isProcessing;
+                resetBtn.disabled = isProcessing;
+
+                if (selectedPages.size === pageCount && pageCount > 0) {
+                    // all pages selected – invalid
+                    if (!isProcessing) {
+                        showMessage('You cannot remove all pages. At least one page must remain.', 'error');
+                    }
+                } else {
+                    // Optionally hide the "all selected" error if present, but keep others
+                    if (statusMessage.textContent.includes('cannot remove all pages')) {
+                        hideMessage();
+                    }
+                }
+            }
+
+            // ----- Load PDF from file (using pdf-lib for modification, pdf.js for preview) -----
+            async function loadPdfFile(file) {
+                if (isProcessing) return;
+                hideMessage();
+
+                if (!file) return;
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    showMessage('Please select a valid PDF file.', 'error');
+                    return;
+                }
+                if (file.size > 50 * 1024 * 1024) {
+                    showMessage('File exceeds 50 MB limit. Please choose a smaller PDF.', 'error');
+                    return;
+                }
+
+                // Reset previous state but keep file input
+                if (pdfDocForRendering) {
+                    pdfDocForRendering.destroy();
+                    pdfDocForRendering = null;
+                }
+                selectedPages.clear();
+                pageGrid.innerHTML = '';
+                pageCount = 0;
+                currentFile = file;
+                fileInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+
+                try {
+                    // Read file as ArrayBuffer
+                    const arrayBuffer = await file.arrayBuffer();
+                    currentPdfBytes = arrayBuffer.slice(0); // clone for later modifications
+
+                    // Load with pdf.js for previews
+                    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                    const pdfDoc = await loadingTask.promise;
+                    pdfDocForRendering = pdfDoc;
+
+                    // Show pages container
+                    pagesContainer.style.display = 'flex';
+                    resetBtn.disabled = false;
+
+                    // Render thumbnails
+                    await renderPageThumbnails(pdfDoc);
+
+                    // Show success message
+                    showMessage(`PDF loaded: ${pdfDoc.numPages} pages`, 'success');
+                } catch (error) {
+                    console.error(error);
+                    showMessage('Failed to load PDF. The file may be corrupt or password-protected.', 'error');
+                    resetAll();
+                }
+            }
+
+            // ----- Remove selected pages and generate new PDF -----
+            async function removeSelectedPages() {
+                if (isProcessing) return;
+                if (!currentPdfBytes) {
+                    showMessage('No PDF loaded.', 'error');
+                    return;
+                }
+                if (selectedPages.size === 0) {
+                    showMessage('No pages selected. Please select at least one page.', 'error');
+                    return;
+                }
+                if (selectedPages.size === pageCount) {
+                    showMessage('You cannot remove all pages. At least one page must remain.', 'error');
+                    return;
+                }
+
+                isProcessing = true;
+                // UI: disable buttons, show spinner
+                removePagesBtn.disabled = true;
+                resetBtn.disabled = true;
+                removeBtnSpinner.style.display = 'inline-block';
+                removeBtnText.textContent = 'Processing…';
+                selectAllBtn.disabled = true;
+                clearAllBtn.disabled = true;
+                hideMessage();
+
+                try {
+                    // Load PDF with pdf-lib
+                    const { PDFDocument } = PDFLib;
+                    const pdfDoc = await PDFDocument.load(currentPdfBytes, { ignoreEncryption: true });
+
+                    // Get total pages
+                    const totalPages = pdfDoc.getPageCount();
+                    if (totalPages !== pageCount) {
+                        // Should not happen, but safety
+                        throw new Error('Page count mismatch.');
+                    }
+
+                    // Create a new document and copy pages that are NOT selected
+                    const newPdf = await PDFDocument.create();
+                    const pageIndicesToKeep = [];
+                    for (let i = 0; i < totalPages; i++) {
+                        if (!selectedPages.has(i)) {
+                            pageIndicesToKeep.push(i);
+                        }
+                    }
+
+                    // Copy pages
+                    const copiedPages = await newPdf.copyPages(pdfDoc, pageIndicesToKeep);
+                    copiedPages.forEach((page) => newPdf.addPage(page));
+
+                    // Save the new PDF
+                    const newPdfBytes = await newPdf.save();
+
+                    // Create blob and download
+                    const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `removed_pages_${currentFile.name.replace('.pdf', '')}.pdf`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+
+                    showMessage(`Done! Removed ${selectedPages.size} page(s). Your download should start.`, 'success');
+
+                    // Optional: reload the original file to allow further modifications? 
+                    // But we reset to avoid confusion. We'll reset after a short delay.
+                    setTimeout(() => {
+                        // Clean up preview
+                        if (pdfDocForRendering) {
+                            pdfDocForRendering.destroy();
+                            pdfDocForRendering = null;
+                        }
+                        // Reset UI but keep file? Better to reset fully.
+                        resetAll();
+                    }, 2000);
+                } catch (error) {
+                    console.error(error);
+                    showMessage('Failed to remove pages: ' + error.message, 'error');
+                } finally {
+                    isProcessing = false;
+                    removeBtnSpinner.style.display = 'none';
+                    removeBtnText.textContent = 'Remove selected pages';
+                    selectAllBtn.disabled = false;
+                    clearAllBtn.disabled = false;
+                    // If not resetting, we need to re-enable controls
+                    if (currentPdfBytes) {
+                        resetBtn.disabled = false;
+                        // But remove button state must be recalculated based on selectedPages
+                        updateRemoveButtonState();
+                    }
+                }
+            }
+
+            // ----- Event listeners -----
+
+            // Upload area click
+            uploadArea.addEventListener('click', () => {
+                if (isProcessing) return;
+                fileInput.click();
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    loadPdfFile(file);
+                }
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (isProcessing) return;
+                uploadArea.style.borderColor = '#e11d48';
+                uploadArea.style.background = '#fff1f2';
+            });
+            uploadArea.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#cbd5e1';
+                uploadArea.style.background = '#f8fafc';
+            });
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#cbd5e1';
+                uploadArea.style.background = '#f8fafc';
+                if (isProcessing) return;
+                const file = e.dataTransfer.files[0];
+                if (file) {
+                    fileInput.files = e.dataTransfer.files; // update input
+                    loadPdfFile(file);
+                }
+            });
+
+            // Select all pages
+            selectAllBtn.addEventListener('click', () => {
+                if (isProcessing) return;
+                if (!pageCount) return;
+                // Cannot select all pages for removal (must keep at least one)
+                if (selectedPages.size === pageCount) {
+                    showMessage('All pages are already selected. You cannot remove all pages.', 'error');
+                    return;
+                }
+                // Select all pages except the last one? Actually we want to avoid all selected, so maybe we select all except page 1?
+                // Better to allow "select all" but then the remove button will be disabled because all pages selected.
+                // We'll select all and let the remove button be disabled, with a warning message.
+                for (let i = 0; i < pageCount; i++) {
+                    selectedPages.add(i);
+                }
+                // Update UI
+                document.querySelectorAll('.page-item').forEach(item => {
+                    item.classList.add('selected');
+                });
+                updateRemoveButtonState();
+                if (selectedPages.size === pageCount) {
+                    showMessage('You cannot remove all pages. Deselect at least one page.', 'error');
+                }
+            });
+
+            // Clear all selections
+            clearAllBtn.addEventListener('click', () => {
+                if (isProcessing) return;
+                selectedPages.clear();
+                document.querySelectorAll('.page-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                updateRemoveButtonState();
+                hideMessage();
+            });
+
+            // Reset button
+            resetBtn.addEventListener('click', () => {
+                if (isProcessing) return;
+                resetAll();
+            });
+
+            // Remove pages button
+            removePagesBtn.addEventListener('click', removeSelectedPages);
+
+            // Initialize pdf.js worker
+            if (typeof pdfjsLib !== 'undefined') {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+
+            // Prevent default drag on the whole card
+            document.addEventListener('dragover', (e) => e.preventDefault());
+            document.addEventListener('drop', (e) => e.preventDefault());
+
+            // Reset when page is loaded (clean state)
+            window.addEventListener('load', () => {
+                // nothing else
+            });
+        })();
+    </script>
+</body>
+</html>

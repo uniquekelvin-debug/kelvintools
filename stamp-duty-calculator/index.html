@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singapore Property Stamp Duty Calculator (BSD + ABSD)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: white;
+      max-width: 760px;
+      width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0, 20, 30, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 2.25rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b3b;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #4a5e6b;
+      border-left: 4px solid #d17a2c;
+      padding-left: 0.85rem;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+
+    .field-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1f3b4a;
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.01em;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 16px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #2d4f62;
+      pointer-events: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.2rem;
+      font-size: 1.15rem;
+      font-weight: 500;
+      border: 1.5px solid #d0dde5;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #0d2b3a;
+      transition: border 0.15s, box-shadow 0.15s;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #d17a2c;
+      box-shadow: 0 0 0 3px rgba(209, 122, 44, 0.15);
+    }
+
+    .buyer-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+    }
+
+    .buyer-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f0f4f8;
+      padding: 0.65rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1d3b4b;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+      border: 1px solid transparent;
+      margin-bottom: 0;
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+
+    .buyer-options label:hover {
+      background: #e2eaf1;
+    }
+
+    .buyer-options input[type="radio"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #8ba0b0;
+      border-radius: 50%;
+      margin: 0;
+      transition: all 0.1s;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .buyer-options input[type="radio"]:checked {
+      border-color: #b35f1a;
+      background-color: #b35f1a;
+      box-shadow: inset 0 0 0 3px white;
+    }
+
+    .buyer-options label:has(input:checked) {
+      background: #fae9db;
+      border-color: #d17a2c;
+      box-shadow: 0 2px 6px rgba(209, 122, 44, 0.15);
+    }
+
+    .property-count-options {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .property-count-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f0f4f8;
+      padding: 0.65rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1d3b4b;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+      margin-bottom: 0;
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+
+    .property-count-options label:hover {
+      background: #e2eaf1;
+    }
+
+    .property-count-options input[type="radio"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #8ba0b0;
+      border-radius: 50%;
+      margin: 0;
+      transition: all 0.1s;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .property-count-options input[type="radio"]:checked {
+      border-color: #b35f1a;
+      background-color: #b35f1a;
+      box-shadow: inset 0 0 0 3px white;
+    }
+
+    .property-count-options label:has(input:checked) {
+      background: #fae9db;
+      border-color: #d17a2c;
+      box-shadow: 0 2px 6px rgba(209, 122, 44, 0.15);
+    }
+
+    .result-area {
+      background: #fef7f1;
+      border-radius: 20px;
+      padding: 1.7rem 1.5rem 1.5rem;
+      margin-top: 1.8rem;
+      border: 1px solid #f0d9c6;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #e2cdbb;
+    }
+
+    .result-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5e3a20;
+    }
+
+    .result-value {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #2f1a0c;
+    }
+
+    .total-row {
+      margin-top: 0.6rem;
+      padding-top: 0.9rem;
+      border-top: 2px solid #e0c3ab;
+    }
+
+    .total-row .result-label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #3d2516;
+    }
+
+    .total-row .result-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2c3d;
+      letter-spacing: -0.02em;
+    }
+
+    .total-row .result-value small {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #5e3a20;
+    }
+
+    .breakdown-detail {
+      font-size: 0.85rem;
+      color: #6a4d36;
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #e2cdbb;
+      font-weight: 400;
+    }
+
+    .footnote {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #5f7d8e;
+      text-align: center;
+      border-top: 1px solid #d9e5ed;
+      padding-top: 1.2rem;
+    }
+
+    .footnote a {
+      color: #b35f1a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footnote a:hover {
+      text-decoration: underline;
+    }
+
+    .note-badge {
+      display: inline-block;
+      background: #f0e7df;
+      color: #5e3a20;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      margin-left: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.5rem 1.25rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .total-row .result-value {
+        font-size: 1.7rem;
+      }
+      .buyer-options label {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+      .property-count-options label {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+      .result-value {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>Singapore Property Stamp Duty</h1>
+    <div class="subhead">Buyer’s Stamp Duty (BSD) + Additional Buyer’s Stamp Duty (ABSD) · Rates from 27 Apr 2023</div>
+
+    <!-- Purchase Price -->
+    <div class="field-group">
+      <label for="price">Purchase price (SGD)</label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">S$</span>
+        <input type="number" id="price" min="0" step="1000" value="1500000" placeholder="e.g. 1,500,000" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Buyer Residency -->
+    <div class="field-group">
+      <label>Buyer residency status</label>
+      <div class="buyer-options">
+        <label>
+          <input type="radio" name="residency" value="sc" checked> Singapore Citizen
+        </label>
+        <label>
+          <input type="radio" name="residency" value="pr"> Permanent Resident
+        </label>
+        <label>
+          <input type="radio" name="residency" value="foreigner"> Foreigner
+        </label>
+      </div>
+    </div>
+
+    <!-- Property Count -->
+    <div class="field-group">
+      <label>Number of residential properties already owned</label>
+      <div class="property-count-options">
+        <label>
+          <input type="radio" name="propertyCount" value="0" checked> None (1st property)
+        </label>
+        <label>
+          <input type="radio" name="propertyCount" value="1"> 1 (2nd property)
+        </label>
+        <label>
+          <input type="radio" name="propertyCount" value="2"> 2 or more (3rd+)
+        </label>
+      </div>
+    </div>
+
+    <!-- Result Area -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">Buyer’s Stamp Duty (BSD)</span>
+        <span class="result-value" id="bsdDisplay">S$0</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Additional Buyer’s Stamp Duty (ABSD)</span>
+        <span class="result-value" id="absdDisplay">S$0</span>
+      </div>
+      <div class="result-row total-row">
+        <span class="result-label">Total stamp duty payable</span>
+        <span class="result-value" id="totalDisplay"><small>S$</small>0</span>
+      </div>
+      <div class="breakdown-detail" id="breakdownDetail">
+        <!-- Breakdown hint will appear here -->
+      </div>
+    </div>
+
+    <div class="footnote">
+      BSD rates: 1%–6% progressive (from 15 Feb 2023). ABSD rates: SC 0%/20%/30%, PR 5%/30%/35%, Foreigner 60% across all properties.<br>
+      FTA nationals (e.g. US, Switzerland, Norway) may be treated as SC for ABSD — not included here. Joint purchases use the highest ABSD rate.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --- BSD Calculation (Residential, from 15 Feb 2023) ---
+      // Progressive bands: 1% first 180k, 2% next 180k, 3% next 640k,
+      // 4% next 500k, 5% next 1.5M, 6% above 3M.
+      function computeBSD(price) {
+        if (price <= 0) return 0;
+        let duty = 0;
+        let remaining = price;
+
+        const bands = [
+          { limit: 180000, rate: 0.01 },
+          { limit: 180000, rate: 0.02 },
+          { limit: 640000, rate: 0.03 },
+          { limit: 500000, rate: 0.04 },
+          { limit: 1500000, rate: 0.05 },
+          { limit: Infinity, rate: 0.06 }
+        ];
+
+        for (let band of bands) {
+          if (remaining <= 0) break;
+          const amountInBand = Math.min(remaining, band.limit);
+          duty += amountInBand * band.rate;
+          remaining -= amountInBand;
+        }
+        return duty;
+      }
+
+      // --- ABSD Calculation ---
+      // Based on residency and property count (1st, 2nd, 3rd+)
+      // Rates effective 27 Apr 2023
+      const ABSD_RATES = {
+        sc: { 0: 0.00, 1: 0.20, 2: 0.30 },      // Singapore Citizen
+        pr: { 0: 0.05, 1: 0.30, 2: 0.35 },      // Permanent Resident
+        foreigner: { 0: 0.60, 1: 0.60, 2: 0.60 } // Foreigner
+      };
+
+      function computeABSD(price, residency, propertyCount) {
+        if (price <= 0) return 0;
+        const rate = ABSD_RATES[residency]?.[propertyCount] ?? 0;
+        return price * rate;
+      }
+
+      // Format currency
+      function formatSGD(amount) {
+        if (amount === 0) return 'S$0';
+        return 'S$' + amount.toLocaleString('en-SG', {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        });
+      }
+
+      // Main update function
+      function updateCalculator() {
+        const priceInput = document.getElementById('price');
+        let price = parseFloat(priceInput.value);
+
+        if (isNaN(price) || price < 0) {
+          price = 0;
+        }
+
+        // Get selected residency
+        const residency = document.querySelector('input[name="residency"]:checked').value;
+
+        // Get selected property count (0, 1, 2)
+        const propertyCount = parseInt(document.querySelector('input[name="propertyCount"]:checked').value, 10);
+
+        // Compute
+        const bsd = computeBSD(price);
+        const absd = computeABSD(price, residency, propertyCount);
+        const total = bsd + absd;
+
+        // Update UI
+        document.getElementById('bsdDisplay').textContent = formatSGD(bsd);
+        document.getElementById('absdDisplay').textContent = formatSGD(absd);
+
+        const totalDisplay = document.getElementById('totalDisplay');
+        if (total === 0) {
+          totalDisplay.innerHTML = '<small>S$</small>0';
+        } else {
+          totalDisplay.innerHTML = formatSGD(total);
+        }
+
+        // Breakdown detail message
+        const breakdownEl = document.getElementById('breakdownDetail');
+        if (price === 0) {
+          breakdownEl.textContent = 'Enter a purchase price above S$0.';
+          return;
+        }
+
+        const residencyLabel = residency === 'sc' ? 'Singapore Citizen' : residency === 'pr' ? 'Permanent Resident' : 'Foreigner';
+        const propertyLabel = propertyCount === 0 ? '1st property' : propertyCount === 1 ? '2nd property' : '3rd+ property';
+        const absdRate = (ABSD_RATES[residency]?.[propertyCount] ?? 0) * 100;
+
+        if (absd > 0) {
+          breakdownEl.textContent = `ABSD rate ${absdRate}% (${residencyLabel}, ${propertyLabel}). BSD calculated on progressive bands.`;
+        } else {
+          breakdownEl.textContent = `No ABSD applicable (${residencyLabel}, ${propertyLabel}). BSD calculated on progressive bands.`;
+        }
+      }
+
+      // Attach event listeners
+      const priceInput = document.getElementById('price');
+      const residencyRadios = document.querySelectorAll('input[name="residency"]');
+      const propertyCountRadios = document.querySelectorAll('input[name="propertyCount"]');
+
+      priceInput.addEventListener('input', updateCalculator);
+      residencyRadios.forEach(radio => radio.addEventListener('change', updateCalculator));
+      propertyCountRadios.forEach(radio => radio.addEventListener('change', updateCalculator));
+
+      // Initialize on page load
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>

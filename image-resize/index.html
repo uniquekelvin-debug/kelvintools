@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .upload-zone input {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .upload-zone p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .upload-zone strong {
+      color: var(--accent);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field input[type="number"] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.6rem 0.75rem;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .field input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-row input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #16a34a;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .preview-header span {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .preview-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 1rem;
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+    }
+
+    .preview-body img {
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .placeholder {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="container">
+    <header>
+      <h1>Image Resizer</h1>
+      <p>Resize images in your browser — no upload to any server</p>
+    </header>
+
+    <!-- Upload -->
+    <div class="card">
+      <div class="upload-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" />
+        <div class="upload-icon">📁</div>
+        <p><strong>Click to upload</strong> or drag & drop an image</p>
+        <p style="margin-top: 0.35rem; font-size: 0.85rem;">PNG, JPG, WebP, GIF supported</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="card" id="controlsCard" style="display: none;">
+      <div class="controls">
+        <div class="field">
+          <label for="widthInput">Width (px)</label>
+          <input type="number" id="widthInput" min="1" max="10000" />
+        </div>
+        <div class="field">
+          <label for="heightInput">Height (px)</label>
+          <input type="number" id="heightInput" min="1" max="10000" />
+        </div>
+        <div>
+          <button class="btn btn-primary" id="resizeBtn">Resize</button>
+        </div>
+      </div>
+      <div class="checkbox-row" style="margin-top: 1rem;">
+        <input type="checkbox" id="keepAspect" checked />
+        <label for="keepAspect">Maintain aspect ratio</label>
+      </div>
+      <p class="info" id="originalInfo"></p>
+    </div>
+
+    <!-- Previews -->
+    <div class="card" id="previewCard" style="display: none;">
+      <div class="preview-grid">
+        <div class="preview-box">
+          <div class="preview-header">
+            <span>Original</span>
+            <span id="origSize"></span>
+          </div>
+          <div class="preview-body" id="origPreview">
+            <div class="placeholder">No image</div>
+          </div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-header">
+            <span>Resized</span>
+            <span id="newSize"></span>
+          </div>
+          <div class="preview-body" id="newPreview">
+            <div class="placeholder">Resize to see result</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-success" id="downloadBtn" disabled>Download Resized Image</button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <footer>
+      Works entirely offline in your browser · Ready for Cloudflare Pages
+    </footer>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const controlsCard = document.getElementById("controlsCard");
+    const previewCard = document.getElementById("previewCard");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const keepAspect = document.getElementById("keepAspect");
+    const resizeBtn = document.getElementById("resizeBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const origPreview = document.getElementById("origPreview");
+    const newPreview = document.getElementById("newPreview");
+    const origSize = document.getElementById("origSize");
+    const newSize = document.getElementById("newSize");
+    const originalInfo = document.getElementById("originalInfo");
+
+    let originalImage = null;
+    let originalFileName = "image";
+    let resizedBlob = null;
+    let aspectRatio = 1;
+
+    // Click to open file picker
+    dropZone.addEventListener("click", () => fileInput.click());
+
+    // Drag & drop
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        handleFile(fileInput.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+      }
+
+      originalFileName = file.name.replace(/\.[^/.]+$/, "") || "image";
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          aspectRatio = img.width / img.height;
+
+          // Set default dimensions
+          widthInput.value = img.width;
+          heightInput.value = img.height;
+
+          // Show original preview
+          origPreview.innerHTML = "";
+          const previewImg = document.createElement("img");
+          previewImg.src = e.target.result;
+          previewImg.alt = "Original";
+          origPreview.appendChild(previewImg);
+
+          origSize.textContent = `${img.width} × ${img.height}`;
+          originalInfo.textContent = `Original: ${img.width} × ${img.height} px · ${(file.size / 1024).toFixed(1)} KB`;
+
+          // Reset resized side
+          newPreview.innerHTML = '<div class="placeholder">Resize to see result</div>';
+          newSize.textContent = "";
+          resizedBlob = null;
+          downloadBtn.disabled = true;
+
+          controlsCard.style.display = "block";
+          previewCard.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Maintain aspect ratio
+    widthInput.addEventListener("input", () => {
+      if (keepAspect.checked && originalImage) {
+        const w = parseInt(widthInput.value, 10);
+        if (w > 0) {
+          heightInput.value = Math.round(w / aspectRatio);
+        }
+      }
+    });
+
+    heightInput.addEventListener("input", () => {
+      if (keepAspect.checked && originalImage) {
+        const h = parseInt(heightInput.value, 10);
+        if (h > 0) {
+          widthInput.value = Math.round(h * aspectRatio);
+        }
+      }
+    });
+
+    keepAspect.addEventListener("change", () => {
+      if (keepAspect.checked && originalImage) {
+        const w = parseInt(widthInput.value, 10);
+        if (w > 0) {
+          heightInput.value = Math.round(w / aspectRatio);
+        }
+      }
+    });
+
+    // Resize
+    resizeBtn.addEventListener("click", () => {
+      if (!originalImage) return;
+
+      const w = parseInt(widthInput.value, 10);
+      const h = parseInt(heightInput.value, 10);
+
+      if (!w || !h || w < 1 || h < 1) {
+        alert("Please enter valid width and height.");
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      // High quality scaling
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(originalImage, 0, 0, w, h);
+
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            alert("Failed to create resized image.");
+            return;
+          }
+          resizedBlob = blob;
+
+          const url = URL.createObjectURL(blob);
+          newPreview.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = "Resized";
+          newPreview.appendChild(img);
+
+          newSize.textContent = `${w} × ${h}`;
+          downloadBtn.disabled = false;
+        },
+        "image/png",
+        0.95
+      );
+    });
+
+    // Download
+    downloadBtn.addEventListener("click", () => {
+      if (!resizedBlob) return;
+
+      const w = parseInt(widthInput.value, 10);
+      const h = parseInt(heightInput.value, 10);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(resizedBlob);
+      link.download = `${originalFileName}_${w}x${h}.png`;
+      link.click();
+    });
+
+    // Reset
+    resetBtn.addEventListener("click", () => {
+      originalImage = null;
+      resizedBlob = null;
+      fileInput.value = "";
+      controlsCard.style.display = "none";
+      previewCard.style.display = "none";
+      origPreview.innerHTML = '<div class="placeholder">No image</div>';
+      newPreview.innerHTML = '<div class="placeholder">Resize to see result</div>';
+      origSize.textContent = "";
+      newSize.textContent = "";
+      downloadBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>

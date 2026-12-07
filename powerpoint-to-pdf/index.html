@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPTX → PDF (client‑side) · Cloudflare Pages</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(145deg,#f6f9fc,#e9f2f8);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+  .card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:2rem;padding:2rem;width:100%;max-width:760px;box-shadow:0 30px 50px -20px rgba(0,20,40,.25),0 0 0 1px rgba(255,255,255,.6) inset;border:1px solid rgba(255,255,255,.7)}
+  h1{font-size:1.9rem;font-weight:600;color:#0b2b4a;display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
+  h1 i{color:#1e6df2}
+  .subhead{color:#3c5f7e;font-size:.95rem;margin-bottom:1.5rem;border-left:4px solid #1e6df2;padding-left:1rem;background:rgba(30,109,242,.04);border-radius:0 8px 8px 0;line-height:1.4}
+  .upload-area{background:#fff;border:2px dashed #b6d0e8;border-radius:1.5rem;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:.2s;margin-bottom:1.2rem}
+  .upload-area:hover,.upload-area.drag-over{border-color:#1e6df2;background:#f0f7ff}
+  .upload-area i{font-size:2.8rem;color:#1e6df2;margin-bottom:.7rem}
+  .upload-area p{font-weight:500;color:#1f3a57}
+  .upload-area .hint{font-size:.85rem;color:#7196b3}
+  .file-info{display:none;align-items:center;justify-content:space-between;background:#ecf3fa;padding:.8rem 1.2rem;border-radius:3rem;margin-bottom:1rem;font-size:.95rem;color:#124072;font-weight:500;border:1px solid #cfe1f0;word-break:break-all}
+  .file-info .file-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file-info i.fa-file-powerpoint{color:#1e6df2;margin-right:.6rem}
+  .remove-file{background:none;border:none;color:#b22222;cursor:pointer;font-size:1.1rem;opacity:.7}
+  .remove-file:hover{opacity:1}
+  .convert-btn{background:#1e6df2;color:#fff;border:none;padding:.95rem 1.8rem;border-radius:3rem;font-size:1.1rem;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;gap:.7rem;cursor:pointer;transition:.25s;box-shadow:0 12px 24px -8px #1e6df2b0;margin-bottom:1.2rem}
+  .convert-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .convert-btn:hover:not(:disabled){background:#0b54d0}
+  .preview-area{background:#fff;border-radius:1.5rem;padding:1rem;border:1px solid #dae8f5}
+  .preview-header{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#415f7a;margin-bottom:.7rem}
+  .page-count{font-size:.8rem;background:#e6f0fc;padding:.2rem .8rem;border-radius:20px}
+  .preview-canvas-container{width:100%;display:flex;justify-content:center;background:#f4f9fe;border-radius:1rem;min-height:160px;align-items:center;overflow:auto;border:1px solid #c7ddef}
+  #pdfCanvas{max-width:100%;height:auto;border-radius:.5rem;background:#fff;display:none}
+  .placeholder-preview{color:#8aa9c4;font-size:.95rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.5rem}
+  .placeholder-preview i{font-size:2.2rem;opacity:.5}
+  .status-message{margin-top:.9rem;font-size:.9rem;color:#1b4e7a;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;text-align:center;font-weight:500;flex-wrap:wrap}
+  .status-message i{color:#1e6df2}
+  .status-message.error{color:#b22222}
+  .status-message.error i{color:#b22222}
+  .debug-box{margin-top:.8rem;background:#0d1117;color:#c9d1d9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;padding:.75rem;border-radius:.6rem;max-height:180px;overflow:auto;white-space:pre-wrap;display:none}
+  .footer-note{text-align:center;margin-top:1.2rem;font-size:.8rem;color:#7d9bb8}
+  .footer-note i{color:#1e6df2;opacity:.7;margin-right:.3rem}
+  input[type=file]{display:none}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="card">
+  <h1><i class="fas fa-file-powerpoint"></i> PPTX → PDF</h1>
+  <div class="subhead">Convert PowerPoint presentations to PDF in your browser. Files never leave your device.</div>
+
+  <div class="upload-area" id="uploadArea">
+    <i class="fas fa-cloud-upload-alt"></i>
+    <p>Click or drag &amp; drop a .pptx file</p>
+    <span class="hint">Only .pptx files (PowerPoint 2007+) are supported</span>
+  </div>
+  <input type="file" id="fileInput" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+
+  <div class="file-info" id="fileInfo">
+    <div style="display:flex;align-items:center;overflow:hidden">
+      <i class="fas fa-file-powerpoint"></i>
+      <span class="file-name" id="fileName">presentation.pptx</span>
+    </div>
+    <button class="remove-file" id="removeFile" title="Remove"><i class="fas fa-times-circle"></i></button>
+  </div>
+
+  <button class="convert-btn" id="convertBtn" disabled>
+    <i class="fas fa-file-pdf"></i> Convert to PDF
+  </button>
+
+  <div class="preview-area">
+    <div class="preview-header">
+      <span><i class="fas fa-eye"></i> PDF preview (page 1)</span>
+      <span class="page-count" id="pageCount">—</span>
+    </div>
+    <div class="preview-canvas-container">
+      <div class="placeholder-preview" id="placeholderPreview">
+        <i class="fas fa-file-pdf"></i><span>PDF preview will appear here</span>
+      </div>
+      <canvas id="pdfCanvas"></canvas>
+    </div>
+    <div class="status-message" id="statusMessage"><i class="fas fa-info-circle"></i> Ready</div>
+    <div class="debug-box" id="debugBox"></div>
+  </div>
+
+  <div class="footer-note"><i class="fas fa-shield-alt"></i> 100% client‑side · Cloudflare Pages ready</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- DOM ---------- */
+  const uploadArea=document.getElementById('uploadArea'),
+        fileInput=document.getElementById('fileInput'),
+        fileInfo=document.getElementById('fileInfo'),
+        fileNameSpan=document.getElementById('fileName'),
+        removeFileBtn=document.getElementById('removeFile'),
+        convertBtn=document.getElementById('convertBtn'),
+        statusMessage=document.getElementById('statusMessage'),
+        placeholderPreview=document.getElementById('placeholderPreview'),
+        pdfCanvas=document.getElementById('pdfCanvas'),
+        pageCountSpan=document.getElementById('pageCount'),
+        debugBox=document.getElementById('debugBox');
+
+  /* ---------- State ---------- */
+  let currentFile=null, currentPdfBytes=null, currentPdfDoc=null;
+
+  /* ---------- UI helpers ---------- */
+  function setStatus(msg, icon='fa-info-circle', isError=false){
+    statusMessage.className='status-message'+(isError?' error':'');
+    statusMessage.innerHTML=`<i class="fas ${icon}"></i> ${msg}`;
+  }
+  function log(msg){ debugBox.style.display='block'; debugBox.textContent += msg+'\n'; }
+  function clearLog(){ debugBox.textContent=''; }
+  function resetPreview(){
+    pdfCanvas.style.display='none';
+    placeholderPreview.style.display='flex';
+    pageCountSpan.textContent='—';
+    const ctx=pdfCanvas.getContext('2d'); ctx.clearRect(0,0,pdfCanvas.width,pdfCanvas.height);
+    if(currentPdfDoc){ try{ currentPdfDoc.destroy(); }catch(_){}; currentPdfDoc=null; }
+    currentPdfBytes=null;
+  }
+  function resetFile(){
+    currentFile=null; fileInput.value='';
+    fileInfo.style.display='none';
+    convertBtn.disabled=true;
+    resetPreview(); clearLog();
+    setStatus('Ready','fa-info-circle');
+  }
+
+  /* ---------- File selection ---------- */
+  function handleFile(file){
+    if(!file) return;
+    if(!/\.pptx$/i.test(file.name)){
+      setStatus('Please choose a .pptx file (PowerPoint 2007+).','fa-exclamation-triangle',true);
+      return;
+    }
+    currentFile=file;
+    fileNameSpan.textContent=file.name;
+    fileInfo.style.display='flex';
+    convertBtn.disabled=false;
+    resetPreview(); clearLog();
+    setStatus('File loaded — ready to convert','fa-check-circle');
+  }
+  uploadArea.addEventListener('click',()=>fileInput.click());
+  uploadArea.addEventListener('dragover',e=>{e.preventDefault();uploadArea.classList.add('drag-over');});
+  uploadArea.addEventListener('dragleave',()=>uploadArea.classList.remove('drag-over'));
+  uploadArea.addEventListener('drop',e=>{e.preventDefault();uploadArea.classList.remove('drag-over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
+  fileInput.addEventListener('change',e=>{if(e.target.files[0])handleFile(e.target.files[0]);});
+  removeFileBtn.addEventListener('click',e=>{e.stopPropagation();resetFile();});
+
+  /* ============================================================
+     ROBUST PPTX TEXT EXTRACTION
+     - Parses ppt/slides/slideN.xml
+     - Walks real shape tree: p:sp, p:graphicFrame (tables), p:grpSp
+     - Pulls every <a:t> inside <a:p> inside <a:txBody>
+     - Fallback: any <a:t> anywhere in the slide
+     ============================================================ */
+  async function extractTextFromPPTX(file){
+    const zip = await JSZip.loadAsync(file);
+
+    // Collect slide entries (ppt/slides/slide1.xml ...)
+    const slideEntries=[];
+    zip.folder('ppt/slides').forEach((path,entry)=>{
+      const m = path.match(/^slide(\d+)\.xml$/);
+      if(m) slideEntries.push({num:parseInt(m[1],10), entry});
+    });
+    // Fallback: scan all files if folder API missed anything
+    if(slideEntries.length===0){
+      zip.forEach((path,entry)=>{
+        const m=path.match(/ppt\/slides\/slide(\d+)\.xml$/);
+        if(m) slideEntries.push({num:parseInt(m[1],10), entry});
+      });
+    }
+    if(slideEntries.length===0) throw new Error('No slide XML files found in the .pptx archive.');
+    slideEntries.sort((a,b)=>a.num-b.num);
+
+    const slides=[];
+    for(const {num,entry} of slideEntries){
+      const xml = await entry.async('string');
+      const doc = new DOMParser().parseFromString(xml,'application/xml');
+      if(doc.querySelector('parsererror')) {
+        log(`[slide ${num}] XML parse error — skipping structure, using regex fallback`);
+      }
+
+      const paragraphs=[]; // array of strings, one per paragraph
+
+      // 1) Preferred path: walk <p:sp>/<p:graphicFrame>/<p:grpSp>
+      const bodySelector = 'p\\:sp, p\\:graphicFrame, p\\:grpSp, p\\:pic';
+      // DOMParser with XML keeps namespaces; use localName matching instead
+      const allShapes = Array.from(doc.getElementsByTagName('*'))
+        .filter(el => {
+          const ln = el.localName;
+          return ln==='sp' || ln==='graphicFrame' || ln==='grpSp' || ln==='pic' || ln==='txBody';
+        });
+
+      // Simpler & reliable: find every <a:p> (paragraph) in the whole slide
+      // and read its <a:t> runs. This catches placeholder text, table cells, groups,
+      // smart art (which nests txBody), wordart, etc.
+      const allParas = Array.from(doc.getElementsByTagName('*'))
+        .filter(el => el.localName === 'p' && el.namespaceURI &&
+                      el.namespaceURI.indexOf('drawingml') !== -1);
+
+      // If namespace filter caught nothing (some files use different ns), fall back to localName only
+      let paraNodes = allParas;
+      if(paraNodes.length === 0){
+        paraNodes = Array.from(doc.getElementsByTagName('*')).filter(el => el.localName==='p');
+      }
+
+      for(const p of paraNodes){
+        // only keep paragraphs that actually have runs
+        const runs = Array.from(p.getElementsByTagName('*')).filter(el => el.localName==='t');
+        if(runs.length===0) continue;
+        let line='';
+        for(const r of runs){
+          line += (r.textContent||'');
+        }
+        line = line.replace(/\s+/g,' ').trim();
+        if(line) paragraphs.push(line);
+      }
+
+      // 2) Last-resort: any <a:t> anywhere
+      let finalText = paragraphs.join('\n');
+      if(!finalText){
+        const anyT = Array.from(doc.getElementsByTagName('*')).filter(el=>el.localName==='t');
+        const grabbed = anyT.map(t=>t.textContent||'').join(' ').replace(/\s+/g,' ').trim();
+        if(grabbed) finalText = grabbed;
+      }
+
+      if(!finalText){
+        finalText='(This slide appears to contain no extractable text.)';
+      }
+
+      slides.push({ number:num, text:finalText });
+      log(`[slide ${num}] extracted ${finalText.length} chars`);
+    }
+
+    log(`Total slides parsed: ${slides.length}`);
+    return slides;
+  }
+
+  /* ============================================================
+     BUILD PDF
+     - One logical "slide block" per PDF page; if a slide's text
+       exceeds the page, it continues on extra pages.
+     ============================================================ */
+  async function buildPdf(slides){
+    const {PDFDocument,StandardFonts,rgb} = PDFLib;
+    const pdf = await PDFDocument.create();
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
+
+    const PAGE_W = 720, PAGE_H = 540;    // 10" x 7.5" (4:3-ish, typical slide aspect)
+    const MARGIN = 40;
+    const TITLE_SIZE = 20;
+    const BODY_SIZE = 11;
+    const LINE_H = 15;
+
+    for(const slide of slides){
+      // Split into wrapped lines across pages
+      const bodyLines = wrapText(slide.text, font, BODY_SIZE, PAGE_W - 2*MARGIN);
+      let cursor = 0;
+
+      // First page for the slide carries the slide title
+      let firstPage = true;
+
+      while(cursor < bodyLines.length || firstPage){
+        const page = pdf.addPage([PAGE_W, PAGE_H]);
+        const {width,height} = page.getSize();
+
+        let y = height - MARGIN;
+
+        // Header
+        const header = firstPage ? `Slide ${slide.number}` : `Slide ${slide.number} (cont.)`;
+        page.drawText(header, {x:MARGIN, y:y-TITLE_SIZE, size:TITLE_SIZE, font:fontBold, color:rgb(0.1,0.2,0.5)});
+        y -= TITLE_SIZE + 12;
+
+        // Divider
+        page.drawLine({start:{x:MARGIN,y}, end:{x:width-MARGIN,y}, thickness:1, color:rgb(0.75,0.82,0.9)});
+        y -= 12;
+
+        // Body
+        const maxLinesPerPage = Math.floor((y - MARGIN) / LINE_H);
+        const chunk = bodyLines.slice(cursor, cursor + maxLinesPerPage);
+        for(const line of chunk){
+          page.drawText(line, {x:MARGIN, y:y-LINE_H, size:BODY_SIZE, font:font, color:rgb(0.18,0.18,0.18)});
+          y -= LINE_H;
+        }
+        cursor += chunk.length;
+
+        // Footer
+        page.drawText(`${slides.length} slides · generated client-side`, {
+          x:MARGIN, y:MARGIN-10, size:8, font:font, color:rgb(0.55,0.62,0.72)
+        });
+        page.drawText(`Page ${pdf.getPageCount()}`, {
+          x:width-MARGIN-50, y:MARGIN-10, size:8, font:font, color:rgb(0.55,0.62,0.72)
+        });
+
+        firstPage = false;
+        if(cursor >= bodyLines.length) break;
+      }
+    }
+
+    const bytes = await pdf.save();
+    return bytes;
+  }
+
+  function wrapText(text, font, size, maxWidth){
+    const out=[];
+    // preserve explicit newlines from paragraph joining
+    const paragraphs = text.split('\n');
+    for(const para of paragraphs){
+      if(!para.trim()){ out.push(''); continue; }
+      const words = para.split(' ');
+      let line='';
+      for(const w of words){
+        const test = line ? line+' '+w : w;
+        const wpx = font.widthOfTextAtSize(test, size);
+        if(wpx > maxWidth && line){
+          out.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if(line) out.push(line);
+    }
+    if(out.length===0) out.push('(no text)');
+    return out;
+  }
+
+  /* ============================================================
+     PDF PREVIEW
+     ============================================================ */
+  async function renderPreview(pdfBytes){
+    if(!pdfBytes) return;
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+      const doc = await pdfjsLib.getDocument({data:pdfBytes}).promise;
+      currentPdfDoc = doc;
+      pageCountSpan.textContent = `${doc.numPages} page${doc.numPages>1?'s':''}`;
+      const page = await doc.getPage(1);
+      const viewport = page.getViewport({scale:1.4});
+      const ctx = pdfCanvas.getContext('2d');
+      pdfCanvas.width = viewport.width;
+      pdfCanvas.height = viewport.height;
+      pdfCanvas.style.width='100%';
+      pdfCanvas.style.height='auto';
+      await page.render({canvasContext:ctx, viewport}).promise;
+      pdfCanvas.style.display='block';
+      placeholderPreview.style.display='none';
+    }catch(err){
+      console.error(err);
+      setStatus('Preview failed: '+err.message,'fa-exclamation-triangle',true);
+    }
+  }
+
+  /* ============================================================
+     MAIN CONVERT
+     ============================================================ */
+  convertBtn.addEventListener('click', async ()=>{
+    if(!currentFile) return;
+    convertBtn.disabled = true;
+    resetPreview();
+    clearLog();
+
+    try{
+      setStatus('Reading slide XML…','fa-spinner fa-pulse');
+      const slides = await extractTextFromPPTX(currentFile);
+
+      if(slides.length===0) throw new Error('No slides with content found.');
+
+      setStatus(`Building PDF (${slides.length} slides)…`,'fa-spinner fa-pulse');
+      const pdfBytes = await buildPdf(slides);
+      currentPdfBytes = pdfBytes;
+
+      // Auto-download
+      const blob = new Blob([pdfBytes], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentFile.name.replace(/\.pptx$/i,'')+'.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(url), 3000);
+
+      setStatus(`✅ Done — ${slides.length} slides converted & downloaded`,'fa-check-circle');
+      await renderPreview(pdfBytes);
+    }catch(err){
+      console.error(err);
+      setStatus('Error: '+err.message,'fa-exclamation-triangle',true);
+      log(err.stack||String(err));
+    }finally{
+      convertBtn.disabled = false;
+    }
+  });
+
+  /* ---------- init ---------- */
+  resetFile();
+  if(typeof pdfjsLib!=='undefined'){
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+  }
+})();
+</script>
+</body>
+</html>

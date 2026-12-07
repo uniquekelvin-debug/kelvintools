@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Fancy Text Generator — Instagram Bios ✨</title>
+    <meta name="description" content="Generate fancy Unicode text for your Instagram bio. Bold, italic, script, and more. Free, instant, no sign-up.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #f9f0ff 0%, #f0f7ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1e1b2e;
+        }
+
+        .card {
+            max-width: 860px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15),
+                        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            padding: 2.25rem 2rem;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.75rem 1.25rem;
+                border-radius: 2rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #4a4458;
+            margin-bottom: 1.75rem;
+            font-weight: 400;
+            border-left: 4px solid #d76d77;
+            padding-left: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .input-area {
+            margin-bottom: 2rem;
+        }
+
+        .input-area label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #5e5670;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper input {
+            flex: 1 1 260px;
+            padding: 1rem 1.25rem;
+            font-size: 1.1rem;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: white;
+            border: 1.5px solid #e2d9f0;
+            border-radius: 2rem;
+            outline: none;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            color: #1e1b2e;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #d76d77;
+            box-shadow: 0 0 0 4px rgba(215, 109, 119, 0.2);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #a79bb8;
+            font-weight: 400;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3a1c71, #d76d77);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0 1.6rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            box-shadow: 0 4px 12px rgba(58, 28, 113, 0.25);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            min-height: 3.2rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(58, 28, 113, 0.3);
+            filter: brightness(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(58, 28, 113, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #3a1c71;
+            border: 1.5px solid #d9cceb;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-secondary:hover {
+            background: #faf7ff;
+            box-shadow: 0 6px 14px rgba(58, 28, 113, 0.08);
+            border-color: #cbb9e3;
+        }
+
+        .btn-copy {
+            font-size: 0.8rem;
+            padding: 0.5rem 1.1rem;
+            min-height: auto;
+            background: #f4f0fa;
+            color: #3a1c71;
+            box-shadow: none;
+            border: 1px solid #e5daf5;
+        }
+
+        .btn-copy:hover {
+            background: #ede7f7;
+            transform: scale(1.02);
+            border-color: #d4c5ea;
+        }
+
+        .btn-copy.copied {
+            background: #d4edda;
+            color: #155724;
+            border-color: #b8dfc6;
+        }
+
+        .results-section {
+            margin-top: 0.5rem;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.9rem;
+        }
+
+        .results-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d2542;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .results-header h2 span {
+            font-size: 0.8rem;
+            background: #e5daf5;
+            border-radius: 30px;
+            padding: 0.2rem 0.7rem;
+            font-weight: 500;
+            color: #4b3b6b;
+        }
+
+        .result-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 0.85rem 1rem 0.85rem 1.4rem;
+            border-radius: 2rem;
+            border: 1px solid #f0e9fa;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.1s ease;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .result-item:hover {
+            border-color: #d9c6f0;
+            box-shadow: 0 6px 14px rgba(58, 28, 113, 0.06);
+            background: #fefcff;
+        }
+
+        .result-item .fancy-text {
+            font-size: 1.1rem;
+            word-break: break-word;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #231e35;
+            flex: 1 1 200px;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            transition: all 0.1s;
+        }
+
+        .empty-state {
+            background: #f5f1fc;
+            border-radius: 2rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #7b6e93;
+            border: 2px dashed #d9cceb;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .empty-state span {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 0.6rem;
+            opacity: 0.6;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e1b2e;
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.01em;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            margin-top: 2.2rem;
+            text-align: center;
+            color: #9b8eaf;
+            font-size: 0.8rem;
+            border-top: 1px solid #e9e1f2;
+            padding-top: 1.5rem;
+            font-weight: 400;
+        }
+
+        footer a {
+            color: #b16c7c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        footer a:hover {
+            color: #3a1c71;
+            text-decoration: underline;
+        }
+
+        .brand-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d76d77;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f1eafe;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6d4d8c;
+            margin-left: 0.75rem;
+            border: 1px solid #e2d3f5;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #a192b8;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 2rem;
+            transition: all 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.2rem;
+            height: 2.2rem;
+        }
+
+        .icon-btn:hover {
+            background: #efe9f9;
+            color: #3a1c71;
+        }
+
+        .btn-sm {
+            font-size: 0.8rem;
+            padding: 0.35rem 1rem;
+            min-height: 2.4rem;
+            border-radius: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <main class="card">
+        <h1>
+            ✨ Fancy Text
+            <span class="badge">IG BIO</span>
+        </h1>
+        <p class="subhead">Turn plain text into aesthetic Unicode fonts for your Instagram bio, captions & stories.</p>
+
+        <div class="input-area">
+            <label for="textInput">Your text</label>
+            <div class="input-wrapper">
+                <input type="text" id="textInput" placeholder="e.g. hello world" value="fancy bio" autocomplete="off" spellcheck="false" aria-label="Enter text to transform">
+                <button class="btn" id="generateBtn" aria-label="Generate fancy text">✨ Generate</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-header">
+                <h2>
+                    Fancy Styles
+                    <span id="styleCount">0</span>
+                </h2>
+                <button class="btn btn-secondary btn-sm" id="copyAllBtn" aria-label="Copy all fancy texts">📋 Copy all</button>
+            </div>
+            <div id="resultsContainer" class="result-grid" aria-live="polite">
+                <!-- results will be injected here -->
+                <div class="empty-state" id="emptyState">
+                    <span>💫</span>
+                    Enter text and click Generate to see fancy styles.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <span>Made for Instagram bios</span>
+            <span class="brand-dot"></span>
+            <span>Unicode text works everywhere</span>
+            <br>
+            <span style="opacity:0.7; font-size:0.75rem;">© 2025 Fancy Text Generator · Hosted on Cloudflare Pages</span>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+
+    <script>
+        (function() {
+            // ---------- MAPPINGS ----------
+            // Each style is defined by its name, mapping (or generator), and description (optional)
+            // For styles that use mathematical alphanumerics, we need to handle non-letters gracefully.
+            // We'll create mapping dictionaries for common letters and also handle fallbacks.
+
+            // Helper: generate mapping from plain alphabet to styled alphabet
+            function buildAlphaMap(upper, lower, digit) {
+                const map = {};
+                const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                const a = 'abcdefghijklmnopqrstuvwxyz';
+                const d = '0123456789';
+                if (upper) {
+                    for (let i = 0; i < 26; i++) map[A[i]] = upper[i] || A[i];
+                } else {
+                    for (let i = 0; i < 26; i++) map[A[i]] = A[i];
+                }
+                if (lower) {
+                    for (let i = 0; i < 26; i++) map[a[i]] = lower[i] || a[i];
+                } else {
+                    for (let i = 0; i < 26; i++) map[a[i]] = a[i];
+                }
+                if (digit) {
+                    for (let i = 0; i < 10; i++) map[d[i]] = digit[i] || d[i];
+                } else {
+                    for (let i = 0; i < 10; i++) map[d[i]] = d[i];
+                }
+                return map;
+            }
+
+            // Bold: mathematical bold
+            const boldUpper = '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙'.split('');
+            const boldLower = '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳'.split('');
+            const boldDigits = '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗'.split('');
+            const boldMap = buildAlphaMap(boldUpper, boldLower, boldDigits);
+
+            // Italic: mathematical italic (no digits)
+            const italicUpper = '𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍'.split('');
+            const italicLower = '𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧'.split('');
+            const italicMap = buildAlphaMap(italicUpper, italicLower, null);
+
+            // Bold Italic
+            const boldItalicUpper = '𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁'.split('');
+            const boldItalicLower = '𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛'.split('');
+            const boldItalicMap = buildAlphaMap(boldItalicUpper, boldItalicLower, null);
+
+            // Script (cursive)
+            const scriptUpper = '𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵'.split('');
+            const scriptLower = '𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏'.split('');
+            const scriptMap = buildAlphaMap(scriptUpper, scriptLower, null);
+
+            // Bold Script
+            const boldScriptUpper = '𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩'.split('');
+            const boldScriptLower = '𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃'.split('');
+            const boldScriptMap = buildAlphaMap(boldScriptUpper, boldScriptLower, null);
+
+            // Double-struck (outline)
+            const dsUpper = '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ'.split('');
+            const dsLower = '𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫'.split('');
+            const dsDigits = '𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡'.split('');
+            const doubleMap = buildAlphaMap(dsUpper, dsLower, dsDigits);
+
+            // Monospace
+            const monoUpper = '𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉'.split('');
+            const monoLower = '𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣'.split('');
+            const monoDigits = '𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿'.split('');
+            const monoMap = buildAlphaMap(monoUpper, monoLower, monoDigits);
+
+            // Sans-serif bold
+            const ssBoldUpper = '𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭'.split('');
+            const ssBoldLower = '𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇'.split('');
+            const ssBoldDigits = '𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵'.split('');
+            const ssBoldMap = buildAlphaMap(ssBoldUpper, ssBoldLower, ssBoldDigits);
+
+            // Sans-serif italic
+            const ssItalicUpper = '𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡'.split('');
+            const ssItalicLower = '𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻'.split('');
+            const ssItalicMap = buildAlphaMap(ssItalicUpper, ssItalicLower, null);
+
+            // Sans-serif bold italic
+            const ssBoldItalicUpper = '𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕'.split('');
+            const ssBoldItalicLower = '𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯'.split('');
+            const ssBoldItalicMap = buildAlphaMap(ssBoldItalicUpper, ssBoldItalicLower, null);
+
+            // Small caps (approximate using unicode small capitals)
+            const smallCapsMap = {
+                'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ꜰ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ',
+                'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 'ꜱ', 't': 'ᴛ',
+                'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
+                'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ꜰ', 'G': 'ɢ', 'H': 'ʜ', 'I': 'ɪ', 'J': 'ᴊ',
+                'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ', 'N': 'ɴ', 'O': 'ᴏ', 'P': 'ᴘ', 'Q': 'ǫ', 'R': 'ʀ', 'S': 'ꜱ', 'T': 'ᴛ',
+                'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'x', 'Y': 'ʏ', 'Z': 'ᴢ'
+            };
+
+            // Circled letters (ⓐ etc)
+            const circledUpper = 'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ'.split('');
+            const circledLower = 'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ'.split('');
+            const circledDigits = '⓪①②③④⑤⑥⑦⑧⑨'.split('');
+            const circledMap = buildAlphaMap(circledUpper, circledLower, circledDigits);
+
+            // Negative circled (🅐)
+            const negCircledUpper = '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩'.split('');
+            const negCircledLower = '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩'.split(''); // same as upper (no lowercase variant)
+            const negCircledMap = buildAlphaMap(negCircledUpper, negCircledLower, null);
+
+            // Square (🄰)
+            const squareUpper = '🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉'.split('');
+            const squareLower = '🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉'.split('');
+            const squareMap = buildAlphaMap(squareUpper, squareLower, null);
+
+            // Inverted (upside down) - simple mapping
+            const upsideDownMap = {
+                'a': 'ɐ', 'b': 'q', 'c': 'ɔ', 'd': 'p', 'e': 'ǝ', 'f': 'ɟ', 'g': 'ƃ', 'h': 'ɥ', 'i': 'ᴉ', 'j': 'ɾ',
+                'k': 'ʞ', 'l': 'l', 'm': 'ɯ', 'n': 'u', 'o': 'o', 'p': 'd', 'q': 'b', 'r': 'ɹ', 's': 's', 't': 'ʇ',
+                'u': 'n', 'v': 'ʌ', 'w': 'ʍ', 'x': 'x', 'y': 'ʎ', 'z': 'z',
+                'A': '∀', 'B': '𐐒', 'C': 'Ɔ', 'D': '◖', 'E': 'Ǝ', 'F': 'Ⅎ', 'G': '⅁', 'H': 'H', 'I': 'I', 'J': 'ſ',
+                'K': 'ʞ', 'L': '˥', 'M': 'W', 'N': 'N', 'O': 'O', 'P': 'Ԁ', 'Q': 'Ό', 'R': 'ᴚ', 'S': 'S', 'T': '⊥',
+                'U': '∩', 'V': 'Λ', 'W': 'M', 'X': 'X', 'Y': '⅄', 'Z': 'Z'
+            };
+
+            // Currency / symbols style? Maybe just a fun "sparkle" style around? But we want mapping styles.
+            // Add a "Fullwidth" style (vaporwave)
+            const fullwidthMap = {};
+            (function() {
+                const ascii = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                const full = 'ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９';
+                for (let i = 0; i < ascii.length; i++) {
+                    fullwidthMap[ascii[i]] = full[i] || ascii[i];
+                }
+            })();
+
+            // Define styles array (name, map, description)
+            const styles = [
+                { name: '𝐁𝐨𝐥𝐝', map: boldMap },
+                { name: '𝐼𝑡𝑎𝑙𝑖𝑐', map: italicMap },
+                { name: '𝑩𝒐𝒍𝒅 𝑰𝒕𝒂𝒍𝒊𝒄', map: boldItalicMap },
+                { name: '𝒮𝒸𝓇𝒾𝓅𝓉', map: scriptMap },
+                { name: '𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽', map: boldScriptMap },
+                { name: '𝔻𝕠𝕦𝕓𝕝𝕖 𝕤𝕥𝕣𝕦𝕔𝕜', map: doubleMap },
+                { name: '𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎', map: monoMap },
+                { name: '𝗦𝗮𝗻𝘀 𝗯𝗼𝗹𝗱', map: ssBoldMap },
+                { name: '𝘚𝘢𝘯𝘴 𝘪𝘵𝘢𝘭𝘪𝘤', map: ssItalicMap },
+                { name: '𝙎𝙖𝙣𝙨 𝙗𝙤𝙡𝙙 𝙞𝙩𝙖𝙡𝙞𝙘', map: ssBoldItalicMap },
+                { name: 'ꜱᴍᴀʟʟ ᴄᴀᴘꜱ', map: smallCapsMap },
+                { name: 'ⓒⓘⓡⓒⓛⓔⓓ', map: circledMap },
+                { name: '🅝🅔🅖🅐🅣🅘🅥🅔', map: negCircledMap },
+                { name: '🅂🅀🅄🄰🅁🄴', map: squareMap },
+                { name: '∀⅁ᴎᴉʞꞀ', map: upsideDownMap },
+                { name: 'Ｆｕｌｌｗｉｄｔｈ', map: fullwidthMap },
+            ];
+
+            // ---------- DOM ELEMENTS ----------
+            const inputEl = document.getElementById('textInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const styleCountEl = document.getElementById('styleCount');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const toastEl = document.getElementById('toast');
+
+            let currentResults = []; // array of { name, text }
+
+            // ---------- UTILITIES ----------
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(window.toastTimer);
+                window.toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2200);
+            }
+
+            function copyToClipboard(text) {
+                return navigator.clipboard.writeText(text).then(() => true).catch(() => {
+                    // fallback
+                    try {
+                        const textArea = document.createElement('textarea');
+                        textArea.value = text;
+                        textArea.style.position = 'fixed';
+                        textArea.style.opacity = '0';
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        return true;
+                    } catch (e) {
+                        return false;
+                    }
+                });
+            }
+
+            // Transform a single character using the provided map, fallback to original
+            function transformChar(char, map) {
+                return map[char] || char;
+            }
+
+            // Transform whole string
+            function transformText(text, map) {
+                let result = '';
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    result += transformChar(ch, map);
+                }
+                return result;
+            }
+
+            // Generate results for a given input
+            function generateResults(inputText) {
+                const trimmed = inputText.trim();
+                if (!trimmed) {
+                    return [];
+                }
+                // Use the trimmed input (but we might want to preserve spaces etc). Use the raw input to keep spaces.
+                const results = [];
+                for (const style of styles) {
+                    const transformed = transformText(inputText, style.map);
+                    results.push({
+                        name: style.name,
+                        text: transformed
+                    });
+                }
+                return results;
+            }
+
+            // Render the results into the container
+            function renderResults(results) {
+                if (!results || results.length === 0) {
+                    resultsContainer.innerHTML = `
+                        <div class="empty-state" id="emptyState">
+                            <span>💫</span>
+                            Enter text and click Generate to see fancy styles.
+                        </div>
+                    `;
+                    styleCountEl.textContent = '0';
+                    currentResults = [];
+                    return;
+                }
+
+                styleCountEl.textContent = results.length;
+                currentResults = results;
+
+                let html = '';
+                for (let i = 0; i < results.length; i++) {
+                    const item = results[i];
+                    // Escape for HTML attribute? We'll store data-index and use event delegation instead.
+                    html += `
+                        <div class="result-item" data-index="${i}">
+                            <div class="fancy-text" aria-label="${item.name} style">${item.text}</div>
+                            <div class="result-actions">
+                                <button class="icon-btn copy-single" title="Copy this style" data-index="${i}" aria-label="Copy ${item.name} style">📋</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                resultsContainer.innerHTML = html;
+            }
+
+            // Generate and render on button click
+            function handleGenerate() {
+                const text = inputEl.value;
+                const results = generateResults(text);
+                renderResults(results);
+                if (results.length > 0) {
+                    showToast(`✨ ${results.length} styles generated`);
+                } else {
+                    showToast('Please enter some text first');
+                }
+            }
+
+            // Copy all results as a single string with newlines
+            async function handleCopyAll() {
+                if (!currentResults || currentResults.length === 0) {
+                    showToast('Nothing to copy — generate styles first');
+                    return;
+                }
+                const allText = currentResults.map(r => r.text).join('\n');
+                const success = await copyToClipboard(allText);
+                if (success) {
+                    showToast('📋 All styles copied!');
+                } else {
+                    showToast('Could not copy — please try manually');
+                }
+            }
+
+            // Copy a single result
+            async function handleCopySingle(index) {
+                if (!currentResults || !currentResults[index]) return;
+                const text = currentResults[index].text;
+                const success = await copyToClipboard(text);
+                if (success) {
+                    showToast('📋 Copied to clipboard');
+                } else {
+                    showToast('Copy failed — please try again');
+                }
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            generateBtn.addEventListener('click', handleGenerate);
+
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleGenerate();
+                }
+            });
+
+            copyAllBtn.addEventListener('click', handleCopyAll);
+
+            // Event delegation for copy single buttons
+            resultsContainer.addEventListener('click', (e) => {
+                const copyBtn = e.target.closest('.copy-single');
+                if (copyBtn) {
+                    const index = copyBtn.getAttribute('data-index');
+                    if (index !== null) {
+                        handleCopySingle(parseInt(index, 10));
+                    }
+                }
+            });
+
+            // Initial render with default text
+            window.addEventListener('DOMContentLoaded', () => {
+                // input already has value="fancy bio"
+                handleGenerate(); // generate and show
+            });
+
+            // Also handle if user clears and re-generates
+        })();
+    </script>
+</body>
+</html>

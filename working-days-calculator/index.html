@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇸🇬 Singapore Working Days Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 2rem 2rem 2.2rem;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -8px rgba(0, 20, 40, 0.15), 0 8px 18px -6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b1e33;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            color: #4a5b6e;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #e03a3a;
+            padding-left: 0.9rem;
+            background: #fafcff;
+            border-radius: 0 8px 8px 0;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.6rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #1e2f44;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label i {
+            font-style: normal;
+            color: #e03a3a;
+            font-size: 1.1rem;
+        }
+
+        input {
+            padding: 0.9rem 1.1rem;
+            font-size: 1rem;
+            border: 1.5px solid #d9e1ec;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: 0.15s;
+            outline: none;
+            color: #0b1e33;
+            font-weight: 500;
+        }
+
+        input:focus {
+            border-color: #e03a3a;
+            box-shadow: 0 0 0 4px rgba(224, 58, 58, 0.12);
+        }
+
+        input[type="date"] {
+            cursor: pointer;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .row .input-group {
+            flex: 1 1 200px;
+            margin-bottom: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.9rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #0b1e33;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 14px rgba(11, 30, 51, 0.2);
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            background: #142b42;
+            transform: scale(1.01);
+        }
+
+        button:active {
+            transform: scale(0.99);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button.secondary {
+            background: white;
+            color: #0b1e33;
+            border: 1.5px solid #ccd7e6;
+            box-shadow: none;
+        }
+
+        button.secondary:hover {
+            background: #f6f9ff;
+            border-color: #a0b3cc;
+        }
+
+        .result-card {
+            margin-top: 2.2rem;
+            background: #f2f6fe;
+            border-radius: 20px;
+            padding: 1.5rem 1.5rem 1.2rem;
+            border-left: 6px solid #e03a3a;
+            transition: 0.2s;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #3b5b7a;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-date {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #0b1e33;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            word-break: break-word;
+        }
+
+        .result-detail {
+            color: #4e6178;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            padding-top: 0.5rem;
+            border-top: 1px solid #d9e2f0;
+        }
+
+        .result-detail span {
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1a3049;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .error-msg {
+            background: #ffe9e9;
+            color: #b11116;
+            padding: 0.8rem 1.2rem;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+            border-left: 5px solid #e03a3a;
+            font-weight: 500;
+        }
+
+        .holiday-note {
+            margin-top: 1.5rem;
+            font-size: 0.82rem;
+            color: #6e7f93;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            border-top: 1px dashed #d0ddea;
+            padding-top: 1rem;
+        }
+
+        .holiday-note i {
+            font-style: normal;
+            background: #eef3fc;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0b1e33;
+        }
+
+        .badge {
+            background: #e03a3a;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 1.5rem 1.2rem; }
+            h1 { font-size: 1.5rem; }
+            .result-date { font-size: 1.6rem; }
+            button { padding: 0.85rem 1.5rem; font-size: 1rem; }
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>
+            <span>🇸🇬</span> Working Days
+        </h1>
+        <div class="subhead">
+            Enter a start date and a number of days to find the deadline — weekends and Singapore public holidays are skipped.
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label><i>📅</i> Start date</label>
+                <input type="date" id="startDate" value="2026-01-01">
+            </div>
+            <div class="input-group">
+                <label><i>🔢</i> Working days to add</label>
+                <input type="number" id="daysToAdd" value="5" min="0" step="1" placeholder="e.g. 10">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="calcBtn">
+                <span>⏱️</span> Calculate deadline
+            </button>
+            <button class="secondary" id="resetBtn">
+                <span>↻</span> Reset
+            </button>
+        </div>
+
+        <div id="resultContainer" class="result-card" style="display: none;">
+            <div class="result-label">📌 Deadline (working days only)</div>
+            <div class="result-date" id="resultDate">—</div>
+            <div class="result-detail" id="resultDetail"></div>
+        </div>
+
+        <div id="errorContainer" class="error-msg" style="display: none;"></div>
+
+        <div class="holiday-note">
+            <i>🗓️</i> Holidays included: MOM gazetted public holidays for 2025, 2026 & 2027.<br>
+            <span style="font-size:0.78rem; margin-top:4px;">Weekends (Sat & Sun) are automatically excluded. Substitute holidays (observed) are included as public holidays.</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- Singapore Public Holidays (MOM) 2025, 2026, 2027 ----------
+            // Dates in YYYY-MM-DD format. Includes observed/substitute holidays.
+            const SG_PUBLIC_HOLIDAYS = new Set([
+                // 2025
+                '2025-01-01', // New Year's Day
+                '2025-01-29', // Chinese New Year
+                '2025-01-30', // Chinese New Year
+                '2025-03-31', // Hari Raya Puasa
+                '2025-04-18', // Good Friday
+                '2025-05-01', // Labour Day
+                '2025-05-03', // Polling Day (GE2025)
+                '2025-05-12', // Vesak Day
+                '2025-06-07', // Hari Raya Haji
+                '2025-08-09', // National Day
+                '2025-10-20', // Deepavali
+                '2025-12-25', // Christmas Day
+
+                // 2026
+                '2026-01-01', // New Year's Day
+                '2026-02-17', // Chinese New Year
+                '2026-02-18', // Chinese New Year
+                '2026-03-21', // Hari Raya Puasa
+                '2026-04-03', // Good Friday
+                '2026-05-01', // Labour Day
+                '2026-05-27', // Hari Raya Haji
+                '2026-05-31', // Vesak Day
+                '2026-06-01', // Vesak Day (Observed)
+                '2026-08-09', // National Day
+                '2026-08-10', // National Day (Observed)
+                '2026-11-08', // Deepavali
+                '2026-11-09', // Deepavali (Observed)
+                '2026-12-25', // Christmas Day
+
+                // 2027
+                '2027-01-01', // New Year's Day
+                '2027-02-06', // Chinese New Year
+                '2027-02-07', // Chinese New Year
+                '2027-02-08', // Chinese New Year (Observed)
+                '2027-03-10', // Hari Raya Puasa
+                '2027-03-26', // Good Friday
+                '2027-05-01', // Labour Day
+                '2027-05-17', // Hari Raya Haji
+                '2027-05-20', // Vesak Day
+                '2027-08-09', // National Day
+                '2027-10-28', // Deepavali (from MOM 2027 list, KKday reference)
+                '2027-12-25'  // Christmas Day
+            ]);
+
+            // Helper: format Date object to YYYY-MM-DD (local, no timezone shift)
+            function formatYMD(date) {
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            // Helper: check if a Date object is a weekend (Sat=6, Sun=0)
+            function isWeekend(date) {
+                const day = date.getDay();
+                return day === 0 || day === 6;
+            }
+
+            // Helper: check if a Date object is a Singapore public holiday
+            function isPublicHoliday(date) {
+                const ymd = formatYMD(date);
+                return SG_PUBLIC_HOLIDAYS.has(ymd);
+            }
+
+            // Core: Add N working days to start date. Returns Date object.
+            // Start date is NOT counted as a working day itself; we move forward from the next day.
+            function addWorkingDays(startDate, daysToAdd) {
+                if (daysToAdd < 0) throw new Error('Number of days must be zero or positive.');
+                if (daysToAdd === 0) {
+                    // If zero days, return the next working day (if start is working day, return same? typically deadline = start itself.
+                    // For simplicity, if 0 days, return start date (no advance). But we'll show start date.
+                    // However the request says "Enter a start date and a number of days to find the deadline" — 0 days means deadline = start.
+                    return new Date(startDate);
+                }
+
+                let current = new Date(startDate);
+                let added = 0;
+
+                while (added < daysToAdd) {
+                    // Move to next day
+                    current.setDate(current.getDate() + 1);
+
+                    // Skip weekends and public holidays
+                    if (!isWeekend(current) && !isPublicHoliday(current)) {
+                        added++;
+                    }
+                }
+
+                return current;
+            }
+
+            // Format date for display: e.g. "Monday, 1 January 2026"
+            function formatDisplayDate(date) {
+                return date.toLocaleDateString('en-SG', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+
+            // UI Elements
+            const startDateInput = document.getElementById('startDate');
+            const daysToAddInput = document.getElementById('daysToAdd');
+            const calcBtn = document.getElementById('calcBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultContainer = document.getElementById('resultContainer');
+            const resultDateEl = document.getElementById('resultDate');
+            const resultDetailEl = document.getElementById('resultDetail');
+            const errorContainer = document.getElementById('errorContainer');
+
+            // Set default start date to today (or a fixed date for demo)
+            const today = new Date();
+            const defaultDate = formatYMD(today);
+            startDateInput.value = defaultDate;
+
+            // Hide error initially
+            errorContainer.style.display = 'none';
+
+            function clearResult() {
+                resultContainer.style.display = 'none';
+                errorContainer.style.display = 'none';
+            }
+
+            function showError(msg) {
+                errorContainer.textContent = msg;
+                errorContainer.style.display = 'block';
+                resultContainer.style.display = 'none';
+            }
+
+            // Main calculation handler
+            function calculate() {
+                clearResult();
+
+                const startDateStr = startDateInput.value;
+                const daysStr = daysToAddInput.value.trim();
+
+                if (!startDateStr) {
+                    showError('Please select a start date.');
+                    return;
+                }
+
+                if (daysStr === '') {
+                    showError('Please enter a number of working days.');
+                    return;
+                }
+
+                const daysNum = Number(daysStr);
+                if (isNaN(daysNum) || !Number.isInteger(daysNum) || daysNum < 0) {
+                    showError('Please enter a valid non-negative whole number (0 or more).');
+                    return;
+                }
+
+                // Parse start date (YYYY-MM-DD) as local date, avoid timezone issues
+                const [year, month, day] = startDateStr.split('-').map(Number);
+                const startDate = new Date(year, month - 1, day);
+
+                if (isNaN(startDate.getTime())) {
+                    showError('Invalid start date. Please pick a valid date.');
+                    return;
+                }
+
+                try {
+                    const deadline = addWorkingDays(startDate, daysNum);
+
+                    // Show result
+                    resultDateEl.textContent = formatDisplayDate(deadline);
+                    resultDetailEl.innerHTML = `
+                        <span>📆 Start: ${startDateStr}</span>
+                        <span>➕ ${daysNum} working day${daysNum !== 1 ? 's' : ''}</span>
+                    `;
+                    resultContainer.style.display = 'block';
+                    errorContainer.style.display = 'none';
+                } catch (err) {
+                    showError(err.message || 'Calculation error. Please check your inputs.');
+                }
+            }
+
+            // Reset to defaults
+            function reset() {
+                startDateInput.value = formatYMD(new Date());
+                daysToAddInput.value = '5';
+                clearResult();
+            }
+
+            // Event listeners
+            calcBtn.addEventListener('click', calculate);
+            resetBtn.addEventListener('click', reset);
+
+            // Allow pressing Enter in the number input
+            daysToAddInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    calculate();
+                }
+            });
+
+            // Optional: clear result when inputs change (avoid stale result)
+            startDateInput.addEventListener('change', clearResult);
+            daysToAddInput.addEventListener('input', clearResult);
+
+            // Initial calculation on page load (optional)
+            // calculate();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to JPG Converter — Fast, Private & Browser-Based</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- JSZip for batch download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .drop-active {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">PDF to JPG</h1>
+          <p class="text-xs text-slate-500">100% Client-Side • Zero Uploads</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Private & Offline-Ready
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Upload Area -->
+    <div id="upload-section" class="max-w-2xl mx-auto">
+      <div
+        id="drop-zone"
+        class="border-2 border-dashed border-slate-300 bg-white rounded-2xl p-10 sm:p-14 text-center cursor-pointer transition-all duration-200 hover:border-blue-500 hover:bg-blue-50/40 shadow-sm"
+      >
+        <input type="file" id="file-input" accept="application/pdf" class="hidden" />
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-semibold text-slate-900 mb-1">Drop your PDF file here</h2>
+        <p class="text-sm text-slate-500 mb-6">or click to browse from your device</p>
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-700 active:scale-[0.99] transition shadow-sm"
+        >
+          Select PDF File
+        </button>
+        <p class="text-xs text-slate-400 mt-5">All pages are rendered locally in your browser. Your files never leave your computer.</p>
+      </div>
+    </div>
+
+    <!-- Workspace (Hidden until file selected) -->
+    <div id="workspace-section" class="hidden space-y-6">
+
+      <!-- Control Toolbar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- File Info -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 font-bold text-xs">
+            PDF
+          </div>
+          <div class="min-w-0">
+            <p id="file-name" class="text-sm font-semibold text-slate-900 truncate">document.pdf</p>
+            <p id="file-meta" class="text-xs text-slate-500">0 pages • 0 MB</p>
+          </div>
+          <button
+            id="reset-btn"
+            type="button"
+            class="ml-2 text-xs font-medium text-slate-500 hover:text-slate-800 underline shrink-0"
+          >
+            Change file
+          </button>
+        </div>
+
+        <!-- Settings & Actions -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <!-- Resolution / DPI Scale -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+            <label for="scale-select" class="text-xs font-medium text-slate-600">Resolution:</label>
+            <select id="scale-select" class="bg-transparent text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer">
+              <option value="1">Standard (72 DPI)</option>
+              <option value="2" selected>High (144 DPI)</option>
+              <option value="3">Ultra (216 DPI)</option>
+              <option value="4">Print (288 DPI)</option>
+            </select>
+          </div>
+
+          <!-- JPG Quality -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+            <label for="quality-select" class="text-xs font-medium text-slate-600">JPG Quality:</label>
+            <select id="quality-select" class="bg-transparent text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer">
+              <option value="0.75">Medium (75%)</option>
+              <option value="0.9" selected>High (90%)</option>
+              <option value="1.0">Maximum (100%)</option>
+            </select>
+          </div>
+
+          <!-- Re-render Button (shown if settings change) -->
+          <button
+            id="rerender-btn"
+            type="button"
+            class="hidden px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium hover:bg-slate-900 transition"
+          >
+            Apply Settings
+          </button>
+
+          <!-- Download All ZIP -->
+          <button
+            id="download-zip-btn"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span id="zip-btn-text">Download All (ZIP)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="progress-container" class="hidden bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-700 mb-2">
+          <span id="progress-status">Converting pages...</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+          <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Selection Toolbar -->
+      <div id="selection-bar" class="hidden flex items-center justify-between px-1">
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="select-all-checkbox" checked class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Select All Pages</span>
+          </label>
+          <span id="selected-count" class="text-xs text-slate-500">(0 selected)</span>
+        </div>
+        <p class="text-xs text-slate-400">Click any image to preview full size</p>
+      </div>
+
+      <!-- Pages Grid -->
+      <div id="pages-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- Page cards injected dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Fullscreen Image Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span id="modal-title" class="text-sm font-semibold text-slate-800">Page 1</span>
+        <div class="flex items-center gap-2">
+          <a
+            id="modal-download-btn"
+            href="#"
+            download="page-1.jpg"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition"
+          >
+            Download JPG
+          </a>
+          <button
+            id="close-modal-btn"
+            type="button"
+            class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto p-4 bg-slate-100 flex items-center justify-center">
+        <img id="modal-image" src="" alt="Preview" class="max-w-full h-auto rounded shadow-md" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Static Web App • Hosted on Cloudflare Pages</p>
+      <p>Powered by PDF.js & JSZip • No server processing</p>
+    </div>
+  </footer>
+
+  <script>
+    // Configure PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // DOM Elements
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const uploadSection = document.getElementById('upload-section');
+    const workspaceSection = document.getElementById('workspace-section');
+    const fileNameEl = document.getElementById('file-name');
+    const fileMetaEl = document.getElementById('file-meta');
+    const resetBtn = document.getElementById('reset-btn');
+    const scaleSelect = document.getElementById('scale-select');
+    const qualitySelect = document.getElementById('quality-select');
+    const rerenderBtn = document.getElementById('rerender-btn');
+    const downloadZipBtn = document.getElementById('download-zip-btn');
+    const zipBtnText = document.getElementById('zip-btn-text');
+    const progressContainer = document.getElementById('progress-container');
+    const progressStatus = document.getElementById('progress-status');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressBar = document.getElementById('progress-bar');
+    const selectionBar = document.getElementById('selection-bar');
+    const selectAllCheckbox = document.getElementById('select-all-checkbox');
+    const selectedCountEl = document.getElementById('selected-count');
+    const pagesGrid = document.getElementById('pages-grid');
+
+    // Modal Elements
+    const previewModal = document.getElementById('preview-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImage = document.getElementById('modal-image');
+    const modalDownloadBtn = document.getElementById('modal-download-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    // State
+    let currentPdfDoc = null;
+    let baseFileName = 'document';
+    let renderedPages = []; // { pageNum, blob, url, width, height, selected }
+    let isRendering = false;
+
+    // Event Listeners: Drag & Drop
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drop-active');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drop-active');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drop-active');
+      const files = e.dataTransfer.files;
+      if (files.length > 0 && files[0].type === 'application/pdf') {
+        handleFile(files[0]);
+      } else {
+        alert('Please drop a valid PDF file.');
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      cleanupUrls();
+      currentPdfDoc = null;
+      renderedPages = [];
+      fileInput.value = '';
+      pagesGrid.innerHTML = '';
+      workspaceSection.classList.add('hidden');
+      uploadSection.classList.remove('hidden');
+      rerenderBtn.classList.add('hidden');
+    });
+
+    scaleSelect.addEventListener('change', () => {
+      if (currentPdfDoc && !isRendering) rerenderBtn.classList.remove('hidden');
+    });
+
+    qualitySelect.addEventListener('change', () => {
+      if (currentPdfDoc && !isRendering) rerenderBtn.classList.remove('hidden');
+    });
+
+    rerenderBtn.addEventListener('click', () => {
+      if (currentPdfDoc && !isRendering) {
+        rerenderBtn.classList.add('hidden');
+        renderAllPages();
+      }
+    });
+
+    selectAllCheckbox.addEventListener('change', (e) => {
+      const checked = e.target.checked;
+      renderedPages.forEach(p => p.selected = checked);
+      document.querySelectorAll('.page-checkbox').forEach(cb => cb.checked = checked);
+      updateSelectionUI();
+    });
+
+    downloadZipBtn.addEventListener('click', downloadSelectedAsZip);
+
+    // Modal Events
+    closeModalBtn.addEventListener('click', () => previewModal.classList.add('hidden'));
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) previewModal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) {
+        previewModal.classList.add('hidden');
+      }
+    });
+
+    function cleanupUrls() {
+      renderedPages.forEach(p => {
+        if (p.url) URL.revokeObjectURL(p.url);
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    async function handleFile(file) {
+      if (file.type !== 'application/pdf') {
+        alert('Please select a valid PDF file.');
+        return;
+      }
+
+      baseFileName = file.name.replace(/\.pdf$/i, '');
+      fileNameEl.textContent = file.name;
+      fileMetaEl.textContent = `Loading... • ${formatBytes(file.size)}`;
+
+      uploadSection.classList.add('hidden');
+      workspaceSection.classList.remove('hidden');
+      rerenderBtn.classList.add('hidden');
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+        currentPdfDoc = await loadingTask.promise;
+
+        fileMetaEl.textContent = `${currentPdfDoc.numPages} page${currentPdfDoc.numPages > 1 ? 's' : ''} • ${formatBytes(file.size)}`;
+        await renderAllPages();
+      } catch (err) {
+        console.error('Error loading PDF:', err);
+        alert('Failed to read PDF file. It may be corrupted or password-protected.');
+        resetBtn.click();
+      }
+    }
+
+    async function renderAllPages() {
+      if (!currentPdfDoc) return;
+      isRendering = true;
+      cleanupUrls();
+      renderedPages = [];
+      pagesGrid.innerHTML = '';
+      downloadZipBtn.disabled = true;
+      selectionBar.classList.add('hidden');
+      progressContainer.classList.remove('hidden');
+
+      const totalPages = currentPdfDoc.numPages;
+      const scale = parseFloat(scaleSelect.value);
+      const quality = parseFloat(qualitySelect.value);
+
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        const percent = Math.round(((pageNum - 1) / totalPages) * 100);
+        progressStatus.textContent = `Converting page ${pageNum} of ${totalPages}...`;
+        progressPercent.textContent = `${percent}%`;
+        progressBar.style.width = `${percent}%`;
+
+        const page = await currentPdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d', { alpha: false });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+
+        // Fill white background (PDFs can have transparent backgrounds)
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        const url = URL.createObjectURL(blob);
+
+        const pageData = {
+          pageNum,
+          blob,
+          url,
+          width: canvas.width,
+          height: canvas.height,
+          selected: true
+        };
+        renderedPages.push(pageData);
+        appendPageCard(pageData);
+      }
+
+      progressBar.style.width = '100%';
+      progressPercent.textContent = '100%';
+      progressStatus.textContent = 'Conversion complete!';
+
+      setTimeout(() => {
+        progressContainer.classList.add('hidden');
+      }, 600);
+
+      isRendering = false;
+      selectionBar.classList.remove('hidden');
+      selectAllCheckbox.checked = true;
+      updateSelectionUI();
+    }
+
+    function appendPageCard(pageData) {
+      const padNum = String(pageData.pageNum).padStart(String(currentPdfDoc.numPages).length, '0');
+      const outputFilename = `${baseFileName}-page-${padNum}.jpg`;
+
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col';
+
+      card.innerHTML = `
+        <div class="relative bg-slate-100 aspect-[3/4] overflow-hidden group cursor-pointer preview-trigger">
+          <img src="${pageData.url}" alt="Page ${pageData.pageNum}" loading="lazy" class="w-full h-full object-contain p-2 transition-transform duration-200 group-hover:scale-[1.02]" />
+          <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 bg-slate-900/80 text-white text-xs font-medium px-3 py-1.5 rounded-full transition">
+              Preview
+            </span>
+          </div>
+          <label class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-sm p-1.5 rounded-lg shadow-sm border border-slate-200 cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" checked data-page="${pageData.pageNum}" class="page-checkbox w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 block" />
+          </label>
+          <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-medium px-2 py-0.5 rounded">
+            Page ${pageData.pageNum}
+          </span>
+        </div>
+        <div class="p-3 border-t border-slate-100 flex items-center justify-between gap-2 bg-white">
+          <div class="text-[11px] text-slate-500">
+            ${pageData.width} × ${pageData.height}px • ${formatBytes(pageData.blob.size)}
+          </div>
+          <a
+            href="${pageData.url}"
+            download="${outputFilename}"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white text-xs font-medium transition shrink-0"
+            title="Download JPG"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            JPG
+          </a>
+        </div>
+      `;
+
+      // Preview Click
+      card.querySelector('.preview-trigger').addEventListener('click', () => {
+        modalTitle.textContent = `Page ${pageData.pageNum} (${pageData.width} × ${pageData.height}px)`;
+        modalImage.src = pageData.url;
+        modalDownloadBtn.href = pageData.url;
+        modalDownloadBtn.download = outputFilename;
+        previewModal.classList.remove('hidden');
+      });
+
+      // Checkbox Click
+      const cb = card.querySelector('.page-checkbox');
+      cb.addEventListener('change', (e) => {
+        pageData.selected = e.target.checked;
+        updateSelectionUI();
+      });
+
+      pagesGrid.appendChild(card);
+    }
+
+    function updateSelectionUI() {
+      const selected = renderedPages.filter(p => p.selected);
+      selectedCountEl.textContent = `(${selected.length} of ${renderedPages.length} selected)`;
+      selectAllCheckbox.checked = selected.length === renderedPages.length && renderedPages.length > 0;
+      downloadZipBtn.disabled = selected.length === 0;
+      zipBtnText.textContent = selected.length === renderedPages.length
+        ? `Download All (${selected.length} JPGs)`
+        : `Download Selected (${selected.length} JPGs)`;
+    }
+
+    async function downloadSelectedAsZip() {
+      const selected = renderedPages.filter(p => p.selected);
+      if (selected.length === 0) return;
+
+      downloadZipBtn.disabled = true;
+      const originalText = zipBtnText.textContent;
+      zipBtnText.textContent = 'Creating ZIP...';
+
+      try {
+        const zip = new JSZip();
+        const padLength = String(currentPdfDoc.numPages).length;
+
+        selected.forEach(p => {
+          const padNum = String(p.pageNum).padStart(padLength, '0');
+          zip.file(`${baseFileName}-page-${padNum}.jpg`, p.blob);
+        });
+
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const zipUrl = URL.createObjectURL(zipBlob);
+
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = `${baseFileName}-jpgs.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 2000);
+      } catch (err) {
+        console.error('Error creating ZIP:', err);
+        alert('Failed to generate ZIP archive.');
+      } finally {
+        zipBtnText.textContent = originalText;
+        downloadZipBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

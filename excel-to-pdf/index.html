@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel to PDF · Cloudflare Pages</title>
+  <!-- PDF-lib and SheetJS from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: white;
+      max-width: 800px;
+      width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.1), 0 5px 15px -5px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .subhead {
+      color: #475569;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+    }
+    .upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: #f1f5f9;
+      transition: all 0.2s;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .upload-area:hover {
+      background: #eef2f6;
+      border-color: #3b82f6;
+    }
+    .upload-area.dragover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .upload-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .file-info {
+      font-size: 0.95rem;
+      color: #1e293b;
+      margin-top: 0.75rem;
+      word-break: break-word;
+    }
+    .file-info span {
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    button {
+      font: inherit;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex: 1 1 auto;
+      background: white;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+    button.primary {
+      background: #2563eb;
+      border: 1.5px solid #2563eb;
+      color: white;
+      box-shadow: 0 4px 8px -2px rgba(37, 99, 235, 0.3);
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    button.secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    button:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+    .status {
+      margin-top: 1.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      color: #1e293b;
+      min-height: 3.5rem;
+      word-break: break-word;
+    }
+    .status.success {
+      background: #f0fdf4;
+      border-left-color: #22c55e;
+      color: #166534;
+    }
+    .status.error {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+      color: #991b1b;
+    }
+    .status.loading {
+      background: #eff6ff;
+      border-left-color: #3b82f6;
+      color: #1e3a8a;
+    }
+    .footer {
+      font-size: 0.8rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .footer a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+    .hidden {
+      display: none;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      <span>📊 → 📄</span>
+      Excel to PDF
+    </h1>
+    <div class="subhead">Convert any .xlsx or .xls sheet into a clean PDF — entirely in your browser.</div>
+
+    <!-- Drag & Drop area -->
+    <div class="upload-area" id="dropZone">
+      <span class="upload-icon">📂</span>
+      <div style="font-weight: 500; color: #1e293b;">Drop your Excel file here</div>
+      <div style="font-size: 0.9rem; color: #64748b; margin-top: 0.25rem;">or click to browse</div>
+      <div class="file-info" id="fileInfo">No file selected</div>
+      <input type="file" id="fileInput" accept=".xlsx, .xls, .csv" class="hidden">
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button class="primary" id="convertBtn" disabled>
+        <span>⬇️</span> Convert & Download PDF
+      </button>
+      <button class="secondary" id="resetBtn">
+        <span>🔄</span> Reset
+      </button>
+    </div>
+
+    <!-- Status message -->
+    <div class="status" id="status">
+      Ready. Select an Excel file to begin.
+    </div>
+
+    <div class="footer">
+      <span>⚡ Powered by SheetJS & PDF-Lib · runs locally</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- DOM elements -----
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfo = document.getElementById('fileInfo');
+      const convertBtn = document.getElementById('convertBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusDiv = document.getElementById('status');
+
+      // ----- State -----
+      let currentFile = null;        // File object
+      let workbook = null;           // parsed XLSX data
+
+      // ----- Utility: set status message -----
+      function setStatus(message, type = '') {
+        statusDiv.textContent = message;
+        statusDiv.className = 'status' + (type ? ` ${type}` : '');
+      }
+
+      // ----- Reset everything -----
+      function resetAll() {
+        currentFile = null;
+        workbook = null;
+        fileInput.value = '';
+        fileInfo.textContent = 'No file selected';
+        convertBtn.disabled = true;
+        setStatus('Ready. Select an Excel file to begin.', '');
+        dropZone.classList.remove('dragover');
+      }
+
+      // ----- Process selected file (parse & validate) -----
+      function handleFile(file) {
+        if (!file) {
+          resetAll();
+          return;
+        }
+
+        // Check extension / MIME
+        const name = file.name.toLowerCase();
+        const isValidExt = name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv');
+        if (!isValidExt) {
+          setStatus('❌ Please select a valid Excel file (.xlsx, .xls, or .csv).', 'error');
+          fileInfo.textContent = 'Invalid file type';
+          convertBtn.disabled = true;
+          currentFile = null;
+          workbook = null;
+          return;
+        }
+
+        // Show file info
+        fileInfo.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        setStatus('⏳ Parsing file…', 'loading');
+        convertBtn.disabled = true;
+
+        // Parse file using SheetJS
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            // Check if workbook has at least one sheet
+            if (!wb.SheetNames || wb.SheetNames.length === 0) {
+              throw new Error('No sheets found in the workbook.');
+            }
+            workbook = wb;
+            currentFile = file;
+            convertBtn.disabled = false;
+            setStatus(`✅ File loaded: "${file.name}" — ${wb.SheetNames.length} sheet(s) found. Ready to convert.`, 'success');
+          } catch (err) {
+            console.error(err);
+            setStatus(`❌ Could not parse Excel file: ${err.message || 'Unknown error'}`, 'error');
+            workbook = null;
+            currentFile = null;
+            convertBtn.disabled = true;
+          }
+        };
+        reader.onerror = () => {
+          setStatus('❌ Error reading file.', 'error');
+          workbook = null;
+          currentFile = null;
+          convertBtn.disabled = true;
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      // ----- Convert workbook to PDF (multi‑page, one sheet per page) -----
+      async function convertToPdf() {
+        if (!workbook || !workbook.SheetNames || workbook.SheetNames.length === 0) {
+          setStatus('❌ No workbook loaded or no sheets available.', 'error');
+          return;
+        }
+
+        setStatus('⏳ Generating PDF… (this may take a moment)', 'loading');
+        convertBtn.disabled = true;
+
+        try {
+          // Destructure PDF-lib
+          const { PDFDocument, StandardFonts, rgb } = PDFLib;
+
+          // Create a new PDF document
+          const pdfDoc = await PDFDocument.create();
+          const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+          const fontSize = 10;
+          const lineHeight = fontSize * 1.3;
+          const margin = 50;
+
+          // For each sheet, create a page (or multiple if needed)
+          for (let sheetIdx = 0; sheetIdx < workbook.SheetNames.length; sheetIdx++) {
+            const sheetName = workbook.SheetNames[sheetIdx];
+            const worksheet = workbook.Sheets[sheetName];
+
+            // Convert sheet to a 2D array (header: 1 gives array of arrays)
+            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+            // If no rows, add a page with a notice
+            if (!rows || rows.length === 0) {
+              const page = pdfDoc.addPage([600, 800]); // letter-ish
+              page.drawText(`Sheet "${sheetName}" is empty.`, {
+                x: margin,
+                y: 750,
+                size: 14,
+                font: font,
+                color: rgb(0.4, 0.4, 0.4),
+              });
+              continue;
+            }
+
+            // Determine column count (max width)
+            let maxCols = 0;
+            for (const row of rows) {
+              if (row.length > maxCols) maxCols = row.length;
+            }
+            // Skip if maxCols is 0 (shouldn't happen)
+            if (maxCols === 0) maxCols = 1;
+
+            // Prepare a simplified text representation for each row
+            // Also we need to handle column widths (rough monospaced alignment)
+            // Better: build a "table" string with padding.
+            const colWidths = new Array(maxCols).fill(0);
+            // Convert each cell to string and measure length
+            const stringRows = rows.map(row => {
+              const cells = [];
+              for (let c = 0; c < maxCols; c++) {
+                const cellValue = row[c] !== undefined && row[c] !== null ? String(row[c]) : '';
+                cells.push(cellValue);
+                if (cellValue.length > colWidths[c]) colWidths[c] = cellValue.length;
+              }
+              return cells;
+            });
+
+            // Cap column width to something sane (e.g., 30)
+            const MAX_COL_WIDTH = 30;
+            for (let c = 0; c < maxCols; c++) {
+              if (colWidths[c] > MAX_COL_WIDTH) colWidths[c] = MAX_COL_WIDTH;
+            }
+
+            // Build a monospaced-like text with padding
+            const formattedLines = [];
+            for (const rowCells of stringRows) {
+              let line = '';
+              for (let c = 0; c < maxCols; c++) {
+                let cell = rowCells[c] || '';
+                // Truncate long cell values
+                if (cell.length > colWidths[c]) {
+                  cell = cell.substring(0, colWidths[c] - 1) + '…';
+                }
+                // Pad right
+                line += cell.padEnd(colWidths[c] + 2, ' '); // 2 spaces gap
+              }
+              formattedLines.push(line.trimEnd()); // remove trailing spaces
+            }
+
+            // Estimate how many lines fit on a page
+            // Page size: letter 612x792 points
+            const pageWidth = 612;
+            const pageHeight = 792;
+            const usableHeight = pageHeight - 2 * margin; // 692
+            const linesPerPage = Math.floor(usableHeight / lineHeight);
+            const totalLines = formattedLines.length;
+
+            // If no lines (should not happen), skip
+            if (totalLines === 0) continue;
+
+            // Split lines into pages
+            const pageCount = Math.ceil(totalLines / linesPerPage);
+
+            for (let p = 0; p < pageCount; p++) {
+              const page = pdfDoc.addPage([pageWidth, pageHeight]);
+              const startIdx = p * linesPerPage;
+              const endIdx = Math.min(startIdx + linesPerPage, totalLines);
+              const pageLines = formattedLines.slice(startIdx, endIdx);
+
+              // Draw sheet name on first page of that sheet
+              let y = pageHeight - margin;
+              if (p === 0) {
+                page.drawText(`Sheet: ${sheetName}`, {
+                  x: margin,
+                  y: y,
+                  size: 14,
+                  font: font,
+                  color: rgb(0.1, 0.2, 0.4),
+                });
+                y -= 25; // extra space after title
+              } else {
+                // small continuation header
+                page.drawText(`Sheet: ${sheetName} (cont.)`, {
+                  x: margin,
+                  y: y,
+                  size: 10,
+                  font: font,
+                  color: rgb(0.4, 0.4, 0.6),
+                });
+                y -= 20;
+              }
+
+              // Draw each line
+              for (const line of pageLines) {
+                if (y < margin) break; // safety
+                page.drawText(line, {
+                  x: margin,
+                  y: y,
+                  size: fontSize,
+                  font: font,
+                  color: rgb(0.1, 0.1, 0.2),
+                });
+                y -= lineHeight;
+              }
+
+              // If it's the last page of the sheet, maybe add a small marker?
+              // Not necessary.
+            }
+          }
+
+          // Save PDF as blob
+          const pdfBytes = await pdfDoc.save();
+          const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+
+          // Create download link
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          // Use original filename without extension + .pdf
+          const baseName = currentFile.name.replace(/\.(xlsx|xls|csv)$/i, '');
+          a.download = `${baseName}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          // Clean up
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+          setStatus(`✅ PDF generated successfully! ${workbook.SheetNames.length} sheet(s) converted. Download should start automatically.`, 'success');
+        } catch (err) {
+          console.error(err);
+          setStatus(`❌ Failed to generate PDF: ${err.message || 'Unknown error'}`, 'error');
+        } finally {
+          convertBtn.disabled = false;
+        }
+      }
+
+      // ----- Event listeners -----
+
+      // Drop zone click -> open file dialog
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      // File input change
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          handleFile(file);
+        } else {
+          resetAll();
+        }
+      });
+
+      // Drag & drop
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          fileInput.files = files; // set to input
+          handleFile(files[0]);
+        }
+      });
+
+      // Convert button
+      convertBtn.addEventListener('click', convertToPdf);
+
+      // Reset button
+      resetBtn.addEventListener('click', resetAll);
+
+      // Prevent default drag on document
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // Initial status
+      setStatus('Ready. Select an Excel file to begin.', '');
+    })();
+  </script>
+</body>
+</html>

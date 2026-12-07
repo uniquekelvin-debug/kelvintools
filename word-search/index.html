@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word search & crossword maker · printable</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f5f3f0;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .app {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.25);
+      padding: 1.8rem 2rem 2.2rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e2b3a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.25rem;
+    }
+    h1 span {
+      background: #2d4b65;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      letter-spacing: 0.01em;
+    }
+    .subhead {
+      color: #4f5e6b;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+      border-left: 4px solid #b0c4d9;
+      padding-left: 1rem;
+      background: #f0f4f8;
+      border-radius: 0 8px 8px 0;
+      padding: 0.7rem 1rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      background: #fafbfc;
+      padding: 1.5rem 1.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid #e2e8f0;
+    }
+    .word-input-area {
+      flex: 2;
+      min-width: 250px;
+    }
+    .word-input-area label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px 16px;
+      font-family: 'Segoe UI', monospace;
+      font-size: 1rem;
+      border: 2px solid #d0dde9;
+      border-radius: 18px;
+      resize: vertical;
+      background: white;
+      transition: 0.15s;
+      line-height: 1.5;
+    }
+    textarea:focus {
+      border-color: #2d4b65;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(45,75,101,0.1);
+    }
+    .options {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #cbd7e4;
+    }
+    .option-row label {
+      font-weight: 500;
+      color: #1e2b3a;
+      cursor: pointer;
+    }
+    .option-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #2d4b65;
+      cursor: pointer;
+    }
+    .size-slider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: white;
+      padding: 0.4rem 1rem 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #cbd7e4;
+    }
+    .size-slider span {
+      font-weight: 500;
+      color: #1e2b3a;
+      min-width: 70px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #2d4b65;
+    }
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 5px;
+    }
+    .btn {
+      background: white;
+      border: 2px solid #cbd7e4;
+      color: #1e2b3a;
+      font-weight: 600;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: #2d4b65;
+      border-color: #2d4b65;
+      color: white;
+      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      background: #1b3348;
+      border-color: #1b3348;
+    }
+    .btn:hover {
+      background: #e8eef4;
+      border-color: #a0b8ce;
+    }
+    .btn-primary:hover {
+      background: #1b3348;
+      border-color: #1b3348;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .puzzle-container {
+      margin-top: 2.2rem;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .puzzle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .puzzle-header h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #2d4b65;
+    }
+    .word-bank {
+      font-size: 1rem;
+      background: #f0f4f8;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 1px dashed #9bb1c7;
+      color: #1e3a5f;
+      font-weight: 500;
+      max-width: 100%;
+      word-break: break-word;
+    }
+    .grid-wrapper {
+      background: #f9fcff;
+      padding: 18px;
+      border-radius: 28px;
+      box-shadow: inset 0 0 0 1px #d9e2ec, 0 12px 24px -12px rgba(0,0,0,0.2);
+    }
+    .grid {
+      display: grid;
+      gap: 2px;
+      background: #d0dde9;
+      border: 2px solid #a0b8ce;
+      border-radius: 12px;
+      overflow: hidden;
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .grid-cell {
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1e2b3a;
+      text-transform: uppercase;
+      transition: 0.1s;
+      font-family: 'Segoe UI', 'Courier New', monospace;
+      user-select: none;
+    }
+    .grid-cell.found {
+      background: #cfe3d6;
+      color: #195237;
+      font-weight: 600;
+    }
+    .grid-cell.hidden-word {
+      color: transparent;
+    }
+    .word-bank span {
+      margin-right: 12px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .word-bank span.found-word {
+      text-decoration: line-through;
+      color: #7c8b99;
+      font-weight: 400;
+    }
+    .print-only {
+      display: none;
+    }
+    @media print {
+      body {
+        background: white;
+        padding: 0.2in;
+      }
+      .app {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+        border-radius: 0;
+      }
+      .controls, .subhead, h1 span, .btn, .button-group, .puzzle-header h2 {
+        display: none !important;
+      }
+      .print-only {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+      .puzzle-container {
+        margin-top: 0;
+      }
+      .grid-wrapper {
+        background: white;
+        padding: 0;
+        box-shadow: none;
+      }
+      .grid {
+        border: 2px solid #333;
+        gap: 0;
+      }
+      .grid-cell {
+        width: 0.35in;
+        height: 0.35in;
+        font-size: 12pt;
+        border: 1px solid #aaa;
+        color: #000;
+      }
+      .grid-cell.found, .grid-cell.hidden-word {
+        background: white;
+        color: #000;
+        font-weight: normal;
+      }
+      .word-bank {
+        border: 1px solid #aaa;
+        background: white;
+        font-size: 11pt;
+      }
+      .word-bank span.found-word {
+        text-decoration: none;
+        color: #000;
+      }
+    }
+    .footer-note {
+      margin-top: 1.5rem;
+      color: #7b8b9a;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .error-msg {
+      color: #b3413b;
+      font-weight: 500;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app">
+    <h1>Word search & crossword maker <span>printable</span></h1>
+    <div class="subhead">Type words below (one per line), pick grid size, then generate.</div>
+
+    <div class="controls">
+      <div class="word-input-area">
+        <label for="wordList">Your word list</label>
+        <textarea id="wordList" placeholder="e.g.&#10;JAVASCRIPT&#10;PYTHON&#10;CLOUDFLARE&#10;PUZZLE&#10;SEARCH">JAVASCRIPT
+PYTHON
+CLOUDFLARE
+PUZZLE
+SEARCH</textarea>
+        <div id="errorMsg" class="error-msg"></div>
+      </div>
+      <div class="options">
+        <div class="option-row">
+          <input type="checkbox" id="showAnswersCheck" checked>
+          <label for="showAnswersCheck">Show answer key</label>
+        </div>
+        <div class="size-slider">
+          <span>Grid: <span id="gridSizeLabel">12×12</span></span>
+          <input type="range" id="gridSizeSlider" min="8" max="20" value="12" step="1">
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="generateBtn">✨ Generate puzzle</button>
+          <button class="btn" id="printBtn">🖨️ Print</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="puzzle-container" id="puzzleContainer">
+      <!-- dynamic puzzle appears here -->
+    </div>
+    <div class="footer-note">Word search – words placed horizontally, vertically, diagonally.</div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM elements ----------
+      const wordInput = document.getElementById('wordList');
+      const gridSizeSlider = document.getElementById('gridSizeSlider');
+      const gridSizeLabel = document.getElementById('gridSizeLabel');
+      const generateBtn = document.getElementById('generateBtn');
+      const printBtn = document.getElementById('printBtn');
+      const puzzleContainer = document.getElementById('puzzleContainer');
+      const errorMsg = document.getElementById('errorMsg');
+      const showAnswersCheck = document.getElementById('showAnswersCheck');
+
+      // ---------- State ----------
+      let currentGrid = [];        // 2D array of characters
+      let currentSize = 12;        // n x n
+      let placedWords = [];        // { word, cells: [ {row, col}, ... ] }
+      let wordsList = [];          // cleaned uppercase words
+
+      // ---------- Helpers ----------
+      // Parse input text into unique uppercase words (max 20 chars, no spaces)
+      function parseWordList(text) {
+        const raw = text.split(/\r?\n/);
+        const words = [];
+        const seen = new Set();
+        for (let line of raw) {
+          let w = line.trim().toUpperCase();
+          // Remove any non-letter characters (keep A-Z only)
+          w = w.replace(/[^A-Z]/g, '');
+          if (w.length === 0) continue;
+          if (w.length > 18) w = w.slice(0, 18); // prevent too long words
+          if (w.length < 2) continue; // skip single letters (too easy)
+          if (!seen.has(w)) {
+            seen.add(w);
+            words.push(w);
+          }
+        }
+        return words;
+      }
+
+      // Update slider label
+      function updateSizeLabel() {
+        const size = gridSizeSlider.value;
+        gridSizeLabel.textContent = `${size}×${size}`;
+      }
+
+      // ---------- Core word placement ----------
+      // Directions: [rowDelta, colDelta]
+      const DIRECTIONS = [
+        [0, 1],   // right
+        [1, 0],   // down
+        [1, 1],   // down-right
+        [1, -1],  // down-left (will be handled with bounds)
+        [0, -1],  // left
+        [-1, 0],  // up
+        [-1, -1], // up-left
+        [-1, 1]   // up-right
+      ];
+
+      function tryPlaceWord(grid, word) {
+        const size = grid.length;
+        const wordLen = word.length;
+        if (wordLen > size) return null;
+
+        // Try many random starting positions and directions
+        const maxAttempts = 2000;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          const dir = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
+          const [dr, dc] = dir;
+
+          // Compute valid starting range for this direction
+          let rowStart, rowEnd, colStart, colEnd;
+          if (dr === 0) {
+            rowStart = rowEnd = Math.floor(Math.random() * size);
+          } else if (dr > 0) {
+            rowStart = 0;
+            rowEnd = size - wordLen;
+          } else {
+            rowStart = wordLen - 1;
+            rowEnd = size - 1;
+          }
+          if (dc === 0) {
+            colStart = colEnd = Math.floor(Math.random() * size);
+          } else if (dc > 0) {
+            colStart = 0;
+            colEnd = size - wordLen;
+          } else {
+            colStart = wordLen - 1;
+            colEnd = size - 1;
+          }
+
+          if (rowStart > rowEnd || colStart > colEnd) continue;
+
+          const row = rowStart + Math.floor(Math.random() * (rowEnd - rowStart + 1));
+          const col = colStart + Math.floor(Math.random() * (colEnd - colStart + 1));
+
+          // Check if word fits
+          let fits = true;
+          const cells = [];
+          for (let i = 0; i < wordLen; i++) {
+            const r = row + i * dr;
+            const c = col + i * dc;
+            if (r < 0 || r >= size || c < 0 || c >= size) {
+              fits = false;
+              break;
+            }
+            const existing = grid[r][c];
+            if (existing !== '' && existing !== word[i]) {
+              fits = false;
+              break;
+            }
+            cells.push({ row: r, col: c });
+          }
+
+          if (fits) {
+            // Place it
+            for (let i = 0; i < wordLen; i++) {
+              const { row: r, col: c } = cells[i];
+              grid[r][c] = word[i];
+            }
+            return cells;
+          }
+        }
+        return null; // could not place
+      }
+
+      // Fill remaining empty cells with random letters
+      function fillEmpty(grid) {
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const size = grid.length;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === '') {
+              grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+            }
+          }
+        }
+      }
+
+      // Generate puzzle from word list and size
+      function generatePuzzle(words, size) {
+        // Filter words that are too long for grid
+        const validWords = words.filter(w => w.length <= size && w.length >= 2);
+        if (validWords.length === 0) {
+          return { grid: null, placed: [], error: 'No valid words (length 2–' + size + ')' };
+        }
+
+        const grid = Array(size).fill().map(() => Array(size).fill(''));
+        const placed = [];
+        // Sort longer words first for better placement
+        const sorted = [...validWords].sort((a, b) => b.length - a.length);
+
+        for (const word of sorted) {
+          const cells = tryPlaceWord(grid, word);
+          if (cells) {
+            placed.push({ word, cells });
+          }
+        }
+
+        if (placed.length === 0) {
+          return { grid: null, placed: [], error: 'Could not place any words. Try a larger grid or fewer words.' };
+        }
+
+        // Fill empty cells with random letters
+        fillEmpty(grid);
+        return { grid, placed, error: null };
+      }
+
+      // ---------- Render puzzle ----------
+      function renderPuzzle() {
+        if (!currentGrid || currentGrid.length === 0) {
+          puzzleContainer.innerHTML = '<div style="padding:2rem;text-align:center;color:#7b8b9a;">No puzzle generated yet. Click “Generate puzzle”.</div>';
+          return;
+        }
+
+        const size = currentGrid.length;
+        const showAnswers = showAnswersCheck.checked;
+
+        // Build set of found cells (if answers shown)
+        const foundSet = new Set();
+        if (showAnswers) {
+          for (const { cells } of placedWords) {
+            for (const { row, col } of cells) {
+              foundSet.add(`${row},${col}`);
+            }
+          }
+        }
+
+        // Create grid HTML
+        let gridHtml = '<div class="grid" style="grid-template-columns: repeat(' + size + ', 1fr);">';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const letter = currentGrid[r][c];
+            const isFound = showAnswers && foundSet.has(`${r},${c}`);
+            const cls = `grid-cell${isFound ? ' found' : ''}`;
+            gridHtml += `<div class="${cls}">${letter}</div>`;
+          }
+        }
+        gridHtml += '</div>';
+
+        // Word bank
+        const wordBankItems = placedWords.map(({ word, cells }) => {
+          const isFound = showAnswers; // mark as found only if showing answers
+          return `<span class="${isFound ? 'found-word' : ''}">${word}</span>`;
+        }).join('');
+
+        const wordBankHtml = `<div class="word-bank">${wordBankItems}</div>`;
+
+        // Print-only header
+        const printHeader = `<div class="print-only">Word search · ${size}×${size}</div>`;
+
+        puzzleContainer.innerHTML = `
+          <div class="puzzle-header">
+            <h2>${size} × ${size} word search</h2>
+            ${wordBankHtml}
+          </div>
+          <div class="grid-wrapper">
+            ${printHeader}
+            ${gridHtml}
+          </div>
+        `;
+      }
+
+      // ---------- Main generate function (wraps) ----------
+      function generateAndRender() {
+        errorMsg.textContent = '';
+        const rawText = wordInput.value;
+        const words = parseWordList(rawText);
+        if (words.length === 0) {
+          errorMsg.textContent = 'Please enter at least one word (2+ letters).';
+          puzzleContainer.innerHTML = '<div style="padding:2rem;text-align:center;color:#7b8b9a;">Enter words and click generate.</div>';
+          currentGrid = [];
+          placedWords = [];
+          return;
+        }
+
+        const size = parseInt(gridSizeSlider.value, 10);
+        const { grid, placed, error } = generatePuzzle(words, size);
+
+        if (error) {
+          errorMsg.textContent = error;
+          puzzleContainer.innerHTML = '<div style="padding:2rem;text-align:center;color:#7b8b9a;">Could not generate a puzzle with these words. Try a bigger grid or fewer words.</div>';
+          currentGrid = [];
+          placedWords = [];
+          return;
+        }
+
+        currentGrid = grid;
+        placedWords = placed;
+        wordsList = words;
+        renderPuzzle();
+
+        // subtle feedback if some words could not be placed
+        if (placed.length < words.length) {
+          errorMsg.textContent = `Note: ${words.length - placed.length} word(s) could not be placed (try larger grid).`;
+        }
+      }
+
+      // ---------- Event listeners ----------
+      gridSizeSlider.addEventListener('input', () => {
+        updateSizeLabel();
+      });
+
+      // re-render when toggle answers checkbox changes
+      showAnswersCheck.addEventListener('change', () => {
+        if (currentGrid && currentGrid.length > 0) {
+          renderPuzzle();
+        }
+      });
+
+      generateBtn.addEventListener('click', () => {
+        generateAndRender();
+      });
+
+      printBtn.addEventListener('click', () => {
+        // If no puzzle, generate one first
+        if (!currentGrid || currentGrid.length === 0) {
+          generateAndRender();
+        }
+        window.print();
+      });
+
+      // initial generation on page load
+      window.addEventListener('load', () => {
+        updateSizeLabel();
+        generateAndRender();
+      });
+
+      // also allow re-generation if user changes size
+      gridSizeSlider.addEventListener('change', () => {
+        // optional: auto-regenerate? we'll keep it manual via generate button,
+        // but update label only.
+        updateSizeLabel();
+      });
+
+    })();
+  </script>
+</body>
+</html>

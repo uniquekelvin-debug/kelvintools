@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Split Bill · Singapore · 10% Service + 9% GST</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1e3c2c 0%, #2a5a3a 100%);
+      padding: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      max-width: 600px;
+      width: 100%;
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem 2.2rem;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1b4b2b;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 span {
+      background: #f4c542;
+      font-size: 1.1rem;
+      padding: 0.15rem 0.75rem;
+      border-radius: 40px;
+      color: #1e3c2c;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .subhead {
+      font-size: 0.9rem;
+      color: #4a6150;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #f4c542;
+      padding-left: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1rem;
+    }
+
+    .subhead i {
+      font-style: normal;
+      background: #e8f0e9;
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1b4b2b;
+    }
+
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3c2c;
+      display: block;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: #f3f7f4;
+      border-radius: 60px;
+      padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+      border: 2px solid #dfe9e1;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #1b4b2b;
+      box-shadow: 0 0 0 4px rgba(27, 75, 43, 0.15);
+    }
+
+    .input-wrapper .currency {
+      font-weight: 600;
+      color: #2f5a3c;
+      font-size: 1.2rem;
+      margin-right: 0.25rem;
+    }
+
+    .input-wrapper input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding: 0.7rem 0.5rem 0.7rem 0;
+      color: #102a1b;
+      outline: none;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #a2b8a8;
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+
+    .input-wrapper .suffix {
+      background: #dfe9e1;
+      border-radius: 40px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1b4b2b;
+      white-space: nowrap;
+      margin-right: 0.15rem;
+    }
+
+    .split-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #f3f7f4;
+      border-radius: 60px;
+      padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+      border: 2px solid #dfe9e1;
+    }
+
+    .split-row span {
+      font-weight: 600;
+      color: #1e3c2c;
+      font-size: 1rem;
+    }
+
+    .split-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: white;
+      border-radius: 50px;
+      padding: 0.2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .split-controls button {
+      background: #e0eae2;
+      border: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1b4b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .split-controls button:active {
+      background: #cbdccf;
+      transform: scale(0.94);
+    }
+
+    .split-controls button:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .split-controls input {
+      width: 3.5rem;
+      text-align: center;
+      border: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #102a1b;
+      background: transparent;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-controls input::-webkit-outer-spin-button,
+    .split-controls input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .split-controls input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .breakdown {
+      background: #eaf1eb;
+      border-radius: 2rem;
+      padding: 1.5rem 1.4rem 1.3rem;
+      margin: 1.8rem 0 1.4rem;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02), 0 6px 12px -8px rgba(0, 0, 0, 0.1);
+    }
+
+    .breakdown-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      padding: 0.4rem 0;
+      color: #1d3c28;
+      font-weight: 500;
+      border-bottom: 1px dashed #cbdccf;
+    }
+
+    .breakdown-line:last-of-type {
+      border-bottom: none;
+    }
+
+    .breakdown-line .label {
+      font-weight: 500;
+    }
+
+    .breakdown-line .value {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #1b4b2b;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 2px solid #b8cfbd;
+      color: #102a1b;
+    }
+
+    .total-line .value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .per-person-highlight {
+      background: #1b4b2b;
+      color: white;
+      border-radius: 2rem;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      box-shadow: 0 12px 18px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    .per-person-highlight .label {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      opacity: 0.9;
+    }
+
+    .per-person-highlight .amount {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .per-person-highlight .amount small {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-left: 0.3rem;
+    }
+
+    .share-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+      color: #5a7262;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      background: #f0f6f1;
+      padding: 0.6rem 1rem;
+      border-radius: 50px;
+      border: 1px solid #cfe0d2;
+    }
+
+    .share-hint span {
+      font-size: 1.1rem;
+    }
+
+    .error-message {
+      color: #b13e3e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+      padding-left: 0.6rem;
+      min-height: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.8rem 1.3rem 1.8rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .per-person-highlight .amount {
+        font-size: 1.7rem;
+      }
+      .input-wrapper input {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      Split Bill
+      <span>🇸🇬</span>
+    </h1>
+    <div class="subhead">
+      <i>10% service</i>
+      <i>9% GST</i>
+      <span style="font-size:0.85rem;">inclusive, like real life</span>
+    </div>
+
+    <!-- Bill amount input -->
+    <div class="input-group">
+      <label for="billAmount">Bill subtotal (before service & GST)</label>
+      <div class="input-wrapper">
+        <span class="currency">S$</span>
+        <input type="number" id="billAmount" min="0" step="0.01" value="100.00" placeholder="0.00" inputmode="decimal">
+        <span class="suffix">+10% +9%</span>
+      </div>
+      <div id="billError" class="error-message"></div>
+    </div>
+
+    <!-- Number of people -->
+    <div class="input-group">
+      <label>Split between</label>
+      <div class="split-row">
+        <span>👥 People</span>
+        <div class="split-controls">
+          <button id="decreasePeople" aria-label="Decrease number of people" disabled>-</button>
+          <input type="number" id="peopleCount" min="1" max="99" value="4" step="1">
+          <button id="increasePeople" aria-label="Increase number of people">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakdown & result -->
+    <div class="breakdown">
+      <div class="breakdown-line">
+        <span class="label">Subtotal</span>
+        <span class="value" id="subtotalDisplay">S$100.00</span>
+      </div>
+      <div class="breakdown-line">
+        <span class="label">Service charge (10%)</span>
+        <span class="value" id="serviceDisplay">S$10.00</span>
+      </div>
+      <div class="breakdown-line">
+        <span class="label">GST (9%)</span>
+        <span class="value" id="gstDisplay">S$9.90</span>
+      </div>
+      <div class="total-line">
+        <span>Total (incl. charges)</span>
+        <span class="value" id="totalDisplay">S$119.90</span>
+      </div>
+    </div>
+
+    <!-- Per person highlight -->
+    <div class="per-person-highlight">
+      <span class="label">Each person pays</span>
+      <span class="amount" id="perPersonDisplay">S$29.98 <small></small></span>
+    </div>
+
+    <!-- Share hint / group chat ready -->
+    <div class="share-hint">
+      <span>💬</span> Split easily in group chats
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM references
+      const billInput = document.getElementById('billAmount');
+      const peopleInput = document.getElementById('peopleCount');
+      const decreaseBtn = document.getElementById('decreasePeople');
+      const increaseBtn = document.getElementById('increasePeople');
+      
+      const subtotalDisplay = document.getElementById('subtotalDisplay');
+      const serviceDisplay = document.getElementById('serviceDisplay');
+      const gstDisplay = document.getElementById('gstDisplay');
+      const totalDisplay = document.getElementById('totalDisplay');
+      const perPersonDisplay = document.getElementById('perPersonDisplay');
+      const billError = document.getElementById('billError');
+
+      // Singapore service charge and GST rates (fixed, very Singapore)
+      const SERVICE_RATE = 0.10;   // 10%
+      const GST_RATE = 0.09;       // 9%
+
+      // Helper: format currency (Singapore dollars)
+      function formatSGD(amount) {
+        return 'S$' + amount.toFixed(2);
+      }
+
+      // Update all calculations and UI
+      function updateCalculation() {
+        // Parse bill amount (allow empty or negative -> fallback to 0)
+        let bill = parseFloat(billInput.value);
+        if (isNaN(bill) || bill < 0) {
+          bill = 0;
+          // don't force input value here, just treat as zero for calc
+        }
+
+        // Parse number of people (minimum 1)
+        let people = parseInt(peopleInput.value, 10);
+        if (isNaN(people) || people < 1) {
+          people = 1;
+        }
+
+        // ---- core Singapore bill math ----
+        // Service charge is 10% of subtotal
+        const serviceCharge = bill * SERVICE_RATE;
+        // GST is 9% of (subtotal + service charge) — standard in SG
+        const gstAmount = (bill + serviceCharge) * GST_RATE;
+        const total = bill + serviceCharge + gstAmount;
+        const perPerson = total / people;
+
+        // Update displays
+        subtotalDisplay.textContent = formatSGD(bill);
+        serviceDisplay.textContent = formatSGD(serviceCharge);
+        gstDisplay.textContent = formatSGD(gstAmount);
+        totalDisplay.textContent = formatSGD(total);
+        
+        // Per person display with small cents styling? just use text
+        perPersonDisplay.innerHTML = formatSGD(perPerson) + ' <small></small>';
+
+        // Enable/disable decrease button
+        decreaseBtn.disabled = (people <= 1);
+
+        // Clear any error message if bill is valid (>=0)
+        if (billInput.value.trim() === '' || bill < 0) {
+          billError.textContent = 'Please enter a valid amount (0 or more)';
+        } else {
+          billError.textContent = '';
+        }
+
+        // optional: if bill is very large, still fine
+      }
+
+      // Keep people input within bounds and trigger update
+      function clampAndUpdatePeople() {
+        let val = parseInt(peopleInput.value, 10);
+        if (isNaN(val) || val < 1) {
+          val = 1;
+        } else if (val > 99) {
+          val = 99;
+        }
+        peopleInput.value = val;
+        updateCalculation();
+      }
+
+      // ---- event listeners ----
+      
+      // Bill input: recalc on input, but also check validity
+      billInput.addEventListener('input', function(e) {
+        // Allow empty for typing, treat as 0 in calc
+        if (billInput.value === '') {
+          // don't force value, but update calc with 0
+          updateCalculation();
+          return;
+        }
+        let val = parseFloat(billInput.value);
+        if (!isNaN(val) && val < 0) {
+          // sanitize negative on the fly: set to 0
+          billInput.value = '0.00';
+        }
+        updateCalculation();
+      });
+
+      // Also on blur, format to 2 decimal places if not empty
+      billInput.addEventListener('blur', function() {
+        let val = parseFloat(billInput.value);
+        if (isNaN(val) || val < 0) {
+          billInput.value = '0.00';
+        } else {
+          billInput.value = val.toFixed(2);
+        }
+        updateCalculation();
+      });
+
+      // People input: direct changes
+      peopleInput.addEventListener('input', function() {
+        // Allow empty to be typed, but clamp on blur / or just use clamp in update
+        if (peopleInput.value === '') {
+          // leave empty, but update will treat as 1
+          updateCalculation();
+          return;
+        }
+        let val = parseInt(peopleInput.value, 10);
+        if (isNaN(val)) {
+          peopleInput.value = 1;
+        } else if (val < 1) {
+          peopleInput.value = 1;
+        } else if (val > 99) {
+          peopleInput.value = 99;
+        }
+        updateCalculation();
+      });
+
+      // On blur, ensure people field is set and clamped
+      peopleInput.addEventListener('blur', function() {
+        clampAndUpdatePeople();
+      });
+
+      // Decrease people
+      decreaseBtn.addEventListener('click', function() {
+        let current = parseInt(peopleInput.value, 10);
+        if (isNaN(current)) current = 1;
+        if (current > 1) {
+          peopleInput.value = current - 1;
+        } else {
+          peopleInput.value = 1;
+        }
+        updateCalculation();
+      });
+
+      // Increase people
+      increaseBtn.addEventListener('click', function() {
+        let current = parseInt(peopleInput.value, 10);
+        if (isNaN(current)) current = 1;
+        if (current < 99) {
+          peopleInput.value = current + 1;
+        } else {
+          peopleInput.value = 99;
+        }
+        updateCalculation();
+      });
+
+      // Handle keyboard: pressing Enter shouldn't reload
+      billInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          billInput.blur();
+        }
+      });
+      peopleInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          peopleInput.blur();
+        }
+      });
+
+      // Also ensure that the people input doesn't accept decimals via spinner (type number but step 1)
+      // but we handle via input event
+
+      // Initialize display
+      function initialize() {
+        // Set bill default to 100.00, people to 4 (already in HTML)
+        // But let's make sure people is between 1 and 99
+        peopleInput.value = 4;
+        billInput.value = '100.00';
+        updateCalculation();
+      }
+
+      initialize();
+
+      // Because we use type="number", some browsers show spinner arrows, but we already hide with CSS for webkit
+      // Also prevent mouse wheel from changing values accidentally when focused? Good practice but not necessary.
+      // Optionally disable wheel on number inputs:
+      document.querySelectorAll('input[type=number]').forEach(input => {
+        input.addEventListener('wheel', (e) => {
+          if (document.activeElement === input) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      });
+    })();
+  </script>
+</body>
+</html>

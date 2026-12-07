@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passport Photo Maker · 35×45mm · draggable crop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .card {
+      background: white;
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    h1 span {
+      background: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      color: #334155;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      color: #475569;
+      margin-bottom: 1.8rem;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      background: #f8fafc;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.4;
+      padding: 0.75rem 1rem;
+    }
+
+    .main-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .editor-col {
+      flex: 2 1 480px;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .preview-col {
+      flex: 1 1 220px;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ---- Image editor ---- */
+    .editor-container {
+      position: relative;
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      border: 1px solid #e2e8f0;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-radius: 0.5rem;
+      overflow: visible;
+    }
+
+    #editorCanvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      cursor: grab;
+      background: #ffffff;
+    }
+
+    #editorCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Crop overlay — the draggable area */
+    .crop-overlay {
+      position: absolute;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      border-radius: 2px;
+      box-sizing: border-box;
+      pointer-events: auto;
+    }
+
+    .crop-overlay:active {
+      cursor: grabbing;
+    }
+
+    .crop-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px dashed rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+    }
+
+    .crop-overlay .handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border: 2px solid #3b82f6;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .crop-overlay .handle.tl { top: -5px; left: -5px; }
+    .crop-overlay .handle.tr { top: -5px; right: -5px; }
+    .crop-overlay .handle.bl { bottom: -5px; left: -5px; }
+    .crop-overlay .handle.br { bottom: -5px; right: -5px; }
+
+    /* ---- Controls ---- */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      background: #f8fafc;
+      border-radius: 1.25rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .control-item label {
+      font-weight: 500;
+      color: #1e293b;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-item label span {
+      font-weight: 400;
+      color: #3b82f6;
+      background: #eef2ff;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #3b82f6;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+      border: 2px solid white;
+    }
+
+    /* ---- Upload ---- */
+    .upload-area {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .upload-area:hover {
+      background: #f1f5f9;
+      border-color: #3b82f6;
+    }
+
+    .upload-area svg {
+      color: #3b82f6;
+    }
+
+    .upload-area p {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .upload-area small {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    /* ---- Preview ---- */
+    .preview-box {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid #e2e8f0;
+      width: 100%;
+    }
+
+    .preview-box h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f172a;
+      align-self: flex-start;
+    }
+
+    .preview-canvas-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 0.5rem;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+      width: 100%;
+    }
+
+    #previewCanvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.4rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge {
+      background: #f1f5f9;
+      border-radius: 30px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #475569;
+      display: inline-block;
+    }
+
+    /* ---- Buttons ---- */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+      flex: 0 1 auto;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+      box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1e293b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn.secondary:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="card">
+  <h1>
+    📸 Passport Photo Maker
+    <span>35×45mm</span>
+  </h1>
+  <div class="subhead">
+    Upload a photo, drag the crop box to frame your face, then download the perfectly sized passport photo.
+  </div>
+
+  <div class="main-area">
+    <!-- Left: editor -->
+    <div class="editor-col">
+      <!-- Upload (shown when no image) -->
+      <div class="upload-area" id="uploadArea">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <p>Click or drop a photo</p>
+        <small>JPG, PNG · max 10MB</small>
+        <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/jpg">
+      </div>
+
+      <!-- Editor canvas (shown when image loaded) -->
+      <div id="editorWrapper" class="editor-container hidden">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="editorCanvas"></canvas>
+          <!-- Crop overlay is positioned dynamically via JS -->
+          <div id="cropOverlay" class="crop-overlay">
+            <div class="handle tl"></div>
+            <div class="handle tr"></div>
+            <div class="handle bl"></div>
+            <div class="handle br"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls (visible when image loaded) -->
+      <div class="control-group hidden" id="controlsGroup">
+        <div class="control-item">
+          <label>
+            Zoom
+            <span id="zoomValue">100%</span>
+          </label>
+          <input type="range" id="zoomSlider" min="0.3" max="4" step="0.01" value="1">
+        </div>
+        <div class="control-item">
+          <label>
+            Crop box width
+            <span id="cropSizeValue">60%</span>
+          </label>
+          <input type="range" id="cropSizeSlider" min="20" max="95" step="1" value="60">
+        </div>
+        <div class="control-item">
+          <label>Crop aspect ratio</label>
+          <select id="aspectSelect" style="padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid #cbd5e1; background: white; font-weight: 500; color: #0f172a; font-size: 0.95rem; cursor: pointer; outline: none;">
+            <option value="35x45" selected>35×45 mm (passport)</option>
+            <option value="1x1">1:1 square</option>
+            <option value="free">Free (drag edges)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: preview + download -->
+    <div class="preview-col">
+      <div class="preview-box">
+        <h3>🖼️ Result</h3>
+        <div class="preview-canvas-container">
+          <canvas id="previewCanvas" width="210" height="270"></canvas>
+        </div>
+        <p style="font-size:0.8rem; color:#475569; text-align:center;">
+          <span class="badge" id="previewBadge">35mm × 45mm</span>
+        </p>
+      </div>
+      <button class="btn" id="downloadBtn" disabled style="width:100%;">
+        ⬇️ Download photo
+      </button>
+      <button class="btn secondary" id="resetBtn" style="width:100%;">
+        🔄 Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="hint">
+    🔹 Drag the blue crop box to move it. Drag the edges to resize.<br>
+    🔹 Download gives you a 413×531 px image (35×45mm at 300 DPI) with white background.
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- DOM refs -----
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const editorWrapper = document.getElementById('editorWrapper');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const editorCanvas = document.getElementById('editorCanvas');
+    const cropOverlay = document.getElementById('cropOverlay');
+    const zoomSlider = document.getElementById('zoomSlider');
+    const zoomValue = document.getElementById('zoomValue');
+    const cropSizeSlider = document.getElementById('cropSizeSlider');
+    const cropSizeValue = document.getElementById('cropSizeValue');
+    const aspectSelect = document.getElementById('aspectSelect');
+    const controlsGroup = document.getElementById('controlsGroup');
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewBadge = document.getElementById('previewBadge');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // ----- constants -----
+    const OUTPUT_W = 413;   // 35mm at 300 DPI
+    const OUTPUT_H = 531;   // 45mm at 300 DPI
+    const PREVIEW_W = 210;
+    const PREVIEW_H = 270;
+
+    // ----- state -----
+    let originalImage = null;
+    let imgLoaded = false;
+
+    // Editor state: display size of canvas (CSS pixels)
+    let displayW = 0, displayH = 0;
+    // Image draw parameters (in canvas coordinate space, which equals display size)
+    let imgDrawX = 0, imgDrawY = 0, imgDrawW = 0, imgDrawH = 0;
+    // Base scale: cover the canvas at zoom=1
+    let baseScale = 1;
+
+    // Crop rectangle (in canvas coordinate space)
+    let crop = { x: 0, y: 0, w: 0, h: 0 };
+
+    // Drag state
+    let dragMode = null; // 'move', 'resize-tl', 'resize-tr', 'resize-bl', 'resize-br', or null
+    let dragStartX = 0, dragStartY = 0;
+    let cropStart = { x: 0, y: 0, w: 0, h: 0 };
+
+    // Aspect ratio helper (w/h)
+    function getTargetAspect() {
+      const val = aspectSelect.value;
+      if (val === '35x45') return 35 / 45;    // ~0.7778
+      if (val === '1x1') return 1;
+      return null; // free
+    }
+
+    // ----- helpers -----
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
+    }
+
+    // Recompute the base image draw parameters given zoom and canvas display size
+    function computeImageDrawParams(zoom) {
+      if (!originalImage || !imgLoaded) return;
+      const iw = originalImage.naturalWidth;
+      const ih = originalImage.naturalHeight;
+
+      // Cover scale: fill the canvas entirely at zoom=1
+      baseScale = Math.max(displayW / iw, displayH / ih);
+      const scale = baseScale * zoom;
+
+      imgDrawW = iw * scale;
+      imgDrawH = ih * scale;
+
+      // Center the image
+      imgDrawX = (displayW - imgDrawW) / 2;
+      imgDrawY = (displayH - imgDrawH) / 2;
+    }
+
+    // Draw the editor: image + overlay is separate DOM element
+    function redrawEditor() {
+      if (!originalImage || !imgLoaded) return;
+      const ctx = editorCanvas.getContext('2d');
+      ctx.clearRect(0, 0, displayW, displayH);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, displayW, displayH);
+
+      // draw the image
+      ctx.drawImage(originalImage, imgDrawX, imgDrawY, imgDrawW, imgDrawH);
+
+      // Update the crop overlay DOM position
+      updateCropOverlayPosition();
+    }
+
+    // Position the crop overlay DOM element to match crop rect
+    function updateCropOverlayPosition() {
+      if (!crop.w || !crop.h) return;
+      // cropOverlay is inside canvasWrapper which has same size as canvas
+      cropOverlay.style.left = crop.x + 'px';
+      cropOverlay.style.top = crop.y + 'px';
+      cropOverlay.style.width = crop.w + 'px';
+      cropOverlay.style.height = crop.h + 'px';
+    }
+
+    // Recompute crop rect based on current size slider and aspect, keeping it centered
+    function resetCropToCenter() {
+      if (!displayW || !displayH) return;
+      const sizePercent = parseFloat(cropSizeSlider.value) / 100;
+      let targetW = displayW * sizePercent;
+      let targetH = displayH * sizePercent;
+
+      const aspect = getTargetAspect();
+      if (aspect) {
+        // Fit within the canvas while maintaining aspect
+        if (targetW / targetH > aspect) {
+          targetW = targetH * aspect;
+        } else {
+          targetH = targetW / aspect;
+        }
+        // make sure it fits
+        if (targetW > displayW) { targetW = displayW; targetH = targetW / aspect; }
+        if (targetH > displayH) { targetH = displayH; targetW = targetH * aspect; }
+      }
+
+      crop.w = targetW;
+      crop.h = targetH;
+      crop.x = (displayW - crop.w) / 2;
+      crop.y = (displayH - crop.h) / 2;
+
+      cropSizeValue.textContent = Math.round((crop.w / displayW) * 100) + '%';
+    }
+
+    // Update preview canvas using crop rect
+    function updatePreview() {
+      if (!originalImage || !imgLoaded) return;
+      const pctx = previewCanvas.getContext('2d');
+      pctx.clearRect(0, 0, PREVIEW_W, PREVIEW_H);
+      pctx.fillStyle = '#ffffff';
+      pctx.fillRect(0, 0, PREVIEW_W, PREVIEW_H);
+
+      // Map crop rect in canvas space to the image source coordinates
+      // The image is drawn at (imgDrawX, imgDrawY) with size (imgDrawW, imgDrawH)
+      const iw = originalImage.naturalWidth;
+      const ih = originalImage.naturalHeight;
+
+      // Convert crop rect (canvas coords) to image source coords
+      const srcX = (crop.x - imgDrawX) / imgDrawW * iw;
+      const srcY = (crop.y - imgDrawY) / imgDrawH * ih;
+      const srcW = crop.w / imgDrawW * iw;
+      const srcH = crop.h / imgDrawH * ih;
+
+      // Clamp source rect to image bounds
+      const clampedSrcX = clamp(srcX, 0, iw);
+      const clampedSrcY = clamp(srcY, 0, ih);
+      const clampedSrcW = clamp(srcW, 0, iw - clampedSrcX);
+      const clampedSrcH = clamp(srcH, 0, ih - clampedSrcY);
+
+      if (clampedSrcW > 0 && clampedSrcH > 0) {
+        // Draw the cropped region into the preview canvas, stretching to fill
+        pctx.drawImage(originalImage,
+          clampedSrcX, clampedSrcY, clampedSrcW, clampedSrcH,
+          0, 0, PREVIEW_W, PREVIEW_H);
+      }
+
+      // Update badge text
+      const aspectVal = aspectSelect.value;
+      if (aspectVal === '35x45') previewBadge.textContent = '35mm × 45mm';
+      else if (aspectVal === '1x1') previewBadge.textContent = '1:1 square';
+      else previewBadge.textContent = 'free crop';
+    }
+
+    // Full refresh: image draw params + editor + preview
+    function refreshAll() {
+      if (!originalImage || !imgLoaded) return;
+
+      const zoom = parseFloat(zoomSlider.value);
+      zoomValue.textContent = Math.round(zoom * 100) + '%';
+
+      computeImageDrawParams(zoom);
+      redrawEditor();
+      updatePreview();
+      downloadBtn.disabled = false;
+    }
+
+    // ----- Image loading -----
+    function loadImageFile(file) {
+      if (!file) return;
+      if (!file.type.match('image.*')) {
+        alert('Please select an image file (JPEG or PNG).');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          imgLoaded = true;
+
+          // Show editor, hide upload
+          uploadArea.classList.add('hidden');
+          editorWrapper.classList.remove('hidden');
+          controlsGroup.classList.remove('hidden');
+
+          // Set canvas display size based on image aspect & container
+          const maxEditorW = Math.min(560, window.innerWidth - 100);
+          const maxEditorH = 420;
+
+          const imgAspect = img.naturalWidth / img.naturalHeight;
+          let dispW, dispH;
+          if (imgAspect > maxEditorW / maxEditorH) {
+            dispW = maxEditorW;
+            dispH = maxEditorW / imgAspect;
+          } else {
+            dispH = maxEditorH;
+            dispW = maxEditorH * imgAspect;
+          }
+
+          // Ensure reasonable minimum
+          if (dispW < 200) { dispW = 200; dispH = 200 / imgAspect; }
+          if (dispH < 200) { dispH = 200; dispW = 200 * imgAspect; }
+
+          displayW = Math.round(dispW);
+          displayH = Math.round(dispH);
+
+          editorCanvas.width = displayW;
+          editorCanvas.height = displayH;
+          editorCanvas.style.width = displayW + 'px';
+          editorCanvas.style.height = displayH + 'px';
+
+          // Reset zoom
+          zoomSlider.value = 1;
+          zoomValue.textContent = '100%';
+
+          // Initialize crop
+          computeImageDrawParams(1);
+          resetCropToCenter();
+          redrawEditor();
+          updatePreview();
+          downloadBtn.disabled = false;
+
+          // Force layout update for crop overlay
+          requestAnimationFrame(() => updateCropOverlayPosition());
+        };
+        img.onerror = () => {
+          alert('Could not load image. Please try another file.');
+          resetAll();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ----- Reset -----
+    function resetAll() {
+      originalImage = null;
+      imgLoaded = false;
+      fileInput.value = '';
+
+      uploadArea.classList.remove('hidden');
+      editorWrapper.classList.add('hidden');
+      controlsGroup.classList.add('hidden');
+
+      zoomSlider.value = 1;
+      zoomValue.textContent = '100%';
+      cropSizeSlider.value = 60;
+      cropSizeValue.textContent = '60%';
+      aspectSelect.value = '35x45';
+
+      downloadBtn.disabled = true;
+
+      // Clear preview
+      const pctx = previewCanvas.getContext('2d');
+      pctx.clearRect(0, 0, PREVIEW_W, PREVIEW_H);
+      pctx.fillStyle = '#f1f5f9';
+      pctx.fillRect(0, 0, PREVIEW_W, PREVIEW_H);
+      pctx.fillStyle = '#94a3b8';
+      pctx.font = 'bold 14px system-ui, sans-serif';
+      pctx.textAlign = 'center';
+      pctx.textBaseline = 'middle';
+      pctx.fillText('No photo', PREVIEW_W / 2, PREVIEW_H / 2);
+
+      previewBadge.textContent = '35mm × 45mm';
+    }
+
+    // ----- Crop dragging logic -----
+    function getCanvasCoords(e) {
+      const rect = editorCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (displayW / rect.width),
+        y: (clientY - rect.top) * (displayH / rect.height)
+      };
+    }
+
+    function onDragStart(e) {
+      if (!imgLoaded) return;
+      e.preventDefault();
+
+      const pos = getCanvasCoords(e);
+      const target = e.target;
+
+      // Determine mode based on which handle or overlay
+      if (target === cropOverlay || target.closest('.handle') === null && target === cropOverlay) {
+        // check if inside crop
+        if (pos.x >= crop.x && pos.x <= crop.x + crop.w && pos.y >= crop.y && pos.y <= crop.y + crop.h) {
+          dragMode = 'move';
+        }
+      } else if (target.classList.contains('handle')) {
+        if (target.classList.contains('tl')) dragMode = 'resize-tl';
+        else if (target.classList.contains('tr')) dragMode = 'resize-tr';
+        else if (target.classList.contains('bl')) dragMode = 'resize-bl';
+        else if (target.classList.contains('br')) dragMode = 'resize-br';
+      }
+
+      if (!dragMode) return;
+
+      dragStartX = pos.x;
+      dragStartY = pos.y;
+      cropStart = { x: crop.x, y: crop.y, w: crop.w, h: crop.h };
+
+      window.addEventListener('mousemove', onDragMove);
+      window.addEventListener('mouseup', onDragEnd);
+      window.addEventListener('touchmove', onDragMove, { passive: false });
+      window.addEventListener('touchend', onDragEnd);
+    }
+
+    function onDragMove(e) {
+      if (!dragMode) return;
+      e.preventDefault();
+
+      const pos = getCanvasCoords(e);
+      const dx = pos.x - dragStartX;
+      const dy = pos.y - dragStartY;
+
+      const aspect = getTargetAspect();
+
+      if (dragMode === 'move') {
+        let newX = cropStart.x + dx;
+        let newY = cropStart.y + dy;
+        // Clamp within canvas
+        newX = clamp(newX, 0, displayW - cropStart.w);
+        newY = clamp(newY, 0, displayH - cropStart.h);
+        crop.x = newX;
+        crop.y = newY;
+      } else {
+        // Resize modes
+        let newX = cropStart.x;
+        let newY = cropStart.y;
+        let newW = cropStart.w;
+        let newH = cropStart.h;
+
+        if (dragMode === 'resize-br') {
+          newW = Math.max(30, cropStart.w + dx);
+          newH = Math.max(30, cropStart.h + dy);
+          if (aspect) {
+            // adjust based on aspect: use larger change
+            if (newW / newH > aspect) newW = newH * aspect;
+            else newH = newW / aspect;
+          }
+        } else if (dragMode === 'resize-tl') {
+          newW = Math.max(30, cropStart.w - dx);
+          newH = Math.max(30, cropStart.h - dy);
+          if (aspect) {
+            if (newW / newH > aspect) newW = newH * aspect;
+            else newH = newW / aspect;
+          }
+          newX = cropStart.x + cropStart.w - newW;
+          newY = cropStart.y + cropStart.h - newH;
+        } else if (dragMode === 'resize-tr') {
+          newW = Math.max(30, cropStart.w + dx);
+          newH = Math.max(30, cropStart.h - dy);
+          if (aspect) {
+            if (newW / newH > aspect) newW = newH * aspect;
+            else newH = newW / aspect;
+          }
+          newY = cropStart.y + cropStart.h - newH;
+        } else if (dragMode === 'resize-bl') {
+          newW = Math.max(30, cropStart.w - dx);
+          newH = Math.max(30, cropStart.h + dy);
+          if (aspect) {
+            if (newW / newH > aspect) newW = newH * aspect;
+            else newH = newW / aspect;
+          }
+          newX = cropStart.x + cropStart.w - newW;
+        }
+
+        // Clamp within canvas
+        if (newX < 0) { newW += newX; newX = 0; }
+        if (newY < 0) { newH += newY; newY = 0; }
+        if (newX + newW > displayW) newW = displayW - newX;
+        if (newY + newH > displayH) newH = displayH - newY;
+
+        // Apply aspect again after clamping
+        if (aspect) {
+          if (newW / newH > aspect) newW = newH * aspect;
+          else newH = newW / aspect;
+          // re-check bounds
+          if (newX + newW > displayW) { newW = displayW - newX; newH = newW / aspect; }
+          if (newY + newH > displayH) { newH = displayH - newY; newW = newH * aspect; }
+        }
+
+        crop.x = newX;
+        crop.y = newY;
+        crop.w = newW;
+        crop.h = newH;
+        cropSizeValue.textContent = Math.round((crop.w / displayW) * 100) + '%';
+      }
+
+      // update overlay and preview
+      updateCropOverlayPosition();
+      updatePreview();
+    }
+
+    function onDragEnd() {
+      dragMode = null;
+      window.removeEventListener('mousemove', onDragMove);
+      window.removeEventListener('mouseup', onDragEnd);
+      window.removeEventListener('touchmove', onDragMove);
+      window.removeEventListener('touchend', onDragEnd);
+    }
+
+    // attach mouse/touch down to overlay
+    cropOverlay.addEventListener('mousedown', onDragStart);
+    cropOverlay.addEventListener('touchstart', onDragStart, { passive: false });
+
+    // Also allow dragging on the canvas (when clicking inside crop area)
+    editorCanvas.addEventListener('mousedown', (e) => {
+      if (!imgLoaded) return;
+      const pos = getCanvasCoords(e);
+      if (pos.x >= crop.x && pos.x <= crop.x + crop.w && pos.y >= crop.y && pos.y <= crop.y + crop.h) {
+        // simulate a mousedown on the overlay for moving
+        dragMode = 'move';
+        dragStartX = pos.x;
+        dragStartY = pos.y;
+        cropStart = { x: crop.x, y: crop.y, w: crop.w, h: crop.h };
+        window.addEventListener('mousemove', onDragMove);
+        window.addEventListener('mouseup', onDragEnd);
+      }
+    });
+
+    // ----- Slider events -----
+    zoomSlider.addEventListener('input', () => {
+      if (!imgLoaded) return;
+      zoomValue.textContent = Math.round(parseFloat(zoomSlider.value) * 100) + '%';
+      computeImageDrawParams(parseFloat(zoomSlider.value));
+      // keep crop within bounds? if zoom changes, crop is still in canvas space; but image may not cover crop.
+      // The preview will clamp, which is fine.
+      redrawEditor();
+      updatePreview();
+    });
+
+    cropSizeSlider.addEventListener('input', () => {
+      if (!imgLoaded) return;
+      const sizePercent = parseFloat(cropSizeSlider.value) / 100;
+      const aspect = getTargetAspect();
+      let newW = displayW * sizePercent;
+      let newH = displayH * sizePercent;
+
+      if (aspect) {
+        if (newW / newH > aspect) newW = newH * aspect;
+        else newH = newW / aspect;
+        if (newW > displayW) { newW = displayW; newH = newW / aspect; }
+        if (newH > displayH) { newH = displayH; newW = newH * aspect; }
+      }
+
+      // Keep crop centered
+      crop.w = newW;
+      crop.h = newH;
+      crop.x = (displayW - newW) / 2;
+      crop.y = (displayH - newH) / 2;
+
+      cropSizeValue.textContent = Math.round(sizePercent * 100) + '%';
+      updateCropOverlayPosition();
+      updatePreview();
+    });
+
+    aspectSelect.addEventListener('change', () => {
+      if (!imgLoaded) return;
+      // Recompute crop to maintain center, adjust to new aspect
+      const aspect = getTargetAspect();
+      if (aspect) {
+        // Keep width, adjust height (or vice versa) to fit
+        let newW = crop.w;
+        let newH = newW / aspect;
+        if (newH > displayH) { newH = displayH; newW = newH * aspect; }
+        if (newW > displayW) { newW = displayW; newH = newW / aspect; }
+        // center
+        crop.x = clamp(crop.x, 0, displayW - newW);
+        crop.y = clamp(crop.y, 0, displayH - newH);
+        crop.w = newW;
+        crop.h = newH;
+        // if crop is off, re-center
+        if (crop.x + crop.w > displayW || crop.y + crop.h > displayH) {
+          crop.x = (displayW - newW) / 2;
+          crop.y = (displayH - newH) / 2;
+        }
+        cropSizeSlider.value = Math.round((newW / displayW) * 100);
+        cropSizeValue.textContent = Math.round((newW / displayW) * 100) + '%';
+      }
+      updateCropOverlayPosition();
+      updatePreview();
+      // update badge
+      const val = aspectSelect.value;
+      if (val === '35x45') previewBadge.textContent = '35mm × 45mm';
+      else if (val === '1x1') previewBadge.textContent = '1:1 square';
+      else previewBadge.textContent = 'free crop';
+    });
+
+    // ----- Upload events -----
+    uploadArea.addEventListener('click', () => fileInput.click());
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.style.background = '#eef2ff';
+      uploadArea.style.borderColor = '#3b82f6';
+    });
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.style.background = '#f8fafc';
+      uploadArea.style.borderColor = '#cbd5e1';
+    });
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.style.background = '#f8fafc';
+      uploadArea.style.borderColor = '#cbd5e1';
+      const file = e.dataTransfer.files[0];
+      if (file) loadImageFile(file);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) loadImageFile(e.target.files[0]);
+    });
+
+    // ----- Download -----
+    downloadBtn.addEventListener('click', () => {
+      if (!originalImage || !imgLoaded) return;
+
+      // Create a canvas at output size, draw the cropped region
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = OUTPUT_W;
+      outCanvas.height = OUTPUT_H;
+      const ctx = outCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, OUTPUT_W, OUTPUT_H);
+
+      const iw = originalImage.naturalWidth;
+      const ih = originalImage.naturalHeight;
+
+      // Map crop rect in editor canvas space to image source coords
+      const srcX = (crop.x - imgDrawX) / imgDrawW * iw;
+      const srcY = (crop.y - imgDrawY) / imgDrawH * ih;
+      const srcW = crop.w / imgDrawW * iw;
+      const srcH = crop.h / imgDrawH * ih;
+
+      const clampedSrcX = clamp(srcX, 0, iw);
+      const clampedSrcY = clamp(srcY, 0, ih);
+      const clampedSrcW = clamp(srcW, 0, iw - clampedSrcX);
+      const clampedSrcH = clamp(srcH, 0, ih - clampedSrcY);
+
+      if (clampedSrcW > 0 && clampedSrcH > 0) {
+        ctx.drawImage(originalImage,
+          clampedSrcX, clampedSrcY, clampedSrcW, clampedSrcH,
+          0, 0, OUTPUT_W, OUTPUT_H);
+      }
+
+      const link = document.createElement('a');
+      link.download = 'passport-photo-35x45mm.png';
+      link.href = outCanvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // ----- Reset button -----
+    resetBtn.addEventListener('click', resetAll);
+
+    // ----- Window resize: keep overlay positioned -----
+    window.addEventListener('resize', () => {
+      if (imgLoaded) updateCropOverlayPosition();
+    });
+
+    // ----- init -----
+    resetAll();
+
+    // Start with upload area visible
+    uploadArea.classList.remove('hidden');
+    editorWrapper.classList.add('hidden');
+    controlsGroup.classList.add('hidden');
+  })();
+</script>
+</body>
+</html>

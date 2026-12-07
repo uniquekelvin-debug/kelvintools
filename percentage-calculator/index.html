@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage calculator · Cloudflare ready</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .calculator-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 20, 40, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      padding: 2.5rem 2.2rem;
+      width: 100%;
+      max-width: 620px;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2a3c;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      background: #1e6f9f;
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 500;
+      padding: 0.25rem 0.9rem;
+      border-radius: 40px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 8px rgba(0, 80, 120, 0.2);
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #3a5f73;
+      margin-bottom: 2.2rem;
+      font-weight: 400;
+      border-left: 4px solid #4f9bc2;
+      padding-left: 1rem;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+      width: fit-content;
+      padding: 0.6rem 1.2rem;
+    }
+
+    .section {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.8rem 1.8rem 1.8rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 30, 50, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      transition: box-shadow 0.2s;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0f3b4f;
+      margin-bottom: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title .icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .input-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-label {
+      font-weight: 500;
+      color: #1f4a60;
+      min-width: 2.4rem;
+      font-size: 1rem;
+    }
+
+    input[type="number"] {
+      flex: 1 1 140px;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #cbdde8;
+      border-radius: 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0a2a38;
+      background: #ffffff;
+      outline: none;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+      min-width: 0;
+      width: 100%;
+    }
+
+    input[type="number"]:focus {
+      border-color: #1e6f9f;
+      box-shadow: 0 0 0 4px rgba(30, 111, 159, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    input[type="number"]:hover {
+      border-color: #8bb3cc;
+    }
+
+    .result-badge {
+      background: #e3f0f8;
+      border-radius: 1.2rem;
+      padding: 0.7rem 1.2rem;
+      font-weight: 600;
+      color: #0f3b4f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border: 1px solid #c1dae9;
+      margin-top: 1rem;
+      transition: all 0.2s;
+    }
+
+    .result-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2b5e7a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0e4b6b;
+      line-height: 1.2;
+      word-break: break-word;
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #b8d0df, transparent);
+      margin: 1.3rem 0 1rem 0;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #6f8e9f;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .equal-symbol {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #407a99;
+      margin: 0 0.2rem;
+    }
+
+    @media (max-width: 500px) {
+      .calculator-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .section {
+        padding: 1.2rem;
+      }
+      .result-value {
+        font-size: 1.3rem;
+      }
+      .input-label {
+        min-width: 100%;
+      }
+      .input-row {
+        gap: 0.4rem;
+      }
+    }
+
+    /* remove spinners for cleaner look */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .signature {
+      text-align: center;
+      margin-top: 1.3rem;
+      font-size: 0.75rem;
+      color: #94afbe;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card">
+    <h1>
+      <span>%</span> Percentage
+    </h1>
+    <div class="subhead">Quick & precise · three essential calculators</div>
+
+    <!-- 1. What is X% of Y? -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">🔹</span> What is <span style="color:#1e6f9f;">X%</span> of Y?
+      </div>
+      <div class="input-row">
+        <span class="input-label">X</span>
+        <input type="number" id="percX" value="15" step="any" placeholder="Percentage">
+        <span class="equal-symbol">%</span>
+        <span class="input-label">Y</span>
+        <input type="number" id="numY" value="200" step="any" placeholder="Number">
+      </div>
+      <div class="result-badge">
+        <span class="result-label"><span>📌</span> Result</span>
+        <span class="result-value" id="result1">30</span>
+      </div>
+    </div>
+
+    <!-- 2. X is what % of Y? -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">🔸</span> X is what % of Y?
+      </div>
+      <div class="input-row">
+        <span class="input-label">X</span>
+        <input type="number" id="partX" value="25" step="any" placeholder="Part">
+        <span class="input-label" style="min-width: auto;">of</span>
+        <input type="number" id="wholeY" value="200" step="any" placeholder="Whole">
+      </div>
+      <div class="result-badge">
+        <span class="result-label"><span>📌</span> Percentage</span>
+        <span class="result-value" id="result2">12.5%</span>
+      </div>
+    </div>
+
+    <!-- 3. Percentage increase / decrease -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">📈</span> Percentage increase / decrease
+      </div>
+      <div class="input-row">
+        <span class="input-label">From</span>
+        <input type="number" id="fromVal" value="80" step="any" placeholder="Original value">
+        <span class="input-label" style="min-width: auto;">→</span>
+        <input type="number" id="toVal" value="100" step="any" placeholder="New value">
+      </div>
+      <div class="result-badge">
+        <span class="result-label"><span>📌</span> Change</span>
+        <span class="result-value" id="result3">+25.0%</span>
+      </div>
+      <div class="small-note" style="margin-top: 0.8rem;">
+        <span>ⓘ</span> Positive = increase, negative = decrease
+      </div>
+    </div>
+
+    <div class="signature">⚡ works offline · Cloudflare Pages ready</div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- get references -----
+      // calculator 1
+      const percX = document.getElementById('percX');
+      const numY = document.getElementById('numY');
+      const result1 = document.getElementById('result1');
+
+      // calculator 2
+      const partX = document.getElementById('partX');
+      const wholeY = document.getElementById('wholeY');
+      const result2 = document.getElementById('result2');
+
+      // calculator 3
+      const fromVal = document.getElementById('fromVal');
+      const toVal = document.getElementById('toVal');
+      const result3 = document.getElementById('result3');
+
+      // ----- helper: safe parse float, return 0 if NaN/empty, but preserve sign -----
+      function parseNumberInput(inputEl) {
+        const raw = inputEl.value.trim();
+        if (raw === '') return 0;
+        const num = Number(raw);
+        return isNaN(num) ? 0 : num;
+      }
+
+      // ----- update all three results -----
+      function updateAll() {
+        // ---------- 1. What is X% of Y? ----------
+        const x1 = parseNumberInput(percX);
+        const y1 = parseNumberInput(numY);
+        const res1 = (x1 / 100) * y1;
+        // format: avoid long decimals, show up to 6 decimals, strip trailing zeros
+        result1.textContent = formatNumber(res1, 6);
+
+        // ---------- 2. X is what % of Y? ----------
+        const x2 = parseNumberInput(partX);
+        const y2 = parseNumberInput(wholeY);
+        let res2;
+        if (y2 === 0) {
+          res2 = (x2 === 0) ? 0 : NaN;   // 0/0 → 0 ; x/0 → Infinity/NaN? better show "∞" or "—"
+        } else {
+          res2 = (x2 / y2) * 100;
+        }
+        // format with % symbol
+        if (y2 === 0) {
+          if (x2 === 0) {
+            result2.textContent = '0%';
+          } else {
+            // division by zero: display as "∞" or "—"
+            result2.textContent = (x2 > 0) ? '∞' : '-∞';
+          }
+        } else {
+          // round to max 6 decimals, trim
+          result2.textContent = formatNumber(res2, 6) + '%';
+        }
+
+        // ---------- 3. Percentage increase/decrease ----------
+        const from = parseNumberInput(fromVal);
+        const to = parseNumberInput(toVal);
+        let res3;
+        if (from === 0) {
+          // if from = 0, percent change is undefined (or infinity if to != 0)
+          if (to === 0) res3 = 0; // 0 to 0 → 0% change
+          else res3 = NaN; // will be handled
+        } else {
+          res3 = ((to - from) / from) * 100;
+        }
+
+        if (from === 0) {
+          if (to === 0) {
+            result3.textContent = '0.0%';
+          } else {
+            result3.textContent = (to > 0) ? '∞' : '-∞';
+          }
+        } else {
+          // format with sign, one decimal or up to 6? better show 1 decimal for readability
+          const formatted = formatNumber(res3, 2);  // 2 decimal places max
+          // add plus sign for positive if > 0
+          const num = parseFloat(formatted);
+          if (num > 0) {
+            result3.textContent = '+' + formatted + '%';
+          } else if (num < 0) {
+            result3.textContent = formatted + '%';
+          } else {
+            result3.textContent = '0.0%';
+          }
+        }
+      }
+
+      // ----- helper to format numbers: round to maxDecimals, strip trailing zeros, handle negative zero -----
+      function formatNumber(value, maxDecimals = 6) {
+        if (!isFinite(value)) {
+          if (value === Infinity) return '∞';
+          if (value === -Infinity) return '-∞';
+          return '—';
+        }
+        // avoid negative zero
+        if (Object.is(value, -0)) value = 0;
+
+        // round to maxDecimals
+        const rounded = Number(value.toFixed(maxDecimals));
+        // convert to string and remove trailing zeros
+        let str = rounded.toString();
+        // if it contains decimal point, remove trailing zeros and possibly the dot
+        if (str.includes('.')) {
+          str = str.replace(/\.?0+$/, '');
+        }
+        return str;
+      }
+
+      // ----- attach event listeners -----
+      const allInputs = [percX, numY, partX, wholeY, fromVal, toVal];
+      allInputs.forEach(input => {
+        input.addEventListener('input', updateAll);
+        // optional: also update on change (e.g., after spinner)
+        input.addEventListener('change', updateAll);
+      });
+
+      // call once to initialize results based on default values
+      updateAll();
+
+      // small extra: prevent wheel changing values on focused number inputs (nice UX)
+      allInputs.forEach(input => {
+        input.addEventListener('wheel', (e) => {
+          if (document.activeElement === input) {
+            e.preventDefault(); // prevent accidental scroll changes
+          }
+        }, { passive: false });
+      });
+
+    })();
+  </script>
+</body>
+</html>

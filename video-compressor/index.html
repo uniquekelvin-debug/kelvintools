@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudFlare Page · Video Compressor</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
+    body { background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
+    .card { background: #ffffff; max-width: 760px; width: 100%; border-radius: 2.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); padding: 2rem 2rem 2.2rem; border: 1px solid rgba(255,255,255,0.5); }
+    h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; color: #0b1e33; display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.5rem; }
+    h1 span { background: linear-gradient(135deg, #0066ff, #4f9aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subhead { color: #475569; font-size: 1rem; margin-bottom: 1.8rem; border-left: 4px solid #0066ff; padding-left: 1rem; font-weight: 400; line-height: 1.5; }
+    .dropzone { border: 2px dashed #cbd5e1; background: #f9fcff; border-radius: 1.8rem; padding: 2rem 1rem; text-align: center; transition: border 0.2s, background 0.2s; cursor: pointer; margin-bottom: 1.8rem; }
+    .dropzone.dragover { border-color: #0066ff; background: #eef5ff; }
+    .dropzone p { font-size: 1.1rem; color: #1e293b; font-weight: 500; margin-bottom: 0.4rem; }
+    .dropzone small { color: #64748b; display: block; margin-top: 0.5rem; }
+    .file-input { display: none; }
+    .file-info { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border-radius: 100px; padding: 0.6rem 1.2rem; margin-bottom: 1.8rem; font-size: 0.95rem; word-break: break-word; color: #1e293b; border: 1px solid #e2e8f0; }
+    .file-info .name { font-weight: 500; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-info .size { background: #ffffff; padding: 0.2rem 0.8rem; border-radius: 40px; color: #0f172a; font-weight: 500; font-size: 0.85rem; border: 1px solid #cbd5e1; }
+    .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.8rem; }
+    .quality-selector { display: flex; align-items: center; gap: 0.5rem; background: #f1f5f9; padding: 0.3rem 0.3rem 0.3rem 1rem; border-radius: 3rem; border: 1px solid #e2e8f0; }
+    .quality-selector label { font-size: 0.9rem; font-weight: 500; color: #334155; }
+    .quality-selector select { background: white; border: none; padding: 0.6rem 1.8rem 0.6rem 1rem; border-radius: 2rem; font-weight: 500; font-size: 0.9rem; color: #0f172a; cursor: pointer; outline: none; border: 1px solid #cbd5e1; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.7rem center; background-size: 14px; }
+    .btn { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 3rem; padding: 0.75rem 1.8rem; font-weight: 600; font-size: 0.95rem; color: #1e293b; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: all 0.15s; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+    .btn-primary { background: #0066ff; border: 1px solid #0066ff; color: white; box-shadow: 0 8px 18px -6px #0066ff80; }
+    .btn-primary:hover:not(:disabled) { background: #0052cc; border-color: #0052cc; transform: scale(1.01); }
+    .btn-primary:disabled { background: #94a3b8; border-color: #94a3b8; box-shadow: none; opacity: 0.7; cursor: not-allowed; }
+    .btn-secondary { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-secondary:hover:not(:disabled) { background: #eef2f6; }
+    .progress-container { margin: 1.5rem 0 1rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; color: #334155; margin-bottom: 0.4rem; }
+    .progress-bar-bg { width: 100%; height: 0.8rem; background: #e2e8f0; border-radius: 1rem; overflow: hidden; box-shadow: inset 0 1px 3px #0000000d; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0066ff, #4f9aff); border-radius: 1rem; transition: width 0.2s ease; }
+    .status-message { font-size: 0.9rem; color: #475569; margin-top: 0.5rem; text-align: center; min-height: 1.4rem; }
+    .download-area { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 1.6rem; }
+    .size-comparison { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 0.8rem 1.2rem; margin-top: 1.6rem; }
+    .size-comparison .item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .size-comparison .item .lbl { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+    .size-comparison .item .val { font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+    .size-comparison .item .val.old { color: #94a3b8; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .size-comparison .item .val.new { color: #15803d; }
+    .size-comparison .arrow { font-size: 1.4rem; color: #cbd5e1; }
+    .size-comparison .badge-saved { background: #dcfce7; color: #166534; padding: 0.35rem 0.9rem; border-radius: 40px; font-weight: 700; font-size: 0.85rem; border: 1px solid #bbf7d0; }
+    .size-comparison .badge-grew { background: #fee2e2; color: #991b1b; padding: 0.35rem 0.9rem; border-radius: 40px; font-weight: 700; font-size: 0.85rem; border: 1px solid #fecaca; }
+    .download-link { text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; background: #0f172a; color: white; padding: 0.75rem 1.8rem; border-radius: 3rem; font-weight: 600; font-size: 0.95rem; transition: background 0.15s; border: none; cursor: pointer; }
+    .download-link:hover { background: #1e293b; }
+    .hidden { display: none !important; }
+    footer { margin-top: 1.8rem; text-align: center; font-size: 0.8rem; color: #94a3b8; }
+    @media (max-width: 500px) {
+      .card { padding: 1.5rem; }
+      h1 { font-size: 1.8rem; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .quality-selector { justify-content: space-between; }
+      .btn { width: 100%; }
+      .file-info .name { max-width: 45%; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1><span>🎬 Compress</span> Video</h1>
+    <div class="subhead">Reduce file size directly in your browser · no upload · no server</div>
+
+    <input type="file" id="fileInput" class="file-input" accept="video/*">
+
+    <div class="dropzone" id="dropzone">
+      <p>📁 Drag &amp; drop a video here</p>
+      <small>or click to browse · MP4, WebM, MOV (browser supported)</small>
+    </div>
+
+    <div id="fileInfo" class="file-info hidden">
+      <span class="name" id="fileName">—</span>
+      <span class="size" id="fileSize">0 MB</span>
+    </div>
+
+    <div class="controls">
+      <div class="quality-selector">
+        <label for="qualitySelect">⚙️ Quality</label>
+        <select id="qualitySelect">
+          <option value="low">Low (smallest)</option>
+          <option value="medium" selected>Medium (balanced)</option>
+          <option value="high">High (better)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="compressBtn" disabled>🚀 Compress video</button>
+      <button class="btn btn-secondary" id="resetBtn" disabled>✖ Clear</button>
+    </div>
+
+    <div class="progress-container hidden" id="progressContainer">
+      <div class="progress-label">
+        <span>Compressing…</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <div class="size-comparison hidden" id="sizeComparison">
+      <div class="item">
+        <span class="lbl">Original</span>
+        <span class="val old" id="origSizeVal">—</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="item">
+        <span class="lbl">Result</span>
+        <span class="val new" id="newSizeVal">—</span>
+      </div>
+      <span class="badge-saved" id="savedBadge">—</span>
+    </div>
+
+    <div class="download-area hidden" id="downloadArea">
+      <button class="download-link" id="downloadBtn">⬇️ Download result</button>
+    </div>
+
+    <footer>Works with MediaRecorder · Cloudflare Pages ready</footer>
+  </div>
+
+  <script>
+    (function() {
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfo = document.getElementById('fileInfo');
+      const fileNameEl = document.getElementById('fileName');
+      const fileSizeEl = document.getElementById('fileSize');
+      const compressBtn = document.getElementById('compressBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const qualitySelect = document.getElementById('qualitySelect');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressFill = document.getElementById('progressFill');
+      const statusMessage = document.getElementById('statusMessage');
+      const downloadArea = document.getElementById('downloadArea');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const sizeComparison = document.getElementById('sizeComparison');
+      const origSizeVal = document.getElementById('origSizeVal');
+      const newSizeVal = document.getElementById('newSizeVal');
+      const savedBadge = document.getElementById('savedBadge');
+
+      let selectedFile = null;
+      let compressedBlob = null;
+      let compressedFileName = 'result.webm';
+      let mediaRecorder = null;
+      let isCompressing = false;
+      let downloadUrl = null;
+
+      function formatSize(bytes) {
+        if (bytes == null) return '—';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function revokeDownloadUrl() {
+        if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
+      }
+
+      function resetUI(keepFile = false) {
+        revokeDownloadUrl();
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (e) {}
+        }
+        progressContainer.classList.add('hidden');
+        progressFill.style.width = '0%';
+        progressPercent.textContent = '0%';
+        statusMessage.textContent = '';
+        downloadArea.classList.add('hidden');
+        sizeComparison.classList.add('hidden');
+
+        if (!keepFile) {
+          selectedFile = null;
+          compressedBlob = null;
+          fileInfo.classList.add('hidden');
+          fileNameEl.textContent = '—';
+          fileSizeEl.textContent = '0 MB';
+          compressBtn.disabled = true;
+          resetBtn.disabled = true;
+          fileInput.value = '';
+        } else {
+          compressBtn.disabled = !selectedFile;
+          resetBtn.disabled = !selectedFile;
+        }
+      }
+
+      function setFile(file) {
+        if (!file) return;
+        if (!file.type.startsWith('video/')) {
+          alert('Please select a video file.');
+          return;
+        }
+        resetUI(true);
+        selectedFile = file;
+        compressedBlob = null;
+        fileNameEl.textContent = file.name;
+        fileSizeEl.textContent = formatSize(file.size);
+        fileInfo.classList.remove('hidden');
+        compressBtn.disabled = false;
+        resetBtn.disabled = false;
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (fileInput.files.length) setFile(fileInput.files[0]);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        resetUI(false);
+        qualitySelect.value = 'medium';
+      });
+
+      function pickMimeType() {
+        const candidates = [
+          { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+          { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+          { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+          { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+          { mime: 'video/webm', ext: 'webm' },
+          { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
+          { mime: 'video/mp4', ext: 'mp4' },
+        ];
+        for (const c of candidates) {
+          if (MediaRecorder.isTypeSupported(c.mime)) return c;
+        }
+        return { mime: '', ext: 'webm' };
+      }
+
+      // ---- one encoding attempt ----
+      async function encodeOnce(videoEl, targetVideoBps, targetAudioBps, mimeInfo) {
+        const stream = videoEl.captureStream();
+        if (stream.getVideoTracks().length === 0) {
+          throw new Error('No video track captured');
+        }
+        const options = {
+          videoBitsPerSecond: Math.round(targetVideoBps),
+          audioBitsPerSecond: targetAudioBps,
+        };
+        if (mimeInfo.mime) options.mimeType = mimeInfo.mime;
+
+        let recorder;
+        try {
+          recorder = new MediaRecorder(stream, options);
+        } catch (e) {
+          recorder = new MediaRecorder(stream, mimeInfo.mime ? { mimeType: mimeInfo.mime } : {});
+        }
+        mediaRecorder = recorder;
+        const chunks = [];
+        recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+
+        const done = new Promise((resolve, reject) => {
+          recorder.onstop = () => {
+            const mime = (recorder.mimeType || 'video/webm').split(';')[0];
+            resolve(new Blob(chunks, { type: mime }));
+          };
+          recorder.onerror = (e) => reject(e.error || new Error('Recorder error'));
+        });
+
+        videoEl.currentTime = 0;
+        await videoEl.play();
+        recorder.start(250);
+
+        const duration = videoEl.duration || 1;
+        const intervalId = setInterval(() => {
+          const pct = Math.min(100, ((videoEl.currentTime || 0) / duration) * 100);
+          progressFill.style.width = pct + '%';
+          progressPercent.textContent = Math.round(pct) + '%';
+        }, 200);
+
+        await new Promise((resolve) => { videoEl.onended = resolve; });
+
+        if (recorder.state !== 'inactive') recorder.stop();
+        const blob = await done;
+        clearInterval(intervalId);
+        stream.getTracks().forEach(t => { try { t.stop(); } catch(e){} });
+        return blob;
+      }
+
+      async function compressVideo() {
+        if (!selectedFile || isCompressing) return;
+        isCompressing = true;
+        compressBtn.disabled = true;
+        resetBtn.disabled = true;
+
+        revokeDownloadUrl();
+        downloadArea.classList.add('hidden');
+        sizeComparison.classList.add('hidden');
+        progressContainer.classList.remove('hidden');
+        progressFill.style.width = '0%';
+        progressPercent.textContent = '0%';
+        statusMessage.textContent = 'Reading video metadata…';
+
+        let videoEl = null;
+        let srcUrl = null;
+
+        try {
+          const originalSize = selectedFile.size;
+          srcUrl = URL.createObjectURL(selectedFile);
+
+          videoEl = document.createElement('video');
+          videoEl.preload = 'auto';
+          videoEl.muted = true;
+          videoEl.playsInline = true;
+          videoEl.src = srcUrl;
+
+          await new Promise((resolve, reject) => {
+            videoEl.onloadedmetadata = () => resolve();
+            videoEl.onerror = () => reject(new Error('Could not decode video'));
+          });
+
+          const duration = videoEl.duration;
+          if (!duration || !isFinite(duration)) throw new Error('Invalid video duration');
+
+          const originalBps = (originalSize * 8) / duration;
+          const quality = qualitySelect.value;
+
+          // tighter ratios
+          let ratio, hardCap, audioBps;
+          if (quality === 'low')       { ratio = 0.25; hardCap =   500_000; audioBps = 48_000; }
+          else if (quality === 'high') { ratio = 0.65; hardCap = 3_000_000; audioBps = 96_000; }
+          else                         { ratio = 0.45; hardCap = 1_200_000; audioBps = 64_000; }
+
+          const mimeInfo = pickMimeType();
+
+          // Attempts: start at desired target, then halve twice if result still too big
+          const initialTarget = Math.max(80_000, Math.min(originalBps * ratio, hardCap));
+
+          let bestBlob = null;
+          let attempt = 0;
+          let targetVideoBps = initialTarget;
+
+          while (attempt < 4) {
+            attempt++;
+            statusMessage.textContent = `Encoding attempt ${attempt}…`;
+            progressFill.style.width = '0%';
+            progressPercent.textContent = '0%';
+
+            const blob = await encodeOnce(videoEl, targetVideoBps, audioBps, mimeInfo);
+            console.log(`Attempt ${attempt}: target=${Math.round(targetVideoBps)}bps → result=${formatSize(blob.size)} (original=${formatSize(originalSize)})`);
+
+            // Keep the smallest result we've seen
+            if (!bestBlob || blob.size < bestBlob.size) bestBlob = blob;
+
+            // Good enough — smaller than original
+            if (blob.size < originalSize) {
+              bestBlob = blob;
+              break;
+            }
+
+            // Otherwise halve the target and try again
+            targetVideoBps = Math.round(targetVideoBps * 0.5);
+            if (targetVideoBps < 40_000) break; // floor
+          }
+
+          // Final check: if even the smallest attempt is not smaller, fall back to the original file
+          let finalBlob;
+          let finalIsOriginal = false;
+          if (bestBlob && bestBlob.size < originalSize) {
+            finalBlob = bestBlob;
+          } else {
+            // Re-encoding made it worse — deliver the original untouched
+            finalBlob = selectedFile;
+            finalIsOriginal = true;
+          }
+
+          compressedBlob = finalBlob;
+          const newSize = finalBlob.size;
+
+          const base = selectedFile.name.replace(/\.[^/.]+$/, '');
+          if (finalIsOriginal) {
+            compressedFileName = selectedFile.name;
+          } else {
+            compressedFileName = `${base}_compressed.${mimeInfo.ext}`;
+          }
+          downloadUrl = URL.createObjectURL(finalBlob);
+
+          // Show result
+          origSizeVal.textContent = formatSize(originalSize);
+          newSizeVal.textContent = formatSize(newSize);
+
+          const diffPct = originalSize > 0 ? ((originalSize - newSize) / originalSize) * 100 : 0;
+          if (finalIsOriginal) {
+            savedBadge.textContent = '⚠ Already optimal';
+            savedBadge.className = 'badge-grew';
+            statusMessage.textContent = 'This file is already efficiently compressed — returning the original.';
+          } else if (newSize < originalSize) {
+            savedBadge.textContent = `✓ ${diffPct.toFixed(1)}% smaller`;
+            savedBadge.className = 'badge-saved';
+            statusMessage.textContent = 'Done!';
+          } else {
+            savedBadge.textContent = 'same size';
+            savedBadge.className = 'badge-saved';
+            statusMessage.textContent = 'Done!';
+          }
+
+          progressFill.style.width = '100%';
+          progressPercent.textContent = '100%';
+          sizeComparison.classList.remove('hidden');
+          downloadArea.classList.remove('hidden');
+
+          downloadBtn.onclick = () => {
+            if (!downloadUrl) return;
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = compressedFileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+
+        } catch (err) {
+          console.error('Compression error:', err);
+          statusMessage.textContent = '❌ Failed: ' + (err.message || 'unknown error');
+          progressFill.style.width = '0%';
+          progressPercent.textContent = '0%';
+        } finally {
+          isCompressing = false;
+          compressBtn.disabled = !selectedFile;
+          resetBtn.disabled = !selectedFile;
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            try { mediaRecorder.stop(); } catch (e) {}
+          }
+          if (srcUrl) { URL.revokeObjectURL(srcUrl); srcUrl = null; }
+          if (videoEl) { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); videoEl = null; }
+        }
+      }
+
+      compressBtn.addEventListener('click', compressVideo);
+      window.addEventListener('beforeunload', revokeDownloadUrl);
+    })();
+  </script>
+</body>
+</html>

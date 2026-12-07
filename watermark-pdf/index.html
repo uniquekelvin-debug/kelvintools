@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Watermarker · Cloudflare Pages</title>
+    <!-- PDF-lib & fontkit for watermarking, plus download helper -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f1f5f9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            max-width: 650px;
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 32px;
+            transition: all 0.2s ease;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        h1 svg {
+            width: 36px;
+            height: 36px;
+            color: #3b82f6;
+        }
+        .subhead {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 16px;
+            background: #f8fafc;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 16px;
+        }
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+            margin-bottom: 24px;
+        }
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .upload-area.active {
+            border-color: #3b82f6;
+            background: #dbeafe;
+        }
+        .upload-area p {
+            color: #334155;
+            font-weight: 500;
+        }
+        .upload-area .small {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        .file-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #1e293b;
+            margin-bottom: 24px;
+            word-break: break-word;
+        }
+        .file-info span:first-child {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .file-info .badge {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+        .input-group input {
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.15s;
+            background: white;
+        }
+        .input-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+        }
+        .input-group input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        .row-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            padding: 14px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.15s;
+            flex: 1 1 auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        button.primary {
+            background: #3b82f6;
+            border: 1.5px solid #3b82f6;
+            color: white;
+            box-shadow: 0 8px 16px -6px rgba(59,130,246,0.3);
+        }
+        button.primary:hover:not(:disabled) {
+            background: #2563eb;
+            border-color: #2563eb;
+            transform: translateY(-1px);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        button.secondary:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .status {
+            margin-top: 22px;
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            color: #1e293b;
+            border-left: 4px solid #94a3b8;
+        }
+        .status.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+        .status.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left-color: #ef4444;
+        }
+        .status.info {
+            background: #eff6ff;
+            color: #1e40af;
+            border-left-color: #3b82f6;
+        }
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top-color: #3b82f6;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11V7m0 0l-2 2m2-2l2 2" />
+            </svg>
+            PDF Watermarker
+        </h1>
+        <div class="subhead">
+            Add diagonal text watermark to any PDF — right in your browser.<br>
+            No upload, no server, 100% private.
+        </div>
+
+        <!-- upload -->
+        <div class="upload-area" id="uploadArea">
+            <p>📄 Click to select a PDF file</p>
+            <div class="small">or drag & drop it here</div>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+        </div>
+
+        <!-- file info (hidden by default) -->
+        <div id="fileInfo" class="file-info hidden">
+            <span id="fileName">document.pdf</span>
+            <span class="badge" id="fileSize">0 KB</span>
+        </div>
+
+        <!-- watermark text input -->
+        <div class="input-group">
+            <label for="watermarkText">Watermark text</label>
+            <input type="text" id="watermarkText" placeholder="e.g. CONFIDENTIAL, DRAFT, SAMPLE" value="CONFIDENTIAL">
+        </div>
+
+        <!-- action buttons -->
+        <div class="row-buttons">
+            <button id="watermarkBtn" class="primary" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Apply watermark
+            </button>
+            <button id="clearBtn" class="secondary" disabled>Clear file</button>
+        </div>
+
+        <!-- status message -->
+        <div id="status" class="status info hidden">
+            <span id="statusIcon">ℹ️</span>
+            <span id="statusMessage">Ready. Select a PDF file to begin.</span>
+        </div>
+
+        <div class="footer-note">
+            Watermark is applied diagonally, semi-transparent, on every page.<br>
+            File never leaves your device.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileInfoDiv = document.getElementById('fileInfo');
+            const fileNameSpan = document.getElementById('fileName');
+            const fileSizeSpan = document.getElementById('fileSize');
+            const watermarkTextInput = document.getElementById('watermarkText');
+            const watermarkBtn = document.getElementById('watermarkBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const statusDiv = document.getElementById('status');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusMessage = document.getElementById('statusMessage');
+
+            // State
+            let currentFile = null;          // ArrayBuffer of the PDF
+            let currentFileName = 'document.pdf';
+
+            // ----- helper: display status -----
+            function setStatus(type, message, icon = null) {
+                statusDiv.classList.remove('hidden', 'success', 'error', 'info');
+                statusDiv.classList.add(type);
+                let defaultIcon = 'ℹ️';
+                if (type === 'success') defaultIcon = '✅';
+                if (type === 'error') defaultIcon = '❌';
+                if (type === 'info') defaultIcon = 'ℹ️';
+                statusIcon.textContent = icon || defaultIcon;
+                statusMessage.textContent = message;
+            }
+
+            function hideStatus() {
+                statusDiv.classList.add('hidden');
+            }
+
+            // ----- update buttons based on file presence -----
+            function updateButtons() {
+                if (currentFile) {
+                    watermarkBtn.disabled = false;
+                    clearBtn.disabled = false;
+                    fileInfoDiv.classList.remove('hidden');
+                } else {
+                    watermarkBtn.disabled = true;
+                    clearBtn.disabled = true;
+                    fileInfoDiv.classList.add('hidden');
+                }
+            }
+
+            // ----- format file size -----
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+                return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+            }
+
+            // ----- reset / clear file -----
+            function clearFile() {
+                currentFile = null;
+                currentFileName = 'document.pdf';
+                fileInput.value = '';
+                fileNameSpan.textContent = '';
+                fileSizeSpan.textContent = '';
+                updateButtons();
+                setStatus('info', 'File removed. Select a PDF to start again.');
+            }
+
+            // ----- process selected file -----
+            async function handleFile(file) {
+                if (!file) return;
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    setStatus('error', 'Please select a valid PDF file.');
+                    return;
+                }
+
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    currentFile = arrayBuffer;
+                    currentFileName = file.name || 'document.pdf';
+                    fileNameSpan.textContent = currentFileName;
+                    fileSizeSpan.textContent = formatFileSize(file.size);
+                    updateButtons();
+                    setStatus('success', `"${currentFileName}" loaded. Ready to watermark.`, '📄');
+                } catch (err) {
+                    console.error(err);
+                    setStatus('error', 'Could not read file. It may be corrupted or protected.');
+                    clearFile();
+                }
+            }
+
+            // ----- drag & drop + click handlers -----
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('active');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('active');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('active');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // ----- clear button -----
+            clearBtn.addEventListener('click', () => {
+                clearFile();
+            });
+
+            // ----- watermark PDF core function -----
+            async function applyWatermark() {
+                if (!currentFile) {
+                    setStatus('error', 'No PDF file loaded.');
+                    return;
+                }
+
+                const watermarkText = watermarkTextInput.value.trim() || 'CONFIDENTIAL';
+                setStatus('info', 'Applying watermark… please wait.', '⏳');
+                watermarkBtn.disabled = true;
+                clearBtn.disabled = true;
+
+                try {
+                    // Load PDF using pdf-lib
+                    const { PDFDocument, rgb, degrees, StandardFonts } = PDFLib;
+                    const pdfDoc = await PDFDocument.load(currentFile, { ignoreEncryption: true });
+                    
+                    // Embed standard font (Helvetica is built-in, no fontkit needed)
+                    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+                    
+                    const pages = pdfDoc.getPages();
+                    if (pages.length === 0) {
+                        throw new Error('PDF has no pages.');
+                    }
+
+                    // Watermark style: big, semi-transparent, rotated diagonally
+                    const fontSize = 60;
+                    const opacity = 0.35;
+                    const textColor = rgb(0.7, 0.7, 0.7); // light gray
+                    
+                    for (const page of pages) {
+                        const { width, height } = page.getSize();
+                        
+                        // approximate text width for centering
+                        const textWidth = font.widthOfTextAtSize(watermarkText, fontSize);
+                        const textHeight = font.heightAtSize(fontSize);
+                        
+                        // rotation 45° (diagonal)
+                        const angle = degrees(45);
+                        
+                        // Calculate position: center of page, but adjust for rotation
+                        // We want the text to be rotated around its center. 
+                        // Easiest: place text at center minus half width/height (without rotation),
+                        // but since rotation is around the start point, we need to translate & rotate.
+                        // Simpler approach: compute position so the rotated text appears centered.
+                        // Let's use a common technique: move origin to page center, rotate, then draw text
+                        // at offset (-textWidth/2, -textHeight/2). BUT PDF-lib drawText doesn't support
+                        // rotation around arbitrary point easily. We'll use the rotate option and
+                        // adjust coordinates manually.
+                        
+                        // Alternative: draw text with x,y being bottom-left of unrotated text.
+                        // Then set rotate: angle, and adjust position so it looks centered.
+                        // After rotation, the text bounding box rotates. We'll use the formula:
+                        // x = (width/2) - (textWidth/2)*cos(angle) + (textHeight/2)*sin(angle)
+                        // y = (height/2) - (textWidth/2)*sin(angle) - (textHeight/2)*cos(angle)
+                        // But this is error-prone.
+                        
+                        // Let's use a simpler method: for each page, we place the watermark near
+                        // the center, using rotation around a point that we set as the origin.
+                        // Actually pdf-lib's drawText rotates around (x,y) as origin.
+                        // So to center the rotated text, we can set x,y to the center of the page,
+                        // then shift the text by half its width/height in rotated coordinates?
+                        // I'll use a well-known approach: translate to center, rotate, then draw
+                        // at (-textWidth/2, -textHeight/2) but pdf-lib doesn't have translate.
+                        
+                        // We'll use a workaround: compute offset using rotation matrix.
+                        // Given rotation angle theta, the center of text after rotation is:
+                        // centerX = x + (textWidth/2)*cos(theta) - (textHeight/2)*sin(theta)
+                        // centerY = y + (textWidth/2)*sin(theta) + (textHeight/2)*cos(theta)
+                        // We want centerX = width/2, centerY = height/2.
+                        // So x = width/2 - (textWidth/2)*cos(theta) + (textHeight/2)*sin(theta)
+                        // y = height/2 - (textWidth/2)*sin(theta) - (textHeight/2)*cos(theta)
+                        
+                        const theta = Math.PI / 4; // 45 degrees in radians
+                        const cos = Math.cos(theta);
+                        const sin = Math.sin(theta);
+                        
+                        // Note: textHeight is the font's height, but actual text height might be different.
+                        // We'll use font.heightAtSize which returns ascent+descent ~ full height.
+                        const halfW = textWidth / 2;
+                        const halfH = textHeight / 2;
+                        
+                        // Compute position so that the rotated text is centered
+                        const x = (width / 2) - (halfW * cos) + (halfH * sin);
+                        const y = (height / 2) - (halfW * sin) - (halfH * cos);
+                        
+                        // Draw the watermark
+                        page.drawText(watermarkText, {
+                            x: x,
+                            y: y,
+                            size: fontSize,
+                            font: font,
+                            color: textColor,
+                            opacity: opacity,
+                            rotate: angle,
+                        });
+                        
+                        // Optional: add a second watermark at a different position? Not needed.
+                    }
+
+                    // Save the watermarked PDF
+                    const pdfBytes = await pdfDoc.save();
+                    
+                    // Create download link
+                    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    // Name: original name with "_watermarked" suffix
+                    const baseName = currentFileName.replace(/\.pdf$/i, '');
+                    a.download = `${baseName}_watermarked.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    setStatus('success', `Watermark applied! Download started.`, '🎉');
+                } catch (err) {
+                    console.error(err);
+                    setStatus('error', `Watermark failed: ${err.message || 'Unknown error'}`);
+                } finally {
+                    watermarkBtn.disabled = false;
+                    clearBtn.disabled = false;
+                }
+            }
+
+            // ----- attach watermark button -----
+            watermarkBtn.addEventListener('click', applyWatermark);
+
+            // ----- initialize -----
+            updateButtons();
+            setStatus('info', 'Ready. Select a PDF file to begin.');
+
+            // Prevent default drag behavior on window (so drop anywhere doesn't open file)
+            window.addEventListener('dragover', (e) => e.preventDefault());
+            window.addEventListener('drop', (e) => e.preventDefault());
+        })();
+    </script>
+</body>
+</html>

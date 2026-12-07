@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇸🇬 Singapore Income Tax Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .calculator-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.2s ease;
+    }
+
+    .calculator-card:hover {
+      transform: scale(1.005);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e33;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      border-bottom: 2px solid #cfdfed;
+      padding-bottom: 0.9rem;
+    }
+
+    .subhead {
+      font-size: 0.9rem;
+      color: #3b5e7e;
+      margin-top: 0.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      background: #eef4fa;
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+    }
+
+    .subhead span {
+      background: #1e5a8a;
+      color: white;
+      font-weight: 600;
+      padding: 0.15rem 0.75rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #1a3b55;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 1.2rem;
+      font-weight: 600;
+      color: #3f6d94;
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 1rem 1rem 1rem 2.8rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      border: 2px solid #cbdbe9;
+      border-radius: 1.5rem;
+      background: white;
+      outline: none;
+      transition: 0.2s;
+      color: #0a1d2e;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    input[type="number"]:focus {
+      border-color: #2b6c9e;
+      box-shadow: 0 0 0 4px rgba(43, 108, 158, 0.15);
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.8rem;
+      color: #5e7e9b;
+      margin-top: 0.45rem;
+      margin-left: 1rem;
+    }
+
+    .relief-hint {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: #2d5677;
+    }
+
+    .relief-hint span {
+      background: #d9e6f2;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+    }
+
+    .result-area {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.5rem;
+      margin: 2rem 0 1rem 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 8px 20px -6px rgba(0, 30, 60, 0.15);
+      border: 1px solid #d5e5f0;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1rem;
+      color: #1c3c57;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #c2d6e8;
+    }
+
+    .result-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .result-row .label {
+      font-weight: 500;
+      color: #2b4d6a;
+    }
+
+    .result-row .value {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0d2c45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-tax {
+      margin-top: 0.75rem;
+      background: #0b2e4a;
+      border-radius: 1.5rem;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .big-tax .label {
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      opacity: 0.9;
+    }
+
+    .big-tax .value {
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffdf8c;
+    }
+
+    .big-tax .value span {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-right: 4px;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #5a7a98;
+      text-align: center;
+      margin-top: 1.3rem;
+      line-height: 1.5;
+      border-top: 1px solid #d0e0ee;
+      padding-top: 1.2rem;
+    }
+
+    .disclaimer strong {
+      color: #2c577a;
+    }
+
+    .badge {
+      background: #e2effa;
+      color: #1a4e77;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    button {
+      background: #1f5f8b;
+      border: none;
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(27, 80, 120, 0.3);
+    }
+
+    button:hover {
+      background: #0e4166;
+      box-shadow: 0 6px 16px rgba(20, 70, 110, 0.4);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 480px) {
+      .calculator-card {
+        padding: 1.5rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .big-tax .value {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card" role="main">
+    <h1>
+      <span>🇸🇬</span> SG Tax Calculator
+    </h1>
+    <div class="subhead">
+      <span>YA 2024/2025</span> Progressive resident rates
+    </div>
+
+    <!-- Annual income input -->
+    <div class="input-group">
+      <label for="income">
+        <i>💰</i> Annual income
+      </label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">S$</span>
+        <input type="number" id="income" value="60000" min="0" step="1000" placeholder="0" aria-label="Annual income in Singapore dollars">
+      </div>
+      <span class="hint">Total employment / trade income before reliefs</span>
+    </div>
+
+    <!-- Reliefs input -->
+    <div class="input-group">
+      <label for="reliefs">
+        <i>📋</i> Personal reliefs
+      </label>
+      <div class="input-wrapper">
+        <span class="currency-symbol">S$</span>
+        <input type="number" id="reliefs" value="0" min="0" step="1000" placeholder="0" aria-label="Total personal reliefs in Singapore dollars">
+      </div>
+      <div class="relief-hint">
+        <span>CPF</span>
+        <span>Earned income</span>
+        <span>NSman</span>
+        <span>Course fees</span>
+        <span>Parent / child</span>
+      </div>
+    </div>
+
+    <!-- Result section (dynamically updated) -->
+    <div class="result-area" id="resultArea">
+      <div class="result-row">
+        <span class="label">Chargeable income</span>
+        <span class="value" id="chargeableDisplay">S$ 60,000</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Tax before rebate</span>
+        <span class="value" id="taxBeforeRebateDisplay">S$ 2,200.00</span>
+      </div>
+      <div class="big-tax">
+        <span class="label">Estimated tax payable</span>
+        <span class="value" id="finalTaxDisplay"><span>S$</span>2,200.00</span>
+      </div>
+    </div>
+
+    <button id="calculateBtn" aria-label="Calculate income tax">
+      <span>🧮</span> Calculate tax
+    </button>
+
+    <div class="disclaimer">
+      <strong>⚡ Singapore resident tax rates (YA 2024/2025)</strong><br>
+      Based on progressive rates: 0% – 24%. Reliefs reduce chargeable income.<br>
+      This calculator provides an estimate only. Actual tax may vary.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const incomeInput = document.getElementById('income');
+      const reliefsInput = document.getElementById('reliefs');
+      const chargeableDisplay = document.getElementById('chargeableDisplay');
+      const taxBeforeRebateDisplay = document.getElementById('taxBeforeRebateDisplay');
+      const finalTaxDisplay = document.getElementById('finalTaxDisplay');
+      const calculateBtn = document.getElementById('calculateBtn');
+
+      // Singapore resident income tax brackets for YA 2024/2025
+      // Each bracket: [upper bound (inclusive), marginal rate]
+      // First S$20,000 taxed at 0%
+      const TAX_BRACKETS = [
+        { limit: 20000, rate: 0.0 },
+        { limit: 30000, rate: 0.02 },   // 20k - 30k
+        { limit: 40000, rate: 0.035 },  // 30k - 40k
+        { limit: 80000, rate: 0.07 },   // 40k - 80k
+        { limit: 120000, rate: 0.115 }, // 80k - 120k
+        { limit: 160000, rate: 0.15 },  // 120k - 160k
+        { limit: 200000, rate: 0.18 },  // 160k - 200k
+        { limit: 240000, rate: 0.19 },  // 200k - 240k
+        { limit: 280000, rate: 0.195 }, // 240k - 280k
+        { limit: 320000, rate: 0.20 },  // 280k - 320k
+        { limit: 500000, rate: 0.22 },  // 320k - 500k
+        { limit: 1000000, rate: 0.23 }, // 500k - 1M
+        { limit: Infinity, rate: 0.24 } // above 1M
+      ];
+
+      // Helper: format number with commas and 2 decimals for currency
+      function formatCurrency(amount) {
+        // for display with 2 decimal places and commas
+        return amount.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      // Core tax calculation based on chargeable income (resident rates)
+      function calculateTax(chargeableIncome) {
+        if (chargeableIncome <= 0) return 0;
+
+        let tax = 0;
+        let previousLimit = 0;
+
+        for (let bracket of TAX_BRACKETS) {
+          if (chargeableIncome > previousLimit) {
+            const incomeInBracket = Math.min(chargeableIncome, bracket.limit) - previousLimit;
+            if (incomeInBracket > 0) {
+              tax += incomeInBracket * bracket.rate;
+            }
+            previousLimit = bracket.limit;
+          } else {
+            break;
+          }
+        }
+        return tax;
+      }
+
+      // Update UI with calculated values
+      function updateCalculation() {
+        // Get raw input values, sanitize
+        let annualIncome = parseFloat(incomeInput.value);
+        let reliefs = parseFloat(reliefsInput.value);
+
+        // Handle empty, NaN, or negative values
+        if (isNaN(annualIncome) || annualIncome < 0) annualIncome = 0;
+        if (isNaN(reliefs) || reliefs < 0) reliefs = 0;
+
+        // Chargeable income = income - reliefs (cannot be negative)
+        const chargeableIncome = Math.max(0, annualIncome - reliefs);
+
+        // Calculate tax before rebate
+        const taxBeforeRebate = calculateTax(chargeableIncome);
+
+        // For YA 2024/2025, there is no general tax rebate for resident individuals
+        // (unless special circumstances – but we assume no rebate; standard estimate)
+        const finalTax = taxBeforeRebate;
+
+        // Format displays
+        chargeableDisplay.textContent = `S$ ${formatCurrency(chargeableIncome)}`;
+        taxBeforeRebateDisplay.textContent = `S$ ${formatCurrency(taxBeforeRebate)}`;
+        // For big display: split currency symbol slightly for styling
+        finalTaxDisplay.innerHTML = `<span>S$</span>${formatCurrency(finalTax)}`;
+
+        // Optional: also update aria-live? Not necessary but good for accessibility
+        // Since it's inside a div, we could add role="status" but fine.
+      }
+
+      // Debounce to avoid jitter while typing (optional, but nicer)
+      let debounceTimer;
+      function handleInputWithDebounce() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          updateCalculation();
+        }, 150);
+      }
+
+      // Event listeners: income & reliefs input
+      incomeInput.addEventListener('input', handleInputWithDebounce);
+      reliefsInput.addEventListener('input', handleInputWithDebounce);
+
+      // Also trigger on button click (for immediate feedback, plus manual)
+      calculateBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        updateCalculation();
+      });
+
+      // Initialize display on page load with default values (60,000 income, 0 reliefs)
+      // But check if default values exist; if user previously changed? We'll just set defaults.
+      // The defaults in HTML: income=60000, reliefs=0
+      // Ensure both inputs have valid values
+      if (!incomeInput.value || parseFloat(incomeInput.value) < 0) incomeInput.value = 0;
+      if (!reliefsInput.value || parseFloat(reliefsInput.value) < 0) reliefsInput.value = 0;
+
+      // Call once to set initial display (uses current input values)
+      updateCalculation();
+
+      // Fix for Safari / some browsers where input might be empty on load, but we set default in HTML
+    })();
+  </script>
+</body>
+</html>

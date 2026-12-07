@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SG Long Weekend Planner · Singapore Public Holidays</title>
+  <!-- Font Awesome for icons (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f3f7fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .planner-card {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 20, 40, 0.15);
+      padding: 2rem 1.5rem 2.5rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b2b4b;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 i {
+      color: #c8102e;
+      font-size: 2rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #2c5f8a;
+      margin-bottom: 2rem;
+      border-left: 4px solid #c8102e;
+      padding-left: 1rem;
+      font-weight: 400;
+      background: #f0f7ff;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+    }
+
+    .year-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .year-badge {
+      background: #e6f0fa;
+      border-radius: 40px;
+      padding: 0.4rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #0b2b4b;
+      border: 1px solid #b8d4ee;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .year-badge i {
+      font-size: 1rem;
+      color: #c8102e;
+      cursor: pointer;
+      transition: 0.15s;
+      opacity: 0.8;
+    }
+
+    .year-badge i:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .affiliate-note {
+      font-size: 0.85rem;
+      color: #5e6f7e;
+      background: #f9fbfd;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      border: 1px dashed #b0c8dd;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .affiliate-note i {
+      color: #f5a623;
+    }
+
+    /* holiday list */
+    .holiday-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .holiday-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.2rem;
+      background: #ffffff;
+      border-radius: 1.2rem;
+      border: 1px solid #e5ecf3;
+      transition: all 0.15s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+
+    .holiday-item.long-weekend {
+      background: #fef7e9;
+      border-left: 6px solid #f5b342;
+      border-color: #ffe8c7;
+      box-shadow: 0 5px 12px rgba(245, 179, 66, 0.1);
+    }
+
+    .holiday-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      flex: 2 1 300px;
+    }
+
+    .date-badge {
+      min-width: 85px;
+      background: #eef3f9;
+      border-radius: 30px;
+      padding: 0.35rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1d3d63;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .holiday-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0b2b4b;
+    }
+
+    .long-weekend-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #f5b342;
+      color: #1e1e1e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+    }
+
+    .long-weekend-tag i {
+      font-size: 0.7rem;
+    }
+
+    .holiday-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1 1 220px;
+      text-align: right;
+    }
+
+    .leave-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffffd9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0b2b4b;
+      border: 1px solid #cfddee;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .leave-tip i {
+      color: #c8102e;
+      font-size: 1rem;
+    }
+
+    .leave-tip strong {
+      color: #c8102e;
+      margin: 0 0.15rem;
+      font-weight: 700;
+    }
+
+    /* when no long weekend */
+    .leave-tip.plain {
+      color: #4f6579;
+      background: #f8fafd;
+      border-color: #dbe6f0;
+      font-style: italic;
+    }
+
+    .leave-tip.plain i {
+      color: #a0b8cc;
+    }
+
+    /* affiliate / travel hint */
+    .travel-cta {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #0b2b4b 0%, #1e4a76 100%);
+      color: white;
+      border-radius: 1.5rem;
+      padding: 1.25rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 12px 20px -10px rgba(0, 20, 40, 0.25);
+    }
+
+    .travel-cta p {
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .travel-cta i {
+      font-size: 1.4rem;
+      color: #ffd966;
+    }
+
+    .affiliate-btn {
+      background: #ffd966;
+      color: #1a2e45;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .affiliate-btn i {
+      color: #1a2e45;
+      font-size: 0.9rem;
+    }
+
+    .affiliate-btn:hover {
+      background: #ffe28c;
+      transform: scale(1.02);
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #748a9f;
+      text-align: center;
+      border-top: 1px solid #e2eaf2;
+      padding-top: 1.5rem;
+    }
+
+    .footer-note a {
+      color: #1e4a76;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      .planner-card {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .holiday-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+      }
+      .holiday-right {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .leave-tip {
+        width: 100%;
+        justify-content: center;
+      }
+      .year-selector {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="planner-card" id="plannerApp">
+  <h1>
+    <i class="fas fa-umbrella-beach"></i>
+    SG Long Weekend Planner
+  </h1>
+  <div class="subhead">
+    <i class="fas fa-calendar-alt" style="margin-right: 0.5rem; color: #c8102e;"></i>
+    Public holidays + clever leave tips to maximise your time off.
+  </div>
+
+  <!-- year selector + affiliate hint -->
+  <div class="year-selector">
+    <div class="year-badge" id="yearDisplay">
+      <i class="fas fa-chevron-left" id="prevYear"></i>
+      <span id="currentYearLabel">2025</span>
+      <i class="fas fa-chevron-right" id="nextYear"></i>
+    </div>
+    <div class="affiliate-note">
+      <i class="fas fa-tag"></i>
+      <span>✈️ Travel deals — book your long weekend getaway</span>
+    </div>
+  </div>
+
+  <!-- holiday list container (dynamically populated) -->
+  <div class="holiday-list" id="holidayList"></div>
+
+  <!-- travel affiliate cta -->
+  <div class="travel-cta">
+    <p>
+      <i class="fas fa-plane-departure"></i>
+      <span>Stretch your leave? Find flights & hotels for your long weekend.</span>
+    </p>
+    <a href="#" class="affiliate-btn" id="affiliateLink" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-external-link-alt"></i> Explore travel deals
+    </a>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-info-circle"></i> Public holidays based on MOM Singapore. Long weekend = Sat/Sun/Mon or Fri/Sat/Sun or public holiday adjacent.
+    <br>🌟 Affiliate links help keep this planner free.
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- DATA: Singapore public holidays (2025, 2026) -----
+    // format: { date: 'YYYY-MM-DD', name: '...' }
+    const HOLIDAYS = {
+      2025: [
+        { date: '2025-01-01', name: 'New Year\'s Day' },
+        { date: '2025-01-29', name: 'Chinese New Year' },
+        { date: '2025-01-30', name: 'Chinese New Year (Day 2)' },
+        { date: '2025-03-31', name: 'Hari Raya Puasa' },
+        { date: '2025-04-18', name: 'Good Friday' },
+        { date: '2025-05-01', name: 'Labour Day' },
+        { date: '2025-05-12', name: 'Vesak Day' },
+        { date: '2025-06-07', name: 'Hari Raya Haji' },
+        { date: '2025-08-09', name: 'National Day' },
+        { date: '2025-10-20', name: 'Deepavali' },
+        { date: '2025-12-25', name: 'Christmas Day' }
+      ],
+      2026: [
+        { date: '2026-01-01', name: 'New Year\'s Day' },
+        { date: '2026-02-17', name: 'Chinese New Year' },
+        { date: '2026-02-18', name: 'Chinese New Year (Day 2)' },
+        { date: '2026-03-21', name: 'Hari Raya Puasa' },
+        { date: '2026-04-03', name: 'Good Friday' },
+        { date: '2026-05-01', name: 'Labour Day' },
+        { date: '2026-05-31', name: 'Vesak Day' },
+        { date: '2026-05-27', name: 'Hari Raya Haji' },
+        { date: '2026-08-09', name: 'National Day' },
+        { date: '2026-11-08', name: 'Deepavali' },
+        { date: '2026-12-25', name: 'Christmas Day' }
+      ]
+    };
+
+    // Helper: get weekday name (0 = Sunday, 1 = Monday ...)
+    function getWeekday(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.getDay(); // 0 sun, 1 mon, 2 tue, 3 wed, 4 thu, 5 fri, 6 sat
+    }
+
+    // Check if a given date (YYYY-MM-DD) is a public holiday in the list for that year
+    function isPublicHoliday(dateStr, holidayList) {
+      return holidayList.some(h => h.date === dateStr);
+    }
+
+    // Helper to add days to a date string (returns YYYY-MM-DD)
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    // Check if a date is a weekend (Sat or Sun)
+    function isWeekend(dateStr) {
+      const wd = getWeekday(dateStr);
+      return wd === 0 || wd === 6;
+    }
+
+    // Long weekend analysis and leave tip generation
+    function analyzeLongWeekend(holiday, allHolidays) {
+      const holDate = holiday.date;
+      const holidayName = holiday.name;
+      const weekday = getWeekday(holDate); // 0=Sun, 1=Mon ... 6=Sat
+
+      // We'll build a "long weekend" flag and optional tip.
+      let isLongWeekend = false;
+      let leaveTip = null;   // { text: '...', days: 'Mon', extra: '...' } or simple string
+      let tipType = 'leave'; // 'leave' or 'none'
+
+      // ----- check for long weekend definition -----
+      // Case A: Holiday falls on Friday (5) -> Fri-Sat-Sun => long weekend
+      if (weekday === 5) {
+        isLongWeekend = true;
+        leaveTip = { 
+          text: 'Take <strong>Monday</strong> leave for a 4‑day break', 
+          extra: 'Fri–Mon'
+        };
+      }
+      // Case B: Holiday falls on Monday (1) -> Sat-Sun-Mon => long weekend
+      else if (weekday === 1) {
+        isLongWeekend = true;
+        leaveTip = { 
+          text: 'Take <strong>Friday</strong> leave for a 4‑day break', 
+          extra: 'Fri–Mon'
+        };
+      }
+      // Case C: Holiday falls on Sunday (0) -> observed on Monday? In Singapore, when PH falls on Sunday, following Monday is a holiday.
+      // We'll also handle the observed Monday holiday as a separate entry, but also check if holiday is Sunday: the next day is a holiday (Monday) so long weekend.
+      // Actually for Sunday holiday, the observed Monday is a public holiday. Our list might not have it separately, but MOM gives Monday off.
+      // We should treat Sunday holiday as creating a long weekend because Monday is off (observed).
+      else if (weekday === 0) {
+        // Sunday holiday => Monday is a public holiday (observed). So Sat-Sun-Mon long weekend.
+        isLongWeekend = true;
+        // check if Monday (addDays(holDate,1)) is already a holiday? If not, it's still a holiday by observed rule.
+        // We'll treat it as long weekend. But leave tip may be unnecessary (already 3 days)
+        const mondayDate = addDays(holDate, 1);
+        // If Monday is also a holiday (e.g. CNY day2) then tip might differ, but still long weekend.
+        leaveTip = { 
+          text: 'Monday is a holiday (observed)', 
+          extra: 'Sat–Mon'
+        };
+      }
+      // Case D: Holiday falls on Saturday (6) -> Sat/Sun with Friday? No public holiday on Friday, but some might take Friday leave.
+      // In Singapore, if PH falls on Saturday, there's usually no replacement (except some cases). It's not automatically a long weekend.
+      // But we could consider that Friday leave gives 4 days. But we only mark as "long weekend" if the holiday itself creates a 3-day weekend.
+      // For Saturday, it's just a normal weekend, but we can offer a leave tip.
+      else if (weekday === 6) {
+        // Not an automatic long weekend, but we can suggest Friday leave for 4 days.
+        isLongWeekend = false; // we only set true for Fri/Mon/Sun cases
+        // but we can still give a tip for Saturday holiday: take Friday off.
+        // We'll set leaveTip conditionally but not mark long weekend.
+        leaveTip = { 
+          text: 'Take <strong>Friday</strong> leave for a 4‑day break', 
+          extra: 'Fri–Mon'
+        };
+      }
+      // Case E: Holiday falls on Tuesday/Wednesday/Thursday – check if a bridge day creates long weekend.
+      // We can check if the day before/after is a holiday or weekend.
+      else if (weekday === 2 || weekday === 3 || weekday === 4) {
+        // Example: Tuesday holiday -> take Monday leave => Sat-Sun-Mon-Tue = 4 days
+        // Wednesday -> take Mon+Tue or Thu+Fri? But we can suggest minimal leave.
+        // We'll produce a suggestion.
+        if (weekday === 2) { // Tuesday
+          leaveTip = { 
+            text: 'Take <strong>Monday</strong> leave for a 4‑day weekend', 
+            extra: 'Sat–Tue'
+          };
+        } else if (weekday === 3) { // Wednesday
+          // Could take Monday+Tuesday OR Thursday+Friday. Suggest Mon+Tue (2 days) for 5-day break.
+          leaveTip = { 
+            text: 'Take <strong>Mon & Tue</strong> leave for a 5‑day break', 
+            extra: 'Sat–Wed'
+          };
+        } else if (weekday === 4) { // Thursday
+          leaveTip = { 
+            text: 'Take <strong>Friday</strong> leave for a 4‑day weekend', 
+            extra: 'Thu–Sun'
+          };
+        }
+        // We do not set isLongWeekend = true because it's not a "natural" long weekend without leave.
+        // But the user wants to know which ones MAKE a long weekend (with leave tips). So we'll mark long weekend flag only for Fri/Mon/Sun.
+        // However we still show leave tips for others.
+      }
+
+      // Additional check: if holiday is part of a cluster (e.g., day after another holiday or weekend)
+      // We'll also check for "bridge" if holiday is Tuesday and Monday is holiday? That would be covered.
+      // But we can refine: check if the day before/after is a weekend or holiday to suggest extended weekend.
+
+      // Also check if the holiday is adjacent to a weekend (e.g., Friday holiday is handled, Monday handled)
+      // For Saturday holiday, if Friday is a holiday? Not in our list, but could be.
+      // We'll keep it simple.
+
+      // But we also want to detect if there's a long weekend formed by two holidays?
+      // Already covered.
+
+      // Special: if holiday is Sunday, we set isLongWeekend true, good.
+      // But need to adjust tip for Sunday: the Monday is already a holiday (observed). So no need to take leave.
+      // So for Sunday we set leaveTip to something like "Monday is a public holiday (observed)"
+
+      // Also, if holiday is on Friday, we gave tip to take Monday. That's fine.
+
+      // Refine for Sunday: The observed Monday is a public holiday. So the long weekend is automatic. 
+      // We'll adjust tip: "Monday (observed) off — enjoy 3 days"
+      if (weekday === 0) {
+        leaveTip = { 
+          text: 'Monday is a public holiday (observed)', 
+          extra: 'Sat–Mon'
+        };
+      }
+
+      // If no leaveTip was created (e.g., Tuesday? we set one; Thursday? we set one; Wednesday? we set one)
+      // For any holiday not covered? we can fallback.
+      if (!leaveTip) {
+        leaveTip = { text: 'No extra leave needed', extra: '' };
+        tipType = 'none';
+      }
+
+      // For cases where isLongWeekend is false but we have a leaveTip, we still show the tip but not the "long weekend" tag.
+      // That's fine.
+
+      // But we might want to avoid showing "long weekend" tag for Saturday if not truly long weekend.
+      // We'll keep isLongWeekend false for Saturday.
+
+      return { isLongWeekend, leaveTip, weekday };
+    }
+
+    // Generate a tip string for display
+    function formatLeaveTip(leaveTipObj, weekday, isLongWeekend) {
+      if (!leaveTipObj || !leaveTipObj.text) return null;
+      // if the tip text contains "No extra leave needed" we might hide it.
+      if (leaveTipObj.text.includes('No extra leave needed')) return null;
+      return leaveTipObj.text;
+    }
+
+    // Get next/previous year with data, fallback to 2025
+    function getYearList() {
+      return Object.keys(HOLIDAYS).map(Number).sort();
+    }
+
+    // ----- DOM elements -----
+    const holidayListEl = document.getElementById('holidayList');
+    const yearLabel = document.getElementById('currentYearLabel');
+    const prevYearBtn = document.getElementById('prevYear');
+    const nextYearBtn = document.getElementById('nextYear');
+    const affiliateLink = document.getElementById('affiliateLink');
+
+    // state
+    let currentYear = 2025; // default
+
+    // Update affiliate link (could be dynamic, but we just set a generic travel search)
+    function updateAffiliateLink(year) {
+      // Example affiliate placeholder (replace with your actual affiliate links)
+      // You can change this to your travel affiliate URL
+      affiliateLink.href = `https://www.booking.com/searchresults.html?ss=Singapore&checkin=${year}-01-01&checkout=${year}-01-05&group_adults=2&no_rooms=1`; 
+      // (Just a placeholder – replace with your affiliate link)
+      // For demo, we use Booking.com search. In production, use your affiliate ID.
+    }
+
+    // Render holidays for currentYear
+    function renderHolidays() {
+      const holidays = HOLIDAYS[currentYear] || [];
+      if (!holidays.length) {
+        holidayListEl.innerHTML = `<div style="padding: 2rem; text-align: center; color: #4a6a8a;">No holiday data for ${currentYear}. Please try another year.</div>`;
+        return;
+      }
+
+      // Sort by date ascending
+      const sorted = [...holidays].sort((a, b) => a.date.localeCompare(b.date));
+
+      let html = '';
+      sorted.forEach(holiday => {
+        const { isLongWeekend, leaveTip } = analyzeLongWeekend(holiday, holidays);
+        const dateObj = new Date(holiday.date + 'T00:00:00');
+        const dateFormatted = dateObj.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+        const weekdayName = dateObj.toLocaleDateString('en-SG', { weekday: 'short' });
+
+        // Build leave tip display
+        let leaveTipHtml = '';
+        const tipText = formatLeaveTip(leaveTip, getWeekday(holiday.date), isLongWeekend);
+        if (tipText) {
+          leaveTipHtml = `<span class="leave-tip"><i class="fas fa-lightbulb"></i> ${tipText}</span>`;
+        } else {
+          // if no tip, show a neutral message maybe
+          if (isLongWeekend) {
+            leaveTipHtml = `<span class="leave-tip plain"><i class="fas fa-check-circle"></i> Natural long weekend</span>`;
+          } else {
+            leaveTipHtml = `<span class="leave-tip plain"><i class="fas fa-info-circle"></i> No extra leave suggestion</span>`;
+          }
+        }
+
+        // long weekend tag
+        const longWeekendTag = isLongWeekend 
+          ? `<span class="long-weekend-tag"><i class="fas fa-star"></i> Long weekend</span>` 
+          : '';
+
+        html += `
+          <div class="holiday-item ${isLongWeekend ? 'long-weekend' : ''}">
+            <div class="holiday-left">
+              <span class="date-badge">${dateFormatted} · ${weekdayName}</span>
+              <span class="holiday-name">${holiday.name} ${longWeekendTag}</span>
+            </div>
+            <div class="holiday-right">
+              ${leaveTipHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      holidayListEl.innerHTML = html;
+      updateAffiliateLink(currentYear);
+    }
+
+    // change year
+    function setYear(year) {
+      const yearList = getYearList();
+      if (HOLIDAYS[year]) {
+        currentYear = year;
+      } else {
+        // fallback to nearest available
+        const available = getYearList();
+        currentYear = available[0] || 2025;
+      }
+      yearLabel.textContent = currentYear;
+      renderHolidays();
+    }
+
+    // navigate prev/next year (only years with data)
+    function goPrevYear() {
+      const years = getYearList();
+      const idx = years.indexOf(currentYear);
+      if (idx > 0) {
+        setYear(years[idx - 1]);
+      } else {
+        // wrap? no, keep
+        // optionally alert, but we just keep
+      }
+    }
+
+    function goNextYear() {
+      const years = getYearList();
+      const idx = years.indexOf(currentYear);
+      if (idx < years.length - 1) {
+        setYear(years[idx + 1]);
+      }
+    }
+
+    // init
+    function init() {
+      setYear(2025); // default
+      prevYearBtn.addEventListener('click', goPrevYear);
+      nextYearBtn.addEventListener('click', goNextYear);
+
+      // Add a tiny extra: if there is no previous/next, dim the arrows (optional)
+      // We'll just update via click and let it be.
+    }
+
+    // run
+    init();
+
+  })();
+</script>
+</body>
+</html>

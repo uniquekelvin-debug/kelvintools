@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Split — Private, Client-Side PDF Splitter</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- pdf-lib for PDF manipulation -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <!-- PDF.js for client-side page thumbnail rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- JSZip for downloading multiple split files as a ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .drop-active {
+      border-color: #f97316 !important;
+      background-color: #fff7ed !important;
+    }
+    .page-card.selected {
+      ring: 2px solid #f97316;
+      border-color: #f97316;
+      background-color: #fff7ed;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-orange-500 text-white p-2 rounded-lg shadow-sm">
+          <i data-lucide="scissors" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-slate-900 leading-none">PDF Split</h1>
+          <p class="text-xs text-slate-500 mt-0.5">100% Client-Side &bull; Zero Server Uploads</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          Local Browser Processing
+        </span>
+        <button id="resetBtn" class="hidden text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          New File
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Upload Zone (Initial State) -->
+    <div id="uploadSection" class="max-w-2xl mx-auto mt-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Split & Extract PDF Pages</h2>
+        <p class="text-slate-600 mt-2 text-base">
+          Extract specific pages, split by page ranges, or burst every page into individual PDFs. Your files never leave your device.
+        </p>
+      </div>
+
+      <div id="dropZone" class="border-2 border-dashed border-slate-300 bg-white rounded-2xl p-12 text-center cursor-pointer hover:border-orange-400 hover:bg-orange-50/30 transition-all shadow-sm">
+        <input type="file" id="fileInput" accept="application/pdf" class="hidden" />
+        <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="file-up" class="w-8 h-8"></i>
+        </div>
+        <p class="text-lg font-semibold text-slate-800">Drop your PDF here, or <span class="text-orange-600 underline">browse</span></p>
+        <p class="text-sm text-slate-500 mt-1">Supports any standard PDF document</p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-orange-500 mb-2"><i data-lucide="lock" class="w-5 h-5"></i></div>
+          <h3 class="font-semibold text-sm text-slate-900">Complete Privacy</h3>
+          <p class="text-xs text-slate-500 mt-1">Processed locally in WebAssembly & JS. Ideal for sensitive contracts & records.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-orange-500 mb-2"><i data-lucide="layers" class="w-5 h-5"></i></div>
+          <h3 class="font-semibold text-sm text-slate-900">Flexible Modes</h3>
+          <p class="text-xs text-slate-500 mt-1">Click visual thumbnails, enter custom ranges (e.g. 1-3, 5), or split all pages.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
+          <div class="text-orange-500 mb-2"><i data-lucide="archive" class="w-5 h-5"></i></div>
+          <h3 class="font-semibold text-sm text-slate-900">Instant ZIP or PDF</h3>
+          <p class="text-xs text-slate-500 mt-1">Merge selected pages into one PDF or export separate files bundled in a ZIP.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workspace Section (Hidden until PDF loaded) -->
+    <div id="workspaceSection" class="hidden space-y-6">
+
+      <!-- File Info & Mode Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="bg-red-50 text-red-600 p-2.5 rounded-lg shrink-0">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 id="fileName" class="font-semibold text-slate-900 truncate">document.pdf</h2>
+            <p id="fileMeta" class="text-xs text-slate-500">0 pages &bull; 0 MB</p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1 rounded-lg self-start lg:self-auto">
+          <button data-mode="select" class="mode-tab active px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md bg-white text-slate-900 shadow-sm transition">
+            Visual Select
+          </button>
+          <button data-mode="ranges" class="mode-tab px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition">
+            Custom Ranges
+          </button>
+          <button data-mode="burst" class="mode-tab px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition">
+            Split Every Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Controls Panel -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        
+        <!-- Mode 1: Visual Select Controls -->
+        <div id="controls-select" class="mode-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="selectAllBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Select All</button>
+            <button id="deselectAllBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Clear</button>
+            <button id="selectOddBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Odd Pages</button>
+            <button id="selectEvenBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Even Pages</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="selectOutputType" value="merged" checked class="text-orange-500 focus:ring-orange-500" />
+              <span>Single merged PDF</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input type="radio" name="selectOutputType" value="separate" class="text-orange-500 focus:ring-orange-500" />
+              <span>Separate PDFs (ZIP)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mode 2: Custom Ranges Controls -->
+        <div id="controls-ranges" class="mode-panel hidden space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex-1">
+              <label for="rangeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Page Ranges (comma-separated)
+              </label>
+              <input type="text" id="rangeInput" placeholder="e.g., 1-3, 5, 8-10"
+                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+              <p class="text-xs text-slate-500 mt-1.5">
+                Each comma-separated entry creates a separate PDF (or merge them all below). Example: <code class="bg-slate-100 px-1 rounded">1-2, 4, 6-9</code> creates 3 PDF files in a ZIP.
+              </p>
+            </div>
+            <div class="sm:w-56 flex flex-col justify-center">
+              <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer mt-2 sm:mt-5">
+                <input type="checkbox" id="mergeRangesCheck" class="rounded text-orange-500 focus:ring-orange-500" />
+                <span>Merge ranges into 1 PDF</span>
+              </label>
+            </div>
+          </div>
+          <div id="rangeError" class="hidden text-xs text-red-600 font-medium"></div>
+        </div>
+
+        <!-- Mode 3: Burst All Controls -->
+        <div id="controls-burst" class="mode-panel hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-medium text-slate-800">Extract every single page as its own standalone PDF file.</p>
+            <p class="text-xs text-slate-500">All pages will be packaged neatly into a downloadable <code class="bg-slate-100 px-1 rounded">.zip</code> archive.</p>
+          </div>
+          <span id="burstBadge" class="text-xs font-semibold bg-orange-100 text-orange-700 px-3 py-1 rounded-full self-start sm:self-auto">
+            0 files will be generated
+          </span>
+        </div>
+
+        <!-- Action Footer -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-sm text-slate-600">
+            <span id="selectionSummary" class="font-medium text-slate-900">0 pages selected</span>
+          </div>
+          <button id="splitBtn" class="bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm px-6 py-2.5 rounded-lg shadow-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span id="splitBtnText">Split & Download</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="renderingBanner" class="hidden bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-xl text-sm flex items-center gap-3">
+        <svg class="animate-spin h-4 w-4 text-orange-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+        <span id="renderingText">Rendering page previews...</span>
+      </div>
+
+      <!-- Page Thumbnails Grid -->
+      <div id="pagesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <!-- Thumbnails injected dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>Built for Cloudflare Pages &bull; Static, Serverless & Private</p>
+      <p>Powered by pdf-lib, PDF.js & JSZip</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Configure PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // State
+    let currentFile = null;
+    let pdfBytes = null;
+    let totalPages = 0;
+    let selectedPages = new Set();
+    let activeMode = 'select'; // 'select' | 'ranges' | 'burst'
+
+    // DOM Elements
+    const uploadSection = document.getElementById('uploadSection');
+    const workspaceSection = document.getElementById('workspaceSection');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const resetBtn = document.getElementById('resetBtn');
+    const fileNameEl = document.getElementById('fileName');
+    const fileMetaEl = document.getElementById('fileMeta');
+    const pagesGrid = document.getElementById('pagesGrid');
+    const renderingBanner = document.getElementById('renderingBanner');
+    const renderingText = document.getElementById('renderingText');
+    const selectionSummary = document.getElementById('selectionSummary');
+    const splitBtn = document.getElementById('splitBtn');
+    const splitBtnText = document.getElementById('splitBtnText');
+    const rangeInput = document.getElementById('rangeInput');
+    const rangeError = document.getElementById('rangeError');
+    const mergeRangesCheck = document.getElementById('mergeRangesCheck');
+    const burstBadge = document.getElementById('burstBadge');
+
+    // Drag & Drop Events
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drop-active');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drop-active');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drop-active');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type === 'application/pdf') {
+        loadPdfFile(file);
+      } else {
+        alert('Please upload a valid PDF file.');
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) {
+        loadPdfFile(e.target.files[0]);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      currentFile = null;
+      pdfBytes = null;
+      totalPages = 0;
+      selectedPages.clear();
+      pagesGrid.innerHTML = '';
+      fileInput.value = '';
+      rangeInput.value = '';
+      workspaceSection.classList.add('hidden');
+      resetBtn.classList.add('hidden');
+      uploadSection.classList.remove('hidden');
+    });
+
+    // Mode Switching
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          b.classList.remove('active', 'bg-white', 'text-slate-900', 'shadow-sm');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('active', 'bg-white', 'text-slate-900', 'shadow-sm');
+        btn.classList.remove('text-slate-600');
+
+        activeMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`controls-${activeMode}`).classList.remove('hidden');
+
+        if (activeMode === 'ranges') {
+          syncRangeHighlights();
+        } else if (activeMode === 'burst') {
+          highlightAllPages(true);
+        } else {
+          syncVisualSelectionUI();
+        }
+        updateSummary();
+      });
+    });
+
+    // Quick Select Buttons
+    document.getElementById('selectAllBtn').addEventListener('click', () => {
+      for (let i = 1; i <= totalPages; i++) selectedPages.add(i);
+      syncVisualSelectionUI();
+      updateSummary();
+    });
+
+    document.getElementById('deselectAllBtn').addEventListener('click', () => {
+      selectedPages.clear();
+      syncVisualSelectionUI();
+      updateSummary();
+    });
+
+    document.getElementById('selectOddBtn').addEventListener('click', () => {
+      selectedPages.clear();
+      for (let i = 1; i <= totalPages; i += 2) selectedPages.add(i);
+      syncVisualSelectionUI();
+      updateSummary();
+    });
+
+    document.getElementById('selectEvenBtn').addEventListener('click', () => {
+      selectedPages.clear();
+      for (let i = 2; i <= totalPages; i += 2) selectedPages.add(i);
+      syncVisualSelectionUI();
+      updateSummary();
+    });
+
+    // Range Input Listener
+    rangeInput.addEventListener('input', () => {
+      syncRangeHighlights();
+      updateSummary();
+    });
+
+    mergeRangesCheck.addEventListener('change', updateSummary);
+
+    document.querySelectorAll('input[name="selectOutputType"]').forEach(r => {
+      r.addEventListener('change', updateSummary);
+    });
+
+    // Format Bytes
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Load & Render PDF
+    async function loadPdfFile(file) {
+      currentFile = file;
+      const arrayBuffer = await file.arrayBuffer();
+      pdfBytes = new Uint8Array(arrayBuffer);
+
+      // Load with PDF.js for thumbnails
+      const loadingTask = pdfjsLib.getDocument({ data: pdfBytes.slice() });
+      const pdfDoc = await loadingTask.promise;
+      totalPages = pdfDoc.numPages;
+
+      // Update UI Metadata
+      fileNameEl.textContent = file.name;
+      fileMetaEl.textContent = `${totalPages} ${totalPages === 1 ? 'page' : 'pages'} • ${formatBytes(file.size)}`;
+      burstBadge.textContent = `${totalPages} ${totalPages === 1 ? 'file' : 'files'} will be generated`;
+
+      // Default select all pages
+      selectedPages.clear();
+      for (let i = 1; i <= totalPages; i++) selectedPages.add(i);
+
+      uploadSection.classList.add('hidden');
+      workspaceSection.classList.remove('hidden');
+      resetBtn.classList.remove('hidden');
+
+      pagesGrid.innerHTML = '';
+      renderingBanner.classList.remove('hidden');
+
+      // Create placeholders first
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        const card = document.createElement('div');
+        card.className = 'page-card selected group relative bg-white border-2 border-slate-200 rounded-xl p-2.5 cursor-pointer transition-all hover:shadow-md flex flex-col items-center';
+        card.dataset.page = pageNum;
+        card.innerHTML = `
+          <div class="w-full aspect-[3/4] bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center relative">
+            <canvas id="canvas-page-${pageNum}" class="max-w-full max-h-full object-contain"></canvas>
+            <div class="check-badge absolute top-2 right-2 w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-sm transition-transform">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+          </div>
+          <div class="mt-2 text-xs font-semibold text-slate-700">Page ${pageNum}</div>
+        `;
+        card.addEventListener('click', () => {
+          if (activeMode !== 'select') return;
+          if (selectedPages.has(pageNum)) {
+            selectedPages.delete(pageNum);
+          } else {
+            selectedPages.add(pageNum);
+          }
+          syncVisualSelectionUI();
+          updateSummary();
+        });
+        pagesGrid.appendChild(card);
+      }
+
+      updateSummary();
+
+      // Render thumbnails sequentially to keep UI responsive
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        renderingText.textContent = `Rendering page ${pageNum} of ${totalPages}...`;
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 0.45 });
+        const canvas = document.getElementById(`canvas-page-${pageNum}`);
+        if (!canvas) break; // User reset
+        const context = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+        await page.render({ canvasContext: context, viewport: viewport }).promise;
+      }
+
+      renderingBanner.classList.add('hidden');
+    }
+
+    // Parse Custom Ranges String -> Array of arrays (e.g. "1-3, 5" -> [[1,2,3], [5]])
+    function parseRanges(inputStr, maxPages) {
+      const trimmed = inputStr.trim();
+      if (!trimmed) return { valid: false, groups: [], error: '' };
+
+      const parts = trimmed.split(',').map(p => p.trim()).filter(Boolean);
+      const groups = [];
+
+      for (const part of parts) {
+        if (/^\d+$/.test(part)) {
+          const num = parseInt(part, 10);
+          if (num < 1 || num > maxPages) {
+            return { valid: false, groups: [], error: `Page ${num} is out of bounds (1-${maxPages}).` };
+          }
+          groups.push([num]);
+        } else if (/^(\d+)\s*-\s*(\d+)$/.test(part)) {
+          const match = part.match(/^(\d+)\s*-\s*(\d+)$/);
+          const start = parseInt(match[1], 10);
+          const end = parseInt(match[2], 10);
+          if (start < 1 || end > maxPages || start > end) {
+            return { valid: false, groups: [], error: `Invalid range "${part}". Must be within 1-${maxPages}.` };
+          }
+          const rangePages = [];
+          for (let i = start; i <= end; i++) rangePages.push(i);
+          groups.push(rangePages);
+        } else {
+          return { valid: false, groups: [], error: `Invalid syntax "${part}". Use formats like 1-3, 5.` };
+        }
+      }
+      return { valid: true, groups, error: '' };
+    }
+
+    function syncVisualSelectionUI() {
+      document.querySelectorAll('.page-card').forEach(card => {
+        const p = parseInt(card.dataset.page, 10);
+        const badge = card.querySelector('.check-badge');
+        if (selectedPages.has(p)) {
+          card.classList.add('selected');
+          badge.classList.remove('opacity-0', 'scale-75');
+        } else {
+          card.classList.remove('selected');
+          badge.classList.add('opacity-0', 'scale-75');
+        }
+      });
+    }
+
+    function highlightAllPages(active) {
+      document.querySelectorAll('.page-card').forEach(card => {
+        const badge = card.querySelector('.check-badge');
+        if (active) {
+          card.classList.add('selected');
+          badge.classList.remove('opacity-0', 'scale-75');
+        } else {
+          card.classList.remove('selected');
+          badge.classList.add('opacity-0', 'scale-75');
+        }
+      });
+    }
+
+    function syncRangeHighlights() {
+      const parsed = parseRanges(rangeInput.value, totalPages);
+      if (!rangeInput.value.trim()) {
+        rangeError.classList.add('hidden');
+        highlightAllPages(false);
+        return;
+      }
+      if (!parsed.valid) {
+        rangeError.textContent = parsed.error;
+        rangeError.classList.remove('hidden');
+        highlightAllPages(false);
+        return;
+      }
+      rangeError.classList.add('hidden');
+      const included = new Set(parsed.groups.flat());
+      document.querySelectorAll('.page-card').forEach(card => {
+        const p = parseInt(card.dataset.page, 10);
+        const badge = card.querySelector('.check-badge');
+        if (included.has(p)) {
+          card.classList.add('selected');
+          badge.classList.remove('opacity-0', 'scale-75');
+        } else {
+          card.classList.remove('selected');
+          badge.classList.add('opacity-0', 'scale-75');
+        }
+      });
+    }
+
+    function updateSummary() {
+      if (activeMode === 'select') {
+        const count = selectedPages.size;
+        const outputType = document.querySelector('input[name="selectOutputType"]:checked').value;
+        selectionSummary.textContent = `${count} of ${totalPages} pages selected`;
+        splitBtn.disabled = count === 0;
+        if (count === 0) {
+          splitBtnText.textContent = 'Select at least 1 page';
+        } else if (outputType === 'merged' || count === 1) {
+          splitBtnText.textContent = `Download PDF (${count} ${count === 1 ? 'page' : 'pages'})`;
+        } else {
+          splitBtnText.textContent = `Download ${count} PDFs (ZIP)`;
+        }
+      } else if (activeMode === 'ranges') {
+        const parsed = parseRanges(rangeInput.value, totalPages);
+        if (!parsed.valid || parsed.groups.length === 0) {
+          selectionSummary.textContent = 'Enter valid page ranges above';
+          splitBtn.disabled = true;
+          splitBtnText.textContent = 'Split & Download';
+        } else {
+          const totalSelected = parsed.groups.flat().length;
+          const merge = mergeRangesCheck.checked;
+          selectionSummary.textContent = `${parsed.groups.length} ${parsed.groups.length === 1 ? 'range' : 'ranges'} (${totalSelected} pages total)`;
+          splitBtn.disabled = false;
+          if (merge || parsed.groups.length === 1) {
+            splitBtnText.textContent = 'Download Merged PDF';
+          } else {
+            splitBtnText.textContent = `Download ${parsed.groups.length} PDFs (ZIP)`;
+          }
+        }
+      } else if (activeMode === 'burst') {
+        selectionSummary.textContent = `All ${totalPages} pages will be extracted individually`;
+        splitBtn.disabled = totalPages === 0;
+        splitBtnText.textContent = `Download All ${totalPages} Pages (ZIP)`;
+      }
+    }
+
+    // Trigger Download Helper
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Main Split & Export Execution
+    splitBtn.addEventListener('click', async () => {
+      if (!pdfBytes) return;
+
+      const originalBtnHtml = splitBtn.innerHTML;
+      splitBtn.disabled = true;
+      splitBtn.innerHTML = `<span>Processing...</span>`;
+
+      try {
+        const { PDFDocument } = PDFLib;
+        const srcDoc = await PDFDocument.load(pdfBytes);
+        const baseName = currentFile.name.replace(/\.pdf$/i, '');
+
+        // Determine page groups to export
+        let pageGroups = []; // Array of { name: string, pages: number[] (1-indexed) }
+
+        if (activeMode === 'select') {
+          const sorted = Array.from(selectedPages).sort((a, b) => a - b);
+          const outputType = document.querySelector('input[name="selectOutputType"]:checked').value;
+          if (outputType === 'merged' || sorted.length === 1) {
+            pageGroups.push({ name: `${baseName}_extracted.pdf`, pages: sorted });
+          } else {
+            sorted.forEach(p => {
+              pageGroups.push({ name: `${baseName}_page_${p}.pdf`, pages: [p] });
+            });
+          }
+        } else if (activeMode === 'ranges') {
+          const parsed = parseRanges(rangeInput.value, totalPages);
+          if (!parsed.valid) return;
+          if (mergeRangesCheck.checked || parsed.groups.length === 1) {
+            pageGroups.push({ name: `${baseName}_ranges.pdf`, pages: parsed.groups.flat() });
+          } else {
+            parsed.groups.forEach((grp, idx) => {
+              const label = grp.length === 1 ? `p${grp[0]}` : `p${grp[0]}-${grp[grp.length - 1]}`;
+              pageGroups.push({ name: `${baseName}_part${idx + 1}_${label}.pdf`, pages: grp });
+            });
+          }
+        } else if (activeMode === 'burst') {
+          for (let i = 1; i <= totalPages; i++) {
+            const padded = String(i).padStart(String(totalPages).length, '0');
+            pageGroups.push({ name: `${baseName}_page_${padded}.pdf`, pages: [i] });
+          }
+        }
+
+        // Single PDF output
+        if (pageGroups.length === 1) {
+          const newDoc = await PDFDocument.create();
+          const zeroIndexed = pageGroups[0].pages.map(p => p - 1);
+          const copiedPages = await newDoc.copyPages(srcDoc, zeroIndexed);
+          copiedPages.forEach(p => newDoc.addPage(p));
+          const outBytes = await newDoc.save();
+          downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), pageGroups[0].name);
+        } else {
+          // Multiple PDFs -> Bundle in ZIP
+          const zip = new JSZip();
+          for (const group of pageGroups) {
+            const newDoc = await PDFDocument.create();
+            const zeroIndexed = group.pages.map(p => p - 1);
+            const copiedPages = await newDoc.copyPages(srcDoc, zeroIndexed);
+            copiedPages.forEach(p => newDoc.addPage(p));
+            const outBytes = await newDoc.save();
+            zip.file(group.name, outBytes);
+          }
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          downloadBlob(zipBlob, `${baseName}_split.zip`);
+        }
+
+      } catch (err) {
+        console.error(err);
+        alert('An error occurred while splitting the PDF. Ensure the file is not password-protected.');
+      } finally {
+        splitBtn.disabled = false;
+        splitBtn.innerHTML = originalBtnHtml;
+        lucide.createIcons();
+        updateSummary();
+      }
+    });
+  </script>
+</body>
+</html>

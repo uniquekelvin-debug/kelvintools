@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age & Date Calculator · Countdown</title>
+  <!-- Google Font & simple reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9faff 0%, #eef1fa 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #1e2436;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 680px;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subhead {
+      color: #4f5b74;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-left: 4px solid #748ffc;
+      padding-left: 1rem;
+      background: #f0f3fe;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+
+    .section {
+      background: #ffffffd9;
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 0 0 1px #ffffff;
+      border: 1px solid #e7ebf5;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 1.3rem;
+      color: #1e2436;
+    }
+
+    .section-title span {
+      background: #3b5bdb;
+      color: white;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .input-group label {
+      font-weight: 500;
+      color: #1e2436;
+      font-size: 0.95rem;
+      min-width: 110px;
+    }
+
+    input[type="date"] {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 1.2rem;
+      border: 1.5px solid #d0d9e8;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: white;
+      transition: 0.2s;
+      color: #1e2436;
+      cursor: pointer;
+    }
+
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #3b5bdb;
+      box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.15);
+    }
+
+    button {
+      background: #1e2436;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow: 0 6px 14px rgba(30, 36, 54, 0.2);
+      letter-spacing: 0.2px;
+      border: 1px solid #2f3a4e;
+    }
+
+    button:hover {
+      background: #2b3347;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(30, 36, 54, 0.25);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1e2436;
+      box-shadow: none;
+      border: 1.5px solid #cfd9e8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-secondary:hover {
+      background: #f5f7fe;
+      border-color: #a5b4d4;
+    }
+
+    .result-box {
+      background: #eef2ff;
+      border-radius: 1.4rem;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.4rem;
+      border-left: 6px solid #3b5bdb;
+      font-weight: 500;
+      color: #121826;
+      line-height: 1.6;
+      font-size: 1rem;
+      word-break: break-word;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    .big-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e2436;
+      line-height: 1.2;
+      display: inline-block;
+      margin-right: 0.25rem;
+    }
+
+    .unit {
+      font-size: 1rem;
+      color: #4f5b74;
+      font-weight: 500;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      margin-top: 0.6rem;
+    }
+
+    .countdown-item {
+      background: white;
+      border-radius: 1.4rem;
+      padding: 0.8rem 0.4rem;
+      flex: 1 1 70px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 0 0 1px #e7ebf5;
+    }
+
+    .countdown-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e2436;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #62708b;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .countdown-message {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1e2436;
+      padding: 0.3rem 0;
+    }
+
+    .countdown-message .past {
+      color: #b02a37;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d7dfec, transparent);
+      margin: 1rem 0;
+    }
+
+    .small-note {
+      font-size: 0.75rem;
+      color: #73809b;
+      margin-top: 0.5rem;
+      text-align: right;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+      }
+      .section {
+        padding: 1.2rem 1rem;
+      }
+      .input-group label {
+        min-width: 100%;
+      }
+      input[type="date"] {
+        width: 100%;
+      }
+      button {
+        width: 100%;
+      }
+      .btn-secondary {
+        width: auto;
+      }
+      .flex-between {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .countdown-number {
+        font-size: 1.5rem;
+      }
+      .big-number {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      <span>📅</span> Age & Countdown
+    </h1>
+    <div class="subhead">Calculate exact age or count down the days to any future date.</div>
+
+    <!-- AGE CALCULATOR -->
+    <div class="section">
+      <div class="section-title">
+        🎂 Age Calculator
+      </div>
+      <div class="input-group">
+        <label for="birthDate">Date of birth</label>
+        <input type="date" id="birthDate" value="1990-01-01">
+      </div>
+      <div class="flex-between">
+        <button id="calcAgeBtn">Calculate age</button>
+      </div>
+      <div class="result-box" id="ageResult">
+        <span class="big-number">—</span> <span class="unit">years</span>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN TO A DATE -->
+    <div class="section">
+      <div class="section-title">
+        ⏳ Countdown to date
+      </div>
+      <div class="input-group">
+        <label for="targetDate">Target date</label>
+        <input type="date" id="targetDate">
+      </div>
+      <div class="flex-between">
+        <button id="setCountdownBtn">Start countdown</button>
+        <button id="todayBtn" class="btn-secondary" title="Set to today">Today</button>
+      </div>
+      <div id="countdownContainer">
+        <div class="result-box" id="countdownResult" style="margin-top: 1.2rem;">
+          <div class="countdown-message" id="countdownMessage">Select a date and press “Start countdown”.</div>
+          <div class="countdown-grid" id="countdownGrid" style="display: none;">
+            <div class="countdown-item"><div class="countdown-number" id="daysVal">0</div><div class="countdown-label">Days</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="hoursVal">0</div><div class="countdown-label">Hours</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="minutesVal">0</div><div class="countdown-label">Minutes</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="secondsVal">0</div><div class="countdown-label">Seconds</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="small-note">Live update every second · Time zone: your local time</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM elements ----------
+      const birthDateInput = document.getElementById('birthDate');
+      const calcAgeBtn = document.getElementById('calcAgeBtn');
+      const ageResultDiv = document.getElementById('ageResult');
+
+      const targetDateInput = document.getElementById('targetDate');
+      const setCountdownBtn = document.getElementById('setCountdownBtn');
+      const todayBtn = document.getElementById('todayBtn');
+      const countdownMessage = document.getElementById('countdownMessage');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const daysVal = document.getElementById('daysVal');
+      const hoursVal = document.getElementById('hoursVal');
+      const minutesVal = document.getElementById('minutesVal');
+      const secondsVal = document.getElementById('secondsVal');
+
+      // ---------- Helpers ----------
+      // Set default target date to 30 days from now (if not set)
+      function setDefaultTargetDate() {
+        if (!targetDateInput.value) {
+          const future = new Date();
+          future.setDate(future.getDate() + 30);
+          targetDateInput.value = formatDateForInput(future);
+        }
+      }
+
+      // Format date to YYYY-MM-DD (for input value)
+      function formatDateForInput(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      // Parse a date string (YYYY-MM-DD) as local date (without timezone shift)
+      function parseLocalDate(dateStr) {
+        if (!dateStr) return null;
+        const [year, month, day] = dateStr.split('-').map(Number);
+        return new Date(year, month - 1, day);
+      }
+
+      // Age calculation (exact years, months, days)
+      function calculateAge(birthDateStr) {
+        const birth = parseLocalDate(birthDateStr);
+        if (!birth || isNaN(birth.getTime())) return null;
+
+        const today = new Date();
+        // Normalize today to midnight for consistent day calculation
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const birthMidnight = new Date(birth.getFullYear(), birth.getMonth(), birth.getDate());
+
+        if (birthMidnight > todayMidnight) {
+          return { years: 0, months: 0, days: 0, future: true };
+        }
+
+        let years = todayMidnight.getFullYear() - birthMidnight.getFullYear();
+        let months = todayMidnight.getMonth() - birthMidnight.getMonth();
+        let days = todayMidnight.getDate() - birthMidnight.getDate();
+
+        if (days < 0) {
+          months--;
+          // days in the previous month (relative to todayMidnight)
+          const prevMonth = new Date(todayMidnight.getFullYear(), todayMidnight.getMonth(), 0);
+          days += prevMonth.getDate();
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        return { years, months, days, future: false };
+      }
+
+      // Update age result UI
+      function updateAgeResult() {
+        const birthDate = birthDateInput.value;
+        if (!birthDate) {
+          ageResultDiv.innerHTML = `<span class="big-number">—</span> <span class="unit">years</span>`;
+          return;
+        }
+
+        const age = calculateAge(birthDate);
+        if (!age) {
+          ageResultDiv.innerHTML = `<span style="color:#b02a37;">Invalid date</span>`;
+          return;
+        }
+
+        if (age.future) {
+          ageResultDiv.innerHTML = `⚠️ Birth date is in the future.`;
+          return;
+        }
+
+        // Build nice output
+        let ageText = '';
+        if (age.years > 0) {
+          ageText += `<span class="big-number">${age.years}</span> <span class="unit">year${age.years !== 1 ? 's' : ''}</span>`;
+        }
+        if (age.months > 0) {
+          if (ageText) ageText += ' ';
+          ageText += `<span class="big-number">${age.months}</span> <span class="unit">month${age.months !== 1 ? 's' : ''}</span>`;
+        }
+        if (age.days > 0 || (!age.years && !age.months)) {
+          if (ageText) ageText += ' ';
+          ageText += `<span class="big-number">${age.days}</span> <span class="unit">day${age.days !== 1 ? 's' : ''}</span>`;
+        }
+        if (!ageText) ageText = `<span class="big-number">0</span> <span class="unit">days</span>`;
+
+        ageResultDiv.innerHTML = ageText + ' old';
+      }
+
+      // ---------- COUNTDOWN ----------
+      let countdownInterval = null;
+      let currentTargetDate = null; // store Date object (midnight local)
+
+      // Stop any running timer
+      function stopCountdown() {
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+      }
+
+      // Update the countdown display every second
+      function updateCountdownDisplay() {
+        if (!currentTargetDate) return;
+
+        const now = new Date();
+        const diffMs = currentTargetDate - now;
+
+        if (diffMs <= 0) {
+          // Past or exactly now
+          countdownMessage.innerHTML = `<span class="past">🎉 The target date has passed!</span>`;
+          countdownGrid.style.display = 'grid';
+          daysVal.textContent = '0';
+          hoursVal.textContent = '0';
+          minutesVal.textContent = '0';
+          secondsVal.textContent = '0';
+          // Optional: stop the timer if you prefer
+          // stopCountdown(); // if you want to stop, but we keep it to show 0s
+          return;
+        }
+
+        // Calculate days, hours, minutes, seconds
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysVal.textContent = days;
+        hoursVal.textContent = hours;
+        minutesVal.textContent = minutes;
+        secondsVal.textContent = seconds;
+
+        countdownGrid.style.display = 'grid';
+        countdownMessage.innerHTML = `⏳ Counting down to <strong>${currentTargetDate.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</strong>`;
+      }
+
+      // Start countdown based on input
+      function startCountdown() {
+        stopCountdown();
+
+        const targetDateStr = targetDateInput.value;
+        if (!targetDateStr) {
+          countdownMessage.textContent = 'Please select a target date.';
+          countdownGrid.style.display = 'none';
+          return;
+        }
+
+        // Parse as local date (midnight)
+        const [year, month, day] = targetDateStr.split('-').map(Number);
+        const target = new Date(year, month - 1, day);
+        // Set to midnight local time (already is, but ensure no time component)
+        target.setHours(0, 0, 0, 0);
+        currentTargetDate = target;
+
+        // Initial update
+        updateCountdownDisplay();
+
+        // Clear any previous interval then start new
+        countdownInterval = setInterval(updateCountdownDisplay, 1000);
+      }
+
+      // ---------- Event listeners ----------
+      calcAgeBtn.addEventListener('click', updateAgeResult);
+      // Also update age on input change (optional, but nice)
+      birthDateInput.addEventListener('change', updateAgeResult);
+
+      setCountdownBtn.addEventListener('click', startCountdown);
+
+      todayBtn.addEventListener('click', () => {
+        const today = new Date();
+        targetDateInput.value = formatDateForInput(today);
+        // Auto-start countdown for today
+        startCountdown();
+      });
+
+      // If user changes target date manually, we can restart on button click only
+      // But also if they press Enter inside input, we could bind (optional)
+
+      // ---------- Initialize page ----------
+      (function init() {
+        // Set default birth date if empty (1990-01-01 already in HTML)
+        // Ensure birth date is not in the future (set today if future)
+        const todayStr = formatDateForInput(new Date());
+        if (birthDateInput.value > todayStr) {
+          birthDateInput.value = todayStr;
+        }
+        updateAgeResult();
+
+        // Set target date default (30 days from now) if empty
+        setDefaultTargetDate();
+
+        // Start countdown automatically for the default date?
+        // Let's not auto-start, but instead show a message. Better UX: start countdown for default date.
+        // But we'll call startCountdown to show it live.
+        if (targetDateInput.value) {
+          startCountdown();
+        }
+
+        // Optional: stop timer when page is hidden (good practice)
+        // Not strictly necessary, but can improve performance.
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopCountdown();
+          } else {
+            // If there's a target date and we had an interval, restart
+            if (currentTargetDate && targetDateInput.value) {
+              // Only restart if countdown was previously started and not stopped manually
+              // Simpler: re-start countdown if target is set and we want auto-live
+              // But we don't want to override if user explicitly stopped? There is no stop button.
+              // We'll just re-start if we were counting down previously.
+              if (countdownInterval === null && currentTargetDate) {
+                startCountdown();
+              }
+            }
+          }
+        });
+      })();
+
+      // Cleanup on page unload (optional)
+      window.addEventListener('beforeunload', stopCountdown);
+    })();
+  </script>
+</body>
+</html>

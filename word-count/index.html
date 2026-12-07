@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word & Character Counter</title>
+  <meta name="description" content="Free online word counter and character counter. Count words, characters, sentences, paragraphs and estimate reading time." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --border: #475569;
+      --success: #4ade80;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #0f172a;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: none;
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      resize: vertical;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 1.1rem 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.2rem;
+    }
+
+    .extra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .extra span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .extra strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      textarea {
+        min-height: 220px;
+        font-size: 1rem;
+      }
+
+      .stat-value {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Subtle focus ring for accessibility */
+    textarea:focus {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="container">
+    <header>
+      <h1>Word & Character Counter</h1>
+      <p class="subtitle">Real-time word, character, sentence & reading time calculator</p>
+    </header>
+
+    <div class="card">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="copyBtn" title="Copy text to clipboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy
+        </button>
+        <button class="btn" id="clearBtn" title="Clear all text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Clear
+        </button>
+        <button class="btn" id="pasteBtn" title="Paste from clipboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          </svg>
+          Paste
+        </button>
+      </div>
+
+      <textarea
+        id="textInput"
+        placeholder="Start typing or paste your text here..."
+        spellcheck="true"
+        autofocus
+      ></textarea>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="wordCount">0</div>
+          <div class="stat-label">Words</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="charCount">0</div>
+          <div class="stat-label">Characters</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="charNoSpace">0</div>
+          <div class="stat-label">Chars (no spaces)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="sentenceCount">0</div>
+          <div class="stat-label">Sentences</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="paragraphCount">0</div>
+          <div class="stat-label">Paragraphs</div>
+        </div>
+      </div>
+
+      <div class="extra">
+        <span>Reading time: <strong id="readingTime">0 min</strong></span>
+        <span>Speaking time: <strong id="speakingTime">0 min</strong></span>
+        <span>Lines: <strong id="lineCount">0</strong></span>
+      </div>
+    </div>
+
+    <footer>
+      Free • No data is stored • Works offline after first load
+    </footer>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const wordCountEl = document.getElementById('wordCount');
+    const charCountEl = document.getElementById('charCount');
+    const charNoSpaceEl = document.getElementById('charNoSpace');
+    const sentenceCountEl = document.getElementById('sentenceCount');
+    const paragraphCountEl = document.getElementById('paragraphCount');
+    const readingTimeEl = document.getElementById('readingTime');
+    const speakingTimeEl = document.getElementById('speakingTime');
+    const lineCountEl = document.getElementById('lineCount');
+
+    // Average reading speed: 200 words per minute
+    // Average speaking speed: 130 words per minute
+    const READING_WPM = 200;
+    const SPEAKING_WPM = 130;
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      // Split on whitespace and filter empty strings
+      return trimmed.split(/\s+/).filter(Boolean).length;
+    }
+
+    function countSentences(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      // Match sentences ending with . ! ? (including ellipses and multiple punctuation)
+      const matches = trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+      return matches ? matches.filter(s => s.trim().length > 0).length : 0;
+    }
+
+    function countParagraphs(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    }
+
+    function formatTime(minutes) {
+      if (minutes < 1) {
+        const seconds = Math.round(minutes * 60);
+        return seconds <= 0 ? '0 sec' : `${seconds} sec`;
+      }
+      if (minutes < 60) {
+        return `${Math.round(minutes)} min`;
+      }
+      const hrs = Math.floor(minutes / 60);
+      const mins = Math.round(minutes % 60);
+      return mins > 0 ? `${hrs}h ${mins}m` : `${hrs}h`;
+    }
+
+    function updateStats() {
+      const text = textInput.value;
+
+      const words = countWords(text);
+      const chars = text.length;
+      const charsNoSpace = text.replace(/\s/g, '').length;
+      const sentences = countSentences(text);
+      const paragraphs = countParagraphs(text);
+      const lines = text === '' ? 0 : text.split('\n').length;
+
+      wordCountEl.textContent = words.toLocaleString();
+      charCountEl.textContent = chars.toLocaleString();
+      charNoSpaceEl.textContent = charsNoSpace.toLocaleString();
+      sentenceCountEl.textContent = sentences.toLocaleString();
+      paragraphCountEl.textContent = paragraphs.toLocaleString();
+      lineCountEl.textContent = lines.toLocaleString();
+
+      const readingMinutes = words / READING_WPM;
+      const speakingMinutes = words / SPEAKING_WPM;
+
+      readingTimeEl.textContent = formatTime(readingMinutes);
+      speakingTimeEl.textContent = formatTime(speakingMinutes);
+    }
+
+    // Live updates
+    textInput.addEventListener('input', updateStats);
+
+    // Clear button
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      textInput.value = '';
+      updateStats();
+      textInput.focus();
+    });
+
+    // Copy button
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!textInput.value) return;
+      try {
+        await navigator.clipboard.writeText(textInput.value);
+        const btn = document.getElementById('copyBtn');
+        const original = btn.innerHTML;
+        btn.innerHTML = '✓ Copied';
+        setTimeout(() => { btn.innerHTML = original; }, 1500);
+      } catch (err) {
+        // Fallback for older browsers
+        textInput.select();
+        document.execCommand('copy');
+      }
+    });
+
+    // Paste button
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        textInput.value = text;
+        updateStats();
+        textInput.focus();
+      } catch (err) {
+        // Fallback: just focus so user can paste manually
+        textInput.focus();
+      }
+    });
+
+    // Initial count
+    updateStats();
+  </script>
+</body>
+</html>

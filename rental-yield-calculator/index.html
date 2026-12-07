@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Yield Calculator · Cloudflare Pages</title>
+    <!-- Google Font & simple CSS reset -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f9fc;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #1e293b;
+        }
+
+        .card {
+            background: #ffffff;
+            max-width: 720px;
+            width: 100%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 2rem 2rem 2.2rem;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.85rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .input-group label span {
+            font-weight: 400;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .prefix {
+            position: absolute;
+            left: 0.9rem;
+            font-weight: 500;
+            color: #64748b;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.2rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            background: #ffffff;
+            transition: 0.2s;
+            color: #0f172a;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .input-wrapper input::-webkit-outer-spin-button,
+        .input-wrapper input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* no prefix for some fields */
+        .input-wrapper.no-prefix input {
+            padding-left: 1rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eef2f6;
+            margin: 1.5rem 0 1.75rem;
+        }
+
+        .result-section {
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1.8rem;
+            margin-top: 0.5rem;
+            border: 1px solid #e9eef3;
+        }
+
+        .yield-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .yield-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .yield-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .yield-value small {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-left: 0.2rem;
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: #1e4a8b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            display: inline-block;
+            letter-spacing: 0.02em;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            border: 1px solid #eef2f6;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #64748b;
+            letter-spacing: 0.03em;
+        }
+
+        .metric-number {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-top: 0.2rem;
+        }
+
+        .metric-number small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #64748b;
+            margin-left: 0.25rem;
+        }
+
+        .note {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 1.5rem;
+            text-align: center;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 1.2rem;
+            font-weight: 400;
+        }
+
+        .note strong {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        @media (max-width: 540px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+            .yield-value {
+                font-size: 2rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>🏠 Rental Yield</h1>
+        <div class="subhead">Calculate gross & net yield instantly — no sign‑up.</div>
+
+        <!-- Inputs -->
+        <div class="grid-2">
+            <!-- Property price / value -->
+            <div class="input-group">
+                <label>Property value <span>(purchase price)</span></label>
+                <div class="input-wrapper">
+                    <span class="prefix">$</span>
+                    <input type="number" id="propertyPrice" placeholder="e.g. 450000" value="450000" min="0" step="1000">
+                </div>
+            </div>
+            <!-- Annual rent -->
+            <div class="input-group">
+                <label>Annual rent <span>(gross)</span></label>
+                <div class="input-wrapper">
+                    <span class="prefix">$</span>
+                    <input type="number" id="annualRent" placeholder="e.g. 28000" value="28000" min="0" step="500">
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- Annual expenses (for net yield) -->
+            <div class="input-group">
+                <label>Annual expenses <span>(optional)</span></label>
+                <div class="input-wrapper">
+                    <span class="prefix">$</span>
+                    <input type="number" id="annualExpenses" placeholder="e.g. 6000" value="6000" min="0" step="500">
+                </div>
+            </div>
+            <!-- Vacancy / other loss (optional) -->
+            <div class="input-group">
+                <label>Vacancy & other loss <span>(annual)</span></label>
+                <div class="input-wrapper">
+                    <span class="prefix">$</span>
+                    <input type="number" id="vacancyLoss" placeholder="e.g. 1400" value="1400" min="0" step="250">
+                </div>
+            </div>
+        </div>
+
+        <!-- Results panel -->
+        <div class="result-section" id="resultPanel">
+            <div class="yield-header">
+                <span class="yield-label">Gross rental yield</span>
+                <div class="yield-value" id="grossYieldDisplay">6.22<small>%</small></div>
+            </div>
+            <div class="badge" id="yieldBadge">Solid yield</div>
+
+            <!-- metric row: net yield & annual net income -->
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <span class="metric-label">Net yield</span>
+                    <span class="metric-number" id="netYieldDisplay">4.58<small>%</small></span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Annual net income</span>
+                    <span class="metric-number" id="netIncomeDisplay">$20,600</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>ⓘ</strong> Gross yield = annual rent / property value. Net yield = (rent – expenses – vacancy) / property value.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const propertyPriceInput = document.getElementById('propertyPrice');
+            const annualRentInput = document.getElementById('annualRent');
+            const annualExpensesInput = document.getElementById('annualExpenses');
+            const vacancyLossInput = document.getElementById('vacancyLoss');
+
+            const grossYieldDisplay = document.getElementById('grossYieldDisplay');
+            const netYieldDisplay = document.getElementById('netYieldDisplay');
+            const netIncomeDisplay = document.getElementById('netIncomeDisplay');
+            const yieldBadge = document.getElementById('yieldBadge');
+
+            // Helper: parse float safely, default 0
+            function parseValue(inputEl) {
+                const val = parseFloat(inputEl.value);
+                return isNaN(val) || val < 0 ? 0 : val;
+            }
+
+            // Format as currency with no decimals (clean)
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(value);
+            }
+
+            // Format percent with 2 decimals, then strip trailing zeros? Keep 2 decimals.
+            function formatPercent(value) {
+                return value.toFixed(2);
+            }
+
+            // Main calculation & UI update
+            function calculateYields() {
+                // Read values
+                const propertyPrice = parseValue(propertyPriceInput);
+                const annualRent = parseValue(annualRentInput);
+                const annualExpenses = parseValue(annualExpensesInput);
+                const vacancyLoss = parseValue(vacancyLossInput);
+
+                // Avoid division by zero
+                let grossYield = 0;
+                let netYield = 0;
+                let netIncome = 0;
+
+                if (propertyPrice > 0) {
+                    // Gross yield = annual rent / property price * 100
+                    grossYield = (annualRent / propertyPrice) * 100;
+
+                    // Net income = rent - expenses - vacancy
+                    netIncome = annualRent - annualExpenses - vacancyLoss;
+                    // Net yield = net income / property price * 100  (can be negative)
+                    netYield = (netIncome / propertyPrice) * 100;
+                } else {
+                    // If property price is 0, yields are 0 (no division)
+                    grossYield = 0;
+                    netYield = 0;
+                    netIncome = annualRent - annualExpenses - vacancyLoss; // still show net income
+                }
+
+                // Update gross yield display (with % sign integrated via <small>)
+                // We'll rebuild innerHTML to keep the small tag for %.
+                // to prevent XSS, we use textContent for the number and set innerHTML carefully.
+                // Simpler: update the number and keep <small>%</small>
+                grossYieldDisplay.innerHTML = formatPercent(grossYield) + '<small>%</small>';
+
+                // Net yield
+                netYieldDisplay.innerHTML = formatPercent(netYield) + '<small>%</small>';
+
+                // Net income (currency)
+                netIncomeDisplay.textContent = formatCurrency(netIncome);
+
+                // Update badge based on gross yield
+                let badgeText = '';
+                let badgeColor = '';
+                if (grossYield >= 8) {
+                    badgeText = '🔥 High yield';
+                    badgeColor = '#dcfce7';
+                } else if (grossYield >= 5) {
+                    badgeText = '✅ Solid yield';
+                    badgeColor = '#dbeafe';
+                } else if (grossYield >= 3) {
+                    badgeText = '⚖️ Moderate';
+                    badgeColor = '#fef9c3';
+                } else if (grossYield > 0) {
+                    badgeText = '⚠️ Low yield';
+                    badgeColor = '#fee2e2';
+                } else {
+                    badgeText = '— No yield';
+                    badgeColor = '#f1f5f9';
+                }
+                yieldBadge.textContent = badgeText;
+                // keep consistent styling but adjust background per threshold
+                if (grossYield >= 8) {
+                    yieldBadge.style.backgroundColor = '#dcfce7';
+                    yieldBadge.style.color = '#166534';
+                } else if (grossYield >= 5) {
+                    yieldBadge.style.backgroundColor = '#dbeafe';
+                    yieldBadge.style.color = '#1e4a8b';
+                } else if (grossYield >= 3) {
+                    yieldBadge.style.backgroundColor = '#fef9c3';
+                    yieldBadge.style.color = '#854d0e';
+                } else if (grossYield > 0) {
+                    yieldBadge.style.backgroundColor = '#fee2e2';
+                    yieldBadge.style.color = '#991b1b';
+                } else {
+                    yieldBadge.style.backgroundColor = '#f1f5f9';
+                    yieldBadge.style.color = '#475569';
+                }
+            }
+
+            // Attach input listeners to all four fields
+            [propertyPriceInput, annualRentInput, annualExpensesInput, vacancyLossInput].forEach(input => {
+                input.addEventListener('input', calculateYields);
+                // also handle change for pickers (not needed but fine)
+                input.addEventListener('change', calculateYields);
+            });
+
+            // Initial calculation on page load
+            calculateYields();
+
+            // Small extra: if property price is empty or zero, avoid NaN display — handled in calculate.
+            // Also ensure negative numbers are not allowed (inputs have min=0 but also manual check)
+            // We already clamp via parseValue.
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Raise & Bonus Calculator</title>
+  <!-- Google Font & simple CSS reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.25), 
+                  0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      background: #0b2b4a;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    .subhead {
+      color: #3a5e7a;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b8fc2;
+      padding-left: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 550px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .card {
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-weight: 500;
+      color: #1d3b57;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .input-group label i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .input-group input {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid #cbdde9;
+      border-radius: 1.5rem;
+      background: white;
+      color: #08263b;
+      transition: 0.15s;
+      outline: none;
+      width: 100%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    .input-group input:focus {
+      border-color: #2b7aa8;
+      box-shadow: 0 0 0 4px rgba(43, 122, 168, 0.12);
+    }
+
+    .input-group input:hover {
+      border-color: #94b8d0;
+    }
+
+    .input-hint {
+      font-size: 0.8rem;
+      color: #5c7b94;
+      margin-left: 0.5rem;
+      font-weight: 400;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #bed5e7, transparent);
+      margin: 1.5rem 0 1.8rem 0;
+    }
+
+    .result-panel {
+      background: #ffffffd6;
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem 2rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(0, 20, 40, 0.06), 0 0 0 1px #ffffff inset;
+      margin-top: 0.5rem;
+    }
+
+    .result-title {
+      font-weight: 600;
+      color: #0b2b4a;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .result-title svg {
+      width: 1.6rem;
+      height: 1.6rem;
+      fill: none;
+      stroke: #1d6b9e;
+      stroke-width: 2;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 1.8rem;
+    }
+
+    @media (max-width: 500px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+    }
+
+    .result-item {
+      background: #f5faff;
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e2eff9;
+      transition: 0.1s;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: #3b6b8f;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #06283d;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .result-value small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4f7a9a;
+      margin-left: 0.2rem;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #d9eafb 0%, #eaf3fc 100%);
+      border: 1px solid #b9d6ef;
+    }
+
+    .highlight .result-value {
+      color: #0b4f7a;
+    }
+
+    .bonus-note {
+      font-size: 0.85rem;
+      color: #3f6582;
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #edf6fe;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+    }
+
+    .bonus-note i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 3rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: white;
+      color: #1a4e74;
+      border: 1.5px solid #c1d9ec;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-primary {
+      background: #0b2b4a;
+      color: white;
+      border: 1.5px solid #0b2b4a;
+      box-shadow: 0 6px 14px -6px rgba(11, 43, 74, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #123b60;
+      border-color: #123b60;
+    }
+
+    .btn:hover {
+      background: #f0f7ff;
+      border-color: #88b6d9;
+    }
+
+    .btn-primary:hover {
+      background: #123b60;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6c8ca3;
+      margin-top: 2rem;
+      letter-spacing: 0.2px;
+    }
+
+    .currency-sign {
+      font-weight: 500;
+      opacity: 0.7;
+      margin-right: 2px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      💰 Salary Compass
+      <span>raise · bonus</span>
+    </h1>
+    <div class="subhead">
+      Estimate your new salary and bonus with a raise percentage
+    </div>
+
+    <!-- Input fields -->
+    <div class="input-grid">
+      <div class="input-group">
+        <label for="currentSalary">📌 Current annual salary</label>
+        <input type="number" id="currentSalary" placeholder="e.g. 65000" value="65000" min="0" step="1000" />
+        <div class="input-hint">gross yearly amount</div>
+      </div>
+      <div class="input-group">
+        <label for="raisePercent">📈 Raise / bonus percentage</label>
+        <input type="number" id="raisePercent" placeholder="e.g. 7.5" value="7.5" min="0" step="0.1" />
+        <div class="input-hint">% increase on base salary</div>
+      </div>
+    </div>
+
+    <!-- results area -->
+    <div class="result-panel">
+      <div class="result-title">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Your compensation summary
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">💰 Raise / Bonus amount</div>
+          <div class="result-value" id="raiseAmountDisplay">$4,875</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">📊 New annual salary</div>
+          <div class="result-value" id="newSalaryDisplay">$69,875</div>
+        </div>
+        <div class="result-item highlight">
+          <div class="result-label">✨ Monthly raise (pre‑tax)</div>
+          <div class="result-value" id="monthlyRaiseDisplay">$406</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">📅 New monthly salary</div>
+          <div class="result-value" id="newMonthlyDisplay">$5,823</div>
+        </div>
+      </div>
+
+      <div class="bonus-note">
+        <i>💡</i> Bonus is treated as a one‑time payment equal to the raise amount.
+      </div>
+    </div>
+
+    <!-- actions -->
+    <div class="action-buttons">
+      <button class="btn btn-primary" id="calculateBtn">Calculate now</button>
+      <button class="btn" id="resetBtn">Reset to default</button>
+    </div>
+
+    <div class="footer-note">
+      Values rounded to nearest whole currency unit · ready for Cloudflare Pages
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const currentSalaryInput = document.getElementById('currentSalary');
+      const raisePercentInput = document.getElementById('raisePercent');
+      
+      const raiseAmountDisplay = document.getElementById('raiseAmountDisplay');
+      const newSalaryDisplay = document.getElementById('newSalaryDisplay');
+      const monthlyRaiseDisplay = document.getElementById('monthlyRaiseDisplay');
+      const newMonthlyDisplay = document.getElementById('newMonthlyDisplay');
+
+      const calculateBtn = document.getElementById('calculateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Currency formatter (USD style, but generic currency symbol)
+      const formatCurrency = (value) => {
+        if (isNaN(value) || value < 0) value = 0;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        }).format(value);
+      };
+
+      // Core calculation and update
+      function calculateAndUpdate() {
+        // parse inputs
+        let salary = parseFloat(currentSalaryInput.value);
+        let percent = parseFloat(raisePercentInput.value);
+
+        // handle invalid / empty / negative
+        if (isNaN(salary) || salary < 0) salary = 0;
+        if (isNaN(percent) || percent < 0) percent = 0;
+
+        // calculate raise amount (salary * percent / 100)
+        const raiseAmount = salary * (percent / 100);
+        const newSalary = salary + raiseAmount;
+
+        // monthly figures
+        const monthlyRaise = raiseAmount / 12;
+        const newMonthlySalary = newSalary / 12;
+
+        // update display
+        raiseAmountDisplay.textContent = formatCurrency(raiseAmount);
+        newSalaryDisplay.textContent = formatCurrency(newSalary);
+        monthlyRaiseDisplay.textContent = formatCurrency(monthlyRaise);
+        newMonthlyDisplay.textContent = formatCurrency(newMonthlySalary);
+      }
+
+      // Rounding is handled by Intl.NumberFormat with maximumFractionDigits:0
+
+      // Event listeners
+      calculateBtn.addEventListener('click', calculateAndUpdate);
+
+      // also recalculate on input change (optional, better UX)
+      currentSalaryInput.addEventListener('input', calculateAndUpdate);
+      raisePercentInput.addEventListener('input', calculateAndUpdate);
+
+      // Reset to defaults
+      resetBtn.addEventListener('click', function() {
+        currentSalaryInput.value = 65000;
+        raisePercentInput.value = 7.5;
+        calculateAndUpdate();
+      });
+
+      // ensure initial values are correct (defaults are set in HTML)
+      // but we also check if values are empty → set defaults
+      window.addEventListener('DOMContentLoaded', function() {
+        if (!currentSalaryInput.value || currentSalaryInput.value.trim() === '') {
+          currentSalaryInput.value = 65000;
+        }
+        if (!raisePercentInput.value || raisePercentInput.value.trim() === '') {
+          raisePercentInput.value = 7.5;
+        }
+        calculateAndUpdate();
+      });
+
+      // extra safety: recalc on page load (in case DOMContentLoaded already fired)
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        calculateAndUpdate();
+      } else {
+        window.addEventListener('DOMContentLoaded', calculateAndUpdate);
+      }
+
+      // handle negative inputs gracefully (set to 0 during calc, but input fields might allow negative)
+      // adding small guard: on blur, clean negative values
+      currentSalaryInput.addEventListener('blur', function() {
+        if (this.value !== '' && parseFloat(this.value) < 0) {
+          this.value = 0;
+        }
+        calculateAndUpdate();
+      });
+
+      raisePercentInput.addEventListener('blur', function() {
+        if (this.value !== '' && parseFloat(this.value) < 0) {
+          this.value = 0;
+        }
+        calculateAndUpdate();
+      });
+
+      // also fix if user enters non‑numeric (browser handles type=number but still)
+    })();
+  </script>
+</body>
+</html>

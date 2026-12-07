@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFPress — Fast, Private Client-Side PDF Compressor</title>
+  <meta name="description" content="Compress PDF files directly in your browser. 100% private, zero server uploads, instant results." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js for rendering pages -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- pdf-lib for creating and optimizing PDFs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .drop-active { border-color: #f97316 !important; background-color: #fff7ed !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-900">PDFPress</span>
+          <span class="ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-orange-100 text-orange-700">100% Local</span>
+        </div>
+      </div>
+      <div class="text-xs text-slate-500 hidden sm:flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        Files never leave your device
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-10">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+        Compress PDFs in Seconds
+      </h1>
+      <p class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
+        Reduce PDF file size right inside your browser with zero uploads, no file limits, and complete privacy.
+      </p>
+    </div>
+
+    <!-- Compression Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+
+      <!-- Step 1: Dropzone -->
+      <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-8 sm:p-12 text-center cursor-pointer hover:border-orange-400 hover:bg-slate-50 transition-all">
+        <input type="file" id="fileInput" accept="application/pdf" class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <p class="text-base font-semibold text-slate-800 mb-1">
+          Drop your PDF here, or <span class="text-orange-600 underline">browse</span>
+        </p>
+        <p class="text-xs text-slate-500">Supports single PDF documents processed locally via WebAssembly/Canvas</p>
+      </div>
+
+      <!-- Step 2: File Info & Settings (Hidden initially) -->
+      <div id="settingsPanel" class="hidden mt-6 space-y-6">
+        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0">
+              PDF
+            </div>
+            <div class="min-w-0">
+              <p id="fileName" class="font-semibold text-sm text-slate-900 truncate">document.pdf</p>
+              <p id="fileMeta" class="text-xs text-slate-500">0.00 MB • 0 pages</p>
+            </div>
+          </div>
+          <button id="resetBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-lg hover:bg-slate-200/60 transition">
+            Change file
+          </button>
+        </div>
+
+        <!-- Compression Presets -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 mb-3">Compression Level</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="presetGroup">
+            <button type="button" data-preset="low" class="preset-btn text-left p-4 rounded-xl border border-slate-200 hover:border-orange-400 transition">
+              <div class="font-semibold text-sm text-slate-900">High Quality</div>
+              <div class="text-xs text-slate-500 mt-1">150 DPI • Crisp text &amp; graphics, moderate reduction</div>
+            </button>
+            <button type="button" data-preset="medium" class="preset-btn text-left p-4 rounded-xl border-2 border-orange-500 bg-orange-50/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-900">Balanced</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-orange-500 text-white">Best</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-1">110 DPI • Great readability with strong size savings</div>
+            </button>
+            <button type="button" data-preset="high" class="preset-btn text-left p-4 rounded-xl border border-slate-200 hover:border-orange-400 transition">
+              <div class="font-semibold text-sm text-slate-900">Maximum</div>
+              <div class="text-xs text-slate-500 mt-1">75 DPI • Smallest possible file for email &amp; web</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Fine-Tuning Toggle -->
+        <details class="group border border-slate-200 rounded-xl p-4">
+          <summary class="text-xs font-semibold text-slate-700 cursor-pointer select-none flex items-center justify-between">
+            <span>Advanced Quality &amp; Resolution Settings</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-slate-700">Render Scale (DPI)</span>
+                <span id="dpiLabel" class="font-semibold text-orange-600">110 DPI</span>
+              </div>
+              <input id="dpiSlider" type="range" min="50" max="220" step="5" value="110" class="w-full accent-orange-500" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium text-slate-700">JPEG Quality</span>
+                <span id="qualityLabel" class="font-semibold text-orange-600">72%</span>
+              </div>
+              <input id="qualitySlider" type="range" min="25" max="95" step="5" value="72" class="w-full accent-orange-500" />
+            </div>
+          </div>
+        </details>
+
+        <!-- Action Button -->
+        <button id="compressBtn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>Compress PDF Now</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 3: Progress Bar -->
+      <div id="progressPanel" class="hidden mt-6 space-y-3">
+        <div class="flex justify-between text-xs font-medium text-slate-700">
+          <span id="progressStatus">Initializing...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-orange-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: Result Panel -->
+      <div id="resultPanel" class="hidden mt-6 p-6 rounded-xl bg-emerald-50 border border-emerald-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-sm mb-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Compression Complete
+            </div>
+            <div class="flex flex-wrap items-baseline gap-2 text-sm text-slate-700">
+              <span id="origSizeText" class="line-through text-slate-400">0 MB</span>
+              <span>→</span>
+              <span id="newSizeText" class="font-bold text-slate-900 text-base">0 MB</span>
+              <span id="savingsBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">-0%</span>
+            </div>
+            <p id="alreadyOptimalNote" class="hidden text-xs text-amber-700 mt-1.5">
+              Note: Your original PDF was already tightly optimized, so we preserved the smaller version.
+            </p>
+          </div>
+          <a id="downloadBtn" href="#" download="compressed.pdf" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div id="errorBox" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+    </div>
+
+    <!-- Feature Highlights -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10 text-center sm:text-left">
+      <div class="p-4">
+        <h3 class="font-semibold text-sm text-slate-900 mb-1">Zero Server Uploads</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">All rendering and re-encoding happen in your browser's memory. Confidential contracts and receipts stay yours.</p>
+      </div>
+      <div class="p-4">
+        <h3 class="font-semibold text-sm text-slate-900 mb-1">Cloudflare Edge Speed</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">Served statically with zero cold starts, instant page loads, and offline-ready client-side processing.</p>
+      </div>
+      <div class="p-4">
+        <h3 class="font-semibold text-sm text-slate-900 mb-1">Smart Size Guard</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">Automatically compares lossless object-stream optimization against re-sampled output to guarantee the smallest file.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-400">
+    Built for Cloudflare Pages • Client-side PDF compression powered by PDF.js &amp; pdf-lib
+  </footer>
+
+  <script>
+    // Configure PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const progressPanel = document.getElementById('progressPanel');
+    const resultPanel = document.getElementById('resultPanel');
+    const errorBox = document.getElementById('errorBox');
+
+    const fileNameEl = document.getElementById('fileName');
+    const fileMetaEl = document.getElementById('fileMeta');
+    const resetBtn = document.getElementById('resetBtn');
+    const compressBtn = document.getElementById('compressBtn');
+
+    const dpiSlider = document.getElementById('dpiSlider');
+    const dpiLabel = document.getElementById('dpiLabel');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityLabel = document.getElementById('qualityLabel');
+
+    const progressStatus = document.getElementById('progressStatus');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressBar = document.getElementById('progressBar');
+
+    const origSizeText = document.getElementById('origSizeText');
+    const newSizeText = document.getElementById('newSizeText');
+    const savingsBadge = document.getElementById('savingsBadge');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const alreadyOptimalNote = document.getElementById('alreadyOptimalNote');
+
+    let currentFile = null;
+    let currentArrayBuffer = null;
+    let totalPages = 0;
+    let downloadUrl = null;
+
+    const PRESETS = {
+      low: { dpi: 150, quality: 82 },
+      medium: { dpi: 110, quality: 72 },
+      high: { dpi: 75, quality: 55 }
+    };
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    function clearError() {
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+    }
+
+    // Preset buttons
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-orange-500', 'bg-orange-50/40');
+          b.classList.add('border', 'border-slate-200');
+        });
+        btn.classList.remove('border', 'border-slate-200');
+        btn.classList.add('border-2', 'border-orange-500', 'bg-orange-50/40');
+
+        const preset = PRESETS[btn.dataset.preset];
+        dpiSlider.value = preset.dpi;
+        dpiLabel.textContent = preset.dpi + ' DPI';
+        qualitySlider.value = preset.quality;
+        qualityLabel.textContent = preset.quality + '%';
+      });
+    });
+
+    dpiSlider.addEventListener('input', () => {
+      dpiLabel.textContent = dpiSlider.value + ' DPI';
+    });
+
+    qualitySlider.addEventListener('input', () => {
+      qualityLabel.textContent = qualitySlider.value + '%';
+    });
+
+    // Dropzone handlers
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('drop-active');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drop-active'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('drop-active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      currentFile = null;
+      currentArrayBuffer = null;
+      fileInput.value = '';
+      settingsPanel.classList.add('hidden');
+      progressPanel.classList.add('hidden');
+      resultPanel.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+      clearError();
+    });
+
+    async function handleFile(file) {
+      clearError();
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        showError('Please select a valid PDF file.');
+        return;
+      }
+
+      try {
+        currentFile = file;
+        currentArrayBuffer = await file.arrayBuffer();
+
+        // Inspect page count with PDF.js
+        const loadingTask = pdfjsLib.getDocument({ data: currentArrayBuffer.slice(0) });
+        const pdfDoc = await loadingTask.promise;
+        totalPages = pdfDoc.numPages;
+
+        fileNameEl.textContent = file.name;
+        fileMetaEl.textContent = `${formatBytes(file.size)} • ${totalPages} page${totalPages === 1 ? '' : 's'}`;
+
+        dropzone.classList.add('hidden');
+        resultPanel.classList.add('hidden');
+        progressPanel.classList.add('hidden');
+        settingsPanel.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        showError('Could not read this PDF. It may be encrypted or corrupted.');
+      }
+    }
+
+    compressBtn.addEventListener('click', async () => {
+      if (!currentArrayBuffer) return;
+      clearError();
+      compressBtn.disabled = true;
+      compressBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      resultPanel.classList.add('hidden');
+      progressPanel.classList.remove('hidden');
+      alreadyOptimalNote.classList.add('hidden');
+
+      const targetDpi = parseInt(dpiSlider.value, 10);
+      const jpegQuality = parseInt(qualitySlider.value, 10) / 100;
+      const scale = targetDpi / 72; // PDF base resolution is 72 DPI
+
+      try {
+        updateProgress(5, 'Analyzing PDF structure...');
+
+        // 1. Try structural lossless optimization first via pdf-lib
+        let losslessBytes = null;
+        try {
+          const srcDoc = await PDFLib.PDFDocument.load(currentArrayBuffer.slice(0), { ignoreEncryption: true });
+          losslessBytes = await srcDoc.save({ useObjectStreams: true });
+        } catch (e) {
+          // Fallback if structural load fails
+        }
+
+        // 2. Rasterize & re-encode pages at target DPI + JPEG quality
+        const pdfJsDoc = await pdfjsLib.getDocument({ data: currentArrayBuffer.slice(0) }).promise;
+        const outPdf = await PDFLib.PDFDocument.create();
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        for (let pageNum = 1; pageNum <= pdfJsDoc.numPages; pageNum++) {
+          const pct = Math.round(10 + ((pageNum - 1) / pdfJsDoc.numPages) * 80);
+          updateProgress(pct, `Compressing page ${pageNum} of ${pdfJsDoc.numPages}...`);
+
+          const page = await pdfJsDoc.getPage(pageNum);
+          const origViewport = page.getViewport({ scale: 1.0 });
+          const renderViewport = page.getViewport({ scale });
+
+          canvas.width = Math.floor(renderViewport.width);
+          canvas.height = Math.floor(renderViewport.height);
+
+          // White background for transparent PDFs
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({
+            canvasContext: ctx,
+            viewport: renderViewport
+          }).promise;
+
+          const jpegDataUrl = canvas.toDataURL('image/jpeg', jpegQuality);
+          const jpegBytes = await fetch(jpegDataUrl).then(res => res.arrayBuffer());
+          const embeddedImg = await outPdf.embedJpg(jpegBytes);
+
+          // Preserve original physical page dimensions in points
+          const newPage = outPdf.addPage([origViewport.width, origViewport.height]);
+          newPage.drawImage(embeddedImg, {
+            x: 0,
+            y: 0,
+            width: origViewport.width,
+            height: origViewport.height
+          });
+        }
+
+        updateProgress(95, 'Finalizing compressed PDF...');
+        const rasterizedBytes = await outPdf.save({ useObjectStreams: true });
+
+        // Pick the smallest valid output among rasterized, lossless, or original
+        let finalBytes = rasterizedBytes;
+        let usedOriginal = false;
+
+        if (losslessBytes && losslessBytes.byteLength < finalBytes.byteLength) {
+          finalBytes = losslessBytes;
+        }
+        if (currentFile.size <= finalBytes.byteLength) {
+          finalBytes = new Uint8Array(currentArrayBuffer);
+          usedOriginal = true;
+        }
+
+        updateProgress(100, 'Done!');
+
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        const blob = new Blob([finalBytes], { type: 'application/pdf' });
+        downloadUrl = URL.createObjectURL(blob);
+
+        const baseName = currentFile.name.replace(/\.pdf$/i, '');
+        downloadBtn.href = downloadUrl;
+        downloadBtn.download = `${baseName}-compressed.pdf`;
+
+        origSizeText.textContent = formatBytes(currentFile.size);
+        newSizeText.textContent = formatBytes(finalBytes.byteLength);
+
+        const savedPct = Math.max(0, Math.round(((currentFile.size - finalBytes.byteLength) / currentFile.size) * 100));
+        savingsBadge.textContent = `-${savedPct}%`;
+
+        if (usedOriginal) {
+          alreadyOptimalNote.classList.remove('hidden');
+        }
+
+        progressPanel.classList.add('hidden');
+        resultPanel.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        progressPanel.classList.add('hidden');
+        showError('Compression failed: ' + (err.message || 'Unexpected error processing PDF.'));
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    });
+
+    function updateProgress(percent, text) {
+      progressPercent.textContent = percent + '%';
+      progressBar.style.width = percent + '%';
+      progressStatus.textContent = text;
+    }
+  </script>
+</body>
+</html>

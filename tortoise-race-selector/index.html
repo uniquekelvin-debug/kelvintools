@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tortoise Race Selector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #f3e3c3 0%, #faf3e3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 960px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(90, 60, 20, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #4a6b2a;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .title-tortoise {
+      width: 2em;
+      height: 1.6em;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b7a4a;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .controls label {
+      font-weight: 600;
+      color: #4a6b2a;
+    }
+
+    .controls input[type="number"] {
+      width: 80px;
+      padding: 8px 10px;
+      border: 2px solid #c9d9a8;
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .controls input[type="number"]:focus {
+      border-color: #7a9a4a;
+    }
+
+    .controls button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s;
+    }
+
+    .controls button:active {
+      transform: scale(0.96);
+    }
+
+    #startBtn {
+      background: #7a9a4a;
+      color: white;
+    }
+
+    #startBtn:hover {
+      background: #64803c;
+    }
+
+    #startBtn:disabled {
+      background: #b8c9a0;
+      cursor: not-allowed;
+    }
+
+    #resetBtn {
+      background: #f3efe0;
+      color: #4a6b2a;
+    }
+
+    #resetBtn:hover {
+      background: #e8e2cc;
+    }
+
+    /* Sandy tortoise track */
+    .track {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #e8d5a8 0px,
+          #e8d5a8 40px,
+          #e0cb98 40px,
+          #e0cb98 80px
+        );
+      border-radius: 18px;
+      padding: 12px 0;
+      min-height: 120px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 4px solid #c2a86a;
+      box-shadow: inset 0 0 20px rgba(90, 60, 20, 0.12);
+    }
+
+    .lane {
+      position: relative;
+      height: 52px;
+      margin: 4px 12px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px dashed rgba(120, 90, 40, 0.25);
+    }
+
+    .lane:last-of-type {
+      border-bottom: none;
+    }
+
+    .lane-label {
+      position: absolute;
+      left: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(74, 107, 42, 0.8);
+      padding: 1px 6px;
+      border-radius: 8px;
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .tortoise {
+      position: absolute;
+      left: 0;
+      width: 68px;
+      height: 44px;
+      z-index: 1;
+      filter: drop-shadow(0 3px 2px rgba(60, 40, 10, 0.25));
+      will-change: left, transform;
+      transform-origin: 50% 80%;
+    }
+
+    /* Slow waddle while walking */
+    .tortoise.walking {
+      animation: waddle 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes waddle {
+      from { transform: translateY(0) rotate(-3deg); }
+      to   { transform: translateY(-3px) rotate(3deg); }
+    }
+
+    /* Little dust/sand puff under the tortoise */
+    .tortoise::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 14px;
+      bottom: -2px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      filter: blur(2.5px);
+    }
+
+    /* Checkered finish post */
+    .finish-line {
+      position: absolute;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: repeating-linear-gradient(
+        180deg,
+        #ffffff 0px,
+        #ffffff 10px,
+        #111111 10px,
+        #111111 20px
+      );
+      border-radius: 3px;
+      z-index: 3;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .results {
+      background: #faf6ea;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .results h2 {
+      font-size: 1.1rem;
+      color: #4a6b2a;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .results ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    .results li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      background: white;
+      font-size: 0.95rem;
+    }
+
+    .results li:first-child {
+      background: #fff8d6;
+      font-weight: 700;
+      border: 2px solid #e6b800;
+    }
+
+    .place {
+      font-weight: 700;
+      color: #7a9a4a;
+      min-width: 44px;
+    }
+
+    .winner-name {
+      flex: 1;
+      padding-left: 8px;
+    }
+
+    .medal {
+      font-size: 1.1rem;
+    }
+
+    .empty-results {
+      text-align: center;
+      color: #9aa87a;
+      font-size: 0.9rem;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app">
+    <h1>
+      <svg class="title-tortoise" viewBox="0 0 84 56" aria-hidden="true">
+        <use href="#cute-tortoise"></use>
+      </svg>
+      Tortoise Race Selector
+    </h1>
+    <p class="subtitle">Pick the number of teams, then let the tortoises amble to the finish for the full ranking.</p>
+
+    <div class="controls">
+      <label for="teamCount">Number of teams:</label>
+      <input type="number" id="teamCount" min="2" max="20" value="10" />
+      <button id="startBtn">Start Race</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="track" id="track"></div>
+
+    <div class="results" id="results">
+      <h2>Race Results</h2>
+      <div class="empty-results" id="emptyResults">Press "Start Race" to see the finishing order.</div>
+      <ol id="resultList"></ol>
+    </div>
+  </div>
+
+  <!-- Reusable cute tortoise SVG facing RIGHT -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="cute-tortoise">
+        <!-- Tail -->
+        <path d="M10 36 Q4 38 4 42 Q8 42 12 40 Z"
+              fill="#6aa84f" stroke="#3d6b2a" stroke-width="0.9"/>
+
+        <!-- Back legs -->
+        <ellipse cx="20" cy="42" rx="6" ry="4.5" fill="#7cb35a" stroke="#3d6b2a" stroke-width="1"/>
+        <ellipse cx="50" cy="42" rx="6" ry="4.5" fill="#7cb35a" stroke="#3d6b2a" stroke-width="1"/>
+
+        <!-- Shell base -->
+        <ellipse cx="36" cy="30" rx="28" ry="16" fill="#5f9e3a" stroke="#3d6b2a" stroke-width="1.4"/>
+
+        <!-- Shell scute pattern (hex-ish plates) -->
+        <path d="M22 22 L30 18 L38 22 L38 30 L30 34 L22 30 Z"
+              fill="#7cb35a" stroke="#3d6b2a" stroke-width="0.8"/>
+        <path d="M38 22 L46 18 L54 22 L54 30 L46 34 L38 30 Z"
+              fill="#7cb35a" stroke="#3d6b2a" stroke-width="0.8"/>
+        <path d="M30 34 L38 30 L46 34 L44 40 L32 40 Z"
+              fill="#6aa84f" stroke="#3d6b2a" stroke-width="0.8"/>
+        <path d="M22 30 L30 34 L32 40 L20 40 Z"
+              fill="#6aa84f" stroke="#3d6b2a" stroke-width="0.8"/>
+        <path d="M46 34 L54 30 L56 38 L44 40 Z"
+              fill="#6aa84f" stroke="#3d6b2a" stroke-width="0.8"/>
+
+        <!-- Shell rim -->
+        <path d="M8 32 Q36 46 64 32" stroke="#3d6b2a" stroke-width="1.4" fill="none"/>
+
+        <!-- Neck -->
+        <path d="M62 30 Q70 28 72 30 L72 36 Q68 38 62 36 Z"
+              fill="#9ccf76" stroke="#3d6b2a" stroke-width="1"/>
+
+        <!-- Head -->
+        <ellipse cx="75" cy="32" rx="8" ry="7" fill="#9ccf76" stroke="#3d6b2a" stroke-width="1.2"/>
+
+        <!-- Eye -->
+        <circle cx="77" cy="30" r="1.7" fill="#1a1a1a"/>
+        <circle cx="77.6" cy="29.4" r="0.55" fill="#ffffff"/>
+
+        <!-- Smile -->
+        <path d="M72 35 Q75 37 79 35" stroke="#3d6b2a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+
+        <!-- Cheek blush -->
+        <circle cx="71" cy="34" r="1.4" fill="#f4a6a6" opacity="0.6"/>
+
+        <!-- Front legs -->
+        <ellipse cx="64" cy="42" rx="6" ry="4.5" fill="#7cb35a" stroke="#3d6b2a" stroke-width="1"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script>
+    const track = document.getElementById('track');
+    const teamCountInput = document.getElementById('teamCount');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultList = document.getElementById('resultList');
+    const emptyResults = document.getElementById('emptyResults');
+
+    let raceInProgress = false;
+    let animationFrameIds = [];
+
+    function getTeamName(index) {
+      return `Team ${index + 1}`;
+    }
+
+    function stopAllAnimations() {
+      animationFrameIds.forEach(id => cancelAnimationFrame(id));
+      animationFrameIds = [];
+    }
+
+    function makeTortoise() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 84 56');
+      svg.setAttribute('class', 'tortoise');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#cute-tortoise');
+      svg.appendChild(use);
+      return svg;
+    }
+
+    function buildLanes(count) {
+      track.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const lane = document.createElement('div');
+        lane.className = 'lane';
+        lane.dataset.index = i;
+
+        const label = document.createElement('span');
+        label.className = 'lane-label';
+        label.textContent = getTeamName(i);
+
+        const tortoise = makeTortoise();
+        tortoise.dataset.teamIndex = i;
+
+        lane.appendChild(label);
+        lane.appendChild(tortoise);
+        track.appendChild(lane);
+      }
+
+      const finish = document.createElement('div');
+      finish.className = 'finish-line';
+      track.appendChild(finish);
+    }
+
+    function resetRace() {
+      if (raceInProgress) return;
+      stopAllAnimations();
+      const count = parseInt(teamCountInput.value, 10) || 10;
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'block';
+    }
+
+    function startRace() {
+      if (raceInProgress) return;
+
+      const count = parseInt(teamCountInput.value, 10);
+      if (count < 2 || count > 20) {
+        alert('Please choose between 2 and 20 teams.');
+        return;
+      }
+
+      raceInProgress = true;
+      startBtn.disabled = true;
+      stopAllAnimations();
+
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'none';
+
+      const trackWidth = track.clientWidth;
+      const finishX = trackWidth - 88;
+      const tortoises = track.querySelectorAll('.tortoise');
+
+      const positions = new Array(count).fill(0);
+      const speeds = new Array(count).fill(0);
+      const finished = new Array(count).fill(false);
+      const finishOrder = [];
+      const startTime = performance.now();
+
+      for (let i = 0; i < count; i++) {
+        // Slightly slower base speeds than the horse version
+        speeds[i] = 0.55 + Math.random() * 1.0;
+        tortoises[i].classList.add('walking');
+      }
+
+      function animate(now) {
+        const elapsed = (now - startTime) / 1000;
+
+        for (let i = 0; i < count; i++) {
+          if (finished[i]) continue;
+
+          const wobble = 0.6 + Math.random() * 0.8;
+          const step = speeds[i] * wobble * 1.0;
+          positions[i] += step;
+
+          if (positions[i] >= finishX) {
+            positions[i] = finishX;
+            finished[i] = true;
+            finishOrder.push({
+              index: i,
+              time: elapsed + Math.random() * 0.05
+            });
+            tortoises[i].classList.remove('walking');
+            tortoises[i].style.opacity = '0.65';
+          }
+
+          tortoises[i].style.left = Math.min(positions[i], finishX) + 'px';
+        }
+
+        if (finishOrder.length < count) {
+          const id = requestAnimationFrame(animate);
+          animationFrameIds.push(id);
+        } else {
+          raceInProgress = false;
+          startBtn.disabled = false;
+
+          finishOrder.sort((a, b) => a.time - b.time);
+
+          emptyResults.style.display = 'none';
+          finishOrder.forEach((entry, rank) => {
+            const li = document.createElement('li');
+            const place = rank + 1;
+            let medal = '';
+            if (place === 1) medal = '🥇';
+            else if (place === 2) medal = '🥈';
+            else if (place === 3) medal = '🥉';
+
+            li.innerHTML = `
+              <span class="place">#${place}</span>
+              <span class="winner-name">${getTeamName(entry.index)}</span>
+              <span class="medal">${medal}</span>
+            `;
+            resultList.appendChild(li);
+          });
+        }
+      }
+
+      const startId = requestAnimationFrame(animate);
+      animationFrameIds.push(startId);
+    }
+
+    startBtn.addEventListener('click', startRace);
+    resetBtn.addEventListener('click', resetRace);
+    teamCountInput.addEventListener('change', resetRace);
+
+    resetRace();
+  </script>
+</body>
+</html>

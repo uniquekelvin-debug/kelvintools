@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Comment Helper · gentle student feedback</title>
+  <!-- Google Font & simple CSS reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: #f4f7fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      color: #1e293b;
+    }
+
+    .card {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 20, 30, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #5b6e8c;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #9bb7d4;
+      padding-left: 1rem;
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .trait-chip {
+      background: #eef3fa;
+      border: 2px solid transparent;
+      border-radius: 60px;
+      padding: 0.75rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      cursor: pointer;
+      transition: all 0.1s;
+      user-select: none;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .trait-chip:hover {
+      background: #dfe9f5;
+      border-color: #b6cee8;
+    }
+
+    .trait-chip.selected {
+      background: #1e4f8a;
+      color: white;
+      border-color: #1e4f8a;
+      box-shadow: 0 4px 10px rgba(30, 79, 138, 0.25);
+    }
+
+    .trait-chip .check {
+      display: inline-block;
+      width: 1.1rem;
+      font-weight: 700;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      border: none;
+      background: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-primary {
+      background: #1e4f8a;
+      border: 1.5px solid #1e4f8a;
+      color: white;
+      box-shadow: 0 6px 14px rgba(30, 79, 138, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #123b6b;
+      border-color: #123b6b;
+      transform: scale(0.98);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .selected-count {
+      font-size: 0.9rem;
+      color: #5b6e8c;
+      background: #eef3fa;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .comment-section {
+      background: #f9fcff;
+      border-radius: 1.5rem;
+      border: 1px solid #d9e6f2;
+      padding: 1.5rem 1.5rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .comment-header h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-btn {
+      background: #eef3fa;
+      border: none;
+      border-radius: 30px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e4f8a;
+      cursor: pointer;
+      transition: 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+    }
+
+    .copy-btn:hover {
+      background: #dfe9f5;
+      border-color: #b6cee8;
+    }
+
+    .comment-box {
+      background: white;
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #0f263b;
+      border: 1px solid #e2eef9;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.02);
+      min-height: 130px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-weight: 450;
+    }
+
+    .placeholder-text {
+      color: #8da1bb;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: #8da1bb;
+      margin-top: 1.5rem;
+      text-align: center;
+      border-top: 1px solid #d9e6f2;
+      padding-top: 1.2rem;
+    }
+
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .trait-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 0.6rem;
+      }
+      .trait-chip {
+        font-size: 0.85rem;
+        padding: 0.65rem 0.4rem;
+      }
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      .comment-box {
+        padding: 1.2rem 1rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>📝 Report comment helper</h1>
+    <div class="subhead">Pick a few traits → get a polite, ready-to-use comment for each student.</div>
+
+    <!-- TRAIT SELECTION -->
+    <div class="trait-grid" id="traitGrid">
+      <!-- traits will be injected via JS -->
+    </div>
+
+    <!-- ACTION BAR -->
+    <div class="action-bar">
+      <div class="selected-count" id="selectedCount">0 traits selected</div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-outline" id="clearBtn" title="Clear all selected traits">✕ Clear</button>
+        <button class="btn btn-primary" id="generateBtn">✨ Generate comment</button>
+      </div>
+    </div>
+
+    <!-- COMMENT OUTPUT -->
+    <div class="comment-section">
+      <div class="comment-header">
+        <h2>💬 Your polite comment</h2>
+        <button class="copy-btn" id="copyBtn" title="Copy comment to clipboard">
+          📋 Copy
+        </button>
+      </div>
+      <div class="comment-box" id="commentBox">
+        <span class="placeholder-text">Select a few traits and click "Generate comment".</span>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Builds positive, constructive feedback · Hosted on Cloudflare Pages
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- TRAIT DEFINITIONS ----------
+      // Each trait has a label (display) and several possible comment fragments.
+      // We'll use polite, school‑appropriate language.
+      const TRAITS = [
+        {
+          id: 'curious',
+          label: 'Curious',
+          emoji: '🧐',
+          fragments: [
+            'shows genuine curiosity and asks thoughtful questions',
+            'has a natural curiosity that enriches class discussions',
+            'approaches new topics with an inquisitive mind',
+            'demonstrates a real eagerness to learn and explore'
+          ]
+        },
+        {
+          id: 'collaborative',
+          label: 'Collaborative',
+          emoji: '🤝',
+          fragments: [
+            'works well with classmates and is a supportive team member',
+            'collaborates respectfully and values others\' ideas',
+            'is a reliable partner during group activities',
+            'contributes positively to a cooperative classroom environment'
+          ]
+        },
+        {
+          id: 'resilient',
+          label: 'Resilient',
+          emoji: '💪',
+          fragments: [
+            'shows perseverance when faced with challenges',
+            'approaches difficult tasks with a growth mindset',
+            'bounces back from setbacks with a positive attitude',
+            'demonstrates remarkable resilience and determination'
+          ]
+        },
+        {
+          id: 'creative',
+          label: 'Creative',
+          emoji: '🎨',
+          fragments: [
+            'brings creative ideas and original thinking to projects',
+            'expresses creativity in both written and verbal work',
+            'thinks outside the box and offers imaginative solutions',
+            'shows a wonderful creative flair in assignments'
+          ]
+        },
+        {
+          id: 'organized',
+          label: 'Organized',
+          emoji: '📂',
+          fragments: [
+            'keeps materials tidy and manages time effectively',
+            'is consistently prepared and organized for lessons',
+            'demonstrates excellent organizational skills',
+            'approaches tasks in a structured and methodical way'
+          ]
+        },
+        {
+          id: 'kind',
+          label: 'Kind',
+          emoji: '❤️',
+          fragments: [
+            'is consistently kind and considerate to peers',
+            'shows empathy and cares about the feelings of others',
+            'creates a warm and inclusive atmosphere in the classroom',
+            'treats everyone with respect and kindness'
+          ]
+        },
+        {
+          id: 'focused',
+          label: 'Focused',
+          emoji: '🎯',
+          fragments: [
+            'maintains strong focus during independent work',
+            'stays on task and ignores distractions',
+            'demonstrates excellent concentration and attention',
+            'shows consistent focus and diligence in class'
+          ]
+        },
+        {
+          id: 'participative',
+          label: 'Participative',
+          emoji: '🙋',
+          fragments: [
+            'actively participates in class discussions and activities',
+            'contributes thoughtful ideas during lessons',
+            'enthusiastically joins in group and whole‑class work',
+            'shares ideas confidently and listens to others'
+          ]
+        },
+        {
+          id: 'respectful',
+          label: 'Respectful',
+          emoji: '🕊️',
+          fragments: [
+            'shows respect for teachers, peers and classroom rules',
+            'interacts with others in a polite and respectful manner',
+            'consistently demonstrates good manners and courtesy',
+            'creates a positive environment through respectful behaviour'
+          ]
+        },
+        {
+          id: 'improving',
+          label: 'Improving',
+          emoji: '📈',
+          fragments: [
+            'is making steady progress and showing improvement',
+            'has grown in confidence and skill over the term',
+            'demonstrates continuous effort and visible improvement',
+            'shows real dedication to personal growth and learning'
+          ]
+        },
+        {
+          id: 'enthusiastic',
+          label: 'Enthusiastic',
+          emoji: '🌟',
+          fragments: [
+            'brings wonderful enthusiasm to every lesson',
+            'shows infectious positive energy in class',
+            'approaches learning with excitement and joy',
+            'displays a consistently enthusiastic attitude'
+          ]
+        },
+        {
+          id: 'attentive',
+          label: 'Attentive',
+          emoji: '👂',
+          fragments: [
+            'listens carefully and follows instructions well',
+            'is attentive during explanations and demonstrations',
+            'shows good listening skills and attention to detail',
+            'pays close attention and absorbs new information'
+          ]
+        }
+      ];
+
+      // ---------- STATE ----------
+      const selectedTraits = new Set();  // stores trait IDs
+
+      // DOM elements
+      const traitGrid = document.getElementById('traitGrid');
+      const selectedCountSpan = document.getElementById('selectedCount');
+      const commentBox = document.getElementById('commentBox');
+      const generateBtn = document.getElementById('generateBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const copyBtn = document.getElementById('copyBtn');
+
+      // ---------- RENDER TRAIT CHIPS ----------
+      function renderTraits() {
+        traitGrid.innerHTML = '';
+        TRAITS.forEach(trait => {
+          const chip = document.createElement('div');
+          chip.className = `trait-chip ${selectedTraits.has(trait.id) ? 'selected' : ''}`;
+          chip.dataset.id = trait.id;
+          // nice checkmark for selected
+          chip.innerHTML = `
+            <span class="check">${selectedTraits.has(trait.id) ? '✓' : ' '}</span>
+            <span>${trait.emoji} ${trait.label}</span>
+          `;
+          chip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleTrait(trait.id);
+          });
+          traitGrid.appendChild(chip);
+        });
+        updateSelectedCount();
+      }
+
+      // Toggle selection state
+      function toggleTrait(traitId) {
+        if (selectedTraits.has(traitId)) {
+          selectedTraits.delete(traitId);
+        } else {
+          selectedTraits.add(traitId);
+        }
+        // Re-render chips (easy way, fine for 12 items)
+        renderTraits();
+        // (optional) clear comment box to avoid stale comment? 
+        // we don't clear it; user can generate again. but a subtle nudge:
+        // if there's a comment, keep it. user might want to compare.
+        // also we can highlight that traits changed. nothing else.
+      }
+
+      // update the "n traits selected" text
+      function updateSelectedCount() {
+        const count = selectedTraits.size;
+        selectedCountSpan.textContent = `${count} trait${count !== 1 ? 's' : ''} selected`;
+      }
+
+      // ---------- GENERATE COMMENT ----------
+      function generateComment() {
+        if (selectedTraits.size === 0) {
+          commentBox.innerHTML = '<span class="placeholder-text">Please select at least one trait to generate a comment. 🙏</span>';
+          return;
+        }
+
+        // Gather one random fragment per selected trait
+        const fragments = [];
+        // To keep the order deterministic? Not needed, but we iterate through selected traits
+        for (const traitId of selectedTraits) {
+          const trait = TRAITS.find(t => t.id === traitId);
+          if (trait && trait.fragments.length > 0) {
+            const randomIndex = Math.floor(Math.random() * trait.fragments.length);
+            fragments.push(trait.fragments[randomIndex]);
+          }
+        }
+
+        // Build the polite comment: combine fragments into a natural sentence.
+        // Strategy: "This student [frag1], [frag2], and [frag3]."
+        // We also add a gentle introductory phrase and closing.
+
+        let comment = '';
+
+        if (fragments.length === 0) {
+          comment = 'This student demonstrates many positive qualities.';
+        } else if (fragments.length === 1) {
+          comment = `This student ${fragments[0]}.`;
+        } else if (fragments.length === 2) {
+          comment = `This student ${fragments[0]} and ${fragments[1]}.`;
+        } else {
+          // 3 or more: use commas and "and" for the last
+          const last = fragments.pop();
+          comment = `This student ${fragments.join(', ')}, and ${last}.`;
+        }
+
+        // Capitalize first letter after "This student "?
+        // Actually "This student" already starts with capital T, but fragments start lowercase.
+        // "This student shows genuine curiosity..." works perfectly.
+
+        // Add a polite closing sentence (optional but nice)
+        const closings = [
+          'A pleasure to have in class.',
+          'Keep up the wonderful effort!',
+          'A valuable member of our classroom community.',
+          'It is a joy to see such positive engagement.',
+          'I appreciate these consistent qualities.'
+        ];
+        const randomClosing = closings[Math.floor(Math.random() * closings.length)];
+        // sometimes we skip the closing for brevity, but let's add it always for warmth
+        // but not if we already have a long comment? It's fine.
+        // For single fragment, we might want to avoid two dots. Already handled.
+        if (!comment.endsWith('.')) comment += '.';
+        comment = comment + ' ' + randomClosing;
+
+        // If fragment count was 0, we didn't add period; add one
+        // Already handled above.
+
+        // ensure final period if missing
+        if (!comment.endsWith('.')) comment += '.';
+
+        // Update UI
+        commentBox.textContent = comment;  // textContent handles special chars
+      }
+
+      // ---------- CLEAR SELECTION & RESET COMMENT ----------
+      function clearAll() {
+        selectedTraits.clear();
+        renderTraits();
+        // Reset comment box to placeholder
+        commentBox.innerHTML = '<span class="placeholder-text">Select a few traits and click "Generate comment".</span>';
+      }
+
+      // ---------- COPY TO CLIPBOARD ----------
+      function copyComment() {
+        const text = commentBox.textContent.trim();
+        // Check if it's the placeholder
+        if (!text || text.includes('Select a few traits and click')) {
+          // maybe copy nothing? better to give feedback
+          copyBtn.textContent = '⚠️ Nothing to copy';
+          setTimeout(() => {
+            copyBtn.innerHTML = '📋 Copy';
+          }, 1200);
+          return;
+        }
+
+        navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = '✅ Copied!';
+          setTimeout(() => {
+            copyBtn.innerHTML = '📋 Copy';
+          }, 1500);
+        }).catch(() => {
+          // fallback
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            copyBtn.textContent = '✅ Copied!';
+            setTimeout(() => {
+              copyBtn.innerHTML = '📋 Copy';
+            }, 1500);
+          } catch (err) {
+            copyBtn.textContent = '❌ Failed';
+            setTimeout(() => {
+              copyBtn.innerHTML = '📋 Copy';
+            }, 1500);
+          }
+        });
+      }
+
+      // ---------- EVENT LISTENERS ----------
+      generateBtn.addEventListener('click', generateComment);
+      clearBtn.addEventListener('click', clearAll);
+      copyBtn.addEventListener('click', copyComment);
+
+      // Also generate when pressing Enter? Not necessary. But good UX: double-click chip? no.
+      // Initial render
+      renderTraits();
+      // Ensure comment box placeholder is set
+      commentBox.innerHTML = '<span class="placeholder-text">Select a few traits and click "Generate comment".</span>';
+
+      // For convenience, handle clipboard fallback on insecure origins
+      // Not needed since we handle catch.
+
+    })();
+  </script>
+</body>
+</html>

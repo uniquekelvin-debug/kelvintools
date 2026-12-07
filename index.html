@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Free online tools: merge, split and compress PDFs, convert images, make QR codes, plus Singapore CPF, HDB loan and stamp duty calculators.">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kelvintools.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+  <meta property="og:title" content="KelvinTools — Free Online PDF, Image &amp; Singapore Calculator Tools">
+  <meta property="og:description" content="Free online tools: merge, split and compress PDFs, convert images, make QR codes, plus Singapore CPF, HDB loan and stamp duty calculators.">
+  <meta property="og:url" content="https://kelvintools.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KelvinTools — Free Online PDF, Image &amp; Singapore Calculator Tools">
+  <meta name="twitter:description" content="Free online tools: merge, split and compress PDFs, convert images, make QR codes, plus Singapore CPF, HDB loan and stamp duty calculators.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kelvintools.app/#website",
+        "url": "https://kelvintools.app/",
+        "name": "KelvinTools",
+        "description": "Free online PDF, image, text and Singapore calculator tools.",
+        "inLanguage": "en-SG",
+        "publisher": { "@id": "https://kelvintools.app/#kelvin" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kelvintools.app/#kelvin",
+        "name": "Kelvin Lim",
+        "url": "https://kelvintools.app/#about",
+        "email": "hello@kelvintools.app",
+        "address": { "@type": "PostalAddress", "addressCountry": "SG" }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236e8cff'/%3E%3Cstop offset='100%25' stop-color='%23315efb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M32 14l4.6 13.4L50 32l-13.4 4.6L32 50l-4.6-13.4L14 32l13.4-4.6z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>KelvinTools — Free Online PDF, Image &amp; Singapore Calculator Tools</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #152238;
+      --muted: #64748b;
+      --line: #e5eaf2;
+      --brand: #315efb;
+      --brand-dark: #2449d8;
+      --shadow: 0 14px 40px rgba(20, 36, 66, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: radial-gradient(circle at 80% 10%, #315efb 0, transparent 32%),
+                  linear-gradient(135deg, #101827, #1d3156);
+      color: white; padding: 26px 0 76px; overflow: hidden;
+    }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.4px; font-size:20px; }
+    .brand-mark {
+      width:38px; height:38px; display:grid; place-items:center; border-radius:12px;
+      background:linear-gradient(135deg,#6e8cff,#315efb); font-size:19px;
+      box-shadow:0 8px 20px #07152f66;
+    }
+    .nav-note { color:#c6d3ee; font-size:13px; }
+    .hero { padding-top:68px; max-width:720px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 12px;
+      border:1px solid #ffffff35; background:#ffffff12; border-radius:99px;
+      color:#e3ebff; font-size:12px; font-weight:700; letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .dot { width:7px; height:7px; border-radius:50%; background:#65e6b2; }
+    h1 { font-size:clamp(38px,6vw,62px); line-height:1.06; letter-spacing:-2.4px; margin:22px 0 16px; }
+    .hero p { color:#d1dcf1; font-size:18px; max-width:590px; margin:0; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn {
+      display:inline-flex; justify-content:center; align-items:center; gap:9px;
+      border:0; border-radius:12px; padding:12px 17px; font-weight:750;
+      cursor:pointer; font-size:14px; transition:.18s ease;
+    }
+    .btn-primary { background:white; color:#17264a; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 20px #0002; }
+    .btn-ghost { color:white; border:1px solid #ffffff55; background:#ffffff12; }
+    .btn-ghost:hover { background:#ffffff22; }
+    .btn-coffee { background:#ffc439; color:#1a1a1a; }
+    .btn-coffee:hover { transform:translateY(-2px); box-shadow:0 8px 20px #0003; background:#ffcf5c; }
+    .coffee-box {
+      margin-top:18px; padding:22px 24px; border-radius:18px; background:#fff8e1;
+      border:1px solid #ffe8a3; display:flex; gap:16px; align-items:center;
+      justify-content:space-between; flex-wrap:wrap;
+    }
+    .coffee-box strong { display:block; margin-bottom:2px; }
+    .coffee-box p { margin:0; color:#6b5b2e; font-size:13px; }
+    main { padding:0 0 70px; }
+    .content { margin-top:-32px; position:relative; }
+    .toolbar {
+      background:var(--surface); border:1px solid var(--line); border-radius:18px;
+      padding:17px; box-shadow:var(--shadow); display:flex; align-items:center; gap:14px;
+      justify-content:space-between; flex-wrap:wrap;
+    }
+    .toolbar-label { font-weight:800; }
+    .search {
+      width:min(360px,100%); position:relative; flex:1 1 240px;
+    }
+    .search input {
+      width:100%; border:1px solid var(--line); background:#f8faff; border-radius:11px;
+      padding:12px 14px 12px 40px; outline:none; color:var(--ink); font:inherit; font-size:14px;
+    }
+    .search input:focus { border-color:#8da5ff; box-shadow:0 0 0 3px #315efb18; }
+    .search span { position:absolute; left:14px; top:9px; color:#8290a7; font-size:18px; }
+
+    .tabs-wrap { margin-top:18px; position:relative; }
+    .tabs { display:flex; flex-wrap:wrap; gap:9px; padding:4px 2px 8px; }
+    .tab {
+      flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--line); background:var(--surface); color:var(--ink);
+      border-radius:99px; padding:10px 15px; font:inherit; font-size:14px; font-weight:750;
+      cursor:pointer; transition:.18s ease; box-shadow:0 3px 10px #172b4d08;
+    }
+    .tab:hover { border-color:#b9c8f5; transform:translateY(-1px); }
+    .tab:focus-visible { outline:3px solid #315efb40; outline-offset:2px; }
+    .tab .tab-count {
+      background:#eef2fb; color:var(--muted); border-radius:99px;
+      padding:1px 8px; font-size:12px; font-weight:800;
+    }
+    .tab.active { background:var(--brand); border-color:var(--brand); color:white; box-shadow:0 8px 20px #315efb40; }
+    .tab.active .tab-count { background:#ffffff30; color:white; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:34px 0 17px; }
+    h2 { margin:0; font-size:25px; letter-spacing:-.7px; }
+    .section-head p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+    .count { color:var(--muted); font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card {
+      background:var(--surface); border:1px solid var(--line); border-radius:18px;
+      padding:22px; box-shadow:0 5px 20px #172b4d08; display:flex; flex-direction:column;
+      min-height:270px; transition:transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:#cbd6f4; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; }
+    .tool-icon {
+      width:54px; height:54px; border-radius:16px; display:grid; place-items:center;
+      font-size:27px; background:var(--tint);
+    }
+    .tag { color:#267653; background:#e9f8f0; border-radius:99px; padding:5px 9px; font-size:11px; font-weight:800; }
+    .card h3 { margin:19px 0 7px; font-size:19px; letter-spacing:-.35px; }
+    .card p { color:var(--muted); font-size:14px; margin:0 0 20px; flex:1; }
+    .open-link {
+      display:flex; align-items:center; justify-content:space-between; color:var(--brand);
+      font-size:14px; font-weight:800; padding-top:14px; border-top:1px solid var(--line);
+    }
+    .open-link:hover { color:var(--brand-dark); }
+    .empty { display:none; padding:30px; text-align:center; color:var(--muted); background:white; border:1px solid var(--line); border-radius:16px; }
+    .info {
+      margin-top:34px; padding:22px 24px; border-radius:18px;
+      background:#eaf0ff; border:1px solid #dbe5ff; display:flex; gap:15px; align-items:flex-start;
+    }
+    .info-icon { font-size:23px; }
+    .info > div:nth-child(2) { flex:1; }
+    .btn-suggest { background:var(--brand); color:white; align-self:center; white-space:nowrap; }
+    .btn-suggest:hover { background:var(--brand-dark); transform:translateY(-2px); box-shadow:0 8px 20px #315efb40; }
+    .info strong { display:block; margin-bottom:4px; }
+    .info p { margin:0; color:#53627d; font-size:13px; }
+    footer { border-top:1px solid var(--line); padding:25px 0 34px; color:var(--muted); font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .toast {
+      position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px);
+      background:#172238; color:white; padding:11px 16px; border-radius:11px;
+      font-size:13px; opacity:0; pointer-events:none; transition:.2s; box-shadow:var(--shadow);
+      z-index:10;
+    }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:800px) { .grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 28px,1120px); }
+      header { padding-bottom:62px; }
+      .hero { padding-top:54px; }
+      .hero p { font-size:16px; }
+      h1 { letter-spacing:-1.6px; }
+      .grid { grid-template-columns:1fr; gap:13px; }
+      .tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .tabs::-webkit-scrollbar { display:none; }
+      .card { min-height:235px; }
+      .nav-note { display:none; }
+      .section-head { align-items:start; flex-direction:column; }
+      .info { flex-wrap:wrap; }
+      .btn-suggest { width:100%; }
+    }
+    .panel { margin-top:34px; padding:28px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:0 5px 20px #172b4d08; }
+    .panel h2 { margin:0 0 10px; font-size:24px; letter-spacing:-.5px; }
+    .panel p { margin:0 0 12px; color:#3d4c66; font-size:15px; max-width:760px; }
+    .panel p:last-child { margin-bottom:0; }
+    .panel ul { margin:8px 0 0; padding-left:20px; color:#3d4c66; font-size:15px; }
+    .panel a:not(.btn) { color:var(--brand); font-weight:700; }
+    .panel a:not(.btn):hover { text-decoration:underline; }
+    .contact-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:16px; }
+    .btn-mail { background:var(--brand); color:white; }
+    .btn-mail:hover { background:var(--brand-dark); transform:translateY(-2px); box-shadow:0 8px 20px #315efb40; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:6px 18px; }
+    .footer-links a:hover { color:var(--brand); text-decoration:underline; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="/" aria-label="KelvinTools home">
+          <span class="brand-mark">✦</span><span>KelvinTools</span>
+        </a>
+        <span class="nav-note">Useful tools, all in one place</span>
+      </nav>
+      <div class="hero">
+        <span class="eyebrow"><span class="dot"></span> Free online utilities</span>
+        <h1>Simple tools.<br>Made to be useful.</h1>
+        <p>A growing collection of handy online tools created by Kelvin Lim. Open a tool, use it, and share it with someone who might find it helpful.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">Explore tools <span aria-hidden="true">↓</span></a>
+          <button class="btn btn-ghost" id="shareTop" type="button">↗ Share this page</button>
+          <a class="btn btn-coffee" href="https://paypal.me/LimKhimGuan" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+          <a class="btn btn-ghost" href="mailto:hello@kelvintools.app?subject=KelvinTools%20Suggestion">💡 Suggestion</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap content">
+      <div class="toolbar">
+        <div class="toolbar-label">Find a tool</div>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search tools..." aria-label="Search tools">
+        </label>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Tool categories">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">✨ All <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="documents">📄 Documents <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="media">🖼️ Photos &amp; Video <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="money">💰 Money &amp; Property <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="text">🔤 Text <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="work">💼 Work &amp; Planning <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="utilities">🧰 Everyday Tools <span class="tab-count"></span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-filter="games">🎮 Games <span class="tab-count"></span></button>
+        </div>
+      </div>
+
+      <div class="section-head" id="tools">
+        <div>
+          <h2>Available tools</h2>
+          <p>Choose a tool below to get started.</p>
+        </div>
+        <span class="count" id="toolCount">99 tools</span>
+      </div>
+
+      <div class="grid" id="toolGrid">
+        <article class="card" data-category="media" data-search="heic jpg photo image converter iphone file">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🖼️</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>HEIC to JPG Converter</h3>
+          <p>Convert HEIC photos, commonly used by iPhones, into JPG images for easier sharing and compatibility.</p>
+          <a class="open-link" href="https://heictojpg.unique-kelvin.workers.dev/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="update address change address form details">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">📍</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Update Address Tool</h3>
+          <p>A convenient online tool for updating address information.</p>
+          <a class="open-link" href="https://updateaddress.unique-kelvin.workers.dev/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="justchat chat messaging communication conversation">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">💬</div>
+            <span class="tag">Communication</span>
+          </div>
+          <h3>JustChat</h3>
+          <p>A simple online chat platform to connect and communicate with others.</p>
+          <a class="open-link" href="https://justchat.unique-kelvin.workers.dev/" target="_blank" rel="noopener noreferrer">
+            Open JustChat <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+
+        <article class="card" data-category="documents" data-search="pdf jpg image convert pages">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">📄</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF to JPG Converter</h3>
+          <p>Turn each page of a PDF into a JPG image you can save or share.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-to-jpg/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="jpg jpeg image photo pdf convert combine">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🗂️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>JPG to PDF Converter</h3>
+          <p>Combine your JPG photos into a single PDF file.</p>
+          <a class="open-link" href="https://kelvintools.app/jpg-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf merge combine join files">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔗</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF Merger</h3>
+          <p>Join several PDF files into one document in just a few clicks.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-merge/" target="_blank" rel="noopener noreferrer">
+            Open merger <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf split separate extract pages">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">✂️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF Split Tool</h3>
+          <p>Split a PDF into separate pages or smaller files.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-split/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf compress reduce size smaller">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">🗜️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF Compressor</h3>
+          <p>Make your PDF files smaller so they are easier to email and upload.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-compress/" target="_blank" rel="noopener noreferrer">
+            Open compressor <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="sign pdf signature e-sign esign document fill">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">✍️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Sign PDF</h3>
+          <p>Add your signature to a PDF document without printing or scanning.</p>
+          <a class="open-link" href="https://kelvintools.app/sign-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="qr code generator link url">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🔳</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>QR Code Generator</h3>
+          <p>Create a QR code for a link or text that people can scan with their phone.</p>
+          <a class="open-link" href="https://kelvintools.app/qr-code-generator/" target="_blank" rel="noopener noreferrer">
+            Open generator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="image photo compress reduce size smaller jpg png">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📉</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Image Compressor</h3>
+          <p>Shrink the file size of your photos while keeping them looking good.</p>
+          <a class="open-link" href="https://kelvintools.app/image-compressor/" target="_blank" rel="noopener noreferrer">
+            Open compressor <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="image photo resize dimensions width height scale">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">📐</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Image Resizer</h3>
+          <p>Change the size of your images to fit any screen, form or social post.</p>
+          <a class="open-link" href="https://kelvintools.app/image-resize/" target="_blank" rel="noopener noreferrer">
+            Open resizer <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="background remover remove transparent cutout image photo">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🪄</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Background Remover</h3>
+          <p>Remove the background from a photo to get a clean cutout.</p>
+          <a class="open-link" href="https://kelvintools.app/background-remover/" target="_blank" rel="noopener noreferrer">
+            Open remover <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="text" data-search="word count counter characters text writing essay">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔤</div>
+            <span class="tag">Text tool</span>
+          </div>
+          <h3>Word Counter</h3>
+          <p>Count the words and characters in any text, handy for essays, posts and messages.</p>
+          <a class="open-link" href="https://kelvintools.app/word-count/" target="_blank" rel="noopener noreferrer">
+            Open counter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="units converter convert length weight temperature measurement">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">📏</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Units Converter</h3>
+          <p>Convert between everyday units such as length, weight and temperature.</p>
+          <a class="open-link" href="https://kelvintools.app/unit-converter/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="currency converter exchange rate money foreign">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">💱</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Currency Converter</h3>
+          <p>Quickly convert money from one currency to another.</p>
+          <a class="open-link" href="https://kelvintools.app/currency-converter/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="password generator secure strong random safe">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">🔐</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Password Generator</h3>
+          <p>Create strong, random passwords to keep your accounts safe.</p>
+          <a class="open-link" href="https://kelvintools.app/password-generator/" target="_blank" rel="noopener noreferrer">
+            Open generator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="cpf take home pay salary calculator singapore income contribution employee">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">💰</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>CPF Take-Home Pay Calculator</h3>
+          <p>Work out your take-home pay after CPF contributions.</p>
+          <a class="open-link" href="https://kelvintools.app/cpf-take-home-pay-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="gst calculator tax singapore add remove price">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🧾</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>GST Calculator</h3>
+          <p>Quickly add or remove GST from any price.</p>
+          <a class="open-link" href="https://kelvintools.app/gst-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="hdb loan calculator housing mortgage monthly repayment interest flat">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🏠</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>HDB Loan Calculator</h3>
+          <p>Estimate your monthly repayments for an HDB flat loan.</p>
+          <a class="open-link" href="https://kelvintools.app/hdb-loan-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="condo loan calculator private property mortgage monthly repayment interest">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">🏢</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>Condo Loan Calculator</h3>
+          <p>Estimate your monthly repayments for a condo or private property loan.</p>
+          <a class="open-link" href="https://kelvintools.app/condo-loan-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="stamp duty calculator property bsd absd buyer tax singapore">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">📑</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>Stamp Duty Calculator</h3>
+          <p>Estimate the stamp duty payable when buying a property.</p>
+          <a class="open-link" href="https://kelvintools.app/stamp-duty-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="sheetsense insights excel spreadsheet xlsx csv chart data analysis">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📊</div>
+            <span class="tag">Spreadsheet tool</span>
+          </div>
+          <h3>SheetSense</h3>
+          <p>Drop in a spreadsheet and get instant insights and charts.</p>
+          <a class="open-link" href="https://kelvintools.app/sheet-sense/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="income tax calculator singapore iras chargeable income salary relief">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🧮</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Income Tax Calculator</h3>
+          <p>Estimate how much income tax you need to pay.</p>
+          <a class="open-link" href="https://kelvintools.app/income-tax-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="work" data-search="public holidays planner singapore leave long weekend calendar plan">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🗓️</div>
+            <span class="tag">Planning tool</span>
+          </div>
+          <h3>Public Holidays Planner</h3>
+          <p>Plan your leave around public holidays to get longer breaks.</p>
+          <a class="open-link" href="https://kelvintools.app/public-holidays-planner/" target="_blank" rel="noopener noreferrer">
+            Open planner <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="working days calculator business days between dates workdays">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">📆</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Working Days Calculator</h3>
+          <p>Count the working days between two dates.</p>
+          <a class="open-link" href="https://kelvintools.app/working-days-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="work" data-search="leave overtime calculator pay hours employment work">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">⏱️</div>
+            <span class="tag">Work tool</span>
+          </div>
+          <h3>Leave and Overtime Calculator</h3>
+          <p>Work out your leave and overtime entitlements.</p>
+          <a class="open-link" href="https://kelvintools.app/leave-and-overtime-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="duck race game fun random picker lucky draw">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🦆</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Duck Race</h3>
+          <p>Watch ducks race to the finish line. Fun for games, picking a winner or a lucky draw.</p>
+          <a class="open-link" href="https://kelvintools.app/duck-race-selector/" target="_blank" rel="noopener noreferrer">
+            Open game <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="horse race game fun random picker lucky draw">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">🐎</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Horse Race</h3>
+          <p>Cheer on the horses in a race to the finish. Great for fun games and picking a winner.</p>
+          <a class="open-link" href="https://kelvintools.app/horse-race-selector/" target="_blank" rel="noopener noreferrer">
+            Open game <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="tortoise race game fun random picker lucky draw">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🐢</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Tortoise Race</h3>
+          <p>Slow and steady wins the race. A fun way to pick a winner or play along.</p>
+          <a class="open-link" href="https://kelvintools.app/tortoise-race-selector/" target="_blank" rel="noopener noreferrer">
+            Open game <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf word docx doc convert document">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📝</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF to Word Converter</h3>
+          <p>Turn a PDF into an editable Word document.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-to-word-converter/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf powerpoint pptx slides presentation convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">📽️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF to PowerPoint Converter</h3>
+          <p>Turn a PDF into PowerPoint slides you can edit.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-to-powerpoint/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf excel xlsx spreadsheet table convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">📗</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF to Excel Converter</h3>
+          <p>Pull tables from a PDF into an Excel spreadsheet.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-to-excel/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="excel xlsx spreadsheet pdf convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">📕</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Excel to PDF Converter</h3>
+          <p>Turn an Excel spreadsheet into a PDF that is easy to share and print.</p>
+          <a class="open-link" href="https://kelvintools.app/excel-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="powerpoint pptx slides presentation pdf convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f3eaff">📙</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PowerPoint to PDF Converter</h3>
+          <p>Turn a PowerPoint presentation into a PDF for easy sharing.</p>
+          <a class="open-link" href="https://kelvintools.app/powerpoint-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="word docx doc document pdf convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📘</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Word to PDF Converter</h3>
+          <p>Turn a Word document into a PDF that looks the same on any device.</p>
+          <a class="open-link" href="https://kelvintools.app/word-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open converter <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="rabbit race game fun random picker lucky draw">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🐇</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Rabbit Race</h3>
+          <p>Watch the rabbits hop to the finish line. A fun way to pick a winner or play along.</p>
+          <a class="open-link" href="https://kelvintools.app/rabbit-race/" target="_blank" rel="noopener noreferrer">
+            Open game <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf rotate turn pages orientation sideways upside down">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔄</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Rotate PDF</h3>
+          <p>Turn PDF pages the right way up and save the fixed file.</p>
+          <a class="open-link" href="https://kelvintools.app/rotate-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf remove delete pages extract clean up">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🗑️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Remove PDF Pages</h3>
+          <p>Delete the pages you don't need from a PDF.</p>
+          <a class="open-link" href="https://kelvintools.app/remove-pdf-pages/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="scan pdf camera phone document paper photo">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">📷</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Scan to PDF</h3>
+          <p>Scan paper documents with your camera and save them as a PDF.</p>
+          <a class="open-link" href="https://kelvintools.app/scan-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="split bill calculator restaurant dinner friends share service charge gst">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🧾</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Split Bill Calculator</h3>
+          <p>Share a restaurant bill fairly, with service charge and GST included.</p>
+          <a class="open-link" href="https://kelvintools.app/split-bill-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="passport photo maker id photo size crop 35x45 ica print">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🪪</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Passport Photo Maker</h3>
+          <p>Crop your photo to passport and ID size, ready to print.</p>
+          <a class="open-link" href="https://kelvintools.app/passport-photo-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="work" data-search="invoice generator bill freelancer business gst pdf receipt">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🧮</div>
+            <span class="tag">Work tool</span>
+          </div>
+          <h3>Invoice Generator</h3>
+          <p>Create a clean, professional invoice and save it as a PDF.</p>
+          <a class="open-link" href="https://kelvintools.app/invoice-generator/" target="_blank" rel="noopener noreferrer">
+            Open generator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="tdsr msr calculator home loan borrow how much afford property mortgage">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🏠</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>TDSR / MSR Calculator</h3>
+          <p>Check how much you can borrow for a home loan.</p>
+          <a class="open-link" href="https://kelvintools.app/tdsr-msr-calculator/" target="_blank" rel="noopener noreferrer">
+            Open calculator <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf add page numbers number pages footer">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔢</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Add Page Numbers to PDF</h3>
+          <p>Put page numbers on every page of your PDF.</p>
+          <a class="open-link" href="https://kelvintools.app/add-page-numbers-to-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf watermark stamp text confidential draft logo">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">💧</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Watermark PDF</h3>
+          <p>Add a text or image watermark to your PDF pages.</p>
+          <a class="open-link" href="https://kelvintools.app/watermark-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf password protect lock encrypt secure">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">🔒</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Password Protect PDF</h3>
+          <p>Lock your PDF with a password so only you can open it.</p>
+          <a class="open-link" href="https://kelvintools.app/password-protect-pdf/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf reorder rearrange organise pages move order">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">↕️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Reorder PDF Pages</h3>
+          <p>Drag pages into a new order and save the PDF.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-page-reordering/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf crop trim margins resize pages">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">✂️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Crop PDF</h3>
+          <p>Trim the edges of your PDF pages to remove empty margins.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-cropping/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf crop to jpg image export picture">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🖼️</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF Crop to JPG</h3>
+          <p>Crop a section of a PDF page and save it as a JPG image.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-crop-to-jpg/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="pdf to text ocr scanned extract words copy">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔍</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>PDF to Text (OCR)</h3>
+          <p>Pull the text out of a PDF, even a scanned one.</p>
+          <a class="open-link" href="https://kelvintools.app/pdf-to-text-ocr/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="png jpg webp image converter convert format picture">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔄</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>PNG / JPG / WebP Converter</h3>
+          <p>Switch your images between PNG, JPG and WebP formats.</p>
+          <a class="open-link" href="https://kelvintools.app/png-jpg-webp-converter/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="image crop rotate flip mirror edit photo">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">✂️</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Image Crop, Rotate & Flip</h3>
+          <p>Crop, rotate or flip your photo in a few clicks.</p>
+          <a class="open-link" href="https://kelvintools.app/image-crop-rotate-flip/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="photo watermark text logo stamp protect image">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">💧</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Watermark Photo</h3>
+          <p>Add a text or logo watermark to your photos.</p>
+          <a class="open-link" href="https://kelvintools.app/add-a-watermark-photo/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="photo watermark choose select position placement image">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">📌</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Watermark Photo (Choose Position)</h3>
+          <p>Add a watermark and choose exactly where it goes on your photo.</p>
+          <a class="open-link" href="https://kelvintools.app/add-a-watermark-photo-specific/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="blur photo image hide face privacy censor pixelate">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🌫️</div>
+            <span class="tag">Image tool</span>
+          </div>
+          <h3>Blur Tool</h3>
+          <p>Blur parts of a photo to hide faces or private details.</p>
+          <a class="open-link" href="https://kelvintools.app/blur-tool/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="video to gif animated convert clip">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">🎞️</div>
+            <span class="tag">Video tool</span>
+          </div>
+          <h3>Video to GIF</h3>
+          <p>Turn a short video clip into an animated GIF.</p>
+          <a class="open-link" href="https://kelvintools.app/video-to-gif/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="video compressor compress reduce size smaller mp4">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🗜️</div>
+            <span class="tag">Video tool</span>
+          </div>
+          <h3>Video Compressor</h3>
+          <p>Make your video file smaller so it is easier to send.</p>
+          <a class="open-link" href="https://kelvintools.app/video-compressor/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="mp4 to mp3 audio extract video convert music sound">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🎵</div>
+            <span class="tag">Video tool</span>
+          </div>
+          <h3>MP4 to MP3</h3>
+          <p>Pull the audio out of a video and save it as an MP3.</p>
+          <a class="open-link" href="https://kelvintools.app/mp4-to-mp3/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="media" data-search="jpg to mp4 photo video slideshow image convert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🎬</div>
+            <span class="tag">Video tool</span>
+          </div>
+          <h3>JPG to MP4</h3>
+          <p>Turn your photos into an MP4 video.</p>
+          <a class="open-link" href="https://kelvintools.app/jpg-to-mp4/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="ssd seller stamp duty property singapore calculator">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🏠</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>SSD Calculator</h3>
+          <p>Work out the Seller's Stamp Duty when selling a property.</p>
+          <a class="open-link" href="https://kelvintools.app/ssd-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="rental yield property investment calculator return rent">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📈</div>
+            <span class="tag">Property tool</span>
+          </div>
+          <h3>Rental Yield Calculator</h3>
+          <p>See how much return a rental property can give you.</p>
+          <a class="open-link" href="https://kelvintools.app/rental-yield-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="car loan coe cost calculator vehicle monthly payment singapore">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">🚗</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Car Loan & COE Cost Calculator</h3>
+          <p>Estimate your car loan and the total cost of owning a car.</p>
+          <a class="open-link" href="https://kelvintools.app/car-loan-coe-cost/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="cpf loan calculator housing monthly payment use cpf">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🏦</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>CPF Loan Calculator</h3>
+          <p>Plan your home loan payments using your CPF.</p>
+          <a class="open-link" href="https://kelvintools.app/cpf-housing-usage/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="salary bonus calculator pay income take home total yearly months">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">💰</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Salary & Bonus Calculator</h3>
+          <p>Add up your salary and bonus to see your yearly pay.</p>
+          <a class="open-link" href="https://kelvintools.app/salary-raise/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="age date calculator birthday days between difference how old">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🎂</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Age & Date Calculator</h3>
+          <p>Find your age or the number of days between two dates.</p>
+          <a class="open-link" href="https://kelvintools.app/age-and-date-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="percentage percent calculator discount increase decrease change">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">％</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Percentage Calculator</h3>
+          <p>Quickly work out percentages, discounts and changes.</p>
+          <a class="open-link" href="https://kelvintools.app/percentage-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="time zone converter world clock meeting city hours">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🌏</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Time Zone Converter</h3>
+          <p>Check what time it is in another country or city.</p>
+          <a class="open-link" href="https://kelvintools.app/timezone-converter/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="pomodoro study timer focus break work productivity">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🍅</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Pomodoro Study Timer</h3>
+          <p>Stay focused with timed study sessions and short breaks.</p>
+          <a class="open-link" href="https://kelvintools.app/pomodoro-study-timer/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="text" data-search="text case converter uppercase lowercase title sentence capitalize">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🔤</div>
+            <span class="tag">Text tool</span>
+          </div>
+          <h3>Text Case Converter</h3>
+          <p>Change text to uppercase, lowercase, title case and more.</p>
+          <a class="open-link" href="https://kelvintools.app/text-case-converter/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="text" data-search="remove duplicate lines text list unique clean dedupe">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🧹</div>
+            <span class="tag">Text tool</span>
+          </div>
+          <h3>Remove Duplicate Lines</h3>
+          <p>Clean up a list by removing repeated lines.</p>
+          <a class="open-link" href="https://kelvintools.app/remove-duplicate-lines/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="random team maker group split names picker shuffle">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">👥</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Random Team Maker</h3>
+          <p>Split a list of names into random teams.</p>
+          <a class="open-link" href="https://kelvintools.app/random-team-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="web page tally numbers count extract sum website text">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🔢</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Web Page Tally Numbers</h3>
+          <p>Add up the numbers found on a web page.</p>
+          <a class="open-link" href="https://kelvintools.app/webpage-tally-numbers/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="privacy cleaner clean remove metadata exif private data photo file">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🛡️</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Privacy Cleaner</h3>
+          <p>Remove hidden personal details from your files.</p>
+          <a class="open-link" href="https://kelvintools.app/privacy-cleaner/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="sgd myr currency converter singapore dollar malaysian ringgit exchange rate">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">💱</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>SGD to MYR Converter</h3>
+          <p>Convert Singapore dollars to Malaysian ringgit.</p>
+          <a class="open-link" href="https://kelvintools.app/sgd-to-myr/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="compound savings calculator interest growth invest deposit save">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🌱</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Compound Savings Calculator</h3>
+          <p>See how your savings can grow with compound interest.</p>
+          <a class="open-link" href="https://kelvintools.app/compound-interest-and-savings-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="discount percentage calculator sale price off save shopping">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🏷️</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Discount Percentage Calculator</h3>
+          <p>Work out the sale price and how much you save.</p>
+          <a class="open-link" href="https://kelvintools.app/discount-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="money" data-search="retirement savings calculator plan nest egg future money">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🏖️</div>
+            <span class="tag">Finance tool</span>
+          </div>
+          <h3>Retirement Savings Calculator</h3>
+          <p>Estimate how much you need to save for retirement.</p>
+          <a class="open-link" href="https://kelvintools.app/retirement-savings-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="text" data-search="fancy text generator instagram ig bio fonts stylish cool letters">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">✨</div>
+            <span class="tag">Text tool</span>
+          </div>
+          <h3>Fancy Text Generator</h3>
+          <p>Turn plain text into stylish fonts for Instagram.</p>
+          <a class="open-link" href="https://kelvintools.app/fancy-text-generator-ig/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="random name picker pick winner draw raffle student names choose">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🎲</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Random Name Picker</h3>
+          <p>Pick a name at random from your list.</p>
+          <a class="open-link" href="https://kelvintools.app/random-name-picker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="group maker split teams students class divide names">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">👥</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Group Maker</h3>
+          <p>Split a list of names into groups quickly.</p>
+          <a class="open-link" href="https://kelvintools.app/group-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="classroom timer class countdown teacher lesson activity">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">⏱️</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Classroom Timer</h3>
+          <p>A big, easy-to-read countdown timer for class activities.</p>
+          <a class="open-link" href="https://kelvintools.app/classroom-timer/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="worksheet generator practice questions printable teacher homework math">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">📝</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Worksheet Generator</h3>
+          <p>Create printable practice worksheets in minutes.</p>
+          <a class="open-link" href="https://kelvintools.app/worksheet-generator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="word search puzzle game generator printable vocabulary">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🔍</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Word Search</h3>
+          <p>Make or play a word search puzzle.</p>
+          <a class="open-link" href="https://kelvintools.app/word-search/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="bingo card generator game party class printable">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🎯</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Bingo Card Generator</h3>
+          <p>Make bingo cards for class, parties or events.</p>
+          <a class="open-link" href="https://kelvintools.app/bingo-card-generator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="number plate checker car vehicle license plate singapore check">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🚘</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Number Plate Checker</h3>
+          <p>Check a vehicle number plate.</p>
+          <a class="open-link" href="https://kelvintools.app/singapore-number-plate-checker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="text" data-search="report comment helper teacher student feedback school writing remarks">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">💬</div>
+            <span class="tag">Text tool</span>
+          </div>
+          <h3>Report Comment Helper</h3>
+          <p>Get help writing student report comments.</p>
+          <a class="open-link" href="https://kelvintools.app/report-comment-helper/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="utilities" data-search="grade calculator marks score average weighted gpa result student">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🎓</div>
+            <span class="tag">Utility</span>
+          </div>
+          <h3>Grade Calculator</h3>
+          <p>Work out your average, weighted marks or final grade.</p>
+          <a class="open-link" href="https://kelvintools.app/grade-calculator/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="rubric builder marking criteria assessment teacher grading template">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📋</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Rubric Builder</h3>
+          <p>Build a marking rubric for assignments and projects.</p>
+          <a class="open-link" href="https://kelvintools.app/rubric-builder/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="work" data-search="timetable maker schedule class weekly planner timetable school">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">🗓️</div>
+            <span class="tag">Planning tool</span>
+          </div>
+          <h3>Timetable Maker</h3>
+          <p>Create a weekly timetable you can print or share.</p>
+          <a class="open-link" href="https://kelvintools.app/timetable-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="documents" data-search="certificate maker award printable diploma template name">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🏅</div>
+            <span class="tag">Document tool</span>
+          </div>
+          <h3>Certificate Maker</h3>
+          <p>Design and print certificates and awards.</p>
+          <a class="open-link" href="https://kelvintools.app/certificate-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="work" data-search="seating chart maker classroom desks plan layout students arrange">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🪑</div>
+            <span class="tag">Planning tool</span>
+          </div>
+          <h3>Seating Chart Maker</h3>
+          <p>Arrange names into a seating plan for your class.</p>
+          <a class="open-link" href="https://kelvintools.app/seating-chart-maker/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="two truths and a lie icebreaker game party class team">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff1e8">🤥</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Two Truths and a Lie</h3>
+          <p>Play the classic icebreaker game.</p>
+          <a class="open-link" href="https://kelvintools.app/two-truths-and-a-lie/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="would you rather game questions icebreaker party class fun">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">🤔</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Would You Rather</h3>
+          <p>Fun either-or questions to get everyone talking.</p>
+          <a class="open-link" href="https://kelvintools.app/would-you-rather/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="spin the wheel random picker wheel of names prize choose game">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fdebec">🎡</div>
+            <span class="tag">Game</span>
+          </div>
+          <h3>Spin the Wheel</h3>
+          <p>Spin a wheel to pick a name, prize or idea.</p>
+          <a class="open-link" href="https://kelvintools.app/spin-the-wheel/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="python mcq quiz questions programming coding practice test beginner">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#e8f8f1">🐍</div>
+            <span class="tag">Quiz</span>
+          </div>
+          <h3>Python MCQ</h3>
+          <p>Test your Python knowledge with multiple-choice questions.</p>
+          <a class="open-link" href="https://kelvintools.app/python-questions/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="python mcq hard quiz questions programming coding practice test intermediate">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#fff8e1">🐍</div>
+            <span class="tag">Quiz</span>
+          </div>
+          <h3>Python MCQ (Hard)</h3>
+          <p>Harder multiple-choice questions to stretch your Python skills.</p>
+          <a class="open-link" href="https://kelvintools.app/python-questions-hard/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card" data-category="games" data-search="python mcq difficult quiz questions programming coding practice test advanced expert">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#f1ecff">🐍</div>
+            <span class="tag">Quiz</span>
+          </div>
+          <h3>Python MCQ (Difficult)</h3>
+          <p>The toughest Python multiple-choice questions.</p>
+          <a class="open-link" href="https://kelvintools.app/python-questions-difficult/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+        <article class="card" data-category="games" data-search="r studio rstudio mcq quiz questions programming coding statistics data analysis practice test">
+          <div class="card-top">
+            <div class="tool-icon" style="--tint:#eaf0ff">📊</div>
+            <span class="tag">Quiz</span>
+          </div>
+          <h3>RStudio MCQ</h3>
+          <p>Test your R and RStudio knowledge with multiple-choice questions.</p>
+          <a class="open-link" href="https://kelvintools.app/rstudio/" target="_blank" rel="noopener noreferrer">
+            Open tool <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState">No tools found. Try another search.</div>
+
+      <div class="info">
+        <div class="info-icon" aria-hidden="true">💡</div>
+        <div>
+          <strong>Have a suggestion?</strong>
+          <p>This collection will continue to grow. Feel free to share this page with friends, family and colleagues who may find these tools useful.</p>
+        </div>
+        <a class="btn btn-suggest" href="mailto:hello@kelvintools.app?subject=KelvinTools%20Suggestion">💡 Suggestion</a>
+      </div>
+
+      <div class="coffee-box">
+        <div>
+          <strong>☕ Enjoying these tools?</strong>
+          <p>They are free to use. If they saved you some time, you can say thanks with a coffee.</p>
+        </div>
+        <a class="btn btn-coffee" href="https://paypal.me/LimKhimGuan" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+      </div>
+
+      <section class="panel" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About KelvinTools</h2>
+        <p>KelvinTools is a growing collection of free online tools for everyday tasks: working with PDFs, converting and editing images and video, generating QR codes, and planning your money, property and time. Many of the calculators are built with Singapore in mind, covering things like CPF, HDB and condo loans, stamp duty, GST and income tax.</p>
+        <p>I'm Kelvin Lim, an independent builder based in Singapore. I make these tools on my own, with one idea in mind: they should be simple, useful and free to use. New tools are added regularly, and many of them started as suggestions from people who use the site.</p>
+        <p>If a tool saves you time, feel free to share it, or <a href="https://paypal.me/LimKhimGuan" target="_blank" rel="noopener noreferrer">buy me a coffee</a>.</p>
+      </section>
+
+      <section class="panel" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>Have a question, found a problem, or want a tool added? Send me an email. I'm a one-person team, so replies may take a little time.</p>
+        <ul>
+          <li>Email: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></li>
+          <li>Based in: Singapore</li>
+        </ul>
+        <div class="contact-row">
+          <a class="btn btn-mail" href="mailto:hello@kelvintools.app?subject=KelvinTools%20Enquiry">✉️ Email me</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> KelvinTools. Created by Kelvin Lim.</span>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const emptyState = document.getElementById('emptyState');
+    const toolCount = document.getElementById('toolCount');
+    const toast = document.getElementById('toast');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const tabs = Array.from(document.querySelectorAll('#categoryTabs .tab'));
+    let activeCategory = 'all';
+
+    // Show how many tools each tab holds
+    tabs.forEach(tab => {
+      const f = tab.dataset.filter;
+      const n = f === 'all' ? cards.length : cards.filter(c => c.dataset.category === f).length;
+      tab.querySelector('.tab-count').textContent = n;
+    });
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const inCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matches = !query || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(query);
+        const show = inCategory && matches;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+      toolCount.textContent = `${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.filter;
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on);
+        });
+        applyFilters();
+      });
+    });
+
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    async function sharePage() {
+      const shareData = {
+        title: 'KelvinTools — Free Online Tools',
+        text: 'Explore these free and useful online tools created by Kelvin Lim.',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); }
+        catch (error) { if (error.name !== 'AbortError') showToast('Unable to open sharing options.'); }
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Page link copied. You can now share it!');
+        } catch {
+          showToast('Copy this page address from your browser to share it.');
+        }
+      }
+    }
+    document.getElementById('shareTop').addEventListener('click', sharePage);
+  </script>
+</body>
+</html>

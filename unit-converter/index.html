@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit & Currency Converter</title>
+  <meta name="description" content="Free online unit converter and currency converter. Convert length, weight, temperature, volume and more. Live exchange rates." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --border: #2d3a4f;
+      --text: #e7ecf3;
+      --text-muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(34, 197, 94, 0.08), transparent);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--surface);
+      padding: 0.4rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.6;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (max-width: 560px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .swap-btn {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    .swap-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.2s;
+      margin-bottom: 0.15rem;
+    }
+
+    .swap-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .result-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(34, 197, 94, 0.08));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .result-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .status.error {
+      color: #f87171;
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    .quick-rates {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .rate-chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .rate-chip strong {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      padding: 0.4rem 0.85rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="container">
+    <header>
+      <h1>Unit & Currency Converter</h1>
+      <p>Instant conversions • Live exchange rates</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="units">Units</button>
+      <button class="tab" data-tab="currency">Currency</button>
+    </div>
+
+    <!-- UNITS PANEL -->
+    <div id="units" class="panel active">
+      <div class="card">
+        <div class="category-pills" id="categoryPills"></div>
+
+        <div class="form-group">
+          <label for="unitValue">Value</label>
+          <input type="number" id="unitValue" value="1" step="any" placeholder="Enter value" />
+        </div>
+
+        <div class="row">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="fromUnit">From</label>
+            <select id="fromUnit"></select>
+          </div>
+          <button class="swap-btn" id="swapUnits" title="Swap units">⇄</button>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="toUnit">To</label>
+            <select id="toUnit"></select>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-value" id="unitResult">—</div>
+          <div class="result-label" id="unitResultLabel">Result</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURRENCY PANEL -->
+    <div id="currency" class="panel">
+      <div class="card">
+        <div class="form-group">
+          <label for="currencyAmount">Amount</label>
+          <input type="number" id="currencyAmount" value="100" step="any" min="0" placeholder="Enter amount" />
+        </div>
+
+        <div class="row">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="fromCurrency">From</label>
+            <select id="fromCurrency"></select>
+          </div>
+          <button class="swap-btn" id="swapCurrencies" title="Swap currencies">⇄</button>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="toCurrency">To</label>
+            <select id="toCurrency"></select>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-value" id="currencyResult">—</div>
+          <div class="result-label" id="currencyResultLabel">Result</div>
+        </div>
+
+        <div class="status" id="rateStatus">Loading exchange rates…</div>
+
+        <div class="quick-rates" id="quickRates"></div>
+      </div>
+    </div>
+
+    <footer>
+      Unit conversions run fully offline. Currency rates powered by
+      <a href="https://www.frankfurter.app/" target="_blank" rel="noopener">Frankfurter</a>
+      (ECB reference rates). Hosted on Cloudflare Pages.
+    </footer>
+  </div>
+
+  <script>
+    // ========== UNIT DATA ==========
+    const unitData = {
+      length: {
+        name: "Length",
+        units: {
+          mm: 0.001,
+          cm: 0.01,
+          m: 1,
+          km: 1000,
+          in: 0.0254,
+          ft: 0.3048,
+          yd: 0.9144,
+          mi: 1609.344,
+          nmi: 1852
+        },
+        labels: {
+          mm: "Millimeter (mm)",
+          cm: "Centimeter (cm)",
+          m: "Meter (m)",
+          km: "Kilometer (km)",
+          in: "Inch (in)",
+          ft: "Foot (ft)",
+          yd: "Yard (yd)",
+          mi: "Mile (mi)",
+          nmi: "Nautical mile (nmi)"
+        }
+      },
+      mass: {
+        name: "Mass / Weight",
+        units: {
+          mg: 0.000001,
+          g: 0.001,
+          kg: 1,
+          t: 1000,
+          oz: 0.028349523125,
+          lb: 0.45359237,
+          st: 6.35029318,
+          ton_us: 907.18474
+        },
+        labels: {
+          mg: "Milligram (mg)",
+          g: "Gram (g)",
+          kg: "Kilogram (kg)",
+          t: "Metric ton (t)",
+          oz: "Ounce (oz)",
+          lb: "Pound (lb)",
+          st: "Stone (st)",
+          ton_us: "US ton (short)"
+        }
+      },
+      temperature: {
+        name: "Temperature",
+        special: true,
+        units: ["C", "F", "K"],
+        labels: {
+          C: "Celsius (°C)",
+          F: "Fahrenheit (°F)",
+          K: "Kelvin (K)"
+        }
+      },
+      area: {
+        name: "Area",
+        units: {
+          mm2: 0.000001,
+          cm2: 0.0001,
+          m2: 1,
+          ha: 10000,
+          km2: 1000000,
+          in2: 0.00064516,
+          ft2: 0.09290304,
+          yd2: 0.83612736,
+          acre: 4046.8564224,
+          mi2: 2589988.110336
+        },
+        labels: {
+          mm2: "Square mm",
+          cm2: "Square cm",
+          m2: "Square meter",
+          ha: "Hectare",
+          km2: "Square km",
+          in2: "Square inch",
+          ft2: "Square foot",
+          yd2: "Square yard",
+          acre: "Acre",
+          mi2: "Square mile"
+        }
+      },
+      volume: {
+        name: "Volume",
+        units: {
+          ml: 0.001,
+          l: 1,
+          m3: 1000,
+          tsp: 0.00492892159375,
+          tbsp: 0.01478676478125,
+          floz_us: 0.0295735295625,
+          cup: 0.2365882365,
+          pt_us: 0.473176473,
+          qt_us: 0.946352946,
+          gal_us: 3.785411784,
+          floz_uk: 0.0284130625,
+          pt_uk: 0.56826125,
+          gal_uk: 4.54609
+        },
+        labels: {
+          ml: "Milliliter (ml)",
+          l: "Liter (L)",
+          m3: "Cubic meter",
+          tsp: "Teaspoon (US)",
+          tbsp: "Tablespoon (US)",
+          floz_us: "Fluid ounce (US)",
+          cup: "Cup (US)",
+          pt_us: "Pint (US)",
+          qt_us: "Quart (US)",
+          gal_us: "Gallon (US)",
+          floz_uk: "Fluid ounce (UK)",
+          pt_uk: "Pint (UK)",
+          gal_uk: "Gallon (UK)"
+        }
+      },
+      speed: {
+        name: "Speed",
+        units: {
+          mps: 1,
+          kph: 1 / 3.6,
+          mph: 0.44704,
+          knot: 0.514444,
+          fps: 0.3048
+        },
+        labels: {
+          mps: "Meters/second",
+          kph: "Kilometers/hour",
+          mph: "Miles/hour",
+          knot: "Knot",
+          fps: "Feet/second"
+        }
+      },
+      time: {
+        name: "Time",
+        units: {
+          ms: 0.001,
+          s: 1,
+          min: 60,
+          h: 3600,
+          d: 86400,
+          wk: 604800,
+          mo: 2629800,
+          yr: 31557600
+        },
+        labels: {
+          ms: "Millisecond",
+          s: "Second",
+          min: "Minute",
+          h: "Hour",
+          d: "Day",
+          wk: "Week",
+          mo: "Month (avg)",
+          yr: "Year (avg)"
+        }
+      },
+      data: {
+        name: "Digital Storage",
+        units: {
+          b: 1,
+          kb: 1000,
+          mb: 1e6,
+          gb: 1e9,
+          tb: 1e12,
+          kib: 1024,
+          mib: 1048576,
+          gib: 1073741824,
+          tib: 1099511627776
+        },
+        labels: {
+          b: "Byte",
+          kb: "Kilobyte (10³)",
+          mb: "Megabyte (10⁶)",
+          gb: "Gigabyte (10⁹)",
+          tb: "Terabyte (10¹²)",
+          kib: "Kibibyte (2¹⁰)",
+          mib: "Mebibyte (2²⁰)",
+          gib: "Gibibyte (2³⁰)",
+          tib: "Tebibyte (2⁴⁰)"
+        }
+      },
+      pressure: {
+        name: "Pressure",
+        units: {
+          pa: 1,
+          kpa: 1000,
+          bar: 100000,
+          psi: 6894.757,
+          atm: 101325,
+          torr: 133.322
+        },
+        labels: {
+          pa: "Pascal (Pa)",
+          kpa: "Kilopascal",
+          bar: "Bar",
+          psi: "PSI",
+          atm: "Atmosphere",
+          torr: "Torr (mmHg)"
+        }
+      },
+      energy: {
+        name: "Energy",
+        units: {
+          j: 1,
+          kj: 1000,
+          cal: 4.184,
+          kcal: 4184,
+          wh: 3600,
+          kwh: 3600000,
+          btu: 1055.06
+        },
+        labels: {
+          j: "Joule (J)",
+          kj: "Kilojoule",
+          cal: "Calorie",
+          kcal: "Kilocalorie",
+          wh: "Watt-hour",
+          kwh: "Kilowatt-hour",
+          btu: "BTU"
+        }
+      }
+    };
+
+    // ========== TEMPERATURE HELPERS ==========
+    function convertTemp(value, from, to) {
+      let celsius;
+      if (from === "C") celsius = value;
+      else if (from === "F") celsius = (value - 32) * 5 / 9;
+      else if (from === "K") celsius = value - 273.15;
+
+      if (to === "C") return celsius;
+      if (to === "F") return celsius * 9 / 5 + 32;
+      if (to === "K") return celsius + 273.15;
+      return value;
+    }
+
+    // ========== UNIT CONVERTER LOGIC ==========
+    let currentCategory = "length";
+
+    function initUnitUI() {
+      const pills = document.getElementById("categoryPills");
+      pills.innerHTML = "";
+      Object.keys(unitData).forEach(key => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (key === currentCategory ? " active" : "");
+        btn.textContent = unitData[key].name;
+        btn.dataset.cat = key;
+        btn.addEventListener("click", () => {
+          currentCategory = key;
+          document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          populateUnitSelects();
+          convertUnits();
+        });
+        pills.appendChild(btn);
+      });
+      populateUnitSelects();
+      convertUnits();
+    }
+
+    function populateUnitSelects() {
+      const cat = unitData[currentCategory];
+      const fromSel = document.getElementById("fromUnit");
+      const toSel = document.getElementById("toUnit");
+      fromSel.innerHTML = "";
+      toSel.innerHTML = "";
+
+      const keys = cat.special ? cat.units : Object.keys(cat.units);
+      keys.forEach((k, i) => {
+        const opt1 = document.createElement("option");
+        opt1.value = k;
+        opt1.textContent = cat.labels[k];
+        fromSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = k;
+        opt2.textContent = cat.labels[k];
+        if (i === 1) opt2.selected = true;
+        toSel.appendChild(opt2);
+      });
+    }
+
+    function convertUnits() {
+      const value = parseFloat(document.getElementById("unitValue").value);
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+      const resultEl = document.getElementById("unitResult");
+      const labelEl = document.getElementById("unitResultLabel");
+
+      if (isNaN(value)) {
+        resultEl.textContent = "—";
+        labelEl.textContent = "Enter a valid number";
+        return;
+      }
+
+      let result;
+      const cat = unitData[currentCategory];
+
+      if (cat.special) {
+        result = convertTemp(value, from, to);
+      } else {
+        const base = value * cat.units[from];
+        result = base / cat.units[to];
+      }
+
+      // Smart formatting
+      let formatted;
+      if (Math.abs(result) >= 1e6 || (Math.abs(result) < 0.0001 && result !== 0)) {
+        formatted = result.toExponential(6);
+      } else {
+        formatted = parseFloat(result.toPrecision(10)).toString();
+      }
+
+      resultEl.textContent = formatted;
+      labelEl.textContent = `${value} ${cat.labels[from]} = ${formatted} ${cat.labels[to]}`;
+    }
+
+    document.getElementById("unitValue").addEventListener("input", convertUnits);
+    document.getElementById("fromUnit").addEventListener("change", convertUnits);
+    document.getElementById("toUnit").addEventListener("change", convertUnits);
+    document.getElementById("swapUnits").addEventListener("click", () => {
+      const from = document.getElementById("fromUnit");
+      const to = document.getElementById("toUnit");
+      const tmp = from.value;
+      from.value = to.value;
+      to.value = tmp;
+      convertUnits();
+    });
+
+    // ========== CURRENCY LOGIC ==========
+    const popularCurrencies = ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "SGD", "HKD", "INR", "NZD", "KRW", "MXN", "BRL", "ZAR", "SEK", "NOK", "DKK", "THB", "MYR", "IDR", "PHP", "VND"];
+    let ratesCache = null;
+    let baseCurrency = "USD";
+
+    async function loadRates(base = "USD") {
+      const status = document.getElementById("rateStatus");
+      status.textContent = "Loading exchange rates…";
+      status.className = "status";
+
+      try {
+        const res = await fetch(`https://api.frankfurter.dev/v1/latest?base=${base}`);
+        if (!res.ok) throw new Error("Network response was not ok");
+        const data = await res.json();
+        ratesCache = data.rates;
+        ratesCache[base] = 1;
+        baseCurrency = base;
+
+        // Populate selects if empty
+        const fromSel = document.getElementById("fromCurrency");
+        const toSel = document.getElementById("toCurrency");
+        if (fromSel.options.length === 0) {
+          const currencies = Object.keys(ratesCache).sort();
+          currencies.forEach(code => {
+            const o1 = document.createElement("option");
+            o1.value = code;
+            o1.textContent = code;
+            fromSel.appendChild(o1);
+
+            const o2 = document.createElement("option");
+            o2.value = code;
+            o2.textContent = code;
+            toSel.appendChild(o2);
+          });
+          fromSel.value = "USD";
+          toSel.value = "EUR";
+        }
+
+        status.textContent = `Rates updated: ${data.date} (base ${base})`;
+        status.className = "status success";
+        convertCurrency();
+        renderQuickRates();
+      } catch (err) {
+        status.textContent = "Could not load rates. Check your connection.";
+        status.className = "status error";
+        console.error(err);
+      }
+    }
+
+    function convertCurrency() {
+      if (!ratesCache) return;
+
+      const amount = parseFloat(document.getElementById("currencyAmount").value);
+      const from = document.getElementById("fromCurrency").value;
+      const to = document.getElementById("toCurrency").value;
+      const resultEl = document.getElementById("currencyResult");
+      const labelEl = document.getElementById("currencyResultLabel");
+
+      if (isNaN(amount)) {
+        resultEl.textContent = "—";
+        return;
+      }
+
+      // Convert via base
+      const fromRate = ratesCache[from] || 1;
+      const toRate = ratesCache[to] || 1;
+      const result = (amount / fromRate) * toRate;
+
+      const formatted = result.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 6
+      });
+
+      resultEl.textContent = formatted;
+      labelEl.textContent = `${amount.toLocaleString()} ${from} = ${formatted} ${to}`;
+    }
+
+    function renderQuickRates() {
+      const container = document.getElementById("quickRates");
+      container.innerHTML = "";
+      if (!ratesCache) return;
+
+      const from = document.getElementById("fromCurrency").value;
+      const amount = parseFloat(document.getElementById("currencyAmount").value) || 1;
+
+      popularCurrencies
+        .filter(c => c !== from && ratesCache[c] !== undefined)
+        .slice(0, 8)
+        .forEach(code => {
+          const fromRate = ratesCache[from] || 1;
+          const toRate = ratesCache[code];
+          const val = (amount / fromRate) * toRate;
+          const chip = document.createElement("div");
+          chip.className = "rate-chip";
+          chip.innerHTML = `<strong>${val.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong>${code}`;
+          chip.style.cursor = "pointer";
+          chip.addEventListener("click", () => {
+            document.getElementById("toCurrency").value = code;
+            convertCurrency();
+          });
+          container.appendChild(chip);
+        });
+    }
+
+    document.getElementById("currencyAmount").addEventListener("input", () => {
+      convertCurrency();
+      renderQuickRates();
+    });
+    document.getElementById("fromCurrency").addEventListener("change", () => {
+      // Reload rates if base changes significantly, but for simplicity convert client-side
+      convertCurrency();
+      renderQuickRates();
+    });
+    document.getElementById("toCurrency").addEventListener("change", convertCurrency);
+    document.getElementById("swapCurrencies").addEventListener("click", () => {
+      const from = document.getElementById("fromCurrency");
+      const to = document.getElementById("toCurrency");
+      const tmp = from.value;
+      from.value = to.value;
+      to.value = tmp;
+      convertCurrency();
+      renderQuickRates();
+    });
+
+    // ========== TABS ==========
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ========== INIT ==========
+    initUnitUI();
+    loadRates("USD");
+  </script>
+</body>
+</html>

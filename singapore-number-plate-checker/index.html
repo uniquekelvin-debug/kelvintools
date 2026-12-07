@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇸🇬 Singapore Number Plate Checker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b1a2e 0%, #1a2f4a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 720px;
+      padding: 2rem 1.8rem 2.2rem;
+      transition: all 0.2s ease;
+    }
+    h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 2.1rem;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      margin-bottom: 0.5rem;
+    }
+    .flag-icon { font-size: 2.2rem; filter: drop-shadow(0 2px 6px rgba(255, 0, 0, 0.4)); }
+    .subhead {
+      text-align: center;
+      color: #b0c8e0;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.2rem;
+    }
+    .plate-input-area { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .plate-input-area label {
+      font-size: 0.9rem; font-weight: 500; color: #ccddee;
+      text-transform: uppercase; letter-spacing: 1px; margin-left: 0.5rem;
+    }
+    .input-wrapper {
+      display: flex; align-items: center; background: #0e1a26;
+      border-radius: 4rem; border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transition: border 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .input-wrapper:focus-within {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2), 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    #plateInput {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; color: #f1f5f9;
+      padding: 0.9rem 1.5rem; text-transform: uppercase;
+      font-family: 'Courier New', 'SF Mono', monospace; caret-color: #3b82f6;
+    }
+    #plateInput::placeholder { color: #3f5268; font-weight: 400; letter-spacing: 1px; font-size: 1.4rem; }
+    .action-buttons { display: flex; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 110px; padding: 0.9rem 1.2rem; border-radius: 3rem;
+      font-weight: 600; font-size: 1.1rem; border: none; cursor: pointer;
+      transition: all 0.2s ease; display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; background: #1e293b; color: #e2e8f0;
+      box-shadow: 0 6px 0 #0f172a, 0 8px 18px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn:hover { background: #2d3f56; transform: translateY(-2px); box-shadow: 0 8px 0 #0f172a, 0 12px 24px rgba(0, 0, 0, 0.4); }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f172a, 0 6px 12px rgba(0, 0, 0, 0.4); }
+    .btn-primary { background: #2563eb; color: white; box-shadow: 0 6px 0 #1e40af, 0 8px 18px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); }
+    .btn-primary:hover { background: #3b82f6; }
+    .btn-primary:active { box-shadow: 0 2px 0 #1e40af, 0 6px 12px rgba(0, 0, 0, 0.4); }
+    .btn-generate { background: #0f766e; box-shadow: 0 6px 0 #0b4f4a, 0 8px 18px rgba(0, 0, 0, 0.3); }
+    .btn-generate:hover { background: #14b8a6; }
+    .result-card {
+      background: rgba(0, 0, 0, 0.45); border-radius: 2rem; padding: 1.6rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+      transition: all 0.25s ease; margin-top: 1.4rem;
+    }
+    .result-header {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 1.5px; color: #8aa0b8;
+      margin-bottom: 1rem; font-weight: 500;
+    }
+    .plate-display {
+      font-size: 2.4rem; font-weight: 800; font-family: 'Courier New', monospace;
+      letter-spacing: 4px; color: #ffffff; background: #0a121c;
+      padding: 0.4rem 1.5rem; border-radius: 2.8rem; border: 1.5px solid #2d4a6e;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 15px rgba(59, 130, 246, 0.2);
+      word-break: break-word; line-height: 1.3; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      display: inline-block;
+    }
+    .verdict {
+      font-size: 1.2rem; font-weight: 600; padding: 0.5rem 1.2rem; border-radius: 3rem;
+      display: inline-flex; align-items: center; gap: 0.4rem; letter-spacing: 0.3px; white-space: nowrap;
+    }
+    .verdict.valid { background: #0b3b2e; color: #6ee7b7; border: 1px solid #10b981; box-shadow: 0 0 16px rgba(16, 185, 129, 0.3); }
+    .verdict.invalid { background: #4b1d1d; color: #fca5a5; border: 1px solid #ef4444; box-shadow: 0 0 16px rgba(239, 68, 68, 0.2); }
+    .verdict.warning { background: #4b3b1d; color: #fcd34d; border: 1px solid #f59e0b; box-shadow: 0 0 16px rgba(245, 158, 11, 0.2); }
+    .details {
+      margin-top: 1.4rem; color: #b6c8db; font-size: 0.95rem; line-height: 1.6;
+      border-left: 3px solid #3b82f6; padding-left: 1.2rem; font-weight: 400;
+    }
+    .details strong { color: #e2e8f0; font-weight: 600; }
+    .badge { display: inline-block; background: rgba(255, 255, 255, 0.08); padding: 0.2rem 0.7rem; border-radius: 2rem; font-size: 0.8rem; color: #a0b8d0; margin-left: 0.5rem; }
+    .footer-note {
+      margin-top: 1.8rem; font-size: 0.75rem; text-align: center; color: #5f7388;
+      border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.2rem; letter-spacing: 0.3px;
+    }
+    .example-hint { font-size: 0.8rem; color: #6a7f98; margin-top: 0.4rem; margin-left: 0.8rem; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1><span class="flag-icon">🇸🇬</span> SG Plate Checker</h1>
+    <div class="subhead">Validate &amp; generate checksum for Singapore plates</div>
+
+    <div class="plate-input-area">
+      <label for="plateInput">Enter full plate (e.g., SBA1234, FBA1234, GB1234)</label>
+      <div class="input-wrapper">
+        <input type="text" id="plateInput" placeholder="SBA1234 or SBA1234A" maxlength="10" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="example-hint">Supports S (cars), F (motorcycles), G (goods vans), and more. Leave off the last letter to auto-generate.</div>
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="checkBtn">🔍 Check</button>
+        <button class="btn btn-generate" id="generateBtn">✨ Generate</button>
+        <button class="btn" id="clearBtn">✕ Clear</button>
+      </div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-header"><span>📋 Result</span></div>
+      <div id="resultContent">
+        <div class="plate-display" id="plateDisplay">—</div>
+        <div style="margin-top: 0.8rem;"><span class="verdict warning" id="verdictBadge">⏳ Waiting</span></div>
+        <div class="details" id="detailsText">Enter a plate and press Check or Generate.</div>
+      </div>
+    </div>
+    <div class="footer-note">Singapore plate format varies by vehicle class (S, F, G, etc.)<br><span class="badge">Cloudflare Pages ready</span></div>
+  </div>
+
+  <script>
+    (function() {
+      // Official checksum lookup table: index 0 → A, 1 → Z, 2 → Y, etc.
+      const CHECK_TABLE = "AZYXUTSRPMLKJHGEDCB";
+      // Weights for the 6 positions: [2nd-last prefix letter, last prefix letter, d1, d2, d3, d4]
+      const WEIGHTS = [9, 4, 5, 4, 3, 2];
+
+      function letterValue(ch) { return ch.charCodeAt(0) - 64; } // A=1, B=2...
+
+      // Compute checksum from the "body" that includes prefix + digits (but NOT the checksum letter).
+      // Examples: "SBA1234", "FBA1234", "GB1234", "S1234"
+      function computeChecksum(fullBody) {
+        const upper = fullBody.toUpperCase();
+        // Separate letters (prefix) and digits
+        let letters = '';
+        let digits = '';
+        let seenDigit = false;
+        for (let ch of upper) {
+          if (ch >= 'A' && ch <= 'Z') {
+            if (seenDigit) return null; // letters must come before digits
+            letters += ch;
+          } else if (ch >= '0' && ch <= '9') {
+            seenDigit = true;
+            digits += ch;
+          } else {
+            return null; // invalid char
+          }
+        }
+        if (letters.length < 1 || letters.length > 3) return null;
+        if (digits.length < 1 || digits.length > 4) return null;
+
+        const paddedDigits = digits.padStart(4, '0');
+
+        // Determine the two letter values used in checksum: the last two letters of the prefix.
+        // If only 1 letter, the first value is 0 and the second is that letter.
+        // If 2 letters, they are the two letters.
+        // If 3 letters, use the last two (index 1 and 2).
+        let v1 = 0, v2 = 0;
+        if (letters.length === 1) {
+          v1 = 0;
+          v2 = letterValue(letters[0]);
+        } else if (letters.length === 2) {
+          v1 = letterValue(letters[0]);
+          v2 = letterValue(letters[1]);
+        } else { // length 3
+          v1 = letterValue(letters[1]);
+          v2 = letterValue(letters[2]);
+        }
+
+        const values = [
+          v1, v2,
+          parseInt(paddedDigits[0], 10),
+          parseInt(paddedDigits[1], 10),
+          parseInt(paddedDigits[2], 10),
+          parseInt(paddedDigits[3], 10)
+        ];
+
+        let sum = 0;
+        for (let i = 0; i < 6; i++) sum += values[i] * WEIGHTS[i];
+        const remainder = sum % 19;
+        return CHECK_TABLE[remainder];
+      }
+
+      // Parse a full plate (may or may not include checksum letter).
+      // Returns { valid, reason, plate, body, checksum, generated? }
+      function validatePlate(rawInput, autoGenerate = false) {
+        let cleaned = rawInput.replace(/[\s\-]/g, '').toUpperCase();
+        if (!cleaned) return { valid: false, reason: 'Empty input' };
+
+        // Check if last character is a letter (checksum) or a digit (needs generation).
+        const lastChar = cleaned.slice(-1);
+        const hasChecksum = lastChar >= 'A' && lastChar <= 'Z';
+
+        let body, providedChecksum = null;
+
+        if (hasChecksum) {
+          body = cleaned.slice(0, -1);
+          providedChecksum = lastChar;
+        } else {
+          body = cleaned;
+        }
+
+        if (!body) return { valid: false, reason: 'Missing plate body' };
+
+        // Validate format of body: letters (1-3) followed by digits (1-4)
+        let letters = '';
+        let digits = '';
+        let seenDigit = false;
+        for (let ch of body) {
+          if (ch >= 'A' && ch <= 'Z') {
+            if (seenDigit) return { valid: false, reason: 'Letters must come before digits' };
+            letters += ch;
+          } else if (ch >= '0' && ch <= '9') {
+            seenDigit = true;
+            digits += ch;
+          } else {
+            return { valid: false, reason: 'Invalid character' };
+          }
+        }
+        if (letters.length < 1 || letters.length > 3) return { valid: false, reason: 'Prefix must be 1–3 letters' };
+        if (digits.length < 1 || digits.length > 4) return { valid: false, reason: 'Number must be 1–4 digits' };
+
+        const expectedCheck = computeChecksum(body);
+        if (!expectedCheck) return { valid: false, reason: 'Could not compute checksum (format issue)' };
+
+        // If no checksum was provided, we either return a "generated" result or invalid depending on mode.
+        if (!hasChecksum) {
+          if (autoGenerate) {
+            return {
+              valid: true,
+              generated: true,
+              plate: body + expectedCheck,
+              body: body,
+              checksum: expectedCheck,
+              reason: `Checksum auto-generated: ${expectedCheck}`
+            };
+          } else {
+            return {
+              valid: false,
+              reason: `Missing checksum letter. Expected: ${expectedCheck}. Use Generate to add it.`,
+              body: body,
+              expected: expectedCheck
+            };
+          }
+        }
+
+        // We have a provided checksum — compare.
+        if (providedChecksum !== expectedCheck) {
+          return {
+            valid: false,
+            reason: `Checksum mismatch. Expected ${expectedCheck}, got ${providedChecksum}.`,
+            body: body,
+            expected: expectedCheck,
+            provided: providedChecksum
+          };
+        }
+
+        return {
+          valid: true,
+          generated: false,
+          plate: cleaned,
+          body: body,
+          checksum: expectedCheck,
+          reason: 'Valid plate (checksum correct)'
+        };
+      }
+
+      // ---------- DOM ----------
+      const input = document.getElementById('plateInput');
+      const checkBtn = document.getElementById('checkBtn');
+      const generateBtn = document.getElementById('generateBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const plateDisplay = document.getElementById('plateDisplay');
+      const verdictBadge = document.getElementById('verdictBadge');
+      const detailsText = document.getElementById('detailsText');
+
+      function renderResult(result, inputValue) {
+        if (!result) {
+          plateDisplay.textContent = inputValue || '—';
+          verdictBadge.textContent = '⏳ Waiting';
+          verdictBadge.className = 'verdict warning';
+          detailsText.innerHTML = 'Enter a plate and press Check or Generate.';
+          return;
+        }
+
+        plateDisplay.textContent = result.plate || inputValue || '—';
+
+        if (result.valid) {
+          verdictBadge.textContent = result.generated ? '✨ Generated' : '✅ Valid';
+          verdictBadge.className = 'verdict valid';
+          let msg = `<strong>${result.reason}</strong><br>`;
+          if (result.generated) {
+            msg += `Body: ${result.body} + checksum <strong>${result.checksum}</strong> = <strong>${result.plate}</strong>`;
+          } else {
+            msg += `Prefix: ${result.body.replace(/\d+$/, '')} | Digits: ${result.body.match(/\d+$/)[0]} | Checksum: <strong>${result.checksum}</strong>`;
+          }
+          detailsText.innerHTML = msg;
+        } else {
+          verdictBadge.textContent = '❌ Invalid';
+          verdictBadge.className = 'verdict invalid';
+          let msg = `<strong>${result.reason}</strong>`;
+          if (result.expected && !result.provided) {
+            msg += `<br>The correct checksum is <strong>${result.expected}</strong>. Try the Generate button.`;
+          }
+          detailsText.innerHTML = msg;
+        }
+      }
+
+      function doCheck(autoGen = false) {
+        const val = input.value;
+        if (!val.trim()) {
+          renderResult(null, '');
+          return;
+        }
+        const result = validatePlate(val, autoGen);
+        if (result.generated && autoGen) {
+          // Update the input field with the generated plate
+          input.value = result.plate;
+        }
+        renderResult(result, val);
+      }
+
+      // Event listeners
+      checkBtn.addEventListener('click', () => doCheck(false));
+      generateBtn.addEventListener('click', () => doCheck(true));
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        renderResult(null, '');
+        input.focus();
+      });
+
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          // If the last char is a digit, assume the user wants generation; otherwise check.
+          const v = input.value.trim().toUpperCase();
+          const last = v.slice(-1);
+          const isDigit = last >= '0' && last <= '9';
+          doCheck(isDigit);
+        }
+      });
+
+      // Auto-uppercase & restrict characters
+      input.addEventListener('input', (e) => {
+        let v = e.target.value.toUpperCase();
+        v = v.replace(/[^A-Z0-9\s\-]/g, '');
+        e.target.value = v;
+      });
+
+      window.addEventListener('load', () => input.focus());
+    })();
+  </script>
+</body>
+</html>

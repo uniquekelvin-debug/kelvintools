@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to PowerPoint · Cloudflare Pages</title>
+  <!-- pdf.js for rendering PDF pages as images -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- PptxGenJS for creating PowerPoint files -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f7 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      width: 100%;
+      max-width: 780px;
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1c2f;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+    }
+    .subhead {
+      color: #475569;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      background: rgba(59, 130, 246, 0.06);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    .dropzone:hover {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.04);
+    }
+    .dropzone.dragover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      transform: scale(1.01);
+    }
+    .file-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .dropzone p {
+      color: #1e293b;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .dropzone small {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+    #fileInput {
+      display: none;
+    }
+    .file-info {
+      background: #f1f5f9;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+    .file-info span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1 1 auto;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      background: white;
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: white;
+      border: 1px solid #0f172a;
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.4);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .status {
+      margin-top: 1.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      background: #f8fafc;
+      border-left: 6px solid #94a3b8;
+      font-size: 0.95rem;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+    .status.success {
+      border-left-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .status.error {
+      border-left-color: #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .status.loading {
+      border-left-color: #3b82f6;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+    .spinner {
+      display: inline-block;
+      width: 1.2rem;
+      height: 1.2rem;
+      border: 3px solid rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      border-top-color: #3b82f6;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      letter-spacing: 0.02em;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin: 1rem 0 0.5rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.2s;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>📄 → 📊 PDF to PowerPoint</h1>
+    <div class="subhead">
+      Convert each PDF page into a slide. Works entirely in your browser — no uploads.
+    </div>
+
+    <!-- Drop zone -->
+    <div id="dropZone" class="dropzone" tabindex="0" role="button">
+      <span class="file-icon">📄</span>
+      <p>Click or drag & drop a PDF file</p>
+      <small>Only .pdf files are supported</small>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf" />
+    </div>
+
+    <!-- File info + progress -->
+    <div id="fileInfo" class="file-info hidden">
+      <span id="fileName">—</span>
+      <span id="fileSize"></span>
+    </div>
+    <div id="progressContainer" class="hidden">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="btn-group">
+      <button id="convertBtn" class="btn btn-primary" disabled>
+        ⚡ Convert to PowerPoint
+      </button>
+      <button id="resetBtn" class="btn btn-secondary" disabled>
+        ↻ Reset
+      </button>
+    </div>
+
+    <!-- Status / error messages -->
+    <div id="status" class="status">
+      <span>✨ Ready. Select a PDF to begin.</span>
+    </div>
+
+    <div class="footer-note">
+      PDF.js & PptxGenJS · runs locally · Cloudflare Pages ready
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM elements ----------
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfoDiv = document.getElementById('fileInfo');
+      const fileNameSpan = document.getElementById('fileName');
+      const fileSizeSpan = document.getElementById('fileSize');
+      const convertBtn = document.getElementById('convertBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusDiv = document.getElementById('status');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressFill = document.getElementById('progressFill');
+
+      // ---------- State ----------
+      let selectedFile = null;          // { name, size, arrayBuffer? }
+      let pdfData = null;              // Uint8Array (raw pdf bytes)
+      let isConverting = false;
+
+      // ---------- PDF.js worker setup ----------
+      if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      } else {
+        showStatus('error', 'PDF.js library failed to load. Please refresh.');
+      }
+
+      // ---------- Helper: update status ----------
+      function showStatus(type, message, spinner = false) {
+        statusDiv.className = 'status ' + (type || '');
+        statusDiv.innerHTML = '';
+        if (spinner) {
+          const sp = document.createElement('span');
+          sp.className = 'spinner';
+          statusDiv.appendChild(sp);
+        }
+        const txt = document.createElement('span');
+        txt.textContent = message;
+        statusDiv.appendChild(txt);
+      }
+
+      // ---------- Helper: format file size ----------
+      function formatBytes(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+      }
+
+      // ---------- Reset UI (keep file if needed) ----------
+      function resetUI(clearFile = true) {
+        if (isConverting) return; // don't reset while working
+        if (clearFile) {
+          selectedFile = null;
+          pdfData = null;
+          fileInput.value = '';
+          fileInfoDiv.classList.add('hidden');
+          progressContainer.classList.add('hidden');
+          progressFill.style.width = '0%';
+          convertBtn.disabled = true;
+          resetBtn.disabled = true;
+          showStatus('', '✨ Ready. Select a PDF to begin.');
+        }
+      }
+
+      // ---------- Handle file selection ----------
+      async function handleFile(file) {
+        if (!file) return;
+        if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+          showStatus('error', '❌ Please select a valid PDF file.');
+          return;
+        }
+
+        // Reset previous state
+        pdfData = null;
+        selectedFile = null;
+        progressFill.style.width = '0%';
+        progressContainer.classList.add('hidden');
+
+        try {
+          // Read the file as ArrayBuffer
+          const arrayBuffer = await file.arrayBuffer();
+          pdfData = new Uint8Array(arrayBuffer);
+
+          // Verify it's a valid PDF (quick check: first bytes should be %PDF)
+          const header = new TextDecoder().decode(pdfData.slice(0, 4));
+          if (header !== '%PDF') {
+            showStatus('error', '❌ File does not appear to be a valid PDF.');
+            return;
+          }
+
+          selectedFile = {
+            name: file.name,
+            size: file.size,
+            arrayBuffer: arrayBuffer,
+          };
+
+          // Update UI
+          fileNameSpan.textContent = file.name;
+          fileSizeSpan.textContent = formatBytes(file.size);
+          fileInfoDiv.classList.remove('hidden');
+          convertBtn.disabled = false;
+          resetBtn.disabled = false;
+          showStatus('success', `✅ "${file.name}" loaded. Ready to convert.`);
+        } catch (err) {
+          console.error(err);
+          showStatus('error', `❌ Could not read file: ${err.message}`);
+        }
+      }
+
+      // ---------- Drop zone events ----------
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length) {
+          handleFile(files[0]);
+        }
+      });
+
+      // ---------- Reset button ----------
+      resetBtn.addEventListener('click', () => {
+        if (isConverting) return;
+        resetUI(true);
+        fileInput.value = '';
+      });
+
+      // ---------- Convert PDF to PPTX ----------
+      async function convertToPptx() {
+        if (!pdfData || !selectedFile) {
+          showStatus('error', '❌ No PDF file loaded.');
+          return;
+        }
+        if (isConverting) return;
+
+        isConverting = true;
+        convertBtn.disabled = true;
+        resetBtn.disabled = true;
+        dropZone.style.pointerEvents = 'none';
+        progressContainer.classList.remove('hidden');
+        progressFill.style.width = '0%';
+        showStatus('loading', '📖 Reading PDF…', true);
+
+        try {
+          // 1. Load PDF with PDF.js
+          const loadingTask = pdfjsLib.getDocument({ data: pdfData });
+          const pdf = await loadingTask.promise;
+          const totalPages = pdf.numPages;
+          if (totalPages === 0) throw new Error('PDF has zero pages.');
+
+          // 2. Create new PowerPoint presentation
+          const pptx = new PptxGenJS();
+          pptx.layout = 'LAYOUT_16x9'; // 16:9 widescreen
+
+          // Slide dimensions (inches) – 16:9 widescreen: 13.333 x 7.5
+          const slideWidth = 13.333;
+          const slideHeight = 7.5;
+
+          // For each page, render to canvas and add as image slide
+          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+            // Update progress
+            const percent = Math.round((pageNum / totalPages) * 100);
+            progressFill.style.width = percent + '%';
+            showStatus('loading', `🖼️ Rendering page ${pageNum} of ${totalPages}…`, true);
+
+            const page = await pdf.getPage(pageNum);
+            // Use a higher scale for better image quality (2.0 ~ 144 dpi for typical PDF)
+            const viewport = page.getViewport({ scale: 2.0 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // White background (important for PDFs with transparency)
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Render PDF page to canvas
+            await page.render({
+              canvasContext: ctx,
+              viewport: viewport,
+              background: 'white',
+            }).promise;
+
+            // Convert canvas to JPEG data URL (quality 0.92 keeps size reasonable)
+            const imageData = canvas.toDataURL('image/jpeg', 0.92);
+
+            // Add slide to presentation
+            const slide = pptx.addSlide();
+
+            // Fit image to slide while maintaining aspect ratio (contain)
+            const imgWidth = viewport.width;
+            const imgHeight = viewport.height;
+            const aspect = imgWidth / imgHeight;
+            const slideAspect = slideWidth / slideHeight;
+
+            let w, h, x, y;
+            if (aspect > slideAspect) {
+              // image is wider → fit to width
+              w = slideWidth;
+              h = slideWidth / aspect;
+              x = 0;
+              y = (slideHeight - h) / 2;
+            } else {
+              // image is taller → fit to height
+              h = slideHeight;
+              w = slideHeight * aspect;
+              x = (slideWidth - w) / 2;
+              y = 0;
+            }
+
+            slide.addImage({
+              data: imageData,
+              x: x,
+              y: y,
+              w: w,
+              h: h,
+            });
+
+            // Optional: add page number
+            // (Uncomment to include)
+            // slide.addText(`${pageNum}`, { x: 0.2, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: '999999' });
+
+            // Small delay to avoid blocking UI completely (optional)
+            if (pageNum % 5 === 0) {
+              await new Promise(r => setTimeout(r, 0));
+            }
+          }
+
+          // 3. Generate and download PPTX
+          progressFill.style.width = '100%';
+          showStatus('loading', '💾 Generating PowerPoint file…', true);
+
+          const pptxFileName = selectedFile.name.replace(/\.pdf$/i, '') + '.pptx';
+          await pptx.writeFile({ fileName: pptxFileName });
+
+          showStatus('success', `✅ Conversion complete! Downloaded "${pptxFileName}"`);
+        } catch (err) {
+          console.error('Conversion error:', err);
+          showStatus('error', `❌ Conversion failed: ${err.message || 'Unknown error'}`);
+        } finally {
+          isConverting = false;
+          convertBtn.disabled = !selectedFile;
+          resetBtn.disabled = !selectedFile;
+          dropZone.style.pointerEvents = 'auto';
+          // Keep progress bar visible for a moment (or hide it)
+          setTimeout(() => {
+            if (!isConverting) {
+              progressContainer.classList.add('hidden');
+              progressFill.style.width = '0%';
+            }
+          }, 1500);
+        }
+      }
+
+      // ---------- Attach convert handler ----------
+      convertBtn.addEventListener('click', convertToPptx);
+
+      // ---------- Allow re-convert after reset / new file ----------
+      // (resetUI already handles it)
+
+      // ---------- Prevent accidental drag-drop on page ----------
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // ---------- Initial status ----------
+      showStatus('', '✨ Ready. Select a PDF to begin.');
+    })();
+  </script>
+</body>
+</html>

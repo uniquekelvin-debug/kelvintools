@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watermark Studio – Draggable</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(145deg, #f7f9fc 0%, #e6ecf5 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 40, 0.35), 0 2px 10px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 1100px;
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #1a2b3e;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 i {
+      background: #2d5a9b;
+      color: white;
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 12px -6px rgba(45, 90, 155, 0.4);
+    }
+
+    .subhead {
+      color: #4c5e74;
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-bottom: 1.8rem;
+      padding-left: 1rem;
+      border-left: 4px solid #9bb7d4;
+      background: rgba(155, 183, 212, 0.08);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+
+    .workspace {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .preview-panel {
+      flex: 1 1 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      background: #1f2a36;
+      border-radius: 2rem;
+      padding: 1rem;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      background: #f0f3f8;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .controls-panel {
+      flex: 1 1 300px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .control-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3b4e66;
+      margin-bottom: 0.6rem;
+    }
+
+    label i {
+      color: #2d5a9b;
+      font-size: 0.9rem;
+      width: 1.2rem;
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      border: 1.5px solid #d3deed;
+      background: white;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      color: #1a2b3e;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2d5a9b;
+      box-shadow: 0 0 0 4px rgba(45, 90, 155, 0.15);
+    }
+
+    input[type="file"] {
+      padding: 0.7rem;
+      font-size: 0.85rem;
+      background: #f9fcff;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      background: #e1eaf5;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      color: #1e3a5f;
+      margin-right: 1rem;
+      transition: all 0.15s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: #cad9ed;
+    }
+
+    .watermark-settings {
+      background: #f2f7ff;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem 1rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #dae5f2;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .slider-group span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2d4b6e;
+    }
+
+    input[type="range"] {
+      width: 60%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #cad9ed;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #2d5a9b;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: 2px solid white;
+    }
+
+    .position-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e9f0fa;
+      border-radius: 1rem;
+      padding: 0.6rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.8rem;
+      color: #2d4b6e;
+      font-weight: 500;
+    }
+
+    .position-info i {
+      color: #2d5a9b;
+      margin-right: 0.3rem;
+    }
+
+    .position-info button {
+      background: transparent;
+      border: none;
+      color: #2d5a9b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 1rem;
+      transition: background 0.15s;
+      flex: 0 0 auto;
+      width: auto;
+      box-shadow: none;
+    }
+
+    .position-info button:hover {
+      background: #d3e0f0;
+      transform: none;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+    }
+
+    button {
+      background: white;
+      border: 1.5px solid #b8cde3;
+      padding: 0.85rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1 1 auto;
+      box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    button i { font-size: 0.95rem; }
+
+    button:hover {
+      background: #e9f1fc;
+      border-color: #8faacc;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 16px -8px rgba(45, 90, 155, 0.25);
+    }
+
+    button.primary {
+      background: #2d5a9b;
+      border-color: #2d5a9b;
+      color: white;
+      box-shadow: 0 8px 16px -6px #2d5a9b70;
+    }
+
+    button.primary:hover {
+      background: #1e4380;
+      border-color: #1e4380;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .hint {
+      text-align: center;
+      color: #667e9b;
+      font-size: 0.75rem;
+      margin-top: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hint i { margin-right: 4px; }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .card { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; }
+      .button-row { flex-direction: column; }
+      .workspace { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1><i class="fas fa-droplet"></i> Watermark Studio</h1>
+    <div class="subhead">
+      Upload a photo, drag the watermark anywhere on the image, adjust style, and download.
+    </div>
+
+    <div class="workspace">
+      <!-- Left: Canvas preview -->
+      <div class="preview-panel">
+        <div class="canvas-container">
+          <canvas id="canvas" width="800" height="600"></canvas>
+        </div>
+      </div>
+
+      <!-- Right: Controls -->
+      <div class="controls-panel">
+        <div class="control-group">
+          <label><i class="fas fa-image"></i> Choose photo</label>
+          <input type="file" id="imageLoader" accept="image/*">
+        </div>
+
+        <div class="control-group">
+          <label><i class="fas fa-font"></i> Watermark text</label>
+          <input type="text" id="watermarkText" value="© Your Name" maxlength="60" placeholder="e.g. © 2025">
+        </div>
+
+        <div class="watermark-settings">
+          <div class="slider-group">
+            <span><i class="fas fa-sun"></i> Opacity</span>
+            <input type="range" id="opacitySlider" min="0" max="100" value="35">
+          </div>
+          <div class="slider-group">
+            <span><i class="fas fa-text-height"></i> Font size</span>
+            <input type="range" id="sizeSlider" min="12" max="120" value="48">
+          </div>
+        </div>
+
+        <div class="position-info">
+          <span><i class="fas fa-arrows-alt"></i> Drag watermark on canvas</span>
+          <button id="centerBtn" title="Center watermark">Center</button>
+        </div>
+
+        <div class="button-row">
+          <button id="downloadBtn" class="primary">
+            <i class="fas fa-download"></i> Download
+          </button>
+          <button id="resetBtn">
+            <i class="fas fa-rotate-left"></i> Reset
+          </button>
+        </div>
+        <div class="hint">
+          <i class="fas fa-info-circle"></i> Drag the text to reposition
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- DOM Elements ----
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const imageLoader = document.getElementById('imageLoader');
+      const watermarkText = document.getElementById('watermarkText');
+      const opacitySlider = document.getElementById('opacitySlider');
+      const sizeSlider = document.getElementById('sizeSlider');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const centerBtn = document.getElementById('centerBtn');
+
+      // ---- State ----
+      let currentImage = null;            // HTMLImageElement
+      // Watermark position stored as *relative* coordinates (0..1) so it survives canvas resizing
+      let wmRelX = 0.85;                 // default bottom-right
+      let wmRelY = 0.90;
+      // Drag state
+      let isDragging = false;
+      let dragOffsetX = 0;               // offset between pointer and watermark anchor (in canvas pixels)
+      let dragOffsetY = 0;
+
+      const defaultCanvasWidth = 800;
+      const defaultCanvasHeight = 600;
+
+      // ---- Helpers ----
+      function getFontSize() {
+        // Scale the base slider value relative to canvas width (reference 800px)
+        const referenceWidth = 800;
+        const scale = canvas.width / referenceWidth;
+        return Math.round(parseInt(sizeSlider.value, 10) * scale);
+      }
+
+      // Compute the anchor point (bottom-right corner of text) in canvas pixels
+      function getWatermarkAnchor() {
+        return {
+          x: wmRelX * canvas.width,
+          y: wmRelY * canvas.height
+        };
+      }
+
+      // Measure the watermark text bounding box (width & height) in canvas pixels
+      function measureWatermark() {
+        const text = watermarkText.value.trim() || '© Your Name';
+        const fontSize = getFontSize();
+        ctx.font = `600 ${fontSize}px "Inter", "Segoe UI", Roboto, sans-serif`;
+        const metrics = ctx.measureText(text);
+        // approximate height: use fontSize as cap height; actual height depends on ascenders/descenders
+        // We'll use fontSize * 1.2 for hit area (good enough)
+        return {
+          width: metrics.width,
+          height: fontSize * 1.2,
+          fontSize: fontSize,
+          text: text
+        };
+      }
+
+      // Check if a canvas point is inside the watermark bounding box
+      function isPointInWatermark(px, py) {
+        if (!currentImage) return false;
+        const anchor = getWatermarkAnchor();
+        const m = measureWatermark();
+        // Text is drawn with textAlign='right', textBaseline='bottom'
+        // So the bounding box extends left by m.width and up by m.height from anchor (approx)
+        // Add a little padding for easier grabbing
+        const pad = 10;
+        const left = anchor.x - m.width - pad;
+        const right = anchor.x + pad;
+        const top = anchor.y - m.height - pad;
+        const bottom = anchor.y + pad;
+        return px >= left && px <= right && py >= top && py <= bottom;
+      }
+
+      // ---- Drawing ----
+      function drawPlaceholder() {
+        canvas.width = defaultCanvasWidth;
+        canvas.height = defaultCanvasHeight;
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#eef4fd');
+        grad.addColorStop(1, '#d9e4f0');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#a0b8d4';
+        ctx.font = 'bold 26px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('📸 Upload a photo', canvas.width / 2, canvas.height / 2 - 20);
+        ctx.font = '16px "Inter", sans-serif';
+        ctx.fillStyle = '#7b93b0';
+        ctx.fillText('then drag the watermark anywhere', canvas.width / 2, canvas.height / 2 + 30);
+      }
+
+      function draw() {
+        if (!currentImage) {
+          drawPlaceholder();
+          return;
+        }
+
+        // Determine canvas size from image, capped for performance
+        let imgWidth = currentImage.naturalWidth;
+        let imgHeight = currentImage.naturalHeight;
+        const MAX_DIM = 1400;
+        if (imgWidth > MAX_DIM || imgHeight > MAX_DIM) {
+          const ratio = Math.min(MAX_DIM / imgWidth, MAX_DIM / imgHeight);
+          imgWidth = Math.floor(imgWidth * ratio);
+          imgHeight = Math.floor(imgHeight * ratio);
+        }
+
+        canvas.width = imgWidth;
+        canvas.height = imgHeight;
+        ctx.drawImage(currentImage, 0, 0, imgWidth, imgHeight);
+
+        // Watermark rendering
+        const text = watermarkText.value.trim() || '© Your Name';
+        const opacity = parseInt(opacitySlider.value, 10) / 100;
+        const fontSize = getFontSize();
+
+        const anchor = getWatermarkAnchor();
+        // Clamp anchor so text stays (mostly) inside canvas
+        const m = measureWatermark();
+        // The text is right-aligned: left edge is anchor.x - m.width, top is anchor.y - m.height
+        // Clamp so left >= 0, right <= canvas.width, top >= 0, bottom <= canvas.height
+        // Instead of clamping anchor (which would fight the user), we clamp the draw position
+        // But we want the user to be able to drag partially off; better to clamp anchor to sensible range.
+        // We'll clamp relative coords gently when dragging, but keep as-is for draw.
+        // Actually we'll clamp the anchor pixel position:
+        const clampX = Math.min(Math.max(anchor.x, m.width), canvas.width);
+        const clampY = Math.min(Math.max(anchor.y, m.height), canvas.height);
+
+        // Use clamped positions for drawing so the text never goes fully off-screen
+        // But the drag handles will use the actual anchor. We'll keep the stored relative position
+        // and let the user drag it; the draw clamps automatically. That feels natural.
+        // For hit detection we use the unclamped anchor though, which might differ slightly; but that's fine.
+
+        const drawX = Math.min(anchor.x, canvas.width);
+        const drawY = Math.min(anchor.y, canvas.height);
+
+        ctx.font = `600 ${fontSize}px "Inter", "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+
+        // Shadow
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = Math.round(fontSize * 0.3);
+        ctx.shadowOffsetX = Math.round(fontSize * 0.05);
+        ctx.shadowOffsetY = Math.round(fontSize * 0.05);
+
+        // Contrast layer (dark, low opacity)
+        ctx.fillStyle = `rgba(0,0,0,${opacity * 0.25})`;
+        ctx.fillText(text, drawX + 1, drawY + 1);
+
+        // Main layer
+        ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+        ctx.fillText(text, drawX, drawY);
+
+        // Reset shadow
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Optional: if user is dragging, draw a subtle indicator ring around the anchor
+        if (isDragging) {
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, 12, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(45,90,155,0.8)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, 4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(45,90,155,1)';
+          ctx.fill();
+        }
+      }
+
+      function updateCanvas() {
+        draw();
+      }
+
+      // ---- Coordinate helpers ----
+      function getCanvasCoords(event) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        let clientX, clientY;
+        if (event.touches) {
+          clientX = event.touches[0].clientX;
+          clientY = event.touches[0].clientY;
+        } else {
+          clientX = event.clientX;
+          clientY = event.clientY;
+        }
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      // ---- Drag handlers ----
+      function onPointerDown(e) {
+        if (!currentImage) return;
+        e.preventDefault();
+        const pt = getCanvasCoords(e);
+        if (!isPointInWatermark(pt.x, pt.y)) return;
+
+        const anchor = getWatermarkAnchor();
+        dragOffsetX = pt.x - anchor.x;
+        dragOffsetY = pt.y - anchor.y;
+        isDragging = true;
+        canvas.classList.add('dragging');
+        canvas.setPointerCapture?.(e.pointerId);
+        draw();
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging || !currentImage) return;
+        e.preventDefault();
+        const pt = getCanvasCoords(e);
+        let newX = pt.x - dragOffsetX;
+        let newY = pt.y - dragOffsetY;
+
+        // Convert to relative coordinates
+        let relX = newX / canvas.width;
+        let relY = newY / canvas.height;
+
+        // Gently clamp so the anchor can't go too far outside (keep between -0.1 and 1.1)
+        // This prevents losing the watermark entirely while allowing partial off-canvas
+        relX = Math.min(1.1, Math.max(-0.1, relX));
+        relY = Math.min(1.1, Math.max(-0.1, relY));
+
+        wmRelX = relX;
+        wmRelY = relY;
+        draw();
+      }
+
+      function onPointerUp(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove('dragging');
+        draw();
+        canvas.releasePointerCapture?.(e.pointerId);
+      }
+
+      // ---- Image loading ----
+      function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            currentImage = img;
+            // Reset position to bottom-right whenever a new image is loaded
+            wmRelX = 0.85;
+            wmRelY = 0.90;
+            draw();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ---- Actions ----
+      function downloadImage() {
+        if (!currentImage) {
+          alert('Please upload an image first.');
+          return;
+        }
+        // Temporarily turn off dragging indicator for clean export
+        const wasDragging = isDragging;
+        isDragging = false;
+        draw(); // redraw without indicator
+
+        const link = document.createElement('a');
+        link.download = `watermarked_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        // restore indicator state if needed
+        isDragging = wasDragging;
+        draw();
+      }
+
+      function resetAll() {
+        currentImage = null;
+        imageLoader.value = '';
+        wmRelX = 0.85;
+        wmRelY = 0.90;
+        drawPlaceholder();
+      }
+
+      function centerWatermark() {
+        if (!currentImage) return;
+        wmRelX = 0.5;
+        wmRelY = 0.5;
+        draw();
+      }
+
+      // ---- Event Listeners ----
+      imageLoader.addEventListener('change', handleImageUpload);
+      watermarkText.addEventListener('input', updateCanvas);
+      opacitySlider.addEventListener('input', updateCanvas);
+      sizeSlider.addEventListener('input', updateCanvas);
+      downloadBtn.addEventListener('click', downloadImage);
+      resetBtn.addEventListener('click', resetAll);
+      centerBtn.addEventListener('click', centerWatermark);
+
+      // Pointer events (works for mouse + touch)
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerup', onPointerUp);
+      canvas.addEventListener('pointercancel', onPointerUp);
+      // Prevent default touch scrolling while dragging on canvas
+      canvas.addEventListener('touchstart', (e) => {
+        if (isPointInWatermark(...Object.values(getCanvasCoords(e)))) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // ---- Initial draw ----
+      drawPlaceholder();
+
+      // When window resizes, the canvas CSS size changes, but internal dimensions stay.
+      // No redraw needed.
+    })();
+  </script>
+</body>
+</html>

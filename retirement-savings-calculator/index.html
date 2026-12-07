@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Savings Calculator | Cloudflare Ready</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .calculator-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2.2rem 2.5rem 2.2rem;
+      box-shadow: 0 30px 50px -15px rgba(0, 40, 70, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      max-width: 1000px;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h1 span {
+      background: #0b2b4a;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    .subhead {
+      color: #3e5e7a;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      border-left: 4px solid #4f9cf7;
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      .calculator-card {
+        padding: 1.8rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      color: #1a3a5c;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .input-group label span {
+      font-weight: 400;
+      color: #3d688b;
+      background: #e9f0f9;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 60px;
+      border: 1px solid #cbddee;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #2b6ed7;
+      box-shadow: 0 0 0 4px rgba(43, 110, 215, 0.15);
+    }
+
+    .input-wrapper .currency-sign {
+      padding: 0 0 0 1.2rem;
+      font-weight: 500;
+      color: #2f5577;
+      font-size: 1rem;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 0.9rem 1.2rem 0.9rem 0.6rem;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #0a2c47;
+      border-radius: 60px;
+      outline: none;
+    }
+
+    .input-wrapper input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .input-wrapper input::-webkit-outer-spin-button,
+    .input-wrapper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-wrapper input:focus {
+      outline: none;
+    }
+
+    .input-wrapper .suffix {
+      padding-right: 1.2rem;
+      color: #5f7e9b;
+      font-weight: 450;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .slider-container {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .slider-container input[type="range"] {
+      flex: 1;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #d4e2f2;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #1f6ed4;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 70, 150, 0.3);
+      border: 2px solid white;
+      transition: 0.1s;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+      background: #0b4fa8;
+      transform: scale(1.15);
+    }
+
+    .slider-container .slider-value {
+      min-width: 65px;
+      text-align: right;
+      font-weight: 600;
+      color: #0a2c47;
+      background: #e3edfa;
+      padding: 0.25rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    .results-panel {
+      background: #ffffffd9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem 2rem 1.8rem;
+      box-shadow: 0 15px 30px -12px rgba(0, 30, 60, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed #c2d6ea;
+    }
+
+    .result-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #1f4467;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .result-label .emoji-badge {
+      font-size: 1.2rem;
+    }
+
+    .result-value {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #0b2b4a;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-value small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #45739e;
+      margin-left: 0.2rem;
+    }
+
+    .highlight-result {
+      background: linear-gradient(135deg, #e4efff, #d2e5ff);
+      margin: 0.8rem -0.5rem 0.2rem -0.5rem;
+      padding: 1.2rem 1.3rem;
+      border-radius: 1.5rem;
+      border-bottom: none;
+      box-shadow: 0 6px 14px rgba(30, 100, 200, 0.08);
+    }
+
+    .highlight-result .result-label {
+      font-weight: 600;
+      color: #0a3761;
+    }
+
+    .highlight-result .result-value {
+      font-size: 1.9rem;
+      color: #004a99;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #5b7b99;
+      margin-top: 1.2rem;
+      text-align: center;
+      border-top: 1px solid #cbdae9;
+      padding-top: 1rem;
+      font-weight: 400;
+    }
+
+    .note strong {
+      color: #16456e;
+    }
+
+    .button-reset {
+      background: #e3edfa;
+      border: none;
+      color: #1f4a72;
+      font-weight: 600;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #b9d0e7;
+      margin-top: 1.2rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .button-reset:hover {
+      background: #d0e2f7;
+      border-color: #8db4d8;
+      color: #0d3a61;
+      box-shadow: 0 3px 8px rgba(0, 60, 130, 0.1);
+    }
+
+    .button-reset:active {
+      transform: scale(0.98);
+    }
+
+    .footer-meta {
+      font-size: 0.75rem;
+      color: #7b97b0;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card">
+    <h1>
+      🏖️ Retirement Savings
+      <span>calculator</span>
+    </h1>
+    <div class="subhead">Plan your future — see how much you'll have at retirement.</div>
+
+    <div class="grid-2col">
+      <!-- LEFT: Inputs -->
+      <div>
+        <!-- Current Age -->
+        <div class="input-group">
+          <label>Current age <span id="currentAgeDisplay">30</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="currentAge" value="30" min="18" max="80" step="1">
+            <span class="suffix">years</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="currentAgeSlider" min="18" max="80" value="30" step="1">
+            <span class="slider-value" id="currentAgeSliderVal">30</span>
+          </div>
+        </div>
+
+        <!-- Retirement Age -->
+        <div class="input-group">
+          <label>Retirement age <span id="retirementAgeDisplay">65</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="retirementAge" value="65" min="40" max="85" step="1">
+            <span class="suffix">years</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="retirementAgeSlider" min="40" max="85" value="65" step="1">
+            <span class="slider-value" id="retirementAgeSliderVal">65</span>
+          </div>
+        </div>
+
+        <!-- Current Savings -->
+        <div class="input-group">
+          <label>Current savings <span id="currentSavingsDisplay">$50,000</span></label>
+          <div class="input-wrapper">
+            <span class="currency-sign">$</span>
+            <input type="number" id="currentSavings" value="50000" min="0" max="2000000" step="1000">
+          </div>
+          <div class="slider-container">
+            <input type="range" id="currentSavingsSlider" min="0" max="1000000" value="50000" step="5000">
+            <span class="slider-value" id="currentSavingsSliderVal">$50k</span>
+          </div>
+        </div>
+
+        <!-- Monthly Contribution -->
+        <div class="input-group">
+          <label>Monthly contribution <span id="monthlyContributionDisplay">$500</span></label>
+          <div class="input-wrapper">
+            <span class="currency-sign">$</span>
+            <input type="number" id="monthlyContribution" value="500" min="0" max="10000" step="50">
+            <span class="suffix">/mo</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="monthlyContributionSlider" min="0" max="5000" value="500" step="50">
+            <span class="slider-value" id="monthlyContributionSliderVal">$500</span>
+          </div>
+        </div>
+
+        <!-- Annual Return Rate -->
+        <div class="input-group">
+          <label>Expected annual return <span id="returnRateDisplay">7.0%</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="returnRate" value="7.0" min="0.0" max="20.0" step="0.1">
+            <span class="suffix">%</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="returnRateSlider" min="0" max="15" value="7" step="0.1">
+            <span class="slider-value" id="returnRateSliderVal">7.0%</span>
+          </div>
+        </div>
+
+        <button class="button-reset" id="resetDefaults">
+          ⟲ Reset to defaults
+        </button>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results-panel">
+        <div class="result-item">
+          <div class="result-label"><span class="emoji-badge">📅</span> Years until retirement</div>
+          <div class="result-value" id="yearsToRetirement">35</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label"><span class="emoji-badge">💰</span> Total contributions</div>
+          <div class="result-value" id="totalContributions">$260,000</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label"><span class="emoji-badge">📈</span> Growth from interest</div>
+          <div class="result-value" id="interestEarned">$612,400</div>
+        </div>
+
+        <div class="result-item highlight-result">
+          <div class="result-label"><span class="emoji-badge">🏦</span> Retirement balance</div>
+          <div class="result-value" id="retirementBalance">$922,400</div>
+        </div>
+
+        <div class="note">
+          <strong>Assumptions:</strong> Contributions are made monthly, interest compounded monthly.
+        </div>
+        <div class="footer-meta">Adjust any field to update in real time.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- Get DOM elements -----
+      const currentAgeInput = document.getElementById('currentAge');
+      const currentAgeSlider = document.getElementById('currentAgeSlider');
+      const currentAgeDisplay = document.getElementById('currentAgeDisplay');
+      const currentAgeSliderVal = document.getElementById('currentAgeSliderVal');
+
+      const retirementAgeInput = document.getElementById('retirementAge');
+      const retirementAgeSlider = document.getElementById('retirementAgeSlider');
+      const retirementAgeDisplay = document.getElementById('retirementAgeDisplay');
+      const retirementAgeSliderVal = document.getElementById('retirementAgeSliderVal');
+
+      const currentSavingsInput = document.getElementById('currentSavings');
+      const currentSavingsSlider = document.getElementById('currentSavingsSlider');
+      const currentSavingsDisplay = document.getElementById('currentSavingsDisplay');
+      const currentSavingsSliderVal = document.getElementById('currentSavingsSliderVal');
+
+      const monthlyContributionInput = document.getElementById('monthlyContribution');
+      const monthlyContributionSlider = document.getElementById('monthlyContributionSlider');
+      const monthlyContributionDisplay = document.getElementById('monthlyContributionDisplay');
+      const monthlyContributionSliderVal = document.getElementById('monthlyContributionSliderVal');
+
+      const returnRateInput = document.getElementById('returnRate');
+      const returnRateSlider = document.getElementById('returnRateSlider');
+      const returnRateDisplay = document.getElementById('returnRateDisplay');
+      const returnRateSliderVal = document.getElementById('returnRateSliderVal');
+
+      const yearsToRetirementEl = document.getElementById('yearsToRetirement');
+      const totalContributionsEl = document.getElementById('totalContributions');
+      const interestEarnedEl = document.getElementById('interestEarned');
+      const retirementBalanceEl = document.getElementById('retirementBalance');
+
+      const resetBtn = document.getElementById('resetDefaults');
+
+      // ----- Helper functions -----
+      function formatCurrency(amount) {
+        return '$' + Math.round(amount).toLocaleString('en-US');
+      }
+
+      function formatCompactCurrency(value) {
+        if (value >= 1000000) return '$' + (value / 1000000).toFixed(1) + 'M';
+        if (value >= 1000) return '$' + (value / 1000).toFixed(0) + 'k';
+        return '$' + value;
+      }
+
+      // ----- Core calculation -----
+      function calculateRetirement() {
+        // Read and parse values (safe)
+        let currentAge = parseFloat(currentAgeInput.value);
+        let retirementAge = parseFloat(retirementAgeInput.value);
+        let currentSavings = parseFloat(currentSavingsInput.value);
+        let monthlyContribution = parseFloat(monthlyContributionInput.value);
+        let annualReturnRate = parseFloat(returnRateInput.value) / 100; // convert % to decimal
+
+        // Validate & clamp
+        if (isNaN(currentAge) || currentAge < 18) currentAge = 18;
+        if (currentAge > 80) currentAge = 80;
+        if (isNaN(retirementAge) || retirementAge < 40) retirementAge = 40;
+        if (retirementAge > 85) retirementAge = 85;
+        if (retirementAge <= currentAge) {
+          // ensure retirement age > current age, else force minimum 1 year
+          retirementAge = currentAge + 1;
+          if (retirementAge > 85) retirementAge = 85;
+          if (retirementAge <= currentAge) retirementAge = currentAge + 1; // final fallback
+        }
+        if (isNaN(currentSavings) || currentSavings < 0) currentSavings = 0;
+        if (isNaN(monthlyContribution) || monthlyContribution < 0) monthlyContribution = 0;
+        if (isNaN(annualReturnRate) || annualReturnRate < 0) annualReturnRate = 0;
+        if (annualReturnRate > 0.2) annualReturnRate = 0.2; // max 20%
+
+        // Update inputs to reflect clamped values (in case of extreme entries)
+        currentAgeInput.value = currentAge;
+        retirementAgeInput.value = retirementAge;
+        currentSavingsInput.value = currentSavings;
+        monthlyContributionInput.value = monthlyContribution;
+        returnRateInput.value = (annualReturnRate * 100).toFixed(1);
+
+        // Sync sliders
+        currentAgeSlider.value = currentAge;
+        retirementAgeSlider.value = retirementAge;
+        currentSavingsSlider.value = Math.min(currentSavings, 1000000);
+        monthlyContributionSlider.value = Math.min(monthlyContribution, 5000);
+        returnRateSlider.value = Math.min(annualReturnRate * 100, 15);
+
+        // Update display labels
+        currentAgeDisplay.textContent = currentAge;
+        currentAgeSliderVal.textContent = currentAge;
+
+        retirementAgeDisplay.textContent = retirementAge;
+        retirementAgeSliderVal.textContent = retirementAge;
+
+        const savingsDisplay = formatCurrency(currentSavings);
+        currentSavingsDisplay.textContent = savingsDisplay;
+        currentSavingsSliderVal.textContent = formatCompactCurrency(currentSavings);
+
+        const monthlyDisplay = formatCurrency(monthlyContribution);
+        monthlyContributionDisplay.textContent = monthlyDisplay;
+        monthlyContributionSliderVal.textContent = formatCompactCurrency(monthlyContribution);
+
+        const ratePercent = (annualReturnRate * 100).toFixed(1);
+        returnRateDisplay.textContent = ratePercent + '%';
+        returnRateSliderVal.textContent = ratePercent + '%';
+
+        // ----- Calculation -----
+        const years = retirementAge - currentAge;
+        const months = years * 12;
+        const monthlyRate = annualReturnRate / 12;
+
+        // Future value of current savings
+        let futureValueCurrent = currentSavings;
+        if (months > 0 && monthlyRate > 0) {
+          futureValueCurrent = currentSavings * Math.pow(1 + monthlyRate, months);
+        } else if (months > 0) {
+          futureValueCurrent = currentSavings; // no interest
+        }
+
+        // Future value of monthly contributions (ordinary annuity)
+        let futureValueContributions = 0;
+        if (months > 0 && monthlyContribution > 0) {
+          if (monthlyRate > 0) {
+            futureValueContributions = monthlyContribution * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
+          } else {
+            futureValueContributions = monthlyContribution * months;
+          }
+        }
+
+        const totalBalance = futureValueCurrent + futureValueContributions;
+        const totalContributions = currentSavings + (monthlyContribution * months);
+        const interestEarned = totalBalance - totalContributions;
+
+        // Handle zero or negative interest (for zero return) — ensure interestEarned is not negative
+        const safeInterest = Math.max(0, interestEarned);
+
+        // ----- Update UI -----
+        yearsToRetirementEl.textContent = years;
+
+        totalContributionsEl.textContent = formatCurrency(totalContributions);
+        interestEarnedEl.textContent = formatCurrency(safeInterest);
+        retirementBalanceEl.textContent = formatCurrency(totalBalance);
+      }
+
+      // ----- Sync input fields and sliders -----
+      function syncCurrentAgeFromInput() {
+        let val = parseFloat(currentAgeInput.value);
+        if (isNaN(val)) val = 18;
+        val = Math.min(80, Math.max(18, val));
+        currentAgeInput.value = val;
+        currentAgeSlider.value = val;
+        calculateRetirement();
+      }
+
+      function syncCurrentAgeFromSlider() {
+        const val = currentAgeSlider.value;
+        currentAgeInput.value = val;
+        calculateRetirement();
+      }
+
+      function syncRetirementAgeFromInput() {
+        let val = parseFloat(retirementAgeInput.value);
+        if (isNaN(val)) val = 40;
+        val = Math.min(85, Math.max(40, val));
+        retirementAgeInput.value = val;
+        retirementAgeSlider.value = val;
+        calculateRetirement();
+      }
+
+      function syncRetirementAgeFromSlider() {
+        const val = retirementAgeSlider.value;
+        retirementAgeInput.value = val;
+        calculateRetirement();
+      }
+
+      function syncCurrentSavingsFromInput() {
+        let val = parseFloat(currentSavingsInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        val = Math.min(2000000, val);
+        currentSavingsInput.value = val;
+        currentSavingsSlider.value = Math.min(val, 1000000);
+        calculateRetirement();
+      }
+
+      function syncCurrentSavingsFromSlider() {
+        const val = currentSavingsSlider.value;
+        currentSavingsInput.value = val;
+        calculateRetirement();
+      }
+
+      function syncMonthlyContributionFromInput() {
+        let val = parseFloat(monthlyContributionInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        val = Math.min(10000, val);
+        monthlyContributionInput.value = val;
+        monthlyContributionSlider.value = Math.min(val, 5000);
+        calculateRetirement();
+      }
+
+      function syncMonthlyContributionFromSlider() {
+        const val = monthlyContributionSlider.value;
+        monthlyContributionInput.value = val;
+        calculateRetirement();
+      }
+
+      function syncReturnRateFromInput() {
+        let val = parseFloat(returnRateInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        val = Math.min(20, val);
+        returnRateInput.value = val;
+        returnRateSlider.value = Math.min(val, 15);
+        calculateRetirement();
+      }
+
+      function syncReturnRateFromSlider() {
+        const val = returnRateSlider.value;
+        returnRateInput.value = val;
+        calculateRetirement();
+      }
+
+      // ----- Reset to defaults -----
+      function resetToDefaults() {
+        currentAgeInput.value = 30;
+        currentAgeSlider.value = 30;
+
+        retirementAgeInput.value = 65;
+        retirementAgeSlider.value = 65;
+
+        currentSavingsInput.value = 50000;
+        currentSavingsSlider.value = 50000;
+
+        monthlyContributionInput.value = 500;
+        monthlyContributionSlider.value = 500;
+
+        returnRateInput.value = 7.0;
+        returnRateSlider.value = 7;
+
+        calculateRetirement();
+      }
+
+      // ----- Attach event listeners -----
+      // Current age
+      currentAgeInput.addEventListener('input', syncCurrentAgeFromInput);
+      currentAgeInput.addEventListener('change', syncCurrentAgeFromInput);
+      currentAgeSlider.addEventListener('input', syncCurrentAgeFromSlider);
+
+      // Retirement age
+      retirementAgeInput.addEventListener('input', syncRetirementAgeFromInput);
+      retirementAgeInput.addEventListener('change', syncRetirementAgeFromInput);
+      retirementAgeSlider.addEventListener('input', syncRetirementAgeFromSlider);
+
+      // Current savings
+      currentSavingsInput.addEventListener('input', syncCurrentSavingsFromInput);
+      currentSavingsInput.addEventListener('change', syncCurrentSavingsFromInput);
+      currentSavingsSlider.addEventListener('input', syncCurrentSavingsFromSlider);
+
+      // Monthly contribution
+      monthlyContributionInput.addEventListener('input', syncMonthlyContributionFromInput);
+      monthlyContributionInput.addEventListener('change', syncMonthlyContributionFromInput);
+      monthlyContributionSlider.addEventListener('input', syncMonthlyContributionFromSlider);
+
+      // Return rate
+      returnRateInput.addEventListener('input', syncReturnRateFromInput);
+      returnRateInput.addEventListener('change', syncReturnRateFromInput);
+      returnRateSlider.addEventListener('input', syncReturnRateFromSlider);
+
+      // Reset button
+      resetBtn.addEventListener('click', resetToDefaults);
+
+      // Initial calculation on page load
+      window.addEventListener('load', () => {
+        // Ensure values are consistent
+        calculateRetirement();
+      });
+
+      // Also call calculate once now in case load already fired
+      calculateRetirement();
+    })();
+  </script>
+</body>
+</html>

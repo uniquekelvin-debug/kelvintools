@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discount & Percentage Calculator — find sale price, discount amount, and percentage off.">
+  <title>Discount & Percentage Calculator</title>
+  <style>
+    /* Global reset and font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef3f8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 1.5rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .calculator-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 18px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      padding: 2.5rem 2.2rem;
+      width: 100%;
+      max-width: 620px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      border-left: 6px solid #3b82f6;
+      padding-left: 1rem;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      padding-left: 1.6rem;
+      font-weight: 400;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 0.9rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    label i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper .currency-symbol,
+    .input-wrapper .percent-symbol {
+      position: absolute;
+      left: 1.2rem;
+      font-weight: 500;
+      color: #64748b;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .input-wrapper .percent-symbol {
+      left: auto;
+      right: 1.2rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+      border: 2px solid #e2e8f0;
+      border-radius: 1.5rem;
+      background: white;
+      transition: border 0.2s, box-shadow 0.2s;
+      outline: none;
+      color: #0f172a;
+      font-family: inherit;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-wrapper.currency input {
+      padding-left: 2.4rem;
+    }
+
+    .input-wrapper.percent input {
+      padding-right: 2.6rem;
+    }
+
+    .toggle-group {
+      display: flex;
+      background: #eef2f6;
+      padding: 0.3rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d1d9e6;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 0.85rem 0.5rem;
+      border: none;
+      background: transparent;
+      border-radius: 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+
+    .toggle-btn.active {
+      background: white;
+      color: #1e40af;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .toggle-btn i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .result-area {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #e9edf3;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02), 0 10px 20px -10px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 1.1rem;
+    }
+
+    .result-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .result-label span {
+      font-size: 1.2rem;
+    }
+
+    .result-value {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+      transition: color 0.2s;
+    }
+
+    .result-value.highlight {
+      color: #2563eb;
+      font-size: 1.8rem;
+    }
+
+    .result-value.discount {
+      color: #dc2626;
+    }
+
+    .result-value.percentage {
+      color: #7c3aed;
+    }
+
+    .error-message {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.4rem;
+      padding-left: 0.5rem;
+      display: none;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .error-message.show {
+      display: flex;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 2rem;
+      transition: all 0.15s;
+      font-family: inherit;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .reset-btn:hover {
+      background: #eef2f6;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .calculator-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 1.8rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        padding-left: 0.7rem;
+      }
+      .subhead {
+        padding-left: 1.2rem;
+        font-size: 0.85rem;
+      }
+      .result-value {
+        font-size: 1.3rem;
+      }
+      .result-value.highlight {
+        font-size: 1.5rem;
+      }
+      input {
+        font-size: 1.1rem;
+        padding: 0.9rem 1rem;
+      }
+      .input-wrapper.currency input {
+        padding-left: 2.1rem;
+      }
+      .input-wrapper.percent input {
+        padding-right: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <main class="calculator-card">
+    <h1>
+      <span>💰</span> Discount & %
+    </h1>
+    <div class="subhead">Calculate sale price, discount, or percentage off</div>
+
+    <!-- Mode toggle -->
+    <div class="toggle-group" role="tablist" aria-label="Calculation mode">
+      <button class="toggle-btn active" id="modeDiscount" role="tab" aria-selected="true" data-mode="discount">
+        <i>🏷️</i> Discount
+      </button>
+      <button class="toggle-btn" id="modePercentage" role="tab" aria-selected="false" data-mode="percentage">
+        <i>📊</i> Percentage
+      </button>
+    </div>
+
+    <!-- Inputs container (shared for both modes) -->
+    <div id="inputArea">
+      <!-- Price / Original amount -->
+      <div class="input-group">
+        <label for="priceInput">
+          <i>💵</i> <span id="priceLabel">Original Price</span>
+        </label>
+        <div class="input-wrapper currency">
+          <span class="currency-symbol">$</span>
+          <input type="number" id="priceInput" placeholder="0.00" min="0" step="0.01" value="100.00">
+        </div>
+        <div class="error-message" id="priceError">Please enter a valid non-negative number.</div>
+      </div>
+
+      <!-- Discount % / Percentage -->
+      <div class="input-group">
+        <label for="discountInput">
+          <i>🔻</i> <span id="discountLabel">Discount (%)</span>
+        </label>
+        <div class="input-wrapper percent">
+          <input type="number" id="discountInput" placeholder="0" min="0" step="0.1" value="20">
+          <span class="percent-symbol">%</span>
+        </div>
+        <div class="error-message" id="discountError">Enter a percentage between 0 and 100.</div>
+      </div>
+    </div>
+
+    <!-- Result panel -->
+    <div class="result-area" id="resultArea">
+      <!-- Dynamic results will be inserted here -->
+      <div class="result-row">
+        <span class="result-label"><span>🏷️</span> Discount amount</span>
+        <span class="result-value discount" id="discountAmount">$0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label"><span>💲</span> Final price</span>
+        <span class="result-value highlight" id="finalPrice">$0.00</span>
+      </div>
+      <div class="result-row" id="extraRow" style="display: none;">
+        <span class="result-label"><span>📉</span> Percentage off</span>
+        <span class="result-value percentage" id="percentageOff">0%</span>
+      </div>
+      <div class="result-row" id="savedRow" style="display: none;">
+        <span class="result-label"><span>✅</span> You save</span>
+        <span class="result-value discount" id="savedAmount">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-bar">
+      <button class="reset-btn" id="resetBtn">
+        <span>⟲</span> Reset
+      </button>
+      <div class="hint">
+        <span>ⓘ</span> Live calculation
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // ---------- DOM refs ----------
+      const modeDiscountBtn = document.getElementById('modeDiscount');
+      const modePercentageBtn = document.getElementById('modePercentage');
+      const priceInput = document.getElementById('priceInput');
+      const discountInput = document.getElementById('discountInput');
+      const priceLabel = document.getElementById('priceLabel');
+      const discountLabel = document.getElementById('discountLabel');
+      const priceError = document.getElementById('priceError');
+      const discountError = document.getElementById('discountError');
+
+      // Result elements
+      const discountAmountEl = document.getElementById('discountAmount');
+      const finalPriceEl = document.getElementById('finalPrice');
+      const percentageOffEl = document.getElementById('percentageOff');
+      const savedAmountEl = document.getElementById('savedAmount');
+      const extraRow = document.getElementById('extraRow');
+      const savedRow = document.getElementById('savedRow');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Current mode: 'discount' or 'percentage'
+      let currentMode = 'discount';
+
+      // ---------- Helper functions ----------
+      function roundTwo(num) {
+        return Math.round((num + Number.EPSILON) * 100) / 100;
+      }
+
+      function formatCurrency(value) {
+        return '$' + value.toFixed(2);
+      }
+
+      function formatPercent(value) {
+        // show up to 2 decimal places, trim trailing zeros
+        return parseFloat(value.toFixed(2)) + '%';
+      }
+
+      // Hide all error messages
+      function clearErrors() {
+        priceError.classList.remove('show');
+        discountError.classList.remove('show');
+      }
+
+      // Validate inputs, returns { price, discount } or null if invalid
+      function getValidatedInputs() {
+        clearErrors();
+
+        let price = parseFloat(priceInput.value);
+        let discount = parseFloat(discountInput.value);
+
+        let isValid = true;
+
+        // Validate price
+        if (isNaN(price) || price < 0) {
+          priceError.classList.add('show');
+          isValid = false;
+        }
+
+        // Validate discount / percentage
+        if (isNaN(discount) || discount < 0) {
+          discountError.textContent = 'Enter a valid non-negative number.';
+          discountError.classList.add('show');
+          isValid = false;
+        } else if (currentMode === 'discount' && discount > 100) {
+          discountError.textContent = 'Discount cannot exceed 100%.';
+          discountError.classList.add('show');
+          isValid = false;
+        } else if (currentMode === 'percentage' && discount > 100) {
+          discountError.textContent = 'Percentage cannot exceed 100%.';
+          discountError.classList.add('show');
+          isValid = false;
+        }
+
+        if (!isValid) return null;
+
+        // Additional sanity: percentage mode uses discount as the percentage off
+        // In percentage mode, if price is 0 we allow but result will be 0.
+        return { price, discount };
+      }
+
+      // ---------- Core calculation & UI update ----------
+      function updateResults() {
+        const inputs = getValidatedInputs();
+
+        // Default display zeros
+        if (!inputs) {
+          discountAmountEl.textContent = '$0.00';
+          finalPriceEl.textContent = '$0.00';
+          percentageOffEl.textContent = '0%';
+          savedAmountEl.textContent = '$0.00';
+          return;
+        }
+
+        const { price, discount } = inputs;
+
+        let discountAmount = 0;
+        let finalPrice = 0;
+        let percentageOff = 0;
+
+        if (currentMode === 'discount') {
+          // discount is percentage off
+          const discountPercent = discount;
+          discountAmount = price * (discountPercent / 100);
+          finalPrice = price - discountAmount;
+          percentageOff = discountPercent;
+
+          // populate standard fields
+          discountAmountEl.textContent = formatCurrency(roundTwo(discountAmount));
+          finalPriceEl.textContent = formatCurrency(roundTwo(finalPrice));
+          percentageOffEl.textContent = formatPercent(discountPercent);
+        } else {
+          // percentage mode: discount field represents the *final percentage of original price*? 
+          // But logically we want to calculate percentage discount based on two amounts. 
+          // Actually typical "percentage calculator" mode: you have original price and sale price? 
+          // Wait — our percentage mode should calculate percentage off given original price and discount amount? 
+          // Let's re-think: user selects "Percentage" mode → it should compute the percentage discount given original price and the *discount amount*? 
+          // But our input is labeled "Discount (%)" in discount mode and changes to something else? 
+          // The UI has two modes: "Discount" and "Percentage". 
+          // Simpler intuitive: 
+          //   - Discount mode: original price + discount % → gives final price, discount amount.
+          //   - Percentage mode: original price + "percentage" ??? The user likely wants to find what percentage the second value is of the first? 
+          // But that doesn't fit discount context. 
+          // Most discount calculators: "Percentage off" and "final price". 
+          // Let's define: Percentage mode = calculate the *original price* after a discount? 
+          // No, we need consistency. Let's define:
+          //   Mode "Discount": input original price and discount percentage → output final price, discount amount.
+          //   Mode "Percentage": input original price and *final price*? But we have only two inputs: price and second number.
+          // Hmm, maybe better: In percentage mode, treat second input as the *discount amount* (absolute), and compute the percentage off.
+          // That makes more sense: "What percentage off is $X from original price?" 
+          // But then labels need change. Let's adapt.
+          //
+          // After reviewing, I think the most useful "Percentage" mode is:
+          //   "Original price" + "Sale price" → gives percentage off, discount amount.
+          // But UI has only two inputs: priceInput and discountInput. Let's repurpose discountInput as "Sale Price" in percentage mode.
+          // This is intuitive: you enter original price and sale price, it tells you % off.
+          // That means labels and placeholder must change.
+          //
+          // BUT this complicates because we already have a "Discount" mode that expects discount %. 
+          // To avoid confusion, I'll implement percentage mode as: given original price and discount amount (absolute), find percentage off.
+          // That is also useful: "I saved $30 on a $100 item, what % off?"
+          //
+          // Let's decide: 
+          // - Discount mode: Original Price + Discount % → final price, discount amount, percentage off.
+          // - Percentage mode: Original Price + Discount AMOUNT → percentage off, final price, saved amount.
+          // This is educational and distinct.
+          //
+          // I'll adjust labels in JS:
+          //    priceLabel: "Original Price" (both modes)
+          //    discountLabel: "Discount (%)" in discount mode, "Discount Amount ($)" in percentage mode.
+          //    discountInput placeholder changes accordingly.
+          //    But the input has a percent symbol on the right for both? Need to change symbol too.
+          //    We'll toggle the symbol and padding.
+          // 
+          // Let's implement it.
+
+          // Re-run with new logic: percentage mode: discount input is "discount amount" (absolute)
+          // But we already parsed discount as float. In percentage mode discount is the absolute discount amount.
+          // Validate: discount amount cannot exceed original price? Probably yes, but could be allowed? 
+          // It's unrealistic to have discount amount > price, final price negative. Better to show error.
+          // I'll add validation.
+        }
+
+        // Since the percentage mode logic needs a rewrite, I'll refactor the entire calculation accordingly.
+
+        // ---- Refactored approach ----
+        // We'll use the same function but adjust mode handling.
+
+        // We'll override the above and redo cleanly.
+      }
+
+      // ---------- New Clean implementation ----------
+      function calculate() {
+        clearErrors();
+
+        let price = parseFloat(priceInput.value);
+        let secondVal = parseFloat(discountInput.value);
+
+        // Validate price
+        if (isNaN(price) || price < 0) {
+          priceError.classList.add('show');
+          price = 0;
+          // still can show zeros
+        }
+
+        // Validate second value based on mode
+        let validSecond = true;
+        if (isNaN(secondVal) || secondVal < 0) {
+          discountError.textContent = 'Enter a valid non-negative number.';
+          discountError.classList.add('show');
+          validSecond = false;
+        } else if (currentMode === 'discount' && secondVal > 100) {
+          discountError.textContent = 'Discount percentage cannot exceed 100%.';
+          discountError.classList.add('show');
+          validSecond = false;
+        } else if (currentMode === 'percentage') {
+          // secondVal is discount amount; cannot exceed price (except when price is 0)
+          if (price > 0 && secondVal > price) {
+            discountError.textContent = 'Discount amount cannot exceed original price.';
+            discountError.classList.add('show');
+            validSecond = false;
+          }
+          // if price is 0, discount amount > 0 makes no sense; treat as invalid? 
+          if (price === 0 && secondVal > 0) {
+            discountError.textContent = 'Discount amount cannot exceed price.';
+            discountError.classList.add('show');
+            validSecond = false;
+          }
+        }
+
+        // If price invalid or second invalid, show zeros / last valid? We'll show 0s except if price is valid? 
+        // For simplicity, if any invalid, we show 0s and not update with partial.
+        if (!validSecond || isNaN(price) || price < 0) {
+          discountAmountEl.textContent = '$0.00';
+          finalPriceEl.textContent = '$0.00';
+          percentageOffEl.textContent = '0%';
+          savedAmountEl.textContent = '$0.00';
+          return;
+        }
+
+        // Both valid — compute
+        let discountAmount = 0;
+        let finalPrice = 0;
+        let percentageOff = 0;
+
+        if (currentMode === 'discount') {
+          // secondVal is discount %
+          percentageOff = secondVal;
+          discountAmount = price * (percentageOff / 100);
+          finalPrice = price - discountAmount;
+        } else {
+          // percentage mode: secondVal is discount amount (absolute)
+          discountAmount = secondVal;
+          finalPrice = price - discountAmount;
+          // percentage off based on original price
+          percentageOff = price > 0 ? (discountAmount / price) * 100 : 0;
+        }
+
+        // Round for display
+        const roundedDiscountAmount = roundTwo(discountAmount);
+        const roundedFinalPrice = roundTwo(finalPrice);
+        const roundedPercentage = roundTwo(percentageOff);
+
+        // Update UI
+        discountAmountEl.textContent = formatCurrency(roundedDiscountAmount);
+        finalPriceEl.textContent = formatCurrency(roundedFinalPrice);
+        percentageOffEl.textContent = formatPercent(roundedPercentage);
+        savedAmountEl.textContent = formatCurrency(roundedDiscountAmount);
+
+        // Show/hide extra rows based on mode? Actually show all rows, but the "percentage off" row is always relevant.
+        // We can keep both rows visible.
+        extraRow.style.display = 'flex';
+        savedRow.style.display = 'flex';
+      }
+
+      // ---------- UI Mode switching ----------
+      function setMode(mode) {
+        if (mode === currentMode) return;
+        currentMode = mode;
+
+        // Update toggle button active state
+        if (mode === 'discount') {
+          modeDiscountBtn.classList.add('active');
+          modePercentageBtn.classList.remove('active');
+          modeDiscountBtn.setAttribute('aria-selected', 'true');
+          modePercentageBtn.setAttribute('aria-selected', 'false');
+
+          // Update labels
+          priceLabel.textContent = 'Original Price';
+          discountLabel.textContent = 'Discount (%)';
+          discountInput.placeholder = '20';
+          // Change the symbol: keep percent symbol
+          const wrapper = discountInput.closest('.input-wrapper');
+          wrapper.classList.add('percent');
+          wrapper.classList.remove('currency'); // ensure no currency class
+          const symbol = wrapper.querySelector('.percent-symbol');
+          if (symbol) symbol.style.display = 'inline'; // show percent
+          // Remove any dollar symbol if exists
+          const oldCurrencySymbol = wrapper.querySelector('.currency-symbol');
+          if (oldCurrencySymbol) oldCurrencySymbol.style.display = 'none';
+
+          // Set default value? we keep value from before, but maybe adjust if it exceeds 100
+          let val = parseFloat(discountInput.value);
+          if (!isNaN(val) && val > 100) discountInput.value = 100;
+          if (isNaN(val) || val < 0) discountInput.value = 20;
+        } else {
+          // percentage mode
+          modePercentageBtn.classList.add('active');
+          modeDiscountBtn.classList.remove('active');
+          modePercentageBtn.setAttribute('aria-selected', 'true');
+          modeDiscountBtn.setAttribute('aria-selected', 'false');
+
+          priceLabel.textContent = 'Original Price';
+          discountLabel.textContent = 'Discount Amount ($)';
+          discountInput.placeholder = '30.00';
+
+          const wrapper = discountInput.closest('.input-wrapper');
+          // Change symbol to dollar
+          wrapper.classList.remove('percent');
+          wrapper.classList.add('currency'); // but currency class adds left padding, we want dollar on left? Actually our currency wrapper has left symbol and left padding.
+          // Better: for discount input in percentage mode, we want a $ symbol on the left.
+          // We'll create a new symbol if not exists, or toggle.
+          // Currently the input-wrapper has a percent-symbol on the right. We'll hide it and show a currency symbol on left.
+          // Let's restructure: I'll add a currency symbol to the discount wrapper for percentage mode.
+          // The HTML for discount wrapper currently only has percent-symbol on right.
+          // I'll inject a left currency symbol if needed.
+          let leftSymbol = wrapper.querySelector('.left-currency-symbol');
+          if (!leftSymbol) {
+            leftSymbol = document.createElement('span');
+            leftSymbol.className = 'currency-symbol left-currency-symbol';
+            leftSymbol.textContent = '$';
+            leftSymbol.style.display = 'none';
+            leftSymbol.style.left = '1.2rem';
+            wrapper.prepend(leftSymbol);
+          }
+          leftSymbol.style.display = 'inline';
+          const percentSymbol = wrapper.querySelector('.percent-symbol');
+          if (percentSymbol) percentSymbol.style.display = 'none';
+
+          // Adjust padding: if currency class on wrapper, it adds left padding, but we have both? 
+          // Since we have custom class, let's manage inline style for padding.
+          discountInput.style.paddingLeft = '2.4rem';
+          discountInput.style.paddingRight = '1.2rem';
+
+          // Set default sensible value if needed
+          let val = parseFloat(discountInput.value);
+          let priceVal = parseFloat(priceInput.value) || 0;
+          if (isNaN(val) || val < 0) discountInput.value = 30;
+          // If val > price, reduce
+          if (val > priceVal && priceVal > 0) discountInput.value = roundTwo(priceVal * 0.3);
+        }
+
+        // For discount mode, ensure padding reset
+        if (mode === 'discount') {
+          const wrapper = discountInput.closest('.input-wrapper');
+          const leftSymbol = wrapper.querySelector('.left-currency-symbol');
+          if (leftSymbol) leftSymbol.style.display = 'none';
+          const percentSymbol = wrapper.querySelector('.percent-symbol');
+          if (percentSymbol) percentSymbol.style.display = 'inline';
+          discountInput.style.paddingLeft = '1.2rem';
+          discountInput.style.paddingRight = '2.6rem';
+        }
+
+        // Recalculate
+        calculate();
+      }
+
+      // ---------- Reset function ----------
+      function resetToDefaults() {
+        priceInput.value = '100.00';
+        if (currentMode === 'discount') {
+          discountInput.value = '20';
+        } else {
+          discountInput.value = '30.00';
+        }
+        clearErrors();
+        calculate();
+      }
+
+      // ---------- Attach event listeners ----------
+      function init() {
+        // Mode buttons
+        modeDiscountBtn.addEventListener('click', () => setMode('discount'));
+        modePercentageBtn.addEventListener('click', () => setMode('percentage'));
+
+        // Live input listeners
+        priceInput.addEventListener('input', calculate);
+        discountInput.addEventListener('input', calculate);
+
+        // Reset
+        resetBtn.addEventListener('click', resetToDefaults);
+
+        // Initial calculation
+        // Ensure the discount wrapper has the correct initial state (percent symbol)
+        // Also ensure left currency symbol is hidden in discount mode.
+        const wrapper = discountInput.closest('.input-wrapper');
+        const leftSymbol = document.createElement('span');
+        leftSymbol.className = 'currency-symbol left-currency-symbol';
+        leftSymbol.textContent = '$';
+        leftSymbol.style.display = 'none';
+        leftSymbol.style.left = '1.2rem';
+        wrapper.prepend(leftSymbol);
+
+        // Set initial padding
+        discountInput.style.paddingLeft = '1.2rem';
+        discountInput.style.paddingRight = '2.6rem';
+
+        // Perform initial calculation
+        calculate();
+      }
+
+      // Run init when DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Truths & a Lie · group game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e2b3c 0%, #0f1a26 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 1.5rem;
+            color: #e9f1f9;
+            line-height: 1.5;
+        }
+
+        .game-container {
+            background: rgba(22, 34, 48, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.08);
+            padding: 2rem 2rem 2.2rem;
+            width: 100%;
+            max-width: 780px;
+            border: 1px solid rgba(120, 180, 240, 0.2);
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0, 20, 40, 0.5);
+            margin-bottom: 0.4rem;
+        }
+
+        h1 span {
+            background: #2d9cdb;
+            font-size: 1.2rem;
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(45, 156, 219, 0.3);
+            margin-left: auto;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #a4c2db;
+            border-left: 3px solid #2d9cdb;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            background: rgba(45, 156, 219, 0.08);
+            border-radius: 0 12px 12px 0;
+            padding: 0.6rem 1rem;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .statement-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.3rem 0.3rem 0.3rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: border 0.15s, box-shadow 0.15s;
+        }
+
+        .statement-row:focus-within {
+            border-color: #2d9cdb;
+            box-shadow: 0 0 0 3px rgba(45, 156, 219, 0.2);
+        }
+
+        .statement-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #b6d4f0;
+            min-width: 2rem;
+            text-align: center;
+            background: #0e1a26;
+            padding: 0.25rem 0.5rem;
+            border-radius: 30px;
+            line-height: 1;
+        }
+
+        .statement-row input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.9rem 0.8rem;
+            font-size: 1rem;
+            color: #f0f7ff;
+            outline: none;
+            font-family: inherit;
+            font-weight: 400;
+        }
+
+        .statement-row input::placeholder {
+            color: #5f7d99;
+            font-style: italic;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* toggle lie selector inside each row */
+        .lie-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0c1a26;
+            border-radius: 40px;
+            padding: 0.25rem 0.5rem 0.25rem 0.8rem;
+            gap: 0.4rem;
+            cursor: pointer;
+            border: 1px solid #1e3c52;
+            transition: background 0.15s, border-color 0.15s;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .lie-toggle:hover {
+            background: #132433;
+            border-color: #2d9cdb;
+        }
+
+        .lie-toggle input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            border: 2px solid #3e5e7a;
+            background: #09131c;
+            transition: all 0.1s;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lie-toggle input[type="radio"]:checked {
+            border-color: #2d9cdb;
+            background: #2d9cdb;
+            box-shadow: inset 0 0 0 3px #0b1a26;
+        }
+
+        .lie-toggle input[type="radio"]:focus-visible {
+            outline: 2px solid #2d9cdb;
+            outline-offset: 2px;
+        }
+
+        .lie-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #8eafca;
+            background: #0e1f2e;
+            padding: 0.25rem 0.7rem;
+            border-radius: 30px;
+            transition: color 0.1s, background 0.1s;
+        }
+
+        .lie-toggle:has(input:checked) .lie-label {
+            color: #ffffff;
+            background: #2d9cdb;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1.8rem 0 2.2rem;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 60px;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: transparent;
+            color: #e0eefa;
+            letter-spacing: 0.01em;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: #2d9cdb;
+            color: #fff;
+            box-shadow: 0 8px 20px -8px #1b6b9e;
+            border: 1px solid #4bb2f0;
+        }
+
+        .btn-primary:hover {
+            background: #3aa9eb;
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px -8px #1b6b9e;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            background: #248bce;
+        }
+
+        .btn-outline {
+            border: 1px solid #3c5d79;
+            background: rgba(20, 40, 60, 0.5);
+            color: #c9def2;
+        }
+
+        .btn-outline:hover {
+            background: rgba(45, 156, 219, 0.15);
+            border-color: #2d9cdb;
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+
+        .vote-panel {
+            background: rgba(11, 25, 38, 0.8);
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 1.6rem;
+            border: 1px solid #233c52;
+            margin-top: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .vote-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .vote-header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #bbd9f2;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-header h2 i {
+            font-style: normal;
+            background: #1e405b;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #aad0f0;
+        }
+
+        .statement-vote-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .vote-item {
+            display: flex;
+            align-items: center;
+            background: #0e1d2b;
+            border-radius: 100px;
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            border: 1px solid #1b3448;
+            transition: background 0.1s, border 0.1s;
+            cursor: pointer;
+        }
+
+        .vote-item:hover {
+            background: #132b3e;
+            border-color: #2d6f9c;
+        }
+
+        .vote-item.selected {
+            background: #163e58;
+            border-color: #2d9cdb;
+            box-shadow: 0 0 0 2px rgba(45, 156, 219, 0.3);
+        }
+
+        .vote-item input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.3rem;
+            height: 1.3rem;
+            border-radius: 50%;
+            border: 2px solid #3d6888;
+            background: #0a1621;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+
+        .vote-item input[type="radio"]:checked {
+            border-color: #2d9cdb;
+            background: #2d9cdb;
+            box-shadow: inset 0 0 0 3px #0f1f2e;
+        }
+
+        .vote-text {
+            flex: 1;
+            font-size: 1rem;
+            padding: 0.8rem 0.5rem 0.8rem 0;
+            color: #d9ecff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 400;
+        }
+
+        .vote-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #0e2233;
+            color: #7da5c9;
+            padding: 0.35rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            margin-left: 0.6rem;
+        }
+
+        .result-area {
+            background: #0a1925;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.2rem;
+            border-left: 6px solid #2d9cdb;
+            font-weight: 500;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.8rem;
+            color: #d4e8fc;
+        }
+
+        .result-area .truth {
+            color: #7bd88f;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .result-area .lie {
+            color: #f57c7c;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .result-area .verdict {
+            background: #163a51;
+            padding: 0.3rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-left: auto;
+            color: #b8d8f5;
+            font-weight: 500;
+            border: 1px solid #2b6288;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #2a4f6b, transparent);
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .footer-notes {
+            font-size: 0.78rem;
+            color: #63819b;
+            text-align: center;
+            margin-top: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 550px) {
+            .game-container { padding: 1.5rem 1.2rem; }
+            h1 { font-size: 1.7rem; }
+            .statement-row { flex-wrap: wrap; border-radius: 30px; padding: 0.8rem; }
+            .statement-row input { padding: 0.6rem 0.3rem; min-width: 150px; }
+            .lie-toggle { margin-left: auto; }
+            .vote-item { padding-left: 1rem; flex-wrap: wrap; }
+            .vote-badge { margin-left: 0; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="game-container">
+    <h1>
+        🕵️ Two Truths & a Lie
+        <span>group vote</span>
+    </h1>
+    <div class="subhead">
+        Type three statements · mark the <strong>lie</strong> · let the group vote
+    </div>
+
+    <!-- Input fields: three statements + lie marker -->
+    <div class="input-section" id="inputSection">
+        <div class="statement-row" id="row0">
+            <span class="statement-label">1</span>
+            <input type="text" id="statement0" placeholder="e.g. I've bungee jumped in New Zealand" maxlength="120" autocomplete="off">
+            <label class="lie-toggle" title="Mark as the lie">
+                <input type="radio" name="lieRadio" value="0" id="lie0">
+                <span class="lie-label">LIE</span>
+            </label>
+        </div>
+        <div class="statement-row" id="row1">
+            <span class="statement-label">2</span>
+            <input type="text" id="statement1" placeholder="e.g. I speak fluent Japanese" maxlength="120" autocomplete="off">
+            <label class="lie-toggle" title="Mark as the lie">
+                <input type="radio" name="lieRadio" value="1" id="lie1">
+                <span class="lie-label">LIE</span>
+            </label>
+        </div>
+        <div class="statement-row" id="row2">
+            <span class="statement-label">3</span>
+            <input type="text" id="statement2" placeholder="e.g. I once met a president" maxlength="120" autocomplete="off">
+            <label class="lie-toggle" title="Mark as the lie">
+                <input type="radio" name="lieRadio" value="2" id="lie2">
+                <span class="lie-label">LIE</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="actions">
+        <button class="btn btn-outline" id="clearBtn" type="button">✕ Clear all</button>
+        <button class="btn btn-primary" id="startVoteBtn" type="button">🗳️ Start group vote →</button>
+    </div>
+
+    <!-- VOTING PANEL (hidden by default) -->
+    <div id="votePanel" class="vote-panel" style="display: none;">
+        <div class="vote-header">
+            <h2><i>3</i> Which one is the lie?</h2>
+            <span style="font-size:0.85rem; color:#8aaec9;">(group selects)</span>
+        </div>
+
+        <div class="statement-vote-grid" id="voteOptions">
+            <!-- dynamic radio options injected via JS -->
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="revealBtn" type="button" style="flex:2;">🔍 Reveal the lie</button>
+            <button class="btn btn-outline" id="resetVoteBtn" type="button" style="flex:1;">↺ New round</button>
+        </div>
+
+        <div id="resultMessage" class="result-area" style="display: none;"></div>
+    </div>
+
+    <hr>
+    <div class="footer-notes">
+        ⚡ Each person writes 3 statements — one is a lie. The group votes on which one.
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM references
+        const statementInputs = [
+            document.getElementById('statement0'),
+            document.getElementById('statement1'),
+            document.getElementById('statement2')
+        ];
+        const lieRadios = [
+            document.getElementById('lie0'),
+            document.getElementById('lie1'),
+            document.getElementById('lie2')
+        ];
+        const rowElements = [
+            document.getElementById('row0'),
+            document.getElementById('row1'),
+            document.getElementById('row2')
+        ];
+
+        const startVoteBtn = document.getElementById('startVoteBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const votePanel = document.getElementById('votePanel');
+        const voteOptionsDiv = document.getElementById('voteOptions');
+        const revealBtn = document.getElementById('revealBtn');
+        const resetVoteBtn = document.getElementById('resetVoteBtn');
+        const resultMessage = document.getElementById('resultMessage');
+
+        // State
+        let currentStatements = ['', '', ''];
+        let correctLieIndex = null;       // 0,1,2 or null
+        let voteSelectedIndex = null;     // 0,1,2 after voting
+        let voteActive = false;
+
+        // Helper: read statements & marked lie
+        function readCurrentState() {
+            const stmts = statementInputs.map(inp => inp.value.trim());
+            let lieIdx = null;
+            for (let i = 0; i < 3; i++) {
+                if (lieRadios[i].checked) {
+                    lieIdx = i;
+                    break;
+                }
+            }
+            return { stmts, lieIdx };
+        }
+
+        // Validation: all statements non-empty & exactly one lie marked
+        function validateForVote() {
+            const { stmts, lieIdx } = readCurrentState();
+            const allFilled = stmts.every(s => s.length > 0);
+            if (!allFilled) {
+                alert('Please fill in all three statements (non-empty).');
+                return false;
+            }
+            if (lieIdx === null) {
+                alert('Please mark exactly one statement as the LIE using the radio buttons.');
+                return false;
+            }
+            // Check for duplicates? optional, but not blocking.
+            return true;
+        }
+
+        // Clear everything to initial state
+        function resetAll() {
+            // clear inputs
+            statementInputs.forEach(inp => inp.value = '');
+            // uncheck all lie radios
+            lieRadios.forEach(r => r.checked = false);
+            // reset state
+            currentStatements = ['', '', ''];
+            correctLieIndex = null;
+            voteSelectedIndex = null;
+            voteActive = false;
+            // hide vote panel, result
+            votePanel.style.display = 'none';
+            resultMessage.style.display = 'none';
+            resultMessage.innerHTML = '';
+            // remove any previous vote options style
+            voteOptionsDiv.innerHTML = '';
+            // enable start button (it may be disabled during vote? not needed but fine)
+            startVoteBtn.disabled = false;
+        }
+
+        // Build voting options based on currentStatements (array of 3 strings)
+        function buildVoteOptions() {
+            voteOptionsDiv.innerHTML = '';
+            const letters = ['A', 'B', 'C'];
+            for (let i = 0; i < 3; i++) {
+                const text = currentStatements[i] || '(empty)';
+                const item = document.createElement('label');
+                item.className = 'vote-item';
+                item.dataset.index = i;
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'voteRadio';
+                radio.value = i;
+                radio.addEventListener('change', (e) => {
+                    // update selected styling
+                    document.querySelectorAll('.vote-item').forEach(el => el.classList.remove('selected'));
+                    const parent = e.target.closest('.vote-item');
+                    if (parent) parent.classList.add('selected');
+                    voteSelectedIndex = i;
+                });
+
+                const voteText = document.createElement('span');
+                voteText.className = 'vote-text';
+                voteText.textContent = `${letters[i]}. ${text}`;
+
+                const badge = document.createElement('span');
+                badge.className = 'vote-badge';
+                badge.textContent = `Statement ${i+1}`;
+
+                item.appendChild(radio);
+                item.appendChild(voteText);
+                item.appendChild(badge);
+                voteOptionsDiv.appendChild(item);
+            }
+
+            // Reset vote selected index, and clear selected classes
+            voteSelectedIndex = null;
+            document.querySelectorAll('.vote-item').forEach(el => el.classList.remove('selected'));
+        }
+
+        // Show voting panel, populate options
+        function enterVoteMode() {
+            if (!validateForVote()) return;
+
+            const { stmts, lieIdx } = readCurrentState();
+            currentStatements = [...stmts];
+            correctLieIndex = lieIdx;
+
+            buildVoteOptions();
+
+            // show vote panel, hide any previous results
+            votePanel.style.display = 'block';
+            resultMessage.style.display = 'none';
+            resultMessage.innerHTML = '';
+            voteActive = true;
+
+            // Disable start button while voting? (to avoid double)
+            startVoteBtn.disabled = true;
+            // Scroll into view smoothly
+            votePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Reveal the lie & check vote
+        function revealLie() {
+            if (!voteActive) {
+                alert('Start the group vote first.');
+                return;
+            }
+            if (voteSelectedIndex === null) {
+                alert('The group must select one statement (vote) before revealing the lie.');
+                return;
+            }
+
+            // Determine if the selected vote matches correctLieIndex
+            const isCorrect = (voteSelectedIndex === correctLieIndex);
+
+            // Get the text of the lie
+            const lieText = currentStatements[correctLieIndex];
+
+            // Build result message
+            const selectedText = currentStatements[voteSelectedIndex];
+
+            let verdict = '';
+            if (isCorrect) {
+                verdict = '🎉 Correct! The group found the lie.';
+            } else {
+                verdict = `❌ Nope. The group voted "${escapeHtml(selectedText)}", but the lie was "${escapeHtml(lieText)}".`;
+            }
+
+            // Build result area with lie and truth info
+            resultMessage.innerHTML = `
+                <span class="truth">✔️ Truth #${correctLieIndex === 0 ? '1' : correctLieIndex === 1 ? '2' : '3'} is the lie? No — </span>
+                <span class="lie">🚩 The lie was: “${escapeHtml(lieText)}”</span>
+                <span class="verdict">${isCorrect ? '✓ GROUP WINS' : '✗ TRY AGAIN'}</span>
+            `;
+            // Also include the group's vote
+            const voteInfo = document.createElement('div');
+            voteInfo.style.width = '100%';
+            voteInfo.style.marginTop = '0.5rem';
+            voteInfo.style.fontSize = '0.95rem';
+            voteInfo.style.color = '#bbd9f2';
+            voteInfo.innerHTML = `Group voted: “${escapeHtml(selectedText)}” — ${isCorrect ? 'correct!' : 'that was actually a truth or other statement.'}`;
+            resultMessage.appendChild(voteInfo);
+
+            resultMessage.style.display = 'flex';
+            voteActive = false;
+            startVoteBtn.disabled = false;  // allow new vote with same inputs? but we should maybe keep? we'll allow if they want to re-vote? But we disable reveal? no matter
+
+            // Optionally, scroll result into view
+            resultMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Escape helper for HTML
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Reset voting panel only (go back to editing) - preserve statements & lie marking
+        function resetVotePanel() {
+            // hide vote panel, results
+            votePanel.style.display = 'none';
+            resultMessage.style.display = 'none';
+            resultMessage.innerHTML = '';
+            voteActive = false;
+            voteSelectedIndex = null;
+            correctLieIndex = null;
+            // re-enable start vote button
+            startVoteBtn.disabled = false;
+            // clear vote options
+            voteOptionsDiv.innerHTML = '';
+        }
+
+        // ----- Event listeners -----
+
+        // Start vote button
+        startVoteBtn.addEventListener('click', enterVoteMode);
+
+        // Clear all button
+        clearBtn.addEventListener('click', resetAll);
+
+        // Reveal button
+        revealBtn.addEventListener('click', revealLie);
+
+        // Reset vote / new round (keep statements but hide voting)
+        resetVoteBtn.addEventListener('click', resetVotePanel);
+
+        // Optional: ensure that only one lie radio is selected (native radio handles it)
+        // Also, if user manually checks a radio, clear any previous result and vote panel?
+        // Better UX: if they change the lie mark or statements, we hide old vote panel.
+        function hideVotePanelIfEditing() {
+            if (votePanel.style.display === 'block') {
+                votePanel.style.display = 'none';
+                voteActive = false;
+                voteSelectedIndex = null;
+                correctLieIndex = null;
+                resultMessage.style.display = 'none';
+                startVoteBtn.disabled = false;
+                voteOptionsDiv.innerHTML = '';
+            }
+        }
+
+        // When editing statement or changing lie marker, invalidate previous vote
+        statementInputs.forEach(inp => {
+            inp.addEventListener('input', () => {
+                hideVotePanelIfEditing();
+            });
+        });
+
+        lieRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                hideVotePanelIfEditing();
+            });
+        });
+
+        // Initialize: make sure no vote panel is shown
+        resetVotePanel();
+
+        // Focus first input on load (nice touch)
+        window.addEventListener('load', () => {
+            statementInputs[0].focus();
+        });
+
+        // Allow pressing Enter in statement fields to go to next field / start vote?
+        // Simple: pressing Enter in third field could start vote (if valid)
+        statementInputs[2].addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (validateForVote()) {
+                    enterVoteMode();
+                }
+            }
+        });
+
+        // Add the same for first and second fields to move focus (optional)
+        statementInputs[0].addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                statementInputs[1].focus();
+            }
+        });
+        statementInputs[1].addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                statementInputs[2].focus();
+            }
+        });
+
+        // Minor: ensure that clicking the row label also toggles radio? Already label works.
+        // Avoid double-check if clicking the label and radio. fine.
+    })();
+</script>
+
+</body>
+</html>

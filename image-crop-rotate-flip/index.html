@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>crop · rotate · flip — image editor</title>
+    <!-- simple, clean, works offline / cloudflare pages ready -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 20, 30, 0.25), 0 8px 12px -4px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem 2rem 2rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+        h1 span {
+            background: #2563eb;
+            color: white;
+            font-size: 1.2rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .editor-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .canvas-area {
+            flex: 2 1 480px;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1rem;
+            border: 2px dashed #cbd5e1;
+            transition: border 0.1s;
+        }
+        .canvas-wrapper {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 0.75rem;
+            display: inline-block;
+            max-width: 100%;
+        }
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+            cursor: crosshair;
+            touch-action: none; /* better for crop selection on touch */
+        }
+        .controls-panel {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .control-group {
+            background: #f8fafc;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+        }
+        .control-group h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #475569;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        button {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 2rem;
+            padding: 0.55rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            flex: 1 0 auto;
+        }
+        button:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        button:active {
+            transform: scale(0.97);
+            background: #e2e8f0;
+        }
+        button.primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+        button.primary:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+        button.primary:active {
+            background: #1e40af;
+        }
+        button.secondary {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+        button.small {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+            flex: 0 1 auto;
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: white;
+            border: 2px dashed #94a3b8;
+            border-radius: 2rem;
+            padding: 0.8rem 1.2rem;
+            font-weight: 500;
+            color: #1e293b;
+            transition: background 0.1s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .file-label:hover {
+            background: #f1f5f9;
+            border-color: #2563eb;
+        }
+        .crop-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+        .status {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+            text-align: center;
+            background: #f1f5f9;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+        .info-note {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+        .download-btn {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .download-btn:hover {
+            background: #1e293b;
+            border-color: #1e293b;
+        }
+        .hidden {
+            display: none;
+        }
+        .crop-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>
+            ✂️ crop · rotate · flip
+            <span>IMG</span>
+        </h1>
+        <div class="editor-grid">
+            <!-- LEFT: canvas area -->
+            <div class="canvas-area" id="canvasArea">
+                <div class="canvas-wrapper">
+                    <canvas id="imageCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="status" id="statusMessage">
+                    ⬆️ Upload an image to start
+                </div>
+                <div class="info-note">
+                    💡 Click & drag on canvas to select crop area · then press “Crop selection”
+                </div>
+            </div>
+            <!-- RIGHT: controls -->
+            <div class="controls-panel">
+                <!-- upload / load -->
+                <div class="control-group">
+                    <h3>📂 Load image</h3>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp, image/gif, image/bmp">
+                        <label for="fileInput" class="file-label">
+                            <span>📁</span> Choose image
+                        </label>
+                    </div>
+                    <div class="crop-actions" style="margin-top:0.8rem;">
+                        <button id="resetImageBtn" class="secondary small" title="Reset to original image">↺ Reset</button>
+                    </div>
+                </div>
+
+                <!-- rotate & flip -->
+                <div class="control-group">
+                    <h3>🔄 Rotate & flip</h3>
+                    <div class="btn-row">
+                        <button id="rotateLeftBtn" title="Rotate left 90°">↺ Left</button>
+                        <button id="rotateRightBtn" title="Rotate right 90°">↻ Right</button>
+                    </div>
+                    <div class="btn-row" style="margin-top:0.6rem;">
+                        <button id="flipHorizontalBtn" title="Flip horizontally">⬌ Flip H</button>
+                        <button id="flipVerticalBtn" title="Flip vertically">⬍ Flip V</button>
+                    </div>
+                </div>
+
+                <!-- crop -->
+                <div class="control-group">
+                    <h3>✂️ Crop selection</h3>
+                    <div class="crop-actions">
+                        <button id="cropBtn" class="primary" title="Apply crop to selection">Crop selection</button>
+                        <button id="clearCropBtn" class="secondary small" title="Clear selection">Clear</button>
+                    </div>
+                    <div class="info-note" id="cropInfo">
+                        No crop area selected
+                    </div>
+                </div>
+
+                <!-- download -->
+                <div class="control-group">
+                    <h3>💾 Save result</h3>
+                    <button id="downloadBtn" class="download-btn">⬇ Download edited image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            // ---------- DOM elements ----------
+            const canvas = document.getElementById('imageCanvas');
+            const ctx = canvas.getContext('2d');
+            const fileInput = document.getElementById('fileInput');
+            const statusMsg = document.getElementById('statusMessage');
+            const cropInfo = document.getElementById('cropInfo');
+
+            // buttons
+            const rotateLeftBtn = document.getElementById('rotateLeftBtn');
+            const rotateRightBtn = document.getElementById('rotateRightBtn');
+            const flipHorizontalBtn = document.getElementById('flipHorizontalBtn');
+            const flipVerticalBtn = document.getElementById('flipVerticalBtn');
+            const cropBtn = document.getElementById('cropBtn');
+            const clearCropBtn = document.getElementById('clearCropBtn');
+            const resetImageBtn = document.getElementById('resetImageBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            // ---------- state ----------
+            let originalImage = null;          // HTMLImageElement (original uploaded)
+            let currentImageData = null;       // ImageData of the working canvas (full canvas)
+            // we also keep an offscreen canvas for rotations/flips to avoid cumulative transform artifacts
+            const offCanvas = document.createElement('canvas');
+            const offCtx = offCanvas.getContext('2d');
+
+            // crop selection state (normalized coordinates 0..1) — relative to canvas dimensions
+            let cropRect = null;               // { x, y, w, h } in canvas pixel coords (absolute)
+            let isSelecting = false;
+            let startX = 0, startY = 0;
+            let currentCanvasWidth = 600, currentCanvasHeight = 400;
+
+            // ---------- helper: update status message ----------
+            function setStatus(text) {
+                statusMsg.textContent = text;
+            }
+
+            // ---------- helper: update crop info & button state ----------
+            function updateCropInfo() {
+                if (cropRect && cropRect.w > 0 && cropRect.h > 0) {
+                    const w = Math.round(cropRect.w);
+                    const h = Math.round(cropRect.h);
+                    cropInfo.textContent = `✅ Selected: ${w} × ${h} px`;
+                } else {
+                    cropInfo.textContent = 'No crop area selected';
+                }
+            }
+
+            // ---------- clear crop selection (only the selection, not the image) ----------
+            function clearCropSelection() {
+                cropRect = null;
+                isSelecting = false;
+                updateCropInfo();
+                redrawCanvasWithCropOverlay(); // just redraw without selection
+            }
+
+            // ---------- core: redraw canvas from currentImageData + crop overlay ----------
+            function redrawCanvasWithCropOverlay() {
+                if (!currentImageData) {
+                    // no image: clear canvas, show placeholder
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.font = 'bold 16px system-ui, sans-serif';
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('No image loaded', canvas.width/2, canvas.height/2);
+                    return;
+                }
+
+                // draw base image data
+                ctx.putImageData(currentImageData, 0, 0);
+
+                // if there is a crop rect, draw marching ants / semi-transparent overlay
+                if (cropRect && cropRect.w > 1 && cropRect.h > 1) {
+                    // darken outside area
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(0, 0, canvas.width, canvas.height);
+                    // cut out crop area
+                    ctx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+                    ctx.fill('evenodd');
+                    ctx.restore();
+
+                    // draw dashed border
+                    ctx.save();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([6, 4]);
+                    ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+                    ctx.restore();
+
+                    // draw small corner handles
+                    ctx.save();
+                    ctx.fillStyle = '#2563eb';
+                    const handleSize = 6;
+                    const corners = [
+                        [cropRect.x, cropRect.y],
+                        [cropRect.x + cropRect.w, cropRect.y],
+                        [cropRect.x, cropRect.y + cropRect.h],
+                        [cropRect.x + cropRect.w, cropRect.y + cropRect.h]
+                    ];
+                    corners.forEach(([cx, cy]) => {
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, handleSize, 0, 2 * Math.PI);
+                        ctx.fillStyle = '#2563eb';
+                        ctx.fill();
+                        ctx.strokeStyle = 'white';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+                    });
+                    ctx.restore();
+                }
+            }
+
+            // ---------- helper: rebuild currentImageData from canvas (after visual changes) ----------
+            function captureCanvasToImageData() {
+                if (!canvas.width || !canvas.height) return;
+                // get full canvas image data (ignore any overlay — it's not drawn into currentImageData)
+                // we only capture the base image (no overlay) -> we'll redraw without overlay then capture
+                // but we need the base image. Since overlay is drawn on top, we cannot capture directly.
+                // better: keep currentImageData always as the "pure" image. After rotation/flip we update it.
+                // For crop overlay we don't modify it.
+                // This function only updates after we commit an operation (rotate/flip/crop) directly on the base.
+                // We'll use it after we set currentImageData, so it's fine.
+                // Alternatively we can use offscreen canvas. But we'll manage via offscreen.
+            }
+
+            // ---------- reload the base image from original and reset canvas ----------
+            function resetToOriginal() {
+                if (!originalImage) {
+                    setStatus('⚠️ No image loaded');
+                    return;
+                }
+                // Set canvas dimensions to original image dimensions
+                canvas.width = originalImage.naturalWidth;
+                canvas.height = originalImage.naturalHeight;
+                currentCanvasWidth = canvas.width;
+                currentCanvasHeight = canvas.height;
+
+                // draw original image on canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(originalImage, 0, 0);
+
+                // capture base image data (without overlay)
+                currentImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+                // clear selection
+                cropRect = null;
+                isSelecting = false;
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                setStatus('✨ Original image restored');
+            }
+
+            // ---------- load file ----------
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        originalImage = img;
+                        resetToOriginal();
+                        setStatus(`✅ Loaded: ${file.name} (${img.naturalWidth}×${img.naturalHeight})`);
+                    };
+                    img.onerror = () => setStatus('❌ Error loading image');
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+                // reset input so same file can be loaded again if needed
+                fileInput.value = '';
+            });
+
+            // ---------- rotate & flip using offscreen canvas (preserves quality) ----------
+            function rotateImage(angleDeg) {
+                if (!currentImageData) {
+                    setStatus('⚠️ Load an image first');
+                    return;
+                }
+
+                const w = canvas.width;
+                const h = canvas.height;
+                // set offscreen canvas dims swapped for 90/270
+                if (angleDeg === 90 || angleDeg === 270 || angleDeg === -90 || angleDeg === -270) {
+                    offCanvas.width = h;
+                    offCanvas.height = w;
+                } else {
+                    offCanvas.width = w;
+                    offCanvas.height = h;
+                }
+
+                offCtx.clearRect(0, 0, offCanvas.width, offCanvas.height);
+                offCtx.save();
+                // translate to center of destination
+                offCtx.translate(offCanvas.width / 2, offCanvas.height / 2);
+                offCtx.rotate(angleDeg * Math.PI / 180);
+                // draw source image centered
+                const srcData = currentImageData;
+                // create temp canvas to hold current image data for drawImage
+                const tmpCanvas = document.createElement('canvas');
+                tmpCanvas.width = w;
+                tmpCanvas.height = h;
+                tmpCanvas.getContext('2d').putImageData(srcData, 0, 0);
+                offCtx.drawImage(tmpCanvas, -w/2, -h/2);
+                offCtx.restore();
+
+                // update main canvas dimensions
+                canvas.width = offCanvas.width;
+                canvas.height = offCanvas.height;
+                currentCanvasWidth = canvas.width;
+                currentCanvasHeight = canvas.height;
+
+                // copy offscreen to main canvas and capture new imageData
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(offCanvas, 0, 0);
+                currentImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+                // clear crop selection (coordinates invalid)
+                cropRect = null;
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                setStatus(`🔄 Rotated ${angleDeg}°`);
+            }
+
+            function flipImage(horizontal = true) {
+                if (!currentImageData) {
+                    setStatus('⚠️ Load an image first');
+                    return;
+                }
+
+                const w = canvas.width;
+                const h = canvas.height;
+
+                offCanvas.width = w;
+                offCanvas.height = h;
+                offCtx.clearRect(0, 0, w, h);
+                offCtx.save();
+
+                // create temp canvas with current image data
+                const tmpCanvas = document.createElement('canvas');
+                tmpCanvas.width = w;
+                tmpCanvas.height = h;
+                tmpCanvas.getContext('2d').putImageData(currentImageData, 0, 0);
+
+                if (horizontal) {
+                    offCtx.translate(w, 0);
+                    offCtx.scale(-1, 1);
+                } else {
+                    offCtx.translate(0, h);
+                    offCtx.scale(1, -1);
+                }
+                offCtx.drawImage(tmpCanvas, 0, 0);
+                offCtx.restore();
+
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(offCanvas, 0, 0);
+                currentImageData = ctx.getImageData(0, 0, w, h);
+
+                cropRect = null;
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                setStatus(horizontal ? '⬌ Flipped horizontally' : '⬍ Flipped vertically');
+            }
+
+            // ---------- crop ----------
+            function applyCrop() {
+                if (!currentImageData) {
+                    setStatus('⚠️ Load an image first');
+                    return;
+                }
+                if (!cropRect || cropRect.w < 2 || cropRect.h < 2) {
+                    setStatus('⚠️ Please select a crop area first (click & drag)');
+                    return;
+                }
+
+                // round crop rect to integers, ensure within canvas
+                let cropX = Math.max(0, Math.round(cropRect.x));
+                let cropY = Math.max(0, Math.round(cropRect.y));
+                let cropW = Math.round(cropRect.w);
+                let cropH = Math.round(cropRect.h);
+
+                // clamp to canvas bounds
+                if (cropX + cropW > canvas.width) cropW = canvas.width - cropX;
+                if (cropY + cropH > canvas.height) cropH = canvas.height - cropY;
+                if (cropW <= 0 || cropH <= 0) {
+                    setStatus('❌ Invalid crop area');
+                    return;
+                }
+
+                // create temp canvas with base image
+                const tmpCanvas = document.createElement('canvas');
+                tmpCanvas.width = canvas.width;
+                tmpCanvas.height = canvas.height;
+                tmpCanvas.getContext('2d').putImageData(currentImageData, 0, 0);
+
+                // set canvas to new cropped dimensions
+                canvas.width = cropW;
+                canvas.height = cropH;
+                currentCanvasWidth = cropW;
+                currentCanvasHeight = cropH;
+
+                // draw cropped region
+                ctx.clearRect(0, 0, cropW, cropH);
+                ctx.drawImage(tmpCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+                // update image data
+                currentImageData = ctx.getImageData(0, 0, cropW, cropH);
+
+                // clear selection
+                cropRect = null;
+                isSelecting = false;
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                setStatus(`✂️ Cropped to ${cropW}×${cropH}`);
+            }
+
+            // ---------- mouse / touch selection on canvas ----------
+            function getCanvasMousePos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                    e.preventDefault(); // prevent scrolling
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                const canvasX = (clientX - rect.left) * scaleX;
+                const canvasY = (clientY - rect.top) * scaleY;
+
+                return {
+                    x: Math.min(canvas.width, Math.max(0, canvasX)),
+                    y: Math.min(canvas.height, Math.max(0, canvasY))
+                };
+            }
+
+            function startSelection(e) {
+                if (!currentImageData) return;
+                // only left mouse button or touch
+                if (e.button !== undefined && e.button !== 0) return;
+
+                const pos = getCanvasMousePos(e);
+                isSelecting = true;
+                startX = pos.x;
+                startY = pos.y;
+                cropRect = { x: startX, y: startY, w: 0, h: 0 };
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                e.preventDefault();
+            }
+
+            function updateSelection(e) {
+                if (!isSelecting || !currentImageData) return;
+                const pos = getCanvasMousePos(e);
+
+                // calculate rect from start to current
+                const x = Math.min(startX, pos.x);
+                const y = Math.min(startY, pos.y);
+                const w = Math.abs(pos.x - startX);
+                const h = Math.abs(pos.y - startY);
+
+                cropRect = { x, y, w, h };
+                updateCropInfo();
+                redrawCanvasWithCropOverlay();
+                e.preventDefault();
+            }
+
+            function endSelection(e) {
+                if (isSelecting) {
+                    isSelecting = false;
+                    // if crop rect is too small, clear it
+                    if (cropRect && (cropRect.w < 5 || cropRect.h < 5)) {
+                        cropRect = null;
+                        updateCropInfo();
+                        redrawCanvasWithCropOverlay();
+                    } else {
+                        // ensure crop info shows correct size
+                        updateCropInfo();
+                    }
+                    e.preventDefault();
+                }
+            }
+
+            // ---------- attach canvas events ----------
+            canvas.addEventListener('mousedown', startSelection);
+            canvas.addEventListener('mousemove', updateSelection);
+            canvas.addEventListener('mouseup', endSelection);
+            canvas.addEventListener('mouseleave', (e) => {
+                if (isSelecting) {
+                    isSelecting = false;
+                    if (cropRect && (cropRect.w < 5 || cropRect.h < 5)) {
+                        cropRect = null;
+                    }
+                    updateCropInfo();
+                    redrawCanvasWithCropOverlay();
+                }
+            });
+
+            // touch events
+            canvas.addEventListener('touchstart', startSelection, { passive: false });
+            canvas.addEventListener('touchmove', updateSelection, { passive: false });
+            canvas.addEventListener('touchend', endSelection);
+            canvas.addEventListener('touchcancel', (e) => {
+                if (isSelecting) {
+                    isSelecting = false;
+                    if (cropRect && (cropRect.w < 5 || cropRect.h < 5)) cropRect = null;
+                    updateCropInfo();
+                    redrawCanvasWithCropOverlay();
+                }
+            });
+
+            // ---------- button bindings ----------
+            rotateLeftBtn.addEventListener('click', () => rotateImage(-90));
+            rotateRightBtn.addEventListener('click', () => rotateImage(90));
+            flipHorizontalBtn.addEventListener('click', () => flipImage(true));
+            flipVerticalBtn.addEventListener('click', () => flipImage(false));
+            cropBtn.addEventListener('click', applyCrop);
+            clearCropBtn.addEventListener('click', () => {
+                clearCropSelection();
+                setStatus('Selection cleared');
+            });
+            resetImageBtn.addEventListener('click', resetToOriginal);
+
+            // ---------- download ----------
+            downloadBtn.addEventListener('click', () => {
+                if (!currentImageData) {
+                    setStatus('⚠️ No image to download');
+                    return;
+                }
+                // we must ensure crop overlay is not part of the download
+                // create a temporary canvas with only the image data
+                const tmpCanvas = document.createElement('canvas');
+                tmpCanvas.width = canvas.width;
+                tmpCanvas.height = canvas.height;
+                tmpCanvas.getContext('2d').putImageData(currentImageData, 0, 0);
+
+                const link = document.createElement('a');
+                link.download = `edited-image-${Date.now()}.png`;
+                link.href = tmpCanvas.toDataURL('image/png');
+                link.click();
+                setStatus('⬇ Image downloaded');
+            });
+
+            // ---------- init canvas with placeholder ----------
+            function initPlaceholder() {
+                canvas.width = 600;
+                canvas.height = 400;
+                currentCanvasWidth = canvas.width;
+                currentCanvasHeight = canvas.height;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.font = 'bold 16px system-ui, sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Upload an image to begin', canvas.width/2, canvas.height/2);
+                currentImageData = null;
+                cropRect = null;
+                updateCropInfo();
+                setStatus('⬆️ Upload an image to start');
+            }
+
+            initPlaceholder();
+
+            // extra: window resize doesn't affect canvas pixel dims, but we want to keep aspect
+            // already handled by CSS max-width 100%
+        })();
+    </script>
+</body>
+</html>

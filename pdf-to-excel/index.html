@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Excel · Cloudflare Pages</title>
+  <!-- PDF.js for PDF parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <!-- SheetJS for Excel generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f9 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 760px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2a41;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    h1 span {
+      background: #1e6f9f;
+      color: white;
+      font-size: 1rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .subhead {
+      font-size: 1.02rem;
+      color: #3a5e7a;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(30, 111, 159, 0.15);
+    }
+    .upload-area {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      border: 2px dashed #b8d0e0;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+      margin-bottom: 1.5rem;
+    }
+    .upload-area:hover {
+      border-color: #1e6f9f;
+      background: #f7fcff;
+    }
+    .upload-area.dragover {
+      background: #e5f2fd;
+      border-color: #0b5e8a;
+      border-style: solid;
+    }
+    .upload-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .upload-text {
+      font-weight: 500;
+      color: #1a3e55;
+      font-size: 1.1rem;
+    }
+    .upload-hint {
+      font-size: 0.9rem;
+      color: #5e7f98;
+      margin-top: 0.35rem;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .file-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #edf5fc;
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      color: #0b3b54;
+      border: 1px solid #cde0ed;
+      word-break: break-all;
+    }
+    .file-info .filename {
+      font-weight: 600;
+      max-width: 70%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .file-info .filesize {
+      color: #4b6f88;
+      font-size: 0.85rem;
+      background: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+    .progress-container {
+      margin-bottom: 1.8rem;
+      background: #e1ecf5;
+      border-radius: 40px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1e6f9f, #2a9d8f);
+      border-radius: 40px;
+      transition: width 0.2s ease;
+    }
+    .status-message {
+      font-size: 0.95rem;
+      color: #22577a;
+      margin-top: -1rem;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 10px rgba(0, 30, 50, 0.08);
+      flex: 1 1 auto;
+      min-width: 160px;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    #convertBtn {
+      background: #1e6f9f;
+      color: white;
+    }
+    #convertBtn:hover:not(:disabled) {
+      background: #0f5881;
+      box-shadow: 0 8px 18px -6px #1e6f9f80;
+    }
+    #convertBtn:disabled {
+      background: #b0c9db;
+      color: #f0f7fc;
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.7;
+    }
+    #downloadBtn {
+      background: white;
+      color: #1e6f9f;
+      border: 1.5px solid #1e6f9f;
+      display: none;
+    }
+    #downloadBtn:hover:not(:disabled) {
+      background: #e8f3fd;
+    }
+    .reset-btn {
+      background: transparent;
+      color: #3f6680;
+      border: 1px solid #b8cfdf;
+      box-shadow: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      min-width: auto;
+      flex: 0 1 auto;
+    }
+    .reset-btn:hover {
+      background: #f0f7fd;
+    }
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #5b7d96;
+      text-align: center;
+      border-top: 1px solid rgba(30, 111, 159, 0.1);
+      padding-top: 1.2rem;
+    }
+    .error-msg {
+      background: #ffeaea;
+      color: #b23b3b;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #c0392b;
+      display: none;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      PDF to Excel
+      <span>converter</span>
+    </h1>
+    <div class="subhead">Extract tables from PDF — get .xlsx instantly, right in your browser</div>
+
+    <!-- Drag & drop file area -->
+    <div class="upload-area" id="dropArea">
+      <span class="upload-icon">📄 → 📊</span>
+      <div class="upload-text">Drop a PDF here or click to browse</div>
+      <div class="upload-hint">Supports text-based PDFs (max ~20 pages recommended)</div>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf">
+    </div>
+
+    <!-- File meta (hidden by default) -->
+    <div id="fileInfo" class="file-info hidden">
+      <span class="filename" id="fileName">document.pdf</span>
+      <span class="filesize" id="fileSize">0 KB</span>
+    </div>
+
+    <!-- Error message -->
+    <div id="errorMsg" class="error-msg"></div>
+
+    <!-- Progress bar -->
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Status message (progress / ready) -->
+    <div id="statusMessage" class="status-message">✨ Ready to convert</div>
+
+    <!-- Action buttons -->
+    <div class="actions">
+      <button id="convertBtn" disabled>Convert to Excel</button>
+      <button id="downloadBtn">⬇ Download .xlsx</button>
+      <button id="resetBtn" class="reset-btn">Reset</button>
+    </div>
+
+    <div class="footer-note">
+      All processing happens locally in your browser · No file uploads
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const dropArea = document.getElementById('dropArea');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfoDiv = document.getElementById('fileInfo');
+      const fileNameSpan = document.getElementById('fileName');
+      const fileSizeSpan = document.getElementById('fileSize');
+      const convertBtn = document.getElementById('convertBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const progressBar = document.getElementById('progressBar');
+      const progressContainer = document.getElementById('progressContainer');
+      const statusMessage = document.getElementById('statusMessage');
+      const errorMsg = document.getElementById('errorMsg');
+
+      // State
+      let currentFile = null;          // File object
+      let workbookBlob = null;        // Generated XLSX blob
+      let isProcessing = false;
+
+      // ---------- Helper: show error ----------
+      function showError(message) {
+        errorMsg.textContent = message;
+        errorMsg.style.display = 'block';
+        setTimeout(() => {
+          if (errorMsg.style.display === 'block') errorMsg.style.display = 'none';
+        }, 6000);
+      }
+
+      // ---------- Reset all UI and state ----------
+      function resetAll() {
+        // Abort any ongoing operation? (We don't cancel pdf.js but we just ignore results if file changes)
+        currentFile = null;
+        workbookBlob = null;
+        isProcessing = false;
+
+        fileInput.value = '';
+        fileInfoDiv.classList.add('hidden');
+        fileNameSpan.textContent = '';
+        fileSizeSpan.textContent = '';
+        errorMsg.style.display = 'none';
+        progressBar.style.width = '0%';
+        statusMessage.textContent = '✨ Ready to convert';
+        convertBtn.disabled = true;
+        downloadBtn.style.display = 'none';
+        // hide any previous download link
+      }
+
+      // ---------- Update UI after file selection ----------
+      function setFile(file) {
+        if (!file) return;
+
+        // Basic validation
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          showError('Please select a valid PDF file.');
+          resetAll();
+          return;
+        }
+        // optional size limit (soft) – just a hint, but we can warn if huge > 40MB
+        if (file.size > 40 * 1024 * 1024) {
+          showError('File exceeds 40 MB. Large PDFs may be slow or fail.');
+          // still allow? we'll proceed but warn.
+        }
+
+        currentFile = file;
+        workbookBlob = null;
+
+        // Update file info
+        fileNameSpan.textContent = file.name;
+        const sizeKB = (file.size / 1024).toFixed(1);
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        fileSizeSpan.textContent = file.size > 1024 * 1024 ? `${sizeMB} MB` : `${sizeKB} KB`;
+        fileInfoDiv.classList.remove('hidden');
+
+        // Reset progress & status
+        progressBar.style.width = '0%';
+        statusMessage.textContent = '📄 PDF ready — click "Convert to Excel"';
+        errorMsg.style.display = 'none';
+
+        // Enable convert button, hide download
+        convertBtn.disabled = false;
+        downloadBtn.style.display = 'none';
+        isProcessing = false;
+      }
+
+      // ---------- Drag & drop handlers ----------
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+
+      dropArea.addEventListener('dragover', (e) => {
+        dropArea.classList.add('dragover');
+      });
+      dropArea.addEventListener('dragleave', (e) => {
+        dropArea.classList.remove('dragover');
+      });
+      dropArea.addEventListener('drop', (e) => {
+        dropArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          setFile(files[0]);
+        }
+      });
+
+      // Click to open file browser
+      dropArea.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          setFile(e.target.files[0]);
+        }
+      });
+
+      // ---------- Reset button ----------
+      resetBtn.addEventListener('click', () => {
+        resetAll();
+      });
+
+      // ---------- Helper: update progress ----------
+      function setProgress(percent, message) {
+        const clamped = Math.min(100, Math.max(0, percent));
+        progressBar.style.width = clamped + '%';
+        if (message) statusMessage.textContent = message;
+      }
+
+      // ---------- Core: PDF → Excel extraction ----------
+      async function convertPdfToExcel(file) {
+        // Reset download state
+        downloadBtn.style.display = 'none';
+        workbookBlob = null;
+        errorMsg.style.display = 'none';
+
+        if (!file) {
+          showError('No file selected.');
+          return;
+        }
+
+        isProcessing = true;
+        convertBtn.disabled = true;
+        setProgress(5, '⏳ Reading PDF…');
+
+        try {
+          // Read file as ArrayBuffer
+          const arrayBuffer = await file.arrayBuffer();
+
+          // Set PDF.js worker (use CDN fallback)
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+          setProgress(15, '📖 Loading PDF document…');
+          const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+          const pdf = await loadingTask.promise;
+          const totalPages = pdf.numPages;
+
+          if (totalPages === 0) throw new Error('PDF has no pages.');
+
+          setProgress(25, `🔍 Found ${totalPages} page${totalPages > 1 ? 's' : ''}. Extracting text…`);
+
+          // Collect all extracted rows (array of arrays)
+          const allRows = [];
+          let lastProgress = 25;
+          const progressStep = Math.max(1, Math.floor(60 / totalPages)); // 25→85 range
+
+          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+            // If user resets or picks another file during processing, abort silently
+            if (!currentFile || currentFile !== file) {
+              throw new Error('File changed during processing. Please try again.');
+            }
+
+            const page = await pdf.getPage(pageNum);
+            const textContent = await page.getTextContent();
+
+            // Group items by Y position (rounded) to form rows
+            const items = textContent.items;
+            const rowsMap = new Map(); // key = rounded Y coordinate, value = array of {x, str}
+
+            items.forEach(item => {
+              // item.transform = [scaleX, skewX, skewY, scaleY, x, y]
+              if (!item.str || item.str.trim() === '') return;
+              const y = Math.round(item.transform[5] * 10) / 10; // round to 1 decimal for grouping
+              const x = item.transform[4];
+
+              if (!rowsMap.has(y)) rowsMap.set(y, []);
+              rowsMap.get(y).push({ x, str: item.str.trim() });
+            });
+
+            // Sort rows by descending Y (top to bottom in PDF)
+            const sortedY = Array.from(rowsMap.keys()).sort((a, b) => b - a);
+
+            // For each row, sort items by X (left to right)
+            for (const y of sortedY) {
+              const cells = rowsMap.get(y);
+              cells.sort((a, b) => a.x - b.x);
+              // Merge cells that are close horizontally into a single string? 
+              // Keep it simple: each item becomes a separate cell (standard table extraction)
+              // But we might want to join with spaces if there's no large gap? 
+              // For better readability, we can join adjacent items with small x-gap.
+              // We'll use a simple approach: join with ' ' if gap < 20px, else separate cells.
+              const mergedRow = [];
+              let currentText = '';
+              let prevX = null;
+
+              for (const cell of cells) {
+                if (prevX !== null && (cell.x - prevX) < 25) {
+                  // small gap: concatenate with space
+                  currentText += ' ' + cell.str;
+                } else {
+                  if (currentText !== '') mergedRow.push(currentText);
+                  currentText = cell.str;
+                }
+                prevX = cell.x;
+              }
+              if (currentText !== '') mergedRow.push(currentText);
+
+              // Only add non-empty rows
+              if (mergedRow.length > 0) {
+                allRows.push(mergedRow);
+              }
+            }
+
+            // Update progress
+            const newProgress = 25 + Math.floor((pageNum / totalPages) * 60);
+            if (newProgress > lastProgress) {
+              lastProgress = newProgress;
+              setProgress(newProgress, `📄 Processing page ${pageNum} of ${totalPages}…`);
+            }
+
+            // Let UI breathe occasionally
+            if (pageNum % 5 === 0) await new Promise(r => setTimeout(r, 5));
+          }
+
+          if (allRows.length === 0) {
+            throw new Error('No text found in PDF. It may be an image or scanned document.');
+          }
+
+          setProgress(88, '📊 Building Excel workbook…');
+
+          // Create worksheet with allRows
+          const wb = XLSX.utils.book_new();
+          const ws = XLSX.utils.aoa_to_sheet(allRows);
+
+          // Auto column width (rough estimation)
+          const colWidths = [];
+          allRows.forEach(row => {
+            row.forEach((cell, colIdx) => {
+              const cellStr = String(cell || '');
+              const width = Math.min(50, Math.max(8, cellStr.length + 2));
+              if (!colWidths[colIdx] || width > colWidths[colIdx]) {
+                colWidths[colIdx] = width;
+              }
+            });
+          });
+          if (colWidths.length > 0) {
+            ws['!cols'] = colWidths.map(w => ({ wch: w }));
+          }
+
+          XLSX.utils.book_append_sheet(wb, ws, 'PDF Table');
+
+          // Generate blob
+          const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+          workbookBlob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+          setProgress(100, '✅ Conversion complete! Ready to download.');
+          convertBtn.disabled = true; // stay disabled until reset or new file
+          downloadBtn.style.display = 'inline-flex';
+
+        } catch (err) {
+          console.error('Conversion error:', err);
+          // Don't show error if we aborted due to file change
+          if (err.message && err.message.includes('File changed')) {
+            // just reset progress
+            setProgress(0, '⏹️ Conversion cancelled');
+          } else {
+            showError(err.message || 'Conversion failed. The PDF may be encrypted or scanned.');
+            setProgress(0, '❌ Conversion failed');
+          }
+          convertBtn.disabled = false; // allow retry
+          workbookBlob = null;
+        } finally {
+          isProcessing = false;
+          // If convert failed but file exists, we can re-enable convert
+          if (!workbookBlob && currentFile) {
+            convertBtn.disabled = false;
+          }
+        }
+      }
+
+      // ---------- Convert button handler ----------
+      convertBtn.addEventListener('click', async () => {
+        if (!currentFile) {
+          showError('No PDF file selected.');
+          return;
+        }
+        if (isProcessing) return;
+
+        // Reset previous result
+        workbookBlob = null;
+        downloadBtn.style.display = 'none';
+        errorMsg.style.display = 'none';
+        setProgress(0, '⏳ Starting…');
+
+        await convertPdfToExcel(currentFile);
+      });
+
+      // ---------- Download button handler ----------
+      downloadBtn.addEventListener('click', () => {
+        if (!workbookBlob) {
+          showError('No Excel file generated. Please convert first.');
+          return;
+        }
+        // Create download link
+        const url = URL.createObjectURL(workbookBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        // Sanitize filename: replace .pdf with .xlsx
+        const baseName = currentFile ? currentFile.name.replace(/\.pdf$/i, '') : 'export';
+        a.download = `${baseName}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        // Revoke after a moment
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      });
+
+      // ---------- Additional: prevent default drag on window ----------
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // If user selects another file while processing, abort previous and reset
+      fileInput.addEventListener('change', (e) => {
+        // If currently processing, reset first
+        if (isProcessing) {
+          // Force cancel by resetting state (processing loop will detect file change)
+          resetAll();
+        }
+        // Then set new file
+        if (e.target.files.length > 0) {
+          setFile(e.target.files[0]);
+        }
+      });
+
+      // Override drop to reset if processing
+      dropArea.addEventListener('drop', (e) => {
+        if (isProcessing) {
+          resetAll();
+        }
+        // handled by earlier listener
+      });
+
+      // Also reset if user clicks reset during processing
+      resetBtn.addEventListener('click', () => {
+        if (isProcessing) {
+          // force abort: reset state; the convert loop checks currentFile
+          resetAll();
+        } else {
+          resetAll();
+        }
+      });
+
+      // Initialize: disabled convert, hide download
+      resetAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Protector</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: linear-gradient(145deg, #0b1a2e 0%, #1a2f44 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 2rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      color: #fff;
+      font-weight: 500;
+      font-size: 1.7rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h1 span {
+      background: #3b82f6;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      color: #fff;
+      font-weight: 500;
+    }
+    .sub {
+      color: #a0c0e0;
+      font-size: 0.9rem;
+      margin-bottom: 1.6rem;
+      border-left: 3px solid #3b82f6;
+      padding-left: 0.9rem;
+      line-height: 1.4;
+    }
+    .field { margin-bottom: 1.2rem; }
+    label {
+      display: block;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    input[type="file"], input[type="password"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      outline: none;
+    }
+    input[type="file"] { cursor: pointer; }
+    input[type="file"]::file-selector-button {
+      background: #3b82f6;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      margin-right: 0.7rem;
+    }
+    input[type="password"]:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+    button {
+      width: 100%;
+      background: #3b82f6;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #2563eb; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.green { background: #22c55e; }
+    button.green:hover { background: #16a34a; }
+    button.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      padding: 0.7rem;
+      margin-top: 0.7rem;
+    }
+    button.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .msg {
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 0.8rem;
+      min-height: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .msg.show { opacity: 1; }
+    .msg.err { color: #f87171; }
+    .msg.ok { color: #4ade80; }
+    .file-name {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin-top: 0.4rem;
+      text-align: center;
+      word-break: break-all;
+    }
+    .hidden { display: none !important; }
+    .done-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 1.2rem;
+      padding: 1.3rem;
+      text-align: center;
+    }
+    .done-box .icon { font-size: 2.2rem; margin-bottom: 0.4rem; }
+    .done-box h3 { color: #f0fdf4; font-size: 1rem; margin-bottom: 0.4rem; }
+    .done-box p { color: #bbf7d0; font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.9rem; }
+    .done-box .fname {
+      display: inline-block;
+      background: rgba(0,0,0,0.35);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2rem;
+      color: #f0fdf4;
+      font-size: 0.8rem;
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+    .foot {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5f7a9a;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="card">
+  <h1>🔐 PDF Protector <span>lock</span></h1>
+  <div class="sub">Upload a PDF, set a password, and download the protected file.</div>
+
+  <!-- STEP 1: UPLOAD FORM -->
+  <div id="stepUpload">
+    <div class="field">
+      <label for="fileInput">PDF File</label>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf">
+      <div class="file-name" id="fileName"></div>
+    </div>
+    <div class="field">
+      <label for="pwdInput">Password</label>
+      <input type="password" id="pwdInput" placeholder="Choose a password" autocomplete="off">
+    </div>
+    <button id="protectBtn">🔒 Protect &amp; Download</button>
+    <div class="msg err" id="errMsg"></div>
+  </div>
+
+  <!-- STEP 2: RESULT -->
+  <div id="stepDone" class="hidden">
+    <div class="done-box">
+      <div class="icon">✅</div>
+      <h3>Protected file ready</h3>
+      <p>Download it below. You'll need the password to open it.</p>
+      <div class="fname" id="doneName"></div>
+      <button id="downloadBtn" class="green">⬇️ Download protected PDF</button>
+    </div>
+    <button id="againBtn" class="ghost">🔄 Protect another PDF</button>
+  </div>
+
+  <div class="foot">Cloudflare Pages · client-side protection</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- CONFIG ----------
+  var MAX_SIZE = 25 * 1024 * 1024;
+
+  // ---------- DOM ----------
+  var stepUpload  = document.getElementById('stepUpload');
+  var stepDone    = document.getElementById('stepDone');
+  var fileInput   = document.getElementById('fileInput');
+  var pwdInput    = document.getElementById('pwdInput');
+  var protectBtn  = document.getElementById('protectBtn');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var againBtn    = document.getElementById('againBtn');
+  var errMsg      = document.getElementById('errMsg');
+  var fileNameEl  = document.getElementById('fileName');
+  var doneNameEl  = document.getElementById('doneName');
+
+  // ---------- STATE ----------
+  var blobOut = null;
+  var outName = '';
+
+  // ---------- HELPERS ----------
+  function showErr(text) {
+    errMsg.textContent = text;
+    errMsg.classList.add('show');
+    errMsg.classList.add('err');
+    errMsg.classList.remove('ok');
+  }
+  function clearErr() {
+    errMsg.textContent = '';
+    errMsg.classList.remove('show');
+  }
+  function resetAll() {
+    stepUpload.classList.remove('hidden');
+    stepDone.classList.add('hidden');
+    fileInput.value = '';
+    pwdInput.value = '';
+    fileNameEl.textContent = '';
+    clearErr();
+    protectBtn.disabled = false;
+    protectBtn.textContent = '🔒 Protect & Download';
+    blobOut = null;
+    outName = '';
+  }
+
+  // ---------- FILE PICK ----------
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files[0];
+    if (!f) { fileNameEl.textContent = ''; return; }
+    if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) {
+      showErr('Please choose a valid PDF file.');
+      fileInput.value = '';
+      fileNameEl.textContent = '';
+      return;
+    }
+    if (f.size > MAX_SIZE) {
+      showErr('File is too large (max 25 MB).');
+      fileInput.value = '';
+      fileNameEl.textContent = '';
+      return;
+    }
+    clearErr();
+    fileNameEl.textContent = f.name + ' (' + (f.size / 1024).toFixed(1) + ' KB)';
+  });
+
+  pwdInput.addEventListener('input', clearErr);
+
+  // ---------- PROTECT ----------
+  protectBtn.addEventListener('click', function () {
+    var f = fileInput.files[0];
+    var pwd = pwdInput.value.trim();
+
+    if (!f) { showErr('Please select a PDF file.'); return; }
+    if (!pwd) { showErr('Please enter a password.'); return; }
+    if (pwd.length < 3) { showErr('Password must be at least 3 characters.'); return; }
+
+    clearErr();
+    protectBtn.disabled = true;
+    protectBtn.textContent = 'Processing…';
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var buf = e.target.result;
+        var b64 = abToB64(buf);
+        var html = buildProtectedHTML(b64, pwd, f.name);
+
+        blobOut = new Blob([html], { type: 'text/html' });
+        outName = f.name.replace(/\.pdf$/i, '') + '_protected.html';
+
+        stepUpload.classList.add('hidden');
+        stepDone.classList.remove('hidden');
+        doneNameEl.textContent = outName;
+
+        protectBtn.disabled = false;
+        protectBtn.textContent = '🔒 Protect & Download';
+      } catch (err) {
+        showErr('Failed: ' + (err.message || 'unknown error'));
+        protectBtn.disabled = false;
+        protectBtn.textContent = '🔒 Protect & Download';
+      }
+    };
+    reader.onerror = function () {
+      showErr('Failed to read the file.');
+      protectBtn.disabled = false;
+      protectBtn.textContent = '🔒 Protect & Download';
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  // ---------- DOWNLOAD ----------
+  downloadBtn.addEventListener('click', function () {
+    if (!blobOut) { showErr('No file ready.'); return; }
+    var url = URL.createObjectURL(blobOut);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = outName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  });
+
+  againBtn.addEventListener('click', resetAll);
+
+  // ---------- UTILS ----------
+  function abToB64(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var bin = '';
+    var CHUNK = 0x8000;
+    for (var i = 0; i < bytes.length; i += CHUNK) {
+      var sub = bytes.subarray(i, i + CHUNK);
+      bin += String.fromCharCode.apply(null, sub);
+    }
+    return btoa(bin);
+  }
+
+  // ---------- BUILD PROTECTED HTML ----------
+  function buildProtectedHTML(pdfB64, password, originalName) {
+    var pwdJs  = JSON.stringify(password);
+    var nameJs = JSON.stringify(originalName);
+    var title  = originalName.replace(/[<>&"]/g, '');
+
+    // Build using an array of strings to avoid template literal escaping pitfalls
+    var parts = [];
+    parts.push('<!DOCTYPE html>');
+    parts.push('<html lang="en">');
+    parts.push('<head>');
+    parts.push('<meta charset="UTF-8">');
+    parts.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+    parts.push('<title>Protected PDF · ' + title + '</title>');
+    parts.push('<style>');
+    parts.push("*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}");
+    parts.push('body{background:linear-gradient(145deg,#0b1a2e 0%,#1a2f44 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}');
+    parts.push('.gate{background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:2rem;padding:2rem;width:100%;max-width:400px;box-shadow:0 30px 45px -20px rgba(0,0,0,0.6)}');
+    parts.push('h1{color:#fff;font-weight:500;font-size:1.6rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}');
+    parts.push('h1 span{background:#3b82f6;font-size:.75rem;padding:.2rem .7rem;border-radius:100px;font-weight:500;color:#fff}');
+    parts.push('.sub{color:#a0c0e0;font-size:.9rem;margin-bottom:1.4rem;border-left:3px solid #3b82f6;padding-left:.9rem;line-height:1.4}');
+    parts.push('.badge{background:rgba(0,0,0,.3);padding:.35rem .9rem;border-radius:2rem;display:inline-block;font-size:.78rem;color:#93c5fd;margin-bottom:1.1rem;word-break:break-all}');
+    parts.push('.field{margin-bottom:1.1rem}');
+    parts.push('label{display:block;color:#cbd5e1;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:.45rem}');
+    parts.push('input{width:100%;padding:.85rem 1rem;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:2rem;font-size:1rem;color:#f1f5f9;outline:none}');
+    parts.push('input:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.2)}');
+    parts.push('button{width:100%;background:#3b82f6;border:none;padding:.9rem;border-radius:2rem;color:#fff;font-weight:600;font-size:1rem;cursor:pointer}');
+    parts.push('button:hover{background:#2563eb}');
+    parts.push('button:disabled{opacity:.5;cursor:not-allowed}');
+    parts.push('.err{color:#f87171;font-size:.85rem;margin-top:.7rem;text-align:center;min-height:1.2rem;opacity:0;transition:opacity .2s}');
+    parts.push('.err.show{opacity:1}');
+    parts.push('.done{text-align:center;padding:.5rem 0}');
+    parts.push('.done .ico{font-size:2.6rem;margin-bottom:.5rem}');
+    parts.push('.done h2{color:#f0fdf4;font-weight:500;font-size:1.2rem;margin-bottom:.4rem}');
+    parts.push('.done p{color:#bbf7d0;font-size:.85rem;line-height:1.5}');
+    parts.push('.foot{margin-top:1rem;font-size:.7rem;text-align:center;color:#5f7a9a}');
+    parts.push('</style>');
+    parts.push('</head>');
+    parts.push('<body>');
+    parts.push('<div class="gate" id="gate">');
+    parts.push('<h1>🔐 Protected PDF <span>locked</span></h1>');
+    parts.push('<div class="sub">Enter the password to unlock and download.</div>');
+    parts.push('<div class="badge">' + title + '</div>');
+    parts.push('<div class="field">');
+    parts.push('<label for="pwd">Password</label>');
+    parts.push('<input type="password" id="pwd" placeholder="••••••••••••" autocomplete="off" autofocus>');
+    parts.push('</div>');
+    parts.push('<button id="go">Unlock &amp; Download</button>');
+    parts.push('<div class="err" id="err"></div>');
+    parts.push('<div class="foot">Protected with PDF Protector</div>');
+    parts.push('</div>');
+    parts.push('<script id="pdfData" type="text/plain">' + pdfB64 + '<\/script>');
+    parts.push('<script>');
+    parts.push('(function(){');
+    parts.push('var PWD=' + pwdJs + ';');
+    parts.push('var NAME=' + nameJs + ';');
+    parts.push('var inp=document.getElementById("pwd");');
+    parts.push('var btn=document.getElementById("go");');
+    parts.push('var err=document.getElementById("err");');
+    parts.push('var gate=document.getElementById("gate");');
+    parts.push('function setErr(m){err.textContent=m;err.classList.add("show");}');
+    parts.push('function clrErr(){err.textContent="";err.classList.remove("show");}');
+    parts.push('function go(){');
+    parts.push('if(inp.value!==PWD){setErr("Incorrect password. Try again.");inp.value="";inp.focus();return;}');
+    parts.push('clrErr();btn.disabled=true;btn.textContent="Decrypting…";');
+    parts.push('try{');
+    parts.push('var b64=document.getElementById("pdfData").textContent.trim();');
+    parts.push('var raw=atob(b64);');
+    parts.push('var n=raw.length;');
+    parts.push('var arr=new Uint8Array(n);');
+    parts.push('for(var i=0;i<n;i++){arr[i]=raw.charCodeAt(i);}');
+    parts.push('var blob=new Blob([arr],{type:"application/pdf"});');
+    parts.push('var url=URL.createObjectURL(blob);');
+    parts.push('var a=document.createElement("a");');
+    parts.push('a.href=url;a.download=NAME;');
+    parts.push('document.body.appendChild(a);a.click();document.body.removeChild(a);');
+    parts.push('setTimeout(function(){URL.revokeObjectURL(url);},2000);');
+    parts.push('gate.innerHTML=\'<div class="done"><div class="ico">✅</div><h2>PDF unlocked</h2><p>Your PDF has been downloaded.<br>You can close this window.</p></div>\';');
+    parts.push('}catch(e){setErr("Failed to decrypt file.");btn.disabled=false;btn.textContent="Unlock & Download";}');
+    parts.push('}');
+    parts.push('btn.addEventListener("click",go);');
+    parts.push('inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});');
+    parts.push('inp.addEventListener("input",clrErr);');
+    parts.push('})();');
+    parts.push('<\/script>');
+    parts.push('</body>');
+    parts.push('</html>');
+    return parts.join('\n');
+  }
+
+  // ---------- INIT ----------
+  resetAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math worksheet generator · adjustable difficulty</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #e9eef3;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem 0;
+      color: #0b1b2b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .subhead {
+      color: #3e5e7a;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      border-left: 5px solid #3b82f6;
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 2.5rem;
+      align-items: flex-end;
+      background: #f1f6fc;
+      padding: 1.5rem 1.8rem;
+      border-radius: 1.8rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d9e4f0;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .control-group label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #1f4a7a;
+    }
+    .control-group select,
+    .control-group input {
+      padding: 0.7rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid #bdd3e8;
+      background: white;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0b1b2b;
+      cursor: pointer;
+      min-width: 160px;
+      transition: 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .control-group select:focus,
+    .control-group input:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+      border-color: transparent;
+    }
+    .control-group input[type="number"] {
+      width: 120px;
+      min-width: 100px;
+    }
+    .btn {
+      background: #0b1b2b;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 3rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+      box-shadow: 0 8px 18px -6px rgba(11, 27, 43, 0.25);
+      border: 1px solid #1f3a5a;
+      letter-spacing: 0.01em;
+    }
+    .btn:hover {
+      background: #1f3a5a;
+      transform: scale(1.01);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn.secondary {
+      background: white;
+      color: #0b1b2b;
+      border: 1px solid #bdd3e8;
+      box-shadow: none;
+    }
+    .btn.secondary:hover {
+      background: #eef4fa;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .action-bar .btn-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .worksheet-panel {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      border: 1px solid #dde7f0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+    }
+    .worksheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.8rem;
+      background: #f9fcff;
+      border-bottom: 1px solid #dde7f0;
+    }
+    .worksheet-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+      color: #0b1b2b;
+    }
+    .meta-badge {
+      font-size: 0.8rem;
+      background: #e2ebf5;
+      color: #1f4a7a;
+      padding: 0.35rem 1rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .worksheet-content {
+      padding: 2rem 2rem 1.8rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 3rem;
+    }
+    @media (max-width: 700px) {
+      .worksheet-content {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      .controls {
+        padding: 1rem 1.2rem;
+      }
+    }
+    .problem-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .problem-list li {
+      font-size: 1.2rem;
+      font-family: 'Courier New', 'Fira Code', monospace;
+      font-weight: 500;
+      padding: 0.4rem 0.2rem 0.4rem 0;
+      border-bottom: 1px dashed #d4e0ec;
+      color: #101f2f;
+      display: flex;
+      align-items: center;
+    }
+    .problem-index {
+      display: inline-block;
+      width: 2rem;
+      color: #6b8aa8;
+      font-weight: 400;
+      font-size: 0.95rem;
+      font-family: system-ui, sans-serif;
+    }
+    .answer-key {
+      margin-top: 1.2rem;
+      background: #f3f8fe;
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid #cddef0;
+    }
+    .answer-key h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #1f4a7a;
+      margin: 0 0 0.9rem 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 0.6rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0b1b2b;
+    }
+    .answer-grid span {
+      background: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d9e4f0;
+      text-align: center;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: #7b95ae;
+      letter-spacing: 0.01em;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="card">
+  <h1>📐 Math worksheet generator</h1>
+  <div class="subhead">Adjustable difficulty · answer key included · download as HTML</div>
+
+  <!-- controls -->
+  <div class="controls">
+    <div class="control-group">
+      <label for="difficultySelect">Difficulty</label>
+      <select id="difficultySelect">
+        <option value="easy">Easy (1–10)</option>
+        <option value="medium" selected>Medium (1–20)</option>
+        <option value="hard">Hard (1–50)</option>
+        <option value="expert">Expert (1–100)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="operationSelect">Operation</label>
+      <select id="operationSelect">
+        <option value="add" selected>Addition (+)</option>
+        <option value="sub">Subtraction (−)</option>
+        <option value="mul">Multiplication (×)</option>
+        <option value="div">Division (÷)</option>
+        <option value="mixed">Mixed (all)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="problemCount">Problems</label>
+      <input type="number" id="problemCount" min="4" max="30" value="12" step="1">
+    </div>
+    <button class="btn" id="generateBtn">🔄 Generate worksheet</button>
+  </div>
+
+  <!-- action bar: download, toggle answer key -->
+  <div class="action-bar">
+    <div class="btn-group">
+      <button class="btn secondary" id="downloadBtn">⬇ Download HTML</button>
+    </div>
+    <button class="btn secondary" id="toggleAnswerBtn">👁️ Hide answer key</button>
+  </div>
+
+  <!-- worksheet display -->
+  <div class="worksheet-panel" id="worksheetPanel">
+    <div class="worksheet-header">
+      <h2>📝 Practice worksheet</h2>
+      <span class="meta-badge" id="difficultyBadge">Medium</span>
+    </div>
+    <div class="worksheet-content">
+      <!-- problems column -->
+      <div>
+        <ul class="problem-list" id="problemList">
+          <!-- dynamically filled -->
+        </ul>
+      </div>
+      <!-- answer key column (initially visible) -->
+      <div id="answerKeyContainer">
+        <div class="answer-key" id="answerKeyBlock">
+          <h3>✅ Answer key</h3>
+          <div class="answer-grid" id="answerGrid">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">
+    Click generate to create a new sheet · answer key included
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const difficultySelect = document.getElementById('difficultySelect');
+    const operationSelect = document.getElementById('operationSelect');
+    const problemCountInput = document.getElementById('problemCount');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const toggleAnswerBtn = document.getElementById('toggleAnswerBtn');
+    const problemListEl = document.getElementById('problemList');
+    const answerGridEl = document.getElementById('answerGrid');
+    const answerKeyContainer = document.getElementById('answerKeyContainer');
+    const difficultyBadge = document.getElementById('difficultyBadge');
+
+    // state
+    let currentProblems = [];        // array of { text, answer }
+    let answerKeyVisible = true;
+
+    // ---- helpers ----
+    function getRange(difficulty) {
+      switch (difficulty) {
+        case 'easy': return { min: 1, max: 10 };
+        case 'medium': return { min: 1, max: 20 };
+        case 'hard': return { min: 1, max: 50 };
+        case 'expert': return { min: 1, max: 100 };
+        default: return { min: 1, max: 20 };
+      }
+    }
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // generate a single math problem based on operation & range
+    function generateProblem(operation, range) {
+      const { min, max } = range;
+      let a, b, answer, text;
+
+      if (operation === 'mixed') {
+        const ops = ['add', 'sub', 'mul', 'div'];
+        const chosen = ops[Math.floor(Math.random() * ops.length)];
+        return generateProblem(chosen, range);
+      }
+
+      if (operation === 'add') {
+        a = randomInt(min, max);
+        b = randomInt(min, max);
+        answer = a + b;
+        text = `${a} + ${b} =`;
+      } else if (operation === 'sub') {
+        a = randomInt(min, max);
+        b = randomInt(min, max);
+        // ensure no negative results (for simplicity)
+        if (a < b) [a, b] = [b, a];
+        answer = a - b;
+        text = `${a} − ${b} =`;
+      } else if (operation === 'mul') {
+        // for multiplication, keep numbers smaller if needed? we use same range but cap for sanity
+        let mulMin = Math.max(1, Math.floor(min / 2));
+        let mulMax = Math.min(max, 15);   // avoid huge numbers for kids
+        if (mulMax < mulMin) mulMax = mulMin + 5;
+        a = randomInt(mulMin, mulMax);
+        b = randomInt(mulMin, mulMax);
+        answer = a * b;
+        text = `${a} × ${b} =`;
+      } else { // division
+        // generate divisor and quotient, then dividend = divisor * quotient
+        let divMin = Math.max(1, Math.floor(min / 3));
+        let divMax = Math.max(3, Math.floor(max / 3));
+        if (divMax < divMin) divMax = divMin + 2;
+        b = randomInt(divMin, divMax);          // divisor
+        let quotient = randomInt(divMin, divMax); // result
+        a = b * quotient;
+        // but a might exceed max – if so, adjust quotient
+        if (a > max * 2) {
+          quotient = Math.max(2, Math.floor(max / b));
+          a = b * quotient;
+        }
+        answer = quotient;
+        text = `${a} ÷ ${b} =`;
+      }
+
+      return { text, answer };
+    }
+
+    // generate full worksheet
+    function generateWorksheet() {
+      const difficulty = difficultySelect.value;
+      const operation = operationSelect.value;
+      let count = parseInt(problemCountInput.value, 10);
+      if (isNaN(count) || count < 4) count = 4;
+      if (count > 30) count = 30;
+      problemCountInput.value = count;
+
+      const range = getRange(difficulty);
+      const problems = [];
+      for (let i = 0; i < count; i++) {
+        problems.push(generateProblem(operation, range));
+      }
+      return problems;
+    }
+
+    // render problems and answers
+    function renderWorksheet(problems) {
+      // problems list
+      problemListEl.innerHTML = '';
+      problems.forEach((prob, index) => {
+        const li = document.createElement('li');
+        const idxSpan = document.createElement('span');
+        idxSpan.className = 'problem-index';
+        idxSpan.textContent = (index + 1) + '.';
+        li.appendChild(idxSpan);
+        li.appendChild(document.createTextNode(' ' + prob.text));
+        problemListEl.appendChild(li);
+      });
+
+      // answer grid
+      answerGridEl.innerHTML = '';
+      problems.forEach((prob, index) => {
+        const span = document.createElement('span');
+        // show answer with small number
+        span.textContent = `${index+1}: ${prob.answer}`;
+        answerGridEl.appendChild(span);
+      });
+
+      // update badge
+      const diffText = difficultySelect.options[difficultySelect.selectedIndex]?.text || 'Medium';
+      difficultyBadge.textContent = diffText.split(' ')[0];
+    }
+
+    // refresh worksheet with current settings
+    function refresh() {
+      currentProblems = generateWorksheet();
+      renderWorksheet(currentProblems);
+      // ensure answer key visible state is applied
+      applyAnswerVisibility();
+    }
+
+    // show/hide answer key
+    function applyAnswerVisibility() {
+      if (answerKeyVisible) {
+        answerKeyContainer.classList.remove('hidden');
+        toggleAnswerBtn.textContent = '👁️ Hide answer key';
+      } else {
+        answerKeyContainer.classList.add('hidden');
+        toggleAnswerBtn.textContent = '👁️ Show answer key';
+      }
+    }
+
+    // toggle answer key
+    function toggleAnswerKey() {
+      answerKeyVisible = !answerKeyVisible;
+      applyAnswerVisibility();
+    }
+
+    // ----- download HTML (includes current worksheet with styles, no external) -----
+    function downloadWorksheet() {
+      // build a standalone HTML with the same visual style but only the worksheet (and optionally controls frozen)
+      // We'll embed the current problems and answers, plus the same CSS, and also include the generator controls for
+      // a static snapshot? Actually user wants to download a worksheet — we make a clean printable HTML with
+      // the current problems + answer key (styled) but without interactive controls? Simpler: download full page
+      // with all current state? But easier: we generate a clean, static HTML with only worksheet + answer key,
+      // including inline CSS (copied). No JS needed. This is a reliable "worksheet file".
+      
+      const difficulty = difficultySelect.value;
+      const operation = operationSelect.value;
+      const count = currentProblems.length;
+
+      // build problems HTML
+      let problemsHTML = '';
+      currentProblems.forEach((prob, idx) => {
+        problemsHTML += `<li><span class="problem-index">${idx+1}.</span> ${prob.text}</li>`;
+      });
+
+      // build answers HTML
+      let answersHTML = '';
+      currentProblems.forEach((prob, idx) => {
+        answersHTML += `<span>${idx+1}: ${prob.answer}</span>`;
+      });
+
+      const diffLabel = difficultySelect.options[difficultySelect.selectedIndex]?.text || 'Medium';
+
+      // construct full HTML string, with same styles + no interactive controls (except maybe print)
+      const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math worksheet · ${diffLabel} · ${count} problems</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 2rem; }
+    .card { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15); padding: 2rem 2rem 2.5rem; border: 1px solid #e9eef3; }
+    h1 { font-size: 2rem; font-weight: 600; color: #0b1b2b; margin: 0 0 0.25rem; }
+    .subhead { color: #3e5e7a; margin-bottom: 1.5rem; border-left: 5px solid #3b82f6; padding-left: 1rem; }
+    .worksheet-panel { background: #ffffff; border-radius: 1.5rem; border: 1px solid #dde7f0; overflow: hidden; margin-top: 1rem; }
+    .worksheet-header { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.8rem; background: #f9fcff; border-bottom: 1px solid #dde7f0; }
+    .worksheet-header h2 { font-size: 1.25rem; font-weight: 600; margin: 0; color: #0b1b2b; }
+    .meta-badge { font-size: 0.8rem; background: #e2ebf5; color: #1f4a7a; padding: 0.35rem 1rem; border-radius: 3rem; font-weight: 600; text-transform: uppercase; }
+    .worksheet-content { padding: 2rem 2rem 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+    @media (max-width: 700px) { .worksheet-content { grid-template-columns: 1fr; } .card { padding: 1.5rem; } }
+    .problem-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .problem-list li { font-size: 1.2rem; font-family: 'Courier New', monospace; font-weight: 500; padding: 0.4rem 0.2rem 0.4rem 0; border-bottom: 1px dashed #d4e0ec; color: #101f2f; display: flex; align-items: center; }
+    .problem-index { display: inline-block; width: 2rem; color: #6b8aa8; font-weight: 400; font-size: 0.95rem; font-family: system-ui, sans-serif; }
+    .answer-key { margin-top: 1.2rem; background: #f3f8fe; border-radius: 1.2rem; padding: 1.4rem 1.8rem; border: 1px solid #cddef0; }
+    .answer-key h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.03em; color: #1f4a7a; margin: 0 0 0.9rem; font-weight: 700; }
+    .answer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 0.6rem 1rem; font-family: 'Courier New', monospace; font-size: 1rem; font-weight: 500; color: #0b1b2b; }
+    .answer-grid span { background: white; padding: 0.2rem 0.5rem; border-radius: 0.5rem; border: 1px solid #d9e4f0; text-align: center; }
+    .footer-note { text-align: center; margin-top: 1.8rem; font-size: 0.8rem; color: #7b95ae; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>📐 Math worksheet</h1>
+  <div class="subhead">${diffLabel} · ${count} problems · answer key included</div>
+  <div class="worksheet-panel">
+    <div class="worksheet-header">
+      <h2>📝 Practice worksheet</h2>
+      <span class="meta-badge">${diffLabel.split(' ')[0]}</span>
+    </div>
+    <div class="worksheet-content">
+      <div>
+        <ul class="problem-list">
+          ${problemsHTML || '<li>No problems generated</li>'}
+        </ul>
+      </div>
+      <div>
+        <div class="answer-key">
+          <h3>✅ Answer key</h3>
+          <div class="answer-grid">
+            ${answersHTML || '<span>—</span>'}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">Math worksheet generator · cloudflare ready</div>
+</div>
+</body>
+</html>`;
+
+      // create download
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `math-worksheet-${difficulty}-${count}q.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ----- initial load & event listeners -----
+    function init() {
+      // generate first worksheet
+      refresh();
+
+      // generate button
+      generateBtn.addEventListener('click', refresh);
+
+      // when difficulty or operation changes, also regenerate? we only refresh on generate.
+      // But to keep UI intuitive, we can regenerate on select change (optional) — we'll do it.
+      difficultySelect.addEventListener('change', refresh);
+      operationSelect.addEventListener('change', refresh);
+      problemCountInput.addEventListener('change', function() {
+        let v = parseInt(this.value, 10);
+        if (isNaN(v) || v < 4) this.value = 4;
+        if (v > 30) this.value = 30;
+        refresh();
+      });
+
+      // toggle answer key
+      toggleAnswerBtn.addEventListener('click', toggleAnswerKey);
+
+      // download
+      downloadBtn.addEventListener('click', downloadWorksheet);
+    }
+
+    // start
+    init();
+  })();
+</script>
+</body>
+</html>

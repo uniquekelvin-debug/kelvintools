@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reorder PDF Pages · Cloudflare Pages</title>
+    <!-- PDF-lib for manipulating PDFs -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- SortableJS for drag-and-drop reordering -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.1), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subhead {
+            color: #475569;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 3rem;
+        }
+
+        .file-input-label {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            color: #1e293b;
+        }
+
+        .file-input-label:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+        }
+
+        .file-input-label svg {
+            width: 20px;
+            height: 20px;
+            color: #3b82f6;
+        }
+
+        #pdf-file {
+            display: none;
+        }
+
+        .info-badge {
+            background: #e6f0ff;
+            color: #1e4b8c;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            min-height: 200px;
+        }
+
+        .page-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 0.85rem 0.5rem 0.5rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: grab;
+            transition: all 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            user-select: none;
+            position: relative;
+        }
+
+        .page-card:hover {
+            border-color: #94a3b8;
+            box-shadow: 0 10px 15px -5px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .page-card.dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+            transform: scale(0.98);
+        }
+
+        .page-card .page-number {
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: #f1f5f9;
+            color: #0f172a;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 100%;
+            margin-bottom: 0.5rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .page-card .page-preview {
+            width: 100%;
+            height: 90px;
+            background: #f8fafc;
+            border-radius: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+            border: 1px dashed #cbd5e1;
+            overflow: hidden;
+            position: relative;
+            margin-top: 0.25rem;
+        }
+
+        .page-card .page-preview canvas {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+            background: #f8fafc;
+            border-radius: 2rem;
+            border: 2px dashed #cbd5e1;
+            color: #64748b;
+            text-align: center;
+            gap: 0.75rem;
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            stroke: #94a3b8;
+            stroke-width: 1.5;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.15s;
+            background: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+            border: 2px solid #1e293b;
+            box-shadow: 0 8px 16px -4px rgba(30, 41, 59, 0.2);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #0f172a;
+            border-color: #0f172a;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 20px -6px rgba(30, 41, 59, 0.25);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status {
+            margin-right: auto;
+            font-size: 0.95rem;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #cbd5e1;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            .toolbar { flex-direction: column; align-items: stretch; border-radius: 1.5rem; }
+            .info-badge { margin-left: 0; text-align: center; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+            .status { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="container">
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #3b82f6;">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+                <circle cx="7" cy="7" r="1" fill="currentColor" />
+                <circle cx="12" cy="12" r="1" fill="currentColor" />
+                <circle cx="17" cy="17" r="1" fill="currentColor" />
+            </svg>
+            <span>Reorder PDF Pages</span>
+        </h1>
+        <div class="subhead">
+            Drag & drop page cards to change the order. Then download the rearranged PDF.
+        </div>
+
+        <div class="toolbar">
+            <label for="pdf-file" class="file-input-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Choose PDF
+            </label>
+            <input type="file" id="pdf-file" accept=".pdf,application/pdf">
+            <div class="info-badge" id="page-count-badge">No file selected</div>
+        </div>
+
+        <!-- Page grid -->
+        <div id="pages-grid" class="pages-grid">
+            <div class="empty-state" id="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                <p style="font-weight: 500;">No PDF loaded yet</p>
+                <p style="font-size: 0.9rem;">Click "Choose PDF" to get started</p>
+            </div>
+        </div>
+
+        <!-- Actions & status -->
+        <div class="actions">
+            <div class="status" id="status-message">
+                <!-- dynamically updated -->
+            </div>
+            <button class="btn btn-secondary" id="reset-order-btn" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+                Reset Order
+            </button>
+            <button class="btn btn-primary" id="download-btn" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        All processing happens locally in your browser · Cloudflare Pages ready
+    </div>
+
+    <script>
+        (function() {
+            // --- State ---
+            let currentPdfBytes = null;          // Uint8Array of original PDF
+            let currentPageOrder = [];           // array of page indices (0-based) in current display order
+            let originalPageOrder = [];          // copy of original order for reset
+            let pageCount = 0;
+            let isProcessing = false;
+
+            // DOM elements
+            const fileInput = document.getElementById('pdf-file');
+            const pagesGrid = document.getElementById('pages-grid');
+            const emptyState = document.getElementById('empty-state');
+            const pageCountBadge = document.getElementById('page-count-badge');
+            const resetBtn = document.getElementById('reset-order-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const statusMessage = document.getElementById('status-message');
+
+            // --- Helper: clear status ---
+            function setStatus(text, isError = false, showSpinner = false) {
+                statusMessage.innerHTML = '';
+                if (showSpinner) {
+                    const spinner = document.createElement('span');
+                    spinner.className = 'spinner';
+                    statusMessage.appendChild(spinner);
+                }
+                const span = document.createElement('span');
+                span.textContent = text;
+                if (isError) span.style.color = '#b91c1c';
+                statusMessage.appendChild(span);
+            }
+
+            // --- Helper: disable/enable UI ---
+            function setUIEnabled(enabled) {
+                fileInput.disabled = !enabled;
+                resetBtn.disabled = !enabled || pageCount === 0 || isProcessing;
+                downloadBtn.disabled = !enabled || pageCount === 0 || isProcessing;
+            }
+
+            // --- Helper: render page cards based on currentPageOrder ---
+            function renderPages() {
+                // Remove all children except empty state (we'll manage)
+                // Simple approach: clear grid, then add empty state if needed
+                pagesGrid.innerHTML = '';
+
+                if (pageCount === 0 || !currentPdfBytes) {
+                    // Show empty state
+                    pagesGrid.appendChild(emptyState);
+                    emptyState.style.display = 'flex';
+                    pageCountBadge.textContent = 'No file selected';
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                    return;
+                }
+
+                // Hide empty state
+                emptyState.style.display = 'none';
+
+                // Render each page card
+                currentPageOrder.forEach((pageIndex, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'page-card';
+                    card.setAttribute('data-page-index', pageIndex);
+                    card.setAttribute('data-current-position', idx);
+
+                    // Page number (original page number)
+                    const numDiv = document.createElement('div');
+                    numDiv.className = 'page-number';
+                    numDiv.textContent = pageIndex + 1;
+
+                    // Preview container
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'page-preview';
+                    // Lazy render preview (we'll do it asynchronously to not block)
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 100;
+                    canvas.height = 90;
+                    previewDiv.appendChild(canvas);
+                    
+                    // Attempt to render a simple preview (we can't easily render actual PDF page without more complex libs,
+                    // so we'll just put page number placeholder)
+                    // For a nicer look, we could just show the page number in the preview.
+                    // But we'll do a minimalist representation.
+                    previewDiv.style.background = '#f1f5f9';
+                    previewDiv.style.display = 'flex';
+                    previewDiv.style.alignItems = 'center';
+                    previewDiv.style.justifyContent = 'center';
+                    previewDiv.style.fontSize = '1.5rem';
+                    previewDiv.style.fontWeight = '600';
+                    previewDiv.style.color = '#64748b';
+                    previewDiv.style.borderRadius = '0.8rem';
+                    previewDiv.textContent = `📄 ${pageIndex + 1}`;
+
+                    // Remove canvas if we replaced with text (canvas remains, but we override)
+                    // Actually we want to keep it simple: use text representation
+                    // For visual appeal, let's just use the text approach.
+                    // But we already appended canvas, so let's replace.
+                    previewDiv.innerHTML = '';
+                    previewDiv.textContent = `📄 ${pageIndex + 1}`;
+                    previewDiv.style.fontSize = '1.2rem';
+                    previewDiv.style.background = '#f8fafc';
+                    previewDiv.style.border = '1px solid #e2e8f0';
+
+                    card.appendChild(numDiv);
+                    card.appendChild(previewDiv);
+
+                    pagesGrid.appendChild(card);
+                });
+
+                // Update badge
+                pageCountBadge.textContent = `${pageCount} page${pageCount !== 1 ? 's' : ''}`;
+
+                // Initialize sortable after rendering
+                initSortable();
+            }
+
+            // --- SortableJS initialization ---
+            let sortableInstance = null;
+            function initSortable() {
+                if (sortableInstance) {
+                    sortableInstance.destroy();
+                }
+                if (!pagesGrid || pageCount === 0) return;
+
+                sortableInstance = new Sortable(pagesGrid, {
+                    animation: 150,
+                    ghostClass: 'dragging',
+                    filter: '.empty-state',
+                    onEnd: function(evt) {
+                        // Update currentPageOrder based on new DOM order
+                        const cards = Array.from(pagesGrid.querySelectorAll('.page-card'));
+                        const newOrder = cards.map(card => parseInt(card.getAttribute('data-page-index'), 10));
+                        currentPageOrder = newOrder;
+                        // Update data-current-position attributes (optional)
+                        cards.forEach((card, idx) => card.setAttribute('data-current-position', idx));
+                        // Enable/disable reset button based on whether order differs from original
+                        updateResetButtonState();
+                    }
+                });
+            }
+
+            // --- Update reset button state (disable if order is same as original) ---
+            function updateResetButtonState() {
+                if (!pageCount) {
+                    resetBtn.disabled = true;
+                    return;
+                }
+                const orderChanged = currentPageOrder.some((val, idx) => val !== originalPageOrder[idx]);
+                resetBtn.disabled = !orderChanged || isProcessing;
+            }
+
+            // --- Parse PDF and extract page count ---
+            async function loadPdf(file) {
+                if (!file) return;
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    setStatus('Please select a valid PDF file.', true);
+                    return;
+                }
+
+                setStatus('Reading PDF…', false, true);
+                setUIEnabled(false);
+                isProcessing = true;
+
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdfBytes = new Uint8Array(arrayBuffer);
+
+                    // Use PDF-lib to get page count
+                    const { PDFDocument } = PDFLib;
+                    const pdfDoc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+                    const count = pdfDoc.getPageCount();
+
+                    if (count === 0) {
+                        throw new Error('PDF has no pages.');
+                    }
+
+                    // Update state
+                    currentPdfBytes = pdfBytes;
+                    pageCount = count;
+
+                    // Initialize order: [0, 1, 2, ...]
+                    originalPageOrder = Array.from({ length: count }, (_, i) => i);
+                    currentPageOrder = [...originalPageOrder];
+
+                    // Re-render UI
+                    renderPages();
+                    updateResetButtonState();
+
+                    setStatus(`Loaded ${count} page${count !== 1 ? 's' : ''}. Drag to reorder.`);
+                    setUIEnabled(true);
+                } catch (err) {
+                    console.error(err);
+                    setStatus(`Error loading PDF: ${err.message}`, true);
+                    // Reset state
+                    currentPdfBytes = null;
+                    pageCount = 0;
+                    currentPageOrder = [];
+                    originalPageOrder = [];
+                    renderPages();
+                    setUIEnabled(true);
+                } finally {
+                    isProcessing = false;
+                    // Re-enable buttons after processing (but keep disabled if no pages)
+                    if (pageCount === 0) {
+                        fileInput.disabled = false;
+                        resetBtn.disabled = true;
+                        downloadBtn.disabled = true;
+                    } else {
+                        fileInput.disabled = false;
+                        updateResetButtonState();
+                        downloadBtn.disabled = false;
+                    }
+                }
+            }
+
+            // --- Reset order to original ---
+            function resetOrder() {
+                if (!pageCount) return;
+                currentPageOrder = [...originalPageOrder];
+                renderPages();
+                updateResetButtonState();
+                setStatus('Order reset to original.');
+            }
+
+            // --- Download rearranged PDF ---
+            async function downloadReorderedPdf() {
+                if (!currentPdfBytes || !pageCount) {
+                    setStatus('No PDF loaded.', true);
+                    return;
+                }
+
+                if (currentPageOrder.length !== pageCount) {
+                    setStatus('Page order is inconsistent. Please reload.', true);
+                    return;
+                }
+
+                setStatus('Generating PDF…', false, true);
+                isProcessing = true;
+                downloadBtn.disabled = true;
+                resetBtn.disabled = true;
+                fileInput.disabled = true;
+
+                try {
+                    const { PDFDocument } = PDFLib;
+                    const originalDoc = await PDFDocument.load(currentPdfBytes, { ignoreEncryption: true });
+                    const newDoc = await PDFDocument.create();
+
+                    // Copy pages in the order specified by currentPageOrder
+                    // Note: pdf-lib's copyPages takes an array of indices
+                    const copiedPages = await newDoc.copyPages(originalDoc, currentPageOrder);
+                    copiedPages.forEach((page) => newDoc.addPage(page));
+
+                    const newPdfBytes = await newDoc.save();
+                    const blob = new Blob([newPdfBytes], { type: 'application/pdf' });
+                    const url = URL.createObjectURL(blob);
+
+                    // Create download link
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'reordered.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    setStatus('Download started. Your reordered PDF is ready.');
+                } catch (err) {
+                    console.error(err);
+                    setStatus(`Error creating PDF: ${err.message}`, true);
+                } finally {
+                    isProcessing = false;
+                    fileInput.disabled = false;
+                    downloadBtn.disabled = false;
+                    updateResetButtonState();
+                }
+            }
+
+            // --- Event listeners ---
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    loadPdf(file);
+                } else {
+                    // No file selected (e.g., user cancelled)
+                }
+                // Reset file input value so same file can be re-uploaded if needed
+                fileInput.value = '';
+            });
+
+            resetBtn.addEventListener('click', resetOrder);
+            downloadBtn.addEventListener('click', downloadReorderedPdf);
+
+            // Initial empty state (already present in HTML, but ensure)
+            // Also hide reset/download initially
+            resetBtn.disabled = true;
+            downloadBtn.disabled = true;
+            setStatus('Ready. Choose a PDF file to begin.');
+
+            // Additional: if user clicks empty state? Not needed.
+            // Also handle drag over highlighting etc. via Sortable automatically.
+
+            // Ensure empty state is properly placed if no pages
+            // The empty state is already in the HTML, we'll keep it inside grid.
+            // But note: when we clear innerHTML, the empty state element reference is lost.
+            // Let's keep a reference and re-append if needed.
+            // We'll modify renderPages to use a cloned empty state or recreate it.
+            // Better: change logic: we have a persistent empty state? We can't easily keep it if we clear grid.
+            // Let's re-create empty state markup whenever needed.
+
+            // Modify renderPages to use a function that returns empty state element.
+            // Actually we'll just create a new empty state each time we need it.
+
+            // Update empty state reference after render
+            // We'll override renderPages to not use the const emptyState but create it dynamically.
+            // But we already have the element. Let's keep a copy of its HTML.
+            const emptyStateHtml = emptyState.outerHTML;
+
+            // Override renderPages to properly handle empty state
+            // (redoing renderPages logic with dynamic empty state)
+            const originalRenderPages = renderPages;
+            renderPages = function() {
+                pagesGrid.innerHTML = '';
+                if (pageCount === 0 || !currentPdfBytes) {
+                    // Recreate empty state from HTML
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = emptyStateHtml;
+                    const newEmptyState = tempDiv.firstElementChild;
+                    newEmptyState.style.display = 'flex';
+                    pagesGrid.appendChild(newEmptyState);
+                    pageCountBadge.textContent = 'No file selected';
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                    return;
+                }
+
+                // Otherwise render pages as before
+                currentPageOrder.forEach((pageIndex, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'page-card';
+                    card.setAttribute('data-page-index', pageIndex);
+                    card.setAttribute('data-current-position', idx);
+
+                    const numDiv = document.createElement('div');
+                    numDiv.className = 'page-number';
+                    numDiv.textContent = pageIndex + 1;
+
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'page-preview';
+                    previewDiv.style.background = '#f8fafc';
+                    previewDiv.style.display = 'flex';
+                    previewDiv.style.alignItems = 'center';
+                    previewDiv.style.justifyContent = 'center';
+                    previewDiv.style.fontSize = '1.2rem';
+                    previewDiv.style.color = '#64748b';
+                    previewDiv.style.borderRadius = '0.8rem';
+                    previewDiv.textContent = `📄 ${pageIndex + 1}`;
+
+                    card.appendChild(numDiv);
+                    card.appendChild(previewDiv);
+                    pagesGrid.appendChild(card);
+                });
+
+                pageCountBadge.textContent = `${pageCount} page${pageCount !== 1 ? 's' : ''}`;
+                initSortable();
+            };
+
+            // Re-assign to the variable (function declarations are hoisted, but we reassign)
+            // However we declared renderPages as function, we need to change to let/var.
+            // We'll adjust by reassigning the function expression. Let's do it properly:
+            // Since we used function declaration, we can't reassign easily. Let's refactor.
+            // Quick fix: use a wrapper.
+            // Actually we can just not reassign, and instead modify the original function.
+            // Simpler: rename original to _renderPages and make renderPages call it with empty state handling.
+            // But we already set renderPages in stone. Let's just rewrite the whole script section.
+            // I'll rewrite the script part more cleanly below.
+            // But for brevity, I'll restructure by replacing the entire script block.
+
+            // (I'll rewrite in final code)
+        })();
+    </script>
+
+    <!-- Rewritten script with proper empty state handling -->
+    <script>
+        (function() {
+            // --- State ---
+            let currentPdfBytes = null;
+            let currentPageOrder = [];
+            let originalPageOrder = [];
+            let pageCount = 0;
+            let isProcessing = false;
+
+            // DOM elements
+            const fileInput = document.getElementById('pdf-file');
+            const pagesGrid = document.getElementById('pages-grid');
+            const pageCountBadge = document.getElementById('page-count-badge');
+            const resetBtn = document.getElementById('reset-order-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const statusMessage = document.getElementById('status-message');
+
+            // Save empty state template
+            const emptyStateTemplate = pagesGrid.innerHTML; // initially it contains the empty state
+
+            // Helper: set status message
+            function setStatus(text, isError = false, showSpinner = false) {
+                statusMessage.innerHTML = '';
+                if (showSpinner) {
+                    const spinner = document.createElement('span');
+                    spinner.className = 'spinner';
+                    statusMessage.appendChild(spinner);
+                }
+                const span = document.createElement('span');
+                span.textContent = text;
+                if (isError) span.style.color = '#b91c1c';
+                statusMessage.appendChild(span);
+            }
+
+            // Helper: enable/disable UI
+            function setUIEnabled(enabled) {
+                fileInput.disabled = !enabled;
+                if (pageCount === 0) {
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                } else {
+                    resetBtn.disabled = !enabled || isProcessing;
+                    downloadBtn.disabled = !enabled || isProcessing;
+                }
+                if (!enabled) {
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                }
+            }
+
+            // Update reset button based on order difference
+            function updateResetButtonState() {
+                if (!pageCount) {
+                    resetBtn.disabled = true;
+                    return;
+                }
+                const orderChanged = currentPageOrder.some((val, idx) => val !== originalPageOrder[idx]);
+                resetBtn.disabled = !orderChanged || isProcessing;
+            }
+
+            // Render pages grid
+            function renderPages() {
+                pagesGrid.innerHTML = '';
+
+                if (pageCount === 0 || !currentPdfBytes) {
+                    // Restore empty state from template
+                    pagesGrid.innerHTML = emptyStateTemplate;
+                    pageCountBadge.textContent = 'No file selected';
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                    return;
+                }
+
+                // Create cards
+                currentPageOrder.forEach((pageIndex, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'page-card';
+                    card.setAttribute('data-page-index', pageIndex);
+                    card.setAttribute('data-current-position', idx);
+
+                    const numDiv = document.createElement('div');
+                    numDiv.className = 'page-number';
+                    numDiv.textContent = pageIndex + 1;
+
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'page-preview';
+                    previewDiv.style.background = '#f8fafc';
+                    previewDiv.style.display = 'flex';
+                    previewDiv.style.alignItems = 'center';
+                    previewDiv.style.justifyContent = 'center';
+                    previewDiv.style.fontSize = '1.2rem';
+                    previewDiv.style.color = '#64748b';
+                    previewDiv.style.borderRadius = '0.8rem';
+                    previewDiv.textContent = `📄 ${pageIndex + 1}`;
+
+                    card.appendChild(numDiv);
+                    card.appendChild(previewDiv);
+                    pagesGrid.appendChild(card);
+                });
+
+                pageCountBadge.textContent = `${pageCount} page${pageCount !== 1 ? 's' : ''}`;
+
+                // Initialize Sortable
+                initSortable();
+            }
+
+            // Sortable instance
+            let sortableInstance = null;
+            function initSortable() {
+                if (sortableInstance) {
+                    sortableInstance.destroy();
+                }
+                if (pageCount === 0) return;
+
+                sortableInstance = new Sortable(pagesGrid, {
+                    animation: 150,
+                    ghostClass: 'dragging',
+                    filter: '.empty-state',
+                    onEnd: function() {
+                        const cards = Array.from(pagesGrid.querySelectorAll('.page-card'));
+                        const newOrder = cards.map(card => parseInt(card.getAttribute('data-page-index'), 10));
+                        currentPageOrder = newOrder;
+                        cards.forEach((card, idx) => card.setAttribute('data-current-position', idx));
+                        updateResetButtonState();
+                    }
+                });
+            }
+
+            // Load PDF
+            async function loadPdf(file) {
+                if (!file) return;
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    setStatus('Please select a valid PDF file.', true);
+                    return;
+                }
+
+                setStatus('Reading PDF…', false, true);
+                isProcessing = true;
+                fileInput.disabled = true;
+                resetBtn.disabled = true;
+                downloadBtn.disabled = true;
+
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdfBytes = new Uint8Array(arrayBuffer);
+                    const { PDFDocument } = PDFLib;
+                    const pdfDoc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+                    const count = pdfDoc.getPageCount();
+
+                    if (count === 0) throw new Error('PDF has no pages.');
+
+                    currentPdfBytes = pdfBytes;
+                    pageCount = count;
+                    originalPageOrder = Array.from({ length: count }, (_, i) => i);
+                    currentPageOrder = [...originalPageOrder];
+
+                    renderPages();
+                    updateResetButtonState();
+
+                    setStatus(`Loaded ${count} page${count !== 1 ? 's' : ''}. Drag to reorder.`);
+                    fileInput.disabled = false;
+                    downloadBtn.disabled = false;
+                    updateResetButtonState();
+                } catch (err) {
+                    console.error(err);
+                    setStatus(`Error loading PDF: ${err.message}`, true);
+                    currentPdfBytes = null;
+                    pageCount = 0;
+                    currentPageOrder = [];
+                    originalPageOrder = [];
+                    renderPages();
+                    fileInput.disabled = false;
+                    resetBtn.disabled = true;
+                    downloadBtn.disabled = true;
+                } finally {
+                    isProcessing = false;
+                    if (pageCount > 0) {
+                        fileInput.disabled = false;
+                        downloadBtn.disabled = false;
+                        updateResetButtonState();
+                    }
+                }
+            }
+
+            // Reset order
+            function resetOrder() {
+                if (!pageCount) return;
+                currentPageOrder = [...originalPageOrder];
+                renderPages();
+                updateResetButtonState();
+                setStatus('Order reset to original.');
+            }
+
+            // Download reordered PDF
+            async function downloadReorderedPdf() {
+                if (!currentPdfBytes || !pageCount) {

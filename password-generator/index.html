@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator</title>
+<meta name="description" content="Generate strong random passwords in your browser. Nothing is sent or stored.">
+<style>
+:root{
+  --bg:#eef2f4; --card:#ffffff; --ink:#14232b; --muted:#5d7079; --line:#d5dee3;
+  --accent:#0b7a75; --accent-ink:#ffffff; --field:#f5f8f9;
+  --weak:#c0392b; --fair:#d68910; --good:#2e8b57; --strong:#0b7a75;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1a1f; --card:#17262d; --ink:#e8f1f4; --muted:#8fa5ae; --line:#2a3d46;
+    --accent:#3ec5bd; --accent-ink:#06201f; --field:#112027;
+    --weak:#ff7b6b; --fair:#f2b84b; --good:#5fd08f; --strong:#3ec5bd;}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:28px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.out{display:flex;gap:8px;margin-bottom:10px}
+#pw{flex:1;min-width:0;font:600 1.15rem ui-monospace,Menlo,Consolas,monospace;
+  padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+  background:var(--field);color:var(--ink);padding:0 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+  font-weight:600;width:100%;padding:14px;margin-top:20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#bar{height:100%;width:0;background:var(--weak);transition:width .2s,background .2s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:6px 0 22px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0 0 20px}
+fieldset{border:0;padding:0;margin:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.opt{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;cursor:pointer;font-size:.95rem}
+label.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.full{grid-column:1/-1}
+#msg{min-height:1.2em;font-size:.85rem;color:var(--muted);margin:12px 0 0;text-align:center}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<main>
+  <h1>Password generator</h1>
+  <p class="sub">Created in your browser. Nothing is sent or saved.</p>
+
+  <div class="out">
+    <input id="pw" readonly aria-label="Generated password">
+    <button id="copy" type="button">Copy</button>
+  </div>
+  <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+  <div class="meta"><span id="strength">Strength</span><span id="bits"></span></div>
+
+  <div class="row">
+    <label for="len"><strong>Length</strong></label>
+    <strong id="lenVal">16</strong>
+  </div>
+  <input id="len" type="range" min="6" max="64" value="16">
+
+  <fieldset>
+    <legend class="sr" style="position:absolute;left:-9999px">Character types</legend>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" id="lower" checked> Lowercase (a-z)</label>
+      <label class="opt"><input type="checkbox" id="upper" checked> Uppercase (A-Z)</label>
+      <label class="opt"><input type="checkbox" id="nums" checked> Numbers (0-9)</label>
+      <label class="opt"><input type="checkbox" id="syms" checked> Symbols (!@#$)</label>
+      <label class="opt full"><input type="checkbox" id="clear"> Avoid look-alikes (O, 0, l, 1, I)</label>
+    </div>
+  </fieldset>
+
+  <button id="gen" class="primary" type="button">Generate new password</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<script>
+(function(){
+  var SETS={
+    lower:"abcdefghijklmnopqrstuvwxyz",
+    upper:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    nums:"0123456789",
+    syms:"!@#$%^&*()-_=+[]{};:,.?/"
+  };
+  var $=function(id){return document.getElementById(id)};
+  var len=$("len"), pw=$("pw"), msg=$("msg");
+
+  // Unbiased random integer in [0, max) using the browser's secure generator
+  function rand(max){
+    var lim=Math.floor(4294967296/max)*max, a=new Uint32Array(1);
+    do{crypto.getRandomValues(a)}while(a[0]>=lim);
+    return a[0]%max;
+  }
+
+  function pool(key){
+    var s=SETS[key];
+    return $("clear").checked ? s.replace(/[O0lI1|]/g,"") : s;
+  }
+
+  function generate(){
+    var keys=["lower","upper","nums","syms"].filter(function(k){return $(k).checked});
+    if(!keys.length){
+      pw.value=""; msg.textContent="Select at least one character type.";
+      update(0,0); return;
+    }
+    msg.textContent="";
+    var n=+len.value, all="", out=[];
+    keys.forEach(function(k){all+=pool(k); out.push(pool(k)[rand(pool(k).length)])});
+    while(out.length<n) out.push(all[rand(all.length)]);
+    out=out.slice(0,n);
+    for(var i=out.length-1;i>0;i--){var j=rand(i+1),t=out[i];out[i]=out[j];out[j]=t}
+    pw.value=out.join("");
+    update(n,all.length);
+  }
+
+  function update(n,poolSize){
+    $("lenVal").textContent=len.value;
+    var bits=n&&poolSize?Math.round(n*Math.log2(poolSize)):0;
+    var label="Strength",color="var(--weak)",pct=Math.min(100,bits/128*100);
+    if(bits){
+      if(bits<50){label="Weak";color="var(--weak)"}
+      else if(bits<75){label="Fair";color="var(--fair)"}
+      else if(bits<100){label="Good";color="var(--good)"}
+      else{label="Strong";color="var(--strong)"}
+    }
+    $("strength").textContent=label;
+    $("bits").textContent=bits?bits+" bits":"";
+    $("bar").style.width=pct+"%";
+    $("bar").style.background=color;
+  }
+
+  function copy(){
+    if(!pw.value) return;
+    var done=function(){msg.textContent="Copied to clipboard."};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pw.value).then(done,function(){pw.select();document.execCommand("copy");done()});
+    }else{pw.select();document.execCommand("copy");done()}
+  }
+
+  len.addEventListener("input",generate);
+  ["lower","upper","nums","syms","clear"].forEach(function(id){$(id).addEventListener("change",generate)});
+  $("gen").addEventListener("click",generate);
+  $("copy").addEventListener("click",copy);
+  generate();
+})();
+</script>
+</body>
+</html>

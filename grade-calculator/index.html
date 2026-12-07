@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade calculator · weighted marks & class average</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #0b1b2f;
+    }
+
+    .card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 18px 0 rgba(0, 0, 0, 0.08);
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+      color: #102a43;
+      border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+      padding-bottom: 0.9rem;
+    }
+
+    h1 span {
+      background: #1e3a8a;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title i {
+      font-style: normal;
+      font-size: 1.3rem;
+    }
+
+    .entry-panel {
+      background: #ffffffd9;
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.4rem 1.6rem;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .marks-table th {
+      text-align: left;
+      font-weight: 500;
+      color: #475569;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .marks-table td {
+      padding: 0.7rem 0.2rem 0.4rem 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .marks-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .marks-table input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #f9fcff;
+      transition: 0.15s;
+      font-weight: 500;
+      color: #0b2b4a;
+    }
+
+    .marks-table input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .marks-table input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .marks-table input::-webkit-outer-spin-button,
+    .marks-table input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .weight-badge {
+      background: #eef4ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1e4a8b;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: white;
+      border: 1.5px solid #d0ddea;
+      padding: 0.7rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: white;
+      box-shadow: 0 6px 14px -6px #1e3a8a80;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .btn:hover {
+      background: #f1f7fe;
+      border-color: #b9d0e7;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+
+    .result-area {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fcff 100%);
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.6rem 1.8rem;
+      box-shadow: 0 10px 22px -10px rgba(0, 40, 80, 0.2);
+      border: 1px solid #d9e7f5;
+    }
+
+    .grade-big {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .grade-big .label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #486581;
+      letter-spacing: 0.02em;
+    }
+
+    .grade-value {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #0c2b4b;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+
+    .grade-value small {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #627d98;
+      letter-spacing: normal;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.4rem 0 1.2rem;
+    }
+
+    .stat-item {
+      background: #e7f0fd;
+      border-radius: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #cddff5;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #3b5f8a;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a2942;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .stat-number small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5f7d9c;
+      margin-left: 0.2rem;
+    }
+
+    .letter-badge {
+      display: inline-block;
+      background: #1e3a8a;
+      color: white;
+      padding: 0.3rem 1.3rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-top: 0.2rem;
+      box-shadow: 0 4px 10px -2px #1e3a8a70;
+    }
+
+    .class-average-block {
+      margin-top: 1.3rem;
+      padding-top: 1.2rem;
+      border-top: 2px dashed #bdd3ea;
+    }
+
+    .class-input-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .class-input-row input {
+      flex: 1;
+      min-width: 130px;
+      padding: 0.7rem 1rem;
+      border-radius: 2rem;
+      border: 1.5px solid #d0dfee;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      font-weight: 500;
+    }
+
+    .class-input-row input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px #2563eb20;
+    }
+
+    .class-input-row button {
+      background: white;
+      border: 1.5px solid #bacee6;
+      padding: 0.7rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.1s;
+      color: #1e3a5f;
+      font-family: inherit;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .class-input-row button:hover {
+      background: #e9f2fc;
+      border-color: #8fb0cf;
+    }
+
+    .class-average-result {
+      background: #ffffff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.5rem;
+      margin-top: 1rem;
+      border: 1px solid #d7e4f2;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #102a43;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .class-average-result span:first-child {
+      font-weight: 500;
+      color: #4d6a8a;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #6f8ba3;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .icon-em {
+      font-size: 1.2rem;
+    }
+
+    .footer-hint {
+      font-size: 0.7rem;
+      text-align: right;
+      color: #9bb3cc;
+      margin-top: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input::placeholder {
+      color: #b3c7db;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      📊 Grade calculator
+      <span>weighted</span>
+    </h1>
+
+    <div class="grid-2">
+      <!-- LEFT: MARKS ENTRY -->
+      <div class="entry-panel">
+        <div class="section-title">
+          <i>📝</i> Weighted marks
+        </div>
+
+        <table class="marks-table" id="marksTable">
+          <thead>
+            <tr>
+              <th>Assessment</th>
+              <th>Mark (%)</th>
+              <th>Weight (%)</th>
+            </tr>
+          </thead>
+          <tbody id="marksBody">
+            <!-- dynamic rows will be injected by JS, but we provide fallback -->
+          </tbody>
+        </table>
+
+        <div class="button-row">
+          <button class="btn" id="addRowBtn" title="Add another assessment">➕ Add row</button>
+          <button class="btn" id="resetRowsBtn" title="Reset to default 3 rows">⟲ Reset</button>
+        </div>
+
+        <div class="note">
+          <span class="icon-em">⚖️</span> Weights should sum to 100% (auto-normalized if not)
+        </div>
+      </div>
+
+      <!-- RIGHT: RESULTS + CLASS AVERAGE -->
+      <div class="result-area">
+        <div class="grade-big">
+          <div class="label">FINAL GRADE</div>
+          <div class="grade-value" id="finalGradeDisplay">—<small>%</small></div>
+          <div>
+            <span class="letter-badge" id="letterGradeBadge">—</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Weighted total</div>
+            <div class="stat-number" id="weightedTotalDisplay">0.0<small>%</small></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Total weight</div>
+            <div class="stat-number" id="totalWeightDisplay">0<small>%</small></div>
+          </div>
+        </div>
+
+        <!-- CLASS AVERAGE SECTION -->
+        <div class="class-average-block">
+          <div class="section-title" style="margin-bottom: 0.2rem;">
+            <i>👥</i> Class average
+          </div>
+          <div class="class-input-row">
+            <input type="number" id="classAvgInput" placeholder="Enter class avg %" min="0" max="100" step="0.1" value="75">
+            <button id="setClassAvgBtn">Set</button>
+          </div>
+          <div class="class-average-result">
+            <span>Class average</span>
+            <span id="classAvgDisplay">75.0%</span>
+          </div>
+          <div class="note" style="justify-content: flex-end;">
+            <span>✏️ you can type any number</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-hint">
+      ⚡ weighted marks · final grade · class average
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- DOM references -----
+      const marksBody = document.getElementById('marksBody');
+      const addRowBtn = document.getElementById('addRowBtn');
+      const resetRowsBtn = document.getElementById('resetRowsBtn');
+      const finalGradeDisplay = document.getElementById('finalGradeDisplay');
+      const letterGradeBadge = document.getElementById('letterGradeBadge');
+      const weightedTotalDisplay = document.getElementById('weightedTotalDisplay');
+      const totalWeightDisplay = document.getElementById('totalWeightDisplay');
+      const classAvgInput = document.getElementById('classAvgInput');
+      const setClassAvgBtn = document.getElementById('setClassAvgBtn');
+      const classAvgDisplay = document.getElementById('classAvgDisplay');
+
+      // ----- default rows (assessment name, mark, weight) -----
+      const DEFAULT_ROWS = [
+        { name: 'Homework', mark: 85, weight: 20 },
+        { name: 'Midterm', mark: 78, weight: 30 },
+        { name: 'Final exam', mark: 92, weight: 50 }
+      ];
+
+      // ----- state for class average (initialized from input) -----
+      let classAverageValue = 75.0;
+
+      // ----- helper: create row elements -----
+      function createRow(name = '', mark = '', weight = '') {
+        const tr = document.createElement('tr');
+
+        // assessment name cell (editable input)
+        const tdName = document.createElement('td');
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = 'e.g. Quiz';
+        nameInput.value = name;
+        nameInput.classList.add('assessment-name');
+        tdName.appendChild(nameInput);
+
+        // mark cell
+        const tdMark = document.createElement('td');
+        const markInput = document.createElement('input');
+        markInput.type = 'number';
+        markInput.min = '0';
+        markInput.max = '100';
+        markInput.step = '0.1';
+        markInput.placeholder = '0–100';
+        markInput.value = mark;
+        markInput.classList.add('mark-input');
+        tdMark.appendChild(markInput);
+
+        // weight cell
+        const tdWeight = document.createElement('td');
+        const weightInput = document.createElement('input');
+        weightInput.type = 'number';
+        weightInput.min = '0';
+        weightInput.max = '100';
+        weightInput.step = '0.1';
+        weightInput.placeholder = 'weight';
+        weightInput.value = weight;
+        weightInput.classList.add('weight-input');
+        tdWeight.appendChild(weightInput);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdMark);
+        tr.appendChild(tdWeight);
+
+        // attach input listeners to recalc
+        nameInput.addEventListener('input', recalcAll);
+        markInput.addEventListener('input', recalcAll);
+        weightInput.addEventListener('input', recalcAll);
+
+        return tr;
+      }
+
+      // ----- populate default rows -----
+      function loadDefaultRows() {
+        marksBody.innerHTML = '';
+        DEFAULT_ROWS.forEach(row => {
+          marksBody.appendChild(createRow(row.name, row.mark, row.weight));
+        });
+        recalcAll(); // recalc after loading
+      }
+
+      // ----- add a new empty row -----
+      function addNewRow() {
+        marksBody.appendChild(createRow('', '', ''));
+        recalcAll();
+      }
+
+      // ----- reset to default rows -----
+      function resetToDefault() {
+        loadDefaultRows();
+        // also reset class average input to default 75? keep as is (optional)
+        // but user might want class avg preserved, so we don't touch it unless requested
+        recalcAll();
+      }
+
+      // ----- extract rows data -----
+      function getRowsData() {
+        const rows = marksBody.querySelectorAll('tr');
+        const data = [];
+        rows.forEach(row => {
+          const nameInput = row.querySelector('.assessment-name');
+          const markInput = row.querySelector('.mark-input');
+          const weightInput = row.querySelector('.weight-input');
+
+          // if any input missing, skip (should not happen)
+          if (!markInput || !weightInput) return;
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          let mark = parseFloat(markInput.value);
+          let weight = parseFloat(weightInput.value);
+
+          if (isNaN(mark)) mark = 0;
+          if (isNaN(weight)) weight = 0;
+
+          // clamp marks between 0 and 100 (optional, but good UX)
+          mark = Math.min(100, Math.max(0, mark));
+          weight = Math.min(100, Math.max(0, weight));
+
+          data.push({ name, mark, weight });
+        });
+        return data;
+      }
+
+      // ----- calculate weighted grade and update UI -----
+      function recalcAll() {
+        const rows = getRowsData();
+
+        // if no rows, show 0
+        if (rows.length === 0) {
+          finalGradeDisplay.innerHTML = '—<small>%</small>';
+          letterGradeBadge.textContent = '—';
+          weightedTotalDisplay.innerHTML = '0.0<small>%</small>';
+          totalWeightDisplay.innerHTML = '0<small>%</small>';
+          return;
+        }
+
+        let totalWeight = 0;
+        let weightedSum = 0;
+
+        rows.forEach(({ mark, weight }) => {
+          totalWeight += weight;
+          weightedSum += (mark * weight);
+        });
+
+        // avoid division by zero
+        let finalPercentage = 0;
+        if (totalWeight > 0) {
+          finalPercentage = weightedSum / totalWeight;
+        } else {
+          finalPercentage = 0;
+        }
+
+        // Round to 1 decimal for display (but keep raw for letter grade)
+        const finalRounded = Math.round(finalPercentage * 10) / 10;
+
+        // ----- update final grade display -----
+        finalGradeDisplay.innerHTML = `${finalRounded.toFixed(1)}<small>%</small>`;
+
+        // ----- letter grade (standard scale) -----
+        const letter = getLetterGrade(finalPercentage);
+        letterGradeBadge.textContent = letter;
+
+        // ----- total weight display (rounded) -----
+        const weightRounded = Math.round(totalWeight * 10) / 10;
+        totalWeightDisplay.innerHTML = `${weightRounded.toFixed(1)}<small>%</small>`;
+
+        // ----- weighted total (sum of marks*weight) / 100? Actually weighted total in percentage points
+        // But we show the sum of (mark * weight/100) — better represent as "weighted points"
+        // However we already show final percentage above. The left stat shows weighted total (sum of mark*weight/100) ??
+        // Let's make it meaningful: weighted total = (weightedSum / 100) so it sums to same as final% if weights sum to 100
+        // but if weights don't sum to 100, we show weightedSum/100 (the raw weighted contribution)
+        const weightedTotalValue = weightedSum / 100; 
+        weightedTotalDisplay.innerHTML = `${weightedTotalValue.toFixed(1)}<small>%</small>`;
+        // alternative: could also display weightedSum/totalWeight as final% – but we already have final.
+        // So we keep "weighted total" as sum of (mark * weight/100) -> equals final% when total weight = 100.
+        // Nice for interpretation.
+
+        // update class average display
+        updateClassAverageDisplay();
+      }
+
+      // standard letter grade mapping
+      function getLetterGrade(percent) {
+        if (percent >= 90) return 'A';
+        if (percent >= 80) return 'B';
+        if (percent >= 70) return 'C';
+        if (percent >= 60) return 'D';
+        return 'F';
+      }
+
+      // ----- class average handling -----
+      function setClassAverage(value) {
+        let val = parseFloat(value);
+        if (isNaN(val)) val = 0;
+        val = Math.min(100, Math.max(0, val));
+        classAverageValue = val;
+        classAvgInput.value = val.toFixed(1);
+        updateClassAverageDisplay();
+      }
+
+      function updateClassAverageDisplay() {
+        classAvgDisplay.textContent = classAverageValue.toFixed(1) + '%';
+      }
+
+      // read class average from input and set
+      function readClassAvgFromInput() {
+        const raw = classAvgInput.value.trim();
+        if (raw === '') {
+          setClassAverage(0);
+          return;
+        }
+        const num = parseFloat(raw);
+        if (isNaN(num)) {
+          setClassAverage(0);
+        } else {
+          setClassAverage(num);
+        }
+      }
+
+      // ----- event listeners -----
+      addRowBtn.addEventListener('click', addNewRow);
+      resetRowsBtn.addEventListener('click', resetToDefault);
+
+      setClassAvgBtn.addEventListener('click', readClassAvgFromInput);
+
+      // also update on enter key in class input
+      classAvgInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          readClassAvgFromInput();
+        }
+      });
+
+      // initial load
+      loadDefaultRows();
+
+      // set initial class average (from input value 75)
+      classAverageValue = 75.0;
+      classAvgInput.value = '75.0';
+      updateClassAverageDisplay();
+
+      // ensure weight normalization hints: if weights don't sum to 100, we still compute correctly
+      // but we can show a subtle note via total weight
+
+      // Additional small enhancement: if totalWeight > 0 but !=100, it's fine because we divide by totalWeight.
+      // That makes final grade robust: even if weights sum to 80, final% is based on relative weights.
+      // That's standard weighted average.
+
+      // Also we want to trigger recalc on page load for final display (already done inside loadDefaultRows)
+    })();
+  </script>
+</body>
+</html>

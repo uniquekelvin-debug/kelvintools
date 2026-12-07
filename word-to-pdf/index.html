@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word to PDF · Cloudflare Pages ready</title>
+  <!-- PDF-lib for PDF generation, and mammoth for DOCX parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+    .card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px -20px rgba(0,30,60,0.25), 0 0 0 1px rgba(255,255,255,0.6) inset;
+      border: 1px solid rgba(255,255,255,0.7);
+      transition: all 0.2s ease;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #0a2540;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    h1 span {
+      background: #1e4b8a;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #1e4b8a, #1f6feb);
+    }
+    .subhead {
+      color: #2c3e50;
+      opacity: 0.8;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #1f6feb;
+      padding-left: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .upload-area {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      border: 2px dashed #cbd5e1;
+      transition: border 0.2s, background 0.2s;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .upload-area:hover {
+      border-color: #1f6feb;
+      background: #f8fcff;
+    }
+    .upload-area.active {
+      border-color: #1f6feb;
+      background: #eef6ff;
+    }
+    .upload-area input[type="file"] {
+      display: none;
+    }
+    .upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .upload-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+    }
+    .upload-text {
+      font-weight: 500;
+      color: #0a2540;
+      font-size: 1.15rem;
+    }
+    .upload-hint {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.2rem;
+    }
+    .file-info {
+      font-size: 0.9rem;
+      color: #1e4b8a;
+      background: #e6f0ff;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+    .btn {
+      background: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.05);
+      flex: 1 0 auto;
+    }
+    .btn-primary {
+      background: #1f6feb;
+      color: white;
+      box-shadow: 0 8px 18px -6px #1f6feb80;
+      border: 1px solid #1a5bbf;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #1a5bbf;
+      transform: scale(1.01);
+      box-shadow: 0 12px 22px -8px #1a5bbf;
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      background: #8bb3f0;
+      box-shadow: none;
+      cursor: not-allowed;
+      border-color: #8bb3f0;
+    }
+    .btn-outline {
+      background: white;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-outline:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 1.8rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .status.error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status.processing {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .footnote {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #64748b;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.2rem;
+    }
+    .footnote code {
+      background: #eef2f6;
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      Word → PDF
+      <span>Cloudflare</span>
+    </h1>
+    <div class="subhead">
+      Convert .docx files to PDF directly in your browser. No upload, no server — 100% client-side.
+    </div>
+
+    <!-- Upload area -->
+    <div class="upload-area" id="dropZone">
+      <label for="fileInput" class="upload-label" id="uploadLabel">
+        <div class="upload-icon">📄</div>
+        <div class="upload-text">Choose a Word file or drag & drop</div>
+        <div class="upload-hint">.docx only · max ~20MB</div>
+      </label>
+      <input type="file" id="fileInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <div id="fileInfo" class="file-info" style="display: none;"></div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="actions">
+      <button class="btn btn-primary" id="convertBtn" disabled>
+        <span>📄</span> Convert to PDF
+      </button>
+      <button class="btn btn-outline" id="downloadBtn" disabled>
+        <span>⬇️</span> Download PDF
+      </button>
+    </div>
+
+    <!-- Status message -->
+    <div class="status" id="status">
+      <span>⏳</span> Waiting for a .docx file
+    </div>
+
+    <div class="footnote">
+      <code>index.html</code> · ready for Cloudflare Pages · uses pdf-lib + mammoth
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      const fileInfo = document.getElementById('fileInfo');
+      const convertBtn = document.getElementById('convertBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const statusDiv = document.getElementById('status');
+
+      let selectedFile = null;
+      let generatedPdfBlob = null;
+      let generatedPdfName = 'converted.pdf';
+
+      // ---- helper to update status ----
+      function setStatus(message, type = 'info', spinner = false) {
+        statusDiv.className = 'status ' + type;
+        const spinnerHtml = spinner ? '<span class="spinner"></span>' : '';
+        let icon = '⏳';
+        if (type === 'error') icon = '❌';
+        else if (type === 'success') icon = '✅';
+        else if (type === 'processing') icon = '⚙️';
+        else if (type === 'info') icon = '📋';
+
+        statusDiv.innerHTML = spinnerHtml ? `${spinnerHtml} ${message}` : `${icon} ${message}`;
+      }
+
+      // ---- reset UI on new file selection ----
+      function resetToFile(file) {
+        selectedFile = file;
+        generatedPdfBlob = null;
+        generatedPdfName = file ? file.name.replace(/\.docx$/i, '.pdf') : 'converted.pdf';
+        downloadBtn.disabled = true;
+
+        if (file) {
+          const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+          fileInfo.textContent = `📎 ${file.name} · ${sizeMB} MB`;
+          fileInfo.style.display = 'inline-block';
+          convertBtn.disabled = false;
+          setStatus(`Ready to convert "${file.name}"`, 'info');
+        } else {
+          fileInfo.style.display = 'none';
+          convertBtn.disabled = true;
+          setStatus('Waiting for a .docx file', 'info');
+        }
+        dropZone.classList.remove('active');
+      }
+
+      // ---- handle file selection via input ----
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          if (!file.name.toLowerCase().endsWith('.docx')) {
+            setStatus('Please select a .docx file (Word format).', 'error');
+            resetToFile(null);
+            fileInput.value = '';
+            return;
+          }
+          resetToFile(file);
+        } else {
+          resetToFile(null);
+        }
+      });
+
+      // ---- drag & drop ----
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+
+      dropZone.addEventListener('dragenter', () => dropZone.classList.add('active'));
+      dropZone.addEventListener('dragover', () => dropZone.classList.add('active'));
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('active'));
+
+      dropZone.addEventListener('drop', (e) => {
+        dropZone.classList.remove('active');
+        const file = e.dataTransfer.files[0];
+        if (!file) return;
+        if (!file.name.toLowerCase().endsWith('.docx')) {
+          setStatus('Only .docx files are supported.', 'error');
+          resetToFile(null);
+          return;
+        }
+        // manually set file input (to keep consistency)
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        resetToFile(file);
+      });
+
+      // ---- CONVERSION LOGIC ----
+      convertBtn.addEventListener('click', async () => {
+        if (!selectedFile) {
+          setStatus('No file selected.', 'error');
+          return;
+        }
+
+        if (!selectedFile.name.toLowerCase().endsWith('.docx')) {
+          setStatus('Selected file is not a .docx', 'error');
+          return;
+        }
+
+        // Disable buttons and show progress
+        convertBtn.disabled = true;
+        downloadBtn.disabled = true;
+        setStatus('Reading Word document…', 'processing', true);
+
+        try {
+          // 1. read file as arrayBuffer
+          const arrayBuffer = await selectedFile.arrayBuffer();
+
+          setStatus('Extracting text & structure (mammoth)…', 'processing', true);
+
+          // 2. convert DOCX to HTML using mammoth (simple, keeps basic formatting)
+          const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+          const html = result.value; // HTML string
+
+          // If no content? still create pdf with a placeholder
+          const textContent = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          const hasContent = textContent.length > 0;
+
+          setStatus('Building PDF (pdf-lib)…', 'processing', true);
+
+          // 3. Create PDF with pdf-lib
+          const { PDFDocument, StandardFonts, rgb } = PDFLib;
+
+          // Create a new PDF document
+          const pdfDoc = await PDFDocument.create();
+
+          // Embed Helvetica font (supports basic latin)
+          const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+          const fontSize = 11;
+          const margin = 60;
+          const lineHeight = fontSize * 1.5;
+          const pageWidth = 595.28; // A4 width in points
+          const pageHeight = 841.89; // A4 height
+          const maxWidth = pageWidth - margin * 2;
+
+          // Function to extract plain lines from HTML (simple: split by block elements)
+          function extractLinesFromHtml(htmlString) {
+            // Replace <br> and block tags with newlines
+            let processed = htmlString
+              .replace(/<br\s*\/?>/gi, '\n')
+              .replace(/<\/(p|h1|h2|h3|h4|h5|h6|div|li|tr)>/gi, '\n')
+              .replace(/<[^>]+>/g, ''); // strip remaining tags
+
+            // Decode a few HTML entities
+            processed = processed
+              .replace(/&nbsp;/g, ' ')
+              .replace(/&amp;/g, '&')
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;/g, "'");
+
+            // Split into lines, trim, and filter out empty
+            return processed.split('\n')
+              .map(line => line.trim())
+              .filter(line => line.length > 0);
+          }
+
+          const lines = hasContent ? extractLinesFromHtml(html) : ['(This document appears to be empty or contains only unsupported formatting.)'];
+
+          // If no lines after extraction, use fallback
+          const finalLines = lines.length > 0 ? lines : ['(No text could be extracted from the document.)'];
+
+          // --- Helper: wrap text to maxWidth ---
+          function wrapText(text, font, fontSize, maxWidth) {
+            const words = text.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            for (let word of words) {
+              // handle very long words? (simple fallback: break word if needed)
+              const testLine = currentLine ? currentLine + ' ' + word : word;
+              const testWidth = font.widthOfTextAtSize(testLine, fontSize);
+              if (testWidth <= maxWidth) {
+                currentLine = testLine;
+              } else {
+                if (currentLine) lines.push(currentLine);
+                // if single word is too wide, break it
+                if (font.widthOfTextAtSize(word, fontSize) > maxWidth) {
+                  // break the word into characters (rare, but safe)
+                  let broken = '';
+                  for (const char of word) {
+                    const testBroken = broken + char;
+                    if (font.widthOfTextAtSize(testBroken, fontSize) <= maxWidth) {
+                      broken = testBroken;
+                    } else {
+                      if (broken) lines.push(broken);
+                      broken = char;
+                    }
+                  }
+                  if (broken) currentLine = broken;
+                  else currentLine = '';
+                } else {
+                  currentLine = word;
+                }
+              }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+          }
+
+          // Build list of all wrapped lines across the entire document
+          const allWrappedLines = [];
+          for (const line of finalLines) {
+            if (line === '') continue;
+            const wrapped = wrapText(line, font, fontSize, maxWidth);
+            allWrappedLines.push(...wrapped);
+          }
+
+          // If still empty, add a line
+          if (allWrappedLines.length === 0) allWrappedLines.push('(No content)');
+
+          // Now paginate
+          let currentPage = pdfDoc.addPage([pageWidth, pageHeight]);
+          let currentY = pageHeight - margin;
+
+          for (let i = 0; i < allWrappedLines.length; i++) {
+            const line = allWrappedLines[i];
+            // Check if we need a new page (leave some bottom margin)
+            if (currentY - lineHeight < margin) {
+              currentPage = pdfDoc.addPage([pageWidth, pageHeight]);
+              currentY = pageHeight - margin;
+            }
+            currentPage.drawText(line, {
+              x: margin,
+              y: currentY - fontSize, // adjust baseline
+              size: fontSize,
+              font: font,
+              color: rgb(0.1, 0.1, 0.15),
+            });
+            currentY -= lineHeight;
+          }
+
+          // Add page numbers (optional but nice)
+          const pages = pdfDoc.getPages();
+          for (let i = 0; i < pages.length; i++) {
+            const page = pages[i];
+            const pageNumText = `${i + 1} / ${pages.length}`;
+            const textWidth = font.widthOfTextAtSize(pageNumText, 9);
+            page.drawText(pageNumText, {
+              x: pageWidth - margin - textWidth,
+              y: 30,
+              size: 9,
+              font: font,
+              color: rgb(0.5, 0.5, 0.55),
+            });
+          }
+
+          // Save PDF as bytes
+          const pdfBytes = await pdfDoc.save();
+          const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+          generatedPdfBlob = blob;
+
+          // Update UI
+          downloadBtn.disabled = false;
+          setStatus(`✅ PDF ready! (${(blob.size / 1024).toFixed(1)} KB)`, 'success');
+
+        } catch (err) {
+          console.error(err);
+          setStatus(`Conversion failed: ${err.message || 'Unknown error'}`, 'error');
+          downloadBtn.disabled = true;
+          generatedPdfBlob = null;
+        } finally {
+          convertBtn.disabled = false;
+          // If no pdf generated (error), ensure download disabled
+          if (!generatedPdfBlob) downloadBtn.disabled = true;
+        }
+      });
+
+      // ---- DOWNLOAD ----
+      downloadBtn.addEventListener('click', () => {
+        if (!generatedPdfBlob) {
+          setStatus('No PDF generated yet. Convert a file first.', 'error');
+          return;
+        }
+
+        const url = URL.createObjectURL(generatedPdfBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = generatedPdfName || 'converted.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setStatus(`Downloaded: ${generatedPdfName}`, 'success');
+      });
+
+      // ---- initial state ----
+      resetToFile(null);
+
+      // also handle if user manually clears input? (not needed)
+      // but add a small reset when clicking outside? no.
+    })();
+  </script>
+</body>
+</html>

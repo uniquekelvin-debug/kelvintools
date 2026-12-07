@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Calculator Singapore – quick & easy</title>
+  <meta name="description" content="Free Singapore GST calculator. Enter a price (inclusive or exclusive of GST) and see the net price, GST amount, and total instantly.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .calculator-card {
+      background: #ffffff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 30, 0.25), 0 8px 18px -6px rgba(0, 0, 0, 0.08);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b3b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    h1 span {
+      background: #0b2b3b;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.2rem 0.75rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+    .subhead {
+      color: #3a5c6e;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      border-left: 3px solid #0b2b3b;
+      padding-left: 0.85rem;
+      font-weight: 400;
+      background: #f0f6fa;
+      border-radius: 0 8px 8px 0;
+      padding: 0.6rem 1rem;
+    }
+    .input-group {
+      margin-bottom: 1.75rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #2b4a5a;
+      margin-bottom: 0.5rem;
+    }
+    .price-input-wrapper {
+      display: flex;
+      align-items: center;
+      background: #f9fcff;
+      border: 1.5px solid #d0e0ea;
+      border-radius: 18px;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+    .price-input-wrapper:focus-within {
+      border-color: #0b2b3b;
+      box-shadow: 0 0 0 3px rgba(11, 43, 59, 0.15);
+    }
+    .currency-symbol {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #2b4a5a;
+      padding-left: 1rem;
+      padding-right: 0.3rem;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 0.2rem;
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #0b2b3b;
+      outline: none;
+      border-radius: 18px;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .radio-option {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #f9fcff;
+      border: 1.5px solid #d0e0ea;
+      border-radius: 18px;
+      padding: 0.85rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.1s;
+      font-weight: 500;
+      color: #1e3b4b;
+    }
+    .radio-option.selected {
+      border-color: #0b2b3b;
+      background: #e5f0f7;
+      box-shadow: 0 2px 6px rgba(11, 43, 59, 0.1);
+    }
+    .radio-option input[type="radio"] {
+      appearance: none;
+      width: 1.2rem;
+      height: 1.2rem;
+      border: 2px solid #97b6c7;
+      border-radius: 50%;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+      flex-shrink: 0;
+    }
+    .radio-option input[type="radio"]:checked {
+      border-color: #0b2b3b;
+      background: #0b2b3b;
+      box-shadow: inset 0 0 0 4px white;
+    }
+    .results-section {
+      background: #f2f8fd;
+      border-radius: 28px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      margin: 2rem 0 0.5rem;
+      border: 1px solid #cfe1ed;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      font-size: 1.1rem;
+      border-bottom: 1px dashed #b8d1e0;
+    }
+    .result-row:last-child {
+      border-bottom: none;
+      margin-top: 0.25rem;
+      padding-top: 0.85rem;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #0b2b3b;
+    }
+    .result-label {
+      color: #2d5265;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .result-value {
+      font-weight: 600;
+      color: #0b2b3b;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+    .result-row:last-child .result-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f3b4f;
+    }
+    .gst-badge {
+      background: #d9e9f5;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      color: #1c4b63;
+      font-weight: 600;
+      margin-left: 0.3rem;
+    }
+    .footnote {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b8b9c;
+      margin-top: 1.8rem;
+      border-top: 1px solid #d7e5ee;
+      padding-top: 1.2rem;
+    }
+    .footnote strong {
+      color: #2b4a5a;
+      font-weight: 600;
+    }
+    .error-message {
+      color: #b33a3a;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+      padding-left: 0.5rem;
+      min-height: 1.3rem;
+    }
+    @media (max-width: 480px) {
+      .calculator-card {
+        padding: 1.5rem 1.25rem 2rem;
+      }
+      h1 { font-size: 1.7rem; }
+      .radio-option { padding: 0.7rem 0.8rem; font-size: 0.95rem; }
+      .result-row { font-size: 1rem; }
+      .result-row:last-child { font-size: 1.2rem; }
+      .result-row:last-child .result-value { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card">
+    <h1>
+      GST Calculator
+      <span>SG</span>
+    </h1>
+    <div class="subhead">Singapore — 9% GST rate (2024 onwards)</div>
+
+    <!-- Price input -->
+    <div class="input-group">
+      <label for="priceInput">Price (SGD)</label>
+      <div class="price-input-wrapper">
+        <span class="currency-symbol">S$</span>
+        <input type="number" id="priceInput" placeholder="0.00" step="0.01" min="0" value="100.00" inputmode="decimal">
+      </div>
+      <div id="errorMsg" class="error-message"></div>
+    </div>
+
+    <!-- GST inclusive / exclusive toggle -->
+    <div class="input-group">
+      <label>Price includes GST?</label>
+      <div class="radio-group" id="gstToggleGroup">
+        <label class="radio-option selected" id="optionInclusive">
+          <input type="radio" name="gstType" value="inclusive" checked> Yes, includes GST
+        </label>
+        <label class="radio-option" id="optionExclusive">
+          <input type="radio" name="gstType" value="exclusive"> No, excludes GST
+        </label>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-section">
+      <div class="result-row">
+        <span class="result-label">Price before GST</span>
+        <span class="result-value" id="beforeGstDisplay">S$ 91.74</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">GST amount <span class="gst-badge">9%</span></span>
+        <span class="result-value" id="gstAmountDisplay">S$ 8.26</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Total (incl. GST)</span>
+        <span class="result-value" id="totalDisplay">S$ 100.00</span>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <strong>Singapore GST rate:</strong> 9% (from 1 Jan 2024).<br>
+      This calculator works for both inclusive and exclusive prices.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const priceInput = document.getElementById('priceInput');
+      const beforeGstDisplay = document.getElementById('beforeGstDisplay');
+      const gstAmountDisplay = document.getElementById('gstAmountDisplay');
+      const totalDisplay = document.getElementById('totalDisplay');
+      const errorMsg = document.getElementById('errorMsg');
+      const optionInclusive = document.getElementById('optionInclusive');
+      const optionExclusive = document.getElementById('optionExclusive');
+      const radioInclusive = document.querySelector('input[value="inclusive"]');
+      const radioExclusive = document.querySelector('input[value="exclusive"]');
+
+      // GST rate 9% (Singapore)
+      const GST_RATE = 0.09;
+
+      // Helper: format as SGD currency with two decimals
+      function formatSGD(amount) {
+        // Ensure number, then format with 2 decimals
+        const num = Number(amount);
+        if (isNaN(num)) return 'S$ 0.00';
+        return 'S$ ' + num.toFixed(2);
+      }
+
+      // Update UI based on current price and mode
+      function updateCalculator() {
+        // Clear previous error
+        errorMsg.textContent = '';
+
+        // Get raw input value
+        const rawValue = priceInput.value.trim();
+        let price = parseFloat(rawValue);
+
+        // Handle empty or invalid input
+        if (rawValue === '' || isNaN(price) || price < 0) {
+          // If empty or negative, show placeholder zeros, but show error for negative
+          if (rawValue !== '' && (isNaN(price) || price < 0)) {
+            errorMsg.textContent = 'Please enter a valid positive number.';
+          } else if (rawValue === '') {
+            errorMsg.textContent = 'Enter a price to calculate.';
+          }
+          beforeGstDisplay.textContent = 'S$ 0.00';
+          gstAmountDisplay.textContent = 'S$ 0.00';
+          totalDisplay.textContent = 'S$ 0.00';
+          return;
+        }
+
+        // Prevent extremely large numbers (optional but safe)
+        if (price > 1e12) {
+          errorMsg.textContent = 'Price is too large.';
+          beforeGstDisplay.textContent = 'S$ 0.00';
+          gstAmountDisplay.textContent = 'S$ 0.00';
+          totalDisplay.textContent = 'S$ 0.00';
+          return;
+        }
+
+        // Determine mode: inclusive (true) or exclusive (false)
+        const isInclusive = radioInclusive.checked;
+
+        let beforeGst, gstAmount, total;
+
+        if (isInclusive) {
+          // Price includes GST -> extract net and gst
+          // total = price, beforeGst = price / (1 + rate), gst = price - beforeGst
+          total = price;
+          beforeGst = price / (1 + GST_RATE);
+          gstAmount = price - beforeGst;
+        } else {
+          // Price excludes GST -> add GST on top
+          // beforeGst = price, gst = price * rate, total = price + gst
+          beforeGst = price;
+          gstAmount = price * GST_RATE;
+          total = price + gstAmount;
+        }
+
+        // Round to 2 decimals for display consistency, but keep calculation accurate
+        // We'll round only for display, but to avoid floating point issues in display,
+        // we use toFixed(2). Also round the raw numbers for consistency across fields.
+        const beforeGstRounded = Math.round(beforeGst * 100) / 100;
+        const gstAmountRounded = Math.round(gstAmount * 100) / 100;
+        const totalRounded = Math.round(total * 100) / 100;
+
+        // Update display
+        beforeGstDisplay.textContent = formatSGD(beforeGstRounded);
+        gstAmountDisplay.textContent = formatSGD(gstAmountRounded);
+        totalDisplay.textContent = formatSGD(totalRounded);
+      }
+
+      // Handle radio button UI (toggle selected class)
+      function updateRadioUI() {
+        if (radioInclusive.checked) {
+          optionInclusive.classList.add('selected');
+          optionExclusive.classList.remove('selected');
+        } else {
+          optionExclusive.classList.add('selected');
+          optionInclusive.classList.remove('selected');
+        }
+        updateCalculator();
+      }
+
+      // Set default checked state: inclusive
+      radioInclusive.checked = true;
+      radioExclusive.checked = false;
+      optionInclusive.classList.add('selected');
+      optionExclusive.classList.remove('selected');
+
+      // Event listeners
+      priceInput.addEventListener('input', updateCalculator);
+
+      // Radio change listeners
+      radioInclusive.addEventListener('change', updateRadioUI);
+      radioExclusive.addEventListener('change', updateRadioUI);
+
+      // Also handle clicking the label container to ensure correct selection (optional)
+      // But native label click handles it, still we want UI update
+      optionInclusive.addEventListener('click', function(e) {
+        // if the click is on the radio itself, it will also fire change.
+        // But if label is clicked, radio gets selected. We can ensure state.
+        // Use setTimeout to let the radio state settle
+        setTimeout(() => {
+          if (radioInclusive.checked) updateRadioUI();
+        }, 0);
+      });
+      optionExclusive.addEventListener('click', function(e) {
+        setTimeout(() => {
+          if (radioExclusive.checked) updateRadioUI();
+        }, 0);
+      });
+
+      // Initial calculation
+      updateCalculator();
+
+      // Also ensure when user types and input becomes empty, we show error and zeros
+      // But we already have updateCalculator handling that.
+
+      // Prevent negative values via arrow keys but allow manual entry? We'll let validation handle it.
+      // However, we can add a blur formatting to 2 decimals maybe? not necessary.
+
+      // Additional: when user leaves input, if it's a valid number, format to 2 decimals nicely?
+      priceInput.addEventListener('blur', function() {
+        const val = priceInput.value.trim();
+        if (val !== '') {
+          const num = parseFloat(val);
+          if (!isNaN(num) && num >= 0) {
+            // Format to two decimals but keep as number input string
+            priceInput.value = num.toFixed(2);
+          }
+        }
+        updateCalculator();
+      });
+
+      // On Enter key, just blur to format (optional)
+      priceInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          priceInput.blur();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

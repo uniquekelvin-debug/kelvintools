@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Cleaner · Remove photo location data</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 20, 30, 0.25),
+                  0 2px 10px 0 rgba(0, 0, 0, 0.02),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      padding: 2.2rem 2rem 2.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e2b;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      background: #0b1e2b;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.25rem 0.9rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, #1e3a4b, #0b1e2b);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-left: 0.5rem;
+    }
+
+    .subhead {
+      font-size: 1.05rem;
+      color: #3a5568;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+      border-left: 4px solid #6f9bc0;
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+
+    .dropzone {
+      border: 2.5px dashed #b6d0e2;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 2rem;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      border-color: #2f7ea3;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px -10px rgba(25, 90, 120, 0.3);
+    }
+
+    .dropzone svg {
+      width: 52px;
+      height: 52px;
+      stroke: #2f7ea3;
+      stroke-width: 1.5;
+      fill: none;
+      margin-bottom: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .dropzone p {
+      font-weight: 500;
+      color: #1e3a4b;
+      font-size: 1.2rem;
+    }
+
+    .dropzone .small {
+      font-size: 0.9rem;
+      color: #557a91;
+      margin-top: 0.4rem;
+      font-weight: 400;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .preview-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0 1.2rem;
+      justify-content: center;
+    }
+
+    .preview-item {
+      background: #f0f5fa;
+      border-radius: 1.4rem;
+      padding: 0.9rem;
+      width: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #d3e2ee;
+    }
+
+    .preview-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 1rem;
+      background: #d9e5f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .preview-item .filename {
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+      color: #1d3d51;
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.2rem 0 1.8rem;
+      justify-content: center;
+    }
+
+    button {
+      background: white;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a4b, #124257);
+      color: white;
+      box-shadow: 0 10px 20px -8px #0b1e2b60;
+      border: 1px solid #2a4e64;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1a3342, #0d3346);
+      transform: scale(1.01);
+      box-shadow: 0 14px 24px -10px #0b1e2b80;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #ffffffdd;
+      border: 1px solid #b8d0e0;
+      color: #1d3d51;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: white;
+      border-color: #7fa9c2;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .status {
+      background: #e2edf6;
+      border-radius: 100px;
+      padding: 0.9rem 1.4rem;
+      font-size: 0.95rem;
+      color: #124257;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+      border: 1px solid #c1d9ea;
+      margin-top: 0.8rem;
+      transition: 0.2s;
+      min-height: 3.2rem;
+    }
+
+    .status.success {
+      background: #dff0e6;
+      color: #0f5a35;
+      border-color: #b0d9c2;
+    }
+
+    .status.error {
+      background: #ffe6e6;
+      color: #a12b2b;
+      border-color: #e6bcbc;
+    }
+
+    .status.processing {
+      background: #e2edf6;
+      color: #124257;
+      border-color: #b8d0e0;
+    }
+
+    .status svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: #5e7e93;
+      text-align: center;
+      margin-top: 1rem;
+      border-top: 1px solid #c7dbe9;
+      padding-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .footer-note svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+    }
+
+    .loader {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #c1d9ea;
+      border-top-color: #1e3a4b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+        flex-wrap: wrap;
+      }
+      .actions button {
+        padding: 0.75rem 1.2rem;
+        font-size: 0.9rem;
+        flex: 1 1 auto;
+      }
+      .dropzone {
+        padding: 1.6rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      📸 Privacy Cleaner
+      <span>GPS strip</span>
+    </h1>
+    <div class="subhead">
+      Remove location (EXIF GPS) data from your photos — all locally, no upload.
+    </div>
+
+    <!-- Drop zone / click to upload -->
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload photos to remove location data">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
+        <path d="M12 16v-6m0 0l-2.5 2.5M12 10l2.5 2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+      <p>Click or drop photos here</p>
+      <div class="small">JPEG, PNG, HEIC, WebP · multiple files supported</div>
+      <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+    </div>
+
+    <!-- preview thumbnails -->
+    <div id="previewArea" class="preview-area hidden"></div>
+
+    <!-- action buttons -->
+    <div class="actions">
+      <button class="btn-primary" id="cleanBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 7L9 18l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Remove location data
+      </button>
+      <button class="btn-secondary" id="resetBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9m0 0v6m0-6h-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+
+    <!-- live status message -->
+    <div id="statusMessage" class="status" role="status">
+      <span>💡 No photos selected</span>
+    </div>
+
+    <div class="footer-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4l2 2" stroke-linecap="round"/>
+      </svg>
+      100% local · your photos never leave this device
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM refs ----------
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const previewArea = document.getElementById('previewArea');
+      const cleanBtn = document.getElementById('cleanBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusDiv = document.getElementById('statusMessage');
+
+      // ---------- state ----------
+      let selectedFiles = [];            // array of File objects (original, untouched)
+      let previewURLs = [];             // to revoke object URLs
+
+      // ---------- helpers ----------
+      function setStatus(message, type = 'neutral', isLoading = false) {
+        statusDiv.className = 'status' + (type !== 'neutral' ? ' ' + type : '');
+        if (isLoading) {
+          statusDiv.innerHTML = `<span class="loader"></span><span>${message}</span>`;
+        } else {
+          // keep an icon if success/error
+          let icon = '';
+          if (type === 'success') icon = '✅ ';
+          else if (type === 'error') icon = '⚠️ ';
+          else icon = '💡 ';
+          statusDiv.innerHTML = `<span>${icon}${message}</span>`;
+        }
+      }
+
+      function revokeAllPreviews() {
+        previewURLs.forEach(url => URL.revokeObjectURL(url));
+        previewURLs = [];
+      }
+
+      function resetAll() {
+        // clear files
+        selectedFiles = [];
+        fileInput.value = '';
+        revokeAllPreviews();
+        previewArea.innerHTML = '';
+        previewArea.classList.add('hidden');
+        cleanBtn.disabled = true;
+        resetBtn.disabled = true;
+        setStatus('No photos selected');
+      }
+
+      // updates UI based on selectedFiles array
+      function updateUIFromFiles() {
+        // clean previews first
+        revokeAllPreviews();
+        previewArea.innerHTML = '';
+
+        if (selectedFiles.length === 0) {
+          previewArea.classList.add('hidden');
+          cleanBtn.disabled = true;
+          resetBtn.disabled = true;
+          setStatus('No photos selected');
+          return;
+        }
+
+        // show previews
+        previewArea.classList.remove('hidden');
+        const maxThumbs = 8; // avoid too many, but we'll show all if <=8 else first 8 + counter
+        const displayFiles = selectedFiles.slice(0, maxThumbs);
+        
+        displayFiles.forEach(file => {
+          if (!file.type.startsWith('image/')) return; // safety
+
+          const item = document.createElement('div');
+          item.className = 'preview-item';
+          
+          const img = document.createElement('img');
+          const url = URL.createObjectURL(file);
+          previewURLs.push(url);
+          img.src = url;
+          img.alt = file.name;
+          img.loading = 'lazy';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'filename';
+          nameSpan.textContent = file.name.length > 14 ? file.name.slice(0, 12) + '…' : file.name;
+          nameSpan.title = file.name;
+
+          item.appendChild(img);
+          item.appendChild(nameSpan);
+          previewArea.appendChild(item);
+        });
+
+        // if more than maxThumbs, show a small extra indicator
+        if (selectedFiles.length > maxThumbs) {
+          const moreItem = document.createElement('div');
+          moreItem.className = 'preview-item';
+          moreItem.style.background = '#d9e5f0';
+          moreItem.style.justifyContent = 'center';
+          moreItem.style.fontWeight = '500';
+          moreItem.style.color = '#1e3a4b';
+          moreItem.innerHTML = `<span style="font-size:1.2rem;">+${selectedFiles.length - maxThumbs}</span>`;
+          previewArea.appendChild(moreItem);
+        }
+
+        cleanBtn.disabled = false;
+        resetBtn.disabled = false;
+        setStatus(`${selectedFiles.length} photo${selectedFiles.length > 1 ? 's' : ''} ready`);
+      }
+
+      // add files (filter images only)
+      function addFiles(fileList) {
+        const newFiles = Array.from(fileList).filter(file => file.type.startsWith('image/'));
+        if (newFiles.length === 0) {
+          setStatus('No image files recognized. Please select images.', 'error');
+          return;
+        }
+
+        // avoid duplicates by name+size+lastModified (simple check)
+        const existingKeys = new Set(selectedFiles.map(f => `${f.name}_${f.size}_${f.lastModified}`));
+        const uniqueNew = newFiles.filter(f => {
+          const key = `${f.name}_${f.size}_${f.lastModified}`;
+          return !existingKeys.has(key);
+        });
+
+        if (uniqueNew.length === 0) {
+          setStatus('Those photos are already in the list.', 'neutral');
+          return;
+        }
+
+        selectedFiles = [...selectedFiles, ...uniqueNew];
+        updateUIFromFiles();
+      }
+
+      // ---------- core: remove GPS from JPEG (EXIF) ----------
+      // This function takes an ArrayBuffer of a JPEG and returns a cleaned ArrayBuffer.
+      // It parses JPEG segments, removes APP1 segments that contain GPS IFD (or any EXIF with GPS),
+      // and removes GPS data from other EXIF? Simpler: we strip ALL APP1 (EXIF) segments and also
+      // APP13 (Photoshop IRB) which sometimes contains GPS. This ensures no location data remains.
+      // This is a robust and privacy-first approach — it removes all metadata.
+      // For PNG/WebP/HEIC we cannot do in-browser easily, so we convert to JPEG? 
+      // We'll handle: if JPEG → strip all metadata (APP1, APP2, APP13, etc.) keeping only essential segments.
+      // For non-JPEG we will re-encode via canvas to JPEG (which drops all metadata) as fallback.
+      // That's safe: canvas re-encoding removes EXIF/GPS entirely.
+
+      async function removeLocationData(file) {
+        // if not an image, throw
+        if (!file.type.startsWith('image/')) {
+          throw new Error('Not an image file');
+        }
+
+        // For JPEG we can do a binary strip of metadata without re-encoding (preserves quality)
+        if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+          return await stripJpegMetadata(file);
+        } 
+        
+        // For PNG, WebP, HEIC, etc. — use canvas re-encoding to JPEG to guarantee no metadata.
+        // This is lossy but privacy-safe. We could also re-encode to PNG for lossless,
+        // but PNG can still carry metadata via chunks? In canvas, toDataURL('image/png') does not preserve metadata.
+        // However PNG is large; we'll re-encode to JPEG for smaller size. Or we can use canvas toDataURL('image/png') 
+        // to keep lossless and strip metadata. We'll do PNG for lossless when original is PNG/WebP? 
+        // But for simplicity and consistency we'll output JPEG (quality 0.92) for all non-JPEG.
+        // Optionally we could output PNG to preserve transparency? But JPEG doesn't support alpha. 
+        // Better: if original is PNG with transparency, we convert to PNG via canvas (loses metadata). 
+        // WebP: convert to JPEG (loses alpha) or PNG (large). We'll choose JPEG for size.
+        // HEIC: canvas can't read HEIC natively in most browsers → we'll still try, but likely fails.
+        // We'll throw error for HEIC/HEIF if browser can't decode.
+        
+        // For PNG/WebP/GIF/BMP etc → use canvas
+        return await reencodeViaCanvas(file);
+      }
+
+      // Strip metadata from JPEG (binary) by filtering APP segments.
+      // We remove ALL APPn segments (APP0, APP1, APP2, ..., APP15) and COM segments.
+      // Keep SOI, DQT, SOF, DHT, SOS, EOI. This removes EXIF, XMP, IPTC, GPS, etc.
+      // This is safe for privacy, though it also removes color profile (ICC) – acceptable.
+      async function stripJpegMetadata(file) {
+        const buffer = await file.arrayBuffer();
+        const view = new DataView(buffer);
+        const bytes = new Uint8Array(buffer);
+        let offset = 0;
+
+        // Helper to check if we have a valid JPEG start (0xFFD8)
+        if (bytes.length < 2 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) {
+          throw new Error('Not a valid JPEG (missing SOI)');
+        }
+
+        const chunks = [];
+        // push SOI (0xFFD8)
+        chunks.push(bytes.slice(0, 2));
+        offset = 2;
+
+        // Process segments
+        while (offset < bytes.length) {
+          // If we see SOS (0xFFDA) marker, the rest is entropy-coded data; we keep everything from SOS to EOF.
+          if (offset + 1 < bytes.length && bytes[offset] === 0xFF) {
+            const marker = bytes[offset + 1];
+            
+            // SOS marker = 0xDA
+            if (marker === 0xDA) {
+              // push from offset to end
+              chunks.push(bytes.slice(offset));
+              break;
+            }
+
+            // Standalone markers (no length): 0xD0-0xD7, 0xD8, 0xD9, 0x01, etc.
+            // But we handle SOI already. If we encounter EOI (0xD9) without SOS, that's invalid.
+            if (marker === 0xD9) {
+              // end of image, push and break
+              chunks.push(bytes.slice(offset, offset + 2));
+              offset += 2;
+              continue;
+            }
+
+            // For markers with length (most APPn, DQT, SOF, DHT, etc.), except standalone.
+            // Markers that are not standalone: 0xC0-0xFE, excluding 0xD0-0xD7, 0xD8, 0xD9, 0xDA.
+            // Simplest: if marker is in {0x01, 0xD0-0xD7} => no length, push 2 bytes.
+            if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
+              chunks.push(bytes.slice(offset, offset + 2));
+              offset += 2;
+              continue;
+            }
+
+            // otherwise read length
+            if (offset + 3 >= bytes.length) break; // malformed
+            const length = (bytes[offset + 2] << 8) | bytes[offset + 3];
+            if (length < 2) break; // invalid
+
+            const segEnd = offset + 2 + length;
+            if (segEnd > bytes.length) break;
+
+            // Determine if this segment should be kept.
+            // We remove all APPn (0xE0-0xEF) and COM (0xFE) segments.
+            const isAppSegment = (marker >= 0xE0 && marker <= 0xEF);
+            const isCom = (marker === 0xFE);
+
+            if (!isAppSegment && !isCom) {
+              // keep this segment (DQT, SOF, DHT, etc.)
+              chunks.push(bytes.slice(offset, segEnd));
+            }
+            // else skip it (remove APPn and COM)
+            offset = segEnd;
+          } else {
+            // invalid byte, break to avoid infinite loop
+            break;
+          }
+        }
+
+        // concatenate all chunks
+        const totalLength = chunks.reduce((acc, chunk) => acc + chunk.length, 0);
+        const result = new Uint8Array(totalLength);
+        let pos = 0;
+        for (const chunk of chunks) {
+          result.set(chunk, pos);
+          pos += chunk.length;
+        }
+
+        // Create a new blob with same MIME type
+        return new Blob([result], { type: 'image/jpeg' });
+      }
+
+      // Fallback: use canvas to re-encode (strips all metadata)
+      async function reencodeViaCanvas(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas not supported'));
+              return;
+            }
+            // Draw image (for PNG/WebP with transparency, white background? keep transparency for PNG output? 
+            // But we output JPEG, so fill white background.
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+
+            // Determine output format: if original was PNG/WebP with alpha, we could do PNG to keep transparency.
+            // But to simplify and ensure small size + no metadata, use JPEG for all non-JPEG, 
+            // except if file type is PNG and has transparency? We'll just use JPEG to be consistent.
+            // User asked for privacy cleaner, output JPEG is fine.
+            canvas.toBlob((blob) => {
+              if (blob) {
+                resolve(blob);
+              } else {
+                reject(new Error('Canvas toBlob failed'));
+              }
+            }, 'image/jpeg', 0.92);
+          };
+          
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error('Could not decode image (format may not be supported in browser)'));
+          };
+          
+          img.src = url;
+        });
+      }
+
+      // ---------- process all files ----------
+      async function cleanAllFiles() {
+        if (selectedFiles.length === 0) return;
+
+        cleanBtn.disabled = true;
+        resetBtn.disabled = true;
+        setStatus('Processing photos — removing location data…', 'processing', true);
+
+        const cleanedBlobs = [];
+        let successCount = 0;
+        const errors = [];
+
+        for (let i = 0; i < selectedFiles.length; i++) {
+          const file = selectedFiles[i];
+          try {
+            // process each file (strip metadata)
+            const cleanedBlob = await removeLocationData(file);
+            // create a new file with original name but .jpg extension? Keep original name but change extension if needed?
+            // Better: keep original base name but add suffix? Keep name to be friendly.
+            // Some formats (PNG, WebP) get re-encoded to JPEG, so we adjust extension.
+            let newName = file.name;
+            if (file.type !== 'image/jpeg' && file.type !== 'image/jpg') {
+              // replace extension with .jpg
+              const lastDot = newName.lastIndexOf('.');
+              if (lastDot > 0) {
+                newName = newName.slice(0, lastDot) + '.jpg';
+              } else {
+                newName = newName + '.jpg';
+              }
+            }
+            // For JPEG we keep same name (even if we stripped metadata, still jpeg)
+            const cleanedFile = new File([cleanedBlob], newName, { type: 'image/jpeg' });
+            cleanedBlobs.push(cleanedFile);
+            successCount++;
+          } catch (err) {
+            console.warn('Failed to process:', file.name, err);
+            errors.push(`${file.name}: ${err.message || 'unknown error'}`);
+          }
+        }
+
+        // trigger download for each cleaned file
+        if (cleanedBlobs.length > 0) {
+          // Download each file one by one with small delay to avoid browser blocking multiple downloads
+          for (let i = 0; i < cleanedBlobs.length; i++) {
+            const blob = cleanedBlobs[i];
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = blob.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            // small delay to ensure download starts
+            await new Promise(r => setTimeout(r, 150));
+            URL.revokeObjectURL(url);
+          }
+
+          if (errors.length === 0) {
+            setStatus(`✅ ${successCount} photo${successCount > 1 ? 's' : ''} cleaned & downloaded. Location data removed.`, 'success');
+          } else {
+            setStatus(`✅ Downloaded ${successCount} cleaned photo${successCount > 1 ? 's' : ''}. ${errors.length} error${errors.length > 1 ? 's' : ''}.`, 'success');
+          }
+        } else {
+          setStatus(`⚠️ Could not clean any photos. ${errors.join('; ')}`, 'error');
+        }
+
+        // re-enable buttons, but keep files? We keep files in list to allow re-process? 
+        // But after cleaning, user might want to clean again (unlikely). We'll keep files.
+        cleanBtn.disabled = false;
+        resetBtn.disabled = false;
+      }
+
+      // ---------- event listeners ----------
+      // Dropzone click
+      dropzone.addEventListener('click', () => fileInput.click());
+
+      // Drag and drop
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag-over');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('drag-over');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          addFiles(files);
+        }
+      });
+
+      // File input change
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          addFiles(e.target.files);
+          // clear input so same file can be selected again if needed
+          fileInput.value = '';
+        }
+      });
+
+      // keyboard accessibility for dropzone
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      // Clean button
+      cleanBtn.addEventListener('click', cleanAllFiles);
+
+      // Reset button
+      resetBtn.addEventListener('click', resetAll);
+
+      // initialize UI
+      resetAll();
+
+      // if user drags anywhere else on page, prevent default (to avoid browser opening file)
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watermark Photo Studio</title>
+  <!-- Font Awesome for clean icons (optional but adds polish) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Modern, clean styling – no external dependencies */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f9fc 0%, #e6ecf5 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 40, 0.35), 0 2px 10px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 1000px;
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #1a2b3e;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 i {
+      background: #2d5a9b;
+      color: white;
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 12px -6px rgba(45, 90, 155, 0.4);
+    }
+
+    .subhead {
+      color: #4c5e74;
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-bottom: 1.8rem;
+      padding-left: 0.2rem;
+      border-left: 4px solid #9bb7d4;
+      padding-left: 1rem;
+      background: rgba(155, 183, 212, 0.08);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+
+    .workspace {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .preview-panel {
+      flex: 1 1 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      background: #1f2a36;
+      border-radius: 2rem;
+      padding: 1rem;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    #canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      background: #f0f3f8;
+      cursor: default;
+    }
+
+    .controls-panel {
+      flex: 1 1 300px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .control-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3b4e66;
+      margin-bottom: 0.6rem;
+    }
+
+    label i {
+      color: #2d5a9b;
+      font-size: 0.9rem;
+      width: 1.2rem;
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      border: 1.5px solid #d3deed;
+      background: white;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      color: #1a2b3e;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2d5a9b;
+      box-shadow: 0 0 0 4px rgba(45, 90, 155, 0.15);
+    }
+
+    input[type="file"] {
+      padding: 0.7rem;
+      font-size: 0.85rem;
+      background: #f9fcff;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      background: #e1eaf5;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      color: #1e3a5f;
+      margin-right: 1rem;
+      transition: all 0.15s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: #cad9ed;
+    }
+
+    .watermark-settings {
+      background: #f2f7ff;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem 1rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #dae5f2;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .slider-group span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2d4b6e;
+    }
+
+    input[type="range"] {
+      width: 60%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #cad9ed;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #2d5a9b;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: 2px solid white;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+    }
+
+    button {
+      background: white;
+      border: 1.5px solid #b8cde3;
+      padding: 0.85rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1 1 auto;
+      box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    button i {
+      font-size: 0.95rem;
+    }
+
+    button:hover {
+      background: #e9f1fc;
+      border-color: #8faacc;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 16px -8px rgba(45, 90, 155, 0.25);
+    }
+
+    button.primary {
+      background: #2d5a9b;
+      border-color: #2d5a9b;
+      color: white;
+      box-shadow: 0 8px 16px -6px #2d5a9b70;
+    }
+
+    button.primary:hover {
+      background: #1e4380;
+      border-color: #1e4380;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      text-align: center;
+      color: #667e9b;
+      font-size: 0.75rem;
+      margin-top: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hint i {
+      margin-right: 4px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .card { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; }
+      .button-row { flex-direction: column; }
+      .workspace { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      <i class="fas fa-droplet"></i> 
+      Watermark Studio
+    </h1>
+    <div class="subhead">
+      Upload a photo, add your custom watermark, and download the protected image.
+    </div>
+
+    <div class="workspace">
+      <!-- Left: Canvas preview -->
+      <div class="preview-panel">
+        <div class="canvas-container">
+          <canvas id="canvas" width="800" height="600"></canvas>
+        </div>
+      </div>
+
+      <!-- Right: Controls -->
+      <div class="controls-panel">
+        <div class="control-group">
+          <label><i class="fas fa-image"></i> Choose photo</label>
+          <input type="file" id="imageLoader" accept="image/*">
+        </div>
+
+        <div class="control-group">
+          <label><i class="fas fa-font"></i> Watermark text</label>
+          <input type="text" id="watermarkText" value="© Your Name" maxlength="60" placeholder="e.g. © 2025">
+        </div>
+
+        <div class="watermark-settings">
+          <div class="slider-group">
+            <span><i class="fas fa-sun"></i> Opacity</span>
+            <input type="range" id="opacitySlider" min="0" max="100" value="35">
+          </div>
+          <div class="slider-group">
+            <span><i class="fas fa-text-height"></i> Font size</span>
+            <input type="range" id="sizeSlider" min="12" max="120" value="48">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="downloadBtn" class="primary">
+            <i class="fas fa-download"></i> Download
+          </button>
+          <button id="resetBtn">
+            <i class="fas fa-rotate-left"></i> Reset
+          </button>
+        </div>
+        <div class="hint">
+          <i class="fas fa-info-circle"></i> Watermark is automatically applied to preview
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- DOM Elements ----
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const imageLoader = document.getElementById('imageLoader');
+      const watermarkText = document.getElementById('watermarkText');
+      const opacitySlider = document.getElementById('opacitySlider');
+      const sizeSlider = document.getElementById('sizeSlider');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // ---- Default State ----
+      let currentImage = null;            // holds the loaded HTMLImageElement
+      const defaultCanvasWidth = 800;
+      const defaultCanvasHeight = 600;
+
+      // ---- Initial placeholder (nice gradient) ----
+      function drawPlaceholder() {
+        canvas.width = defaultCanvasWidth;
+        canvas.height = defaultCanvasHeight;
+        // soft gradient background
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#eef4fd');
+        grad.addColorStop(1, '#d9e4f0');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // subtle icon or hint
+        ctx.fillStyle = '#a0b8d4';
+        ctx.font = 'bold 26px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('📸 Upload a photo', canvas.width/2, canvas.height/2 - 20);
+        ctx.font = '16px "Inter", sans-serif';
+        ctx.fillStyle = '#7b93b0';
+        ctx.fillText('or click below to choose a file', canvas.width/2, canvas.height/2 + 30);
+      }
+
+      // ---- Draw image + watermark ----
+      function drawWatermarkedImage() {
+        if (!currentImage) {
+          drawPlaceholder();
+          return;
+        }
+
+        // Set canvas dimensions to match image (preserve aspect, but cap to reasonable size for preview)
+        // Actually we use the natural dimensions, but to keep things not too huge, we scale down if image is enormous.
+        // But we store original dimensions and will draw at a scaled size if needed. 
+        // Simpler: use natural size, but if width > 1200, scale down proportionally.
+        // But we need to preserve the image dimensions for download as well (watermark at same relative size).
+        // To avoid gigantic canvases, we'll cap the canvas dimension to 1200px on the longest side.
+        // And we scale the watermark font size accordingly.
+        
+        let imgWidth = currentImage.naturalWidth;
+        let imgHeight = currentImage.naturalHeight;
+
+        // Cap canvas size to prevent performance issues (max 1400px on longest side)
+        const MAX_DIM = 1400;
+        if (imgWidth > MAX_DIM || imgHeight > MAX_DIM) {
+          const ratio = Math.min(MAX_DIM / imgWidth, MAX_DIM / imgHeight);
+          imgWidth = Math.floor(imgWidth * ratio);
+          imgHeight = Math.floor(imgHeight * ratio);
+        }
+
+        canvas.width = imgWidth;
+        canvas.height = imgHeight;
+
+        // Draw the image (scaled to canvas dimensions)
+        ctx.drawImage(currentImage, 0, 0, imgWidth, imgHeight);
+
+        // ---- Watermark parameters ----
+        const text = watermarkText.value.trim() || '© Your Name';
+        const opacity = parseInt(opacitySlider.value, 10) / 100; // 0.0 – 1.0
+        // font size slider is relative to 800px width? We'll base it on a base width of 1000 for consistency.
+        // But we want it to scale with the canvas size so that watermark looks similar on any image.
+        // Let's scale the font size relative to canvas width. Base width reference = 1000px.
+        const baseWidth = 1000;
+        const scaleFactor = Math.min(canvas.width, canvas.height) / baseWidth; 
+        // But better: scale by the smaller dimension so it fits. 
+        const size = parseInt(sizeSlider.value, 10) * Math.min(canvas.width, canvas.height) / 800;
+        // Actually let's make font size proportional to canvas width but not too large/small.
+        // Use slider value (12-120) as "pixel size at 800px width". So scale accordingly.
+        const referenceWidth = 800;
+        const fontScale = canvas.width / referenceWidth;
+        const fontSize = Math.round(parseInt(sizeSlider.value, 10) * fontScale);
+        
+        // Position: bottom right, with margin
+        const margin = Math.round(fontSize * 0.8);
+        const x = canvas.width - margin;
+        const y = canvas.height - margin;
+
+        // Set text styles
+        ctx.font = `600 ${fontSize}px "Inter", "Segoe UI", Roboto, sans-serif`; // clean bold
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        
+        // Add a subtle shadow/outline for better readability
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = Math.round(fontSize * 0.3);
+        ctx.shadowOffsetX = Math.round(fontSize * 0.05);
+        ctx.shadowOffsetY = Math.round(fontSize * 0.05);
+
+        // Draw semi-transparent text
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;   // white with opacity
+        ctx.fillText(text, x, y);
+        
+        // Add a second darker semi-transparent layer for better contrast (optional)
+        ctx.shadowColor = 'transparent'; // reset shadow
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        // faint dark outline or secondary fill to ensure visibility on light backgrounds
+        // Use a second pass with low opacity black to create contrast
+        ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.25})`;
+        ctx.fillText(text, x + 1, y + 1); // slight offset to simulate outline
+        
+        // Redraw the primary text (white) again on top for crispness
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.fillText(text, x, y);
+        
+        // reset shadow for any future drawings
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+      }
+
+      // ---- Update canvas when any parameter changes ----
+      function updateCanvas() {
+        drawWatermarkedImage();
+      }
+
+      // ---- Image loading handler ----
+      function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            currentImage = img;
+            // adjust sliders? no need
+            updateCanvas();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ---- Download the watermarked image ----
+      function downloadImage() {
+        if (!currentImage) {
+          alert('Please upload an image first.');
+          return;
+        }
+
+        // Create a temporary link and trigger download
+        const link = document.createElement('a');
+        link.download = `watermarked_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+
+      // ---- Reset to no image / default placeholder ----
+      function resetToPlaceholder() {
+        currentImage = null;
+        // Reset sliders to default? Not necessary but good UX
+        // we keep text as is, but if user resets we can set placeholder
+        // but we don't want to reset sliders; just clear image.
+        // However if we clear image, we need to show placeholder.
+        // Also reset file input?
+        imageLoader.value = '';  // clear file input
+        drawPlaceholder();
+      }
+
+      // ---- Event Listeners ----
+      imageLoader.addEventListener('change', handleImageUpload);
+
+      // Update when text changes (debounced for performance, but fine)
+      watermarkText.addEventListener('input', updateCanvas);
+
+      // Sliders
+      opacitySlider.addEventListener('input', updateCanvas);
+      sizeSlider.addEventListener('input', updateCanvas);
+
+      // Download
+      downloadBtn.addEventListener('click', downloadImage);
+
+      // Reset
+      resetBtn.addEventListener('click', resetToPlaceholder);
+
+      // Initial draw (placeholder)
+      drawPlaceholder();
+
+      // Also if the user changes text but no image is loaded, it won't update the canvas placeholder? 
+      // That's fine — placeholder shows regardless. When image is loaded, it uses latest text.
+      // But we can also update placeholder text? Not necessary.
+
+      // Edge case: if image is very large, drawWatermarkedImage caps size to 1400px.
+      // That's fine.
+
+      // Also handle window resize? Canvas size is fixed to image dimensions, so no need.
+
+      // Additional: preload a sample image? Not required.
+    })();
+  </script>
+</body>
+</html>

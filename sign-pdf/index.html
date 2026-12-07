@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Signature – Draw, Upload, Place, Download</title>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;background:#f5f7fb;color:#1e293b;min-height:100vh;padding:1.5rem}
+h1{font-size:1.9rem;font-weight:600;color:#0f172a;display:flex;align-items:center;gap:.75rem}
+h1 i{color:#3b82f6}
+.subhead{color:#475569;margin:.25rem 0 1.25rem;font-size:.95rem}
+.container{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem}
+.toolbar{background:#fff;border-radius:1rem;padding:1rem 1.5rem;border:1px solid #e2e8f0;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.file-upload{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.file-upload label{background:#f1f5f9;padding:.5rem 1.2rem;border-radius:2rem;font-weight:500;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:1px solid #cbd5e1;font-size:.9rem}
+.file-upload label:hover{background:#e2e8f0}
+.file-upload input[type=file]{display:none}
+.file-name{font-size:.85rem;color:#334155;background:#f8fafc;padding:.4rem 1rem;border-radius:2rem;border:1px dashed #cbd5e1;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;padding:.55rem 1.25rem;border-radius:2rem;font-weight:600;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.btn-primary{background:#3b82f6;border-color:#3b82f6;color:#fff}
+.btn-primary:hover:not(:disabled){background:#2563eb;border-color:#2563eb}
+.btn-success{background:#10b981;border-color:#10b981;color:#fff}
+.btn-success:hover:not(:disabled){background:#059669;border-color:#059669}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-outline:hover:not(:disabled){background:#f8fafc}
+.btn-sm{padding:.35rem 1rem;font-size:.82rem}
+.btn-icon{padding:.45rem .7rem;font-size:.85rem}
+.left-panel{flex:1;display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.right-panel{flex:1.4;display:flex;flex-direction:column;min-width:0}
+.card{background:#fff;border-radius:1rem;padding:1.1rem;border:1px solid #e2e8f0;box-shadow:0 4px 6px -1px rgba(0,0,0,.05)}
+.card h3{font-size:.95rem;font-weight:600;margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
+.card h3 i{color:#3b82f6}
+.badge{font-size:.72rem;font-weight:400;color:#64748b;background:#f1f5f9;padding:.15rem .6rem;border-radius:1rem;margin-left:auto}
+canvas#signatureCanvas{width:100%;height:160px;border:2px dashed #cbd5e1;border-radius:.75rem;background:#fff;cursor:crosshair;touch-action:none;display:block}
+.sig-actions{display:flex;gap:.5rem;margin-top:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.uploaded-sig-preview{margin-top:.65rem;display:flex;align-items:center;gap:.7rem;padding:.5rem;background:#f8fafc;border-radius:.5rem;border:1px solid #e2e8f0}
+.uploaded-sig-preview img{max-height:55px;max-width:110px;background:#fff;border:1px solid #e2e8f0;border-radius:.25rem}
+.remove-sig{color:#ef4444;cursor:pointer;font-size:.82rem;background:none;border:none;font-weight:500}
+.sig-info{font-size:.78rem;color:#475569;flex:1}
+.pdf-wrapper{position:relative;flex:1;min-height:420px;background:#f1f5f9;border-radius:.5rem;overflow:auto;padding:1rem;display:flex;justify-content:center;align-items:flex-start}
+#pdfPageContainer{position:relative;display:inline-block;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);line-height:0;user-select:none}
+#pdfPageCanvas{display:block}
+#sigOverlay{position:absolute;left:20%;top:70%;width:120px;cursor:grab;border:2px dashed #3b82f6;background:rgba(59,130,246,.06);padding:2px;border-radius:4px;touch-action:none;z-index:10}
+#sigOverlay.dragging{cursor:grabbing;border-color:#10b981;background:rgba(16,185,129,.08)}
+#sigOverlay img{display:block;width:100%;height:auto;pointer-events:none}
+#sigOverlay .resize-handle{position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#3b82f6;border-radius:50%;cursor:nwse-resize;border:2px solid #fff;box-shadow:0 0 0 1px #3b82f6}
+#sigOverlay .handle-label{position:absolute;top:-22px;left:0;font-size:.68rem;background:#3b82f6;color:#fff;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.placeholder-text{display:flex;flex-direction:column;align-items:center;gap:.75rem;color:#94a3b8;font-size:.95rem;padding:3rem 1rem}
+.placeholder-text i{font-size:3rem;color:#cbd5e1}
+.status-bar{font-size:.82rem;padding:.5rem 1rem;border-radius:2rem;background:#f1f5f9;color:#475569;display:inline-flex;align-items:center;gap:.5rem}
+.status-bar.success{background:#dcfce7;color:#166534}
+.status-bar.error{background:#fee2e2;color:#991b1b}
+.status-bar.info{background:#dbeafe;color:#1e40af}
+.flex-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.sig-type-toggle{display:flex;gap:.4rem;margin-bottom:.6rem;background:#f1f5f9;padding:.22rem;border-radius:2rem;width:fit-content}
+.sig-type-toggle button{border:none;background:transparent;padding:.32rem .9rem;border-radius:1.5rem;font-weight:500;font-size:.82rem;cursor:pointer;color:#475569}
+.sig-type-toggle button.active{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hidden{display:none!important}
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}
+.pos-field label{display:block;font-size:.75rem;color:#475569;margin-bottom:.2rem;font-weight:500}
+.pos-field input{width:100%;padding:.4rem .6rem;border:1px solid #cbd5e1;border-radius:.4rem;font-size:.85rem}
+.pos-hint{font-size:.72rem;color:#94a3b8;margin-top:.35rem}
+.page-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem;padding:.4rem .6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;flex-wrap:wrap}
+.page-nav .nav-buttons{display:flex;gap:.4rem;align-items:center}
+.page-nav .page-label{font-size:.85rem;font-weight:600;color:#334155}
+.page-nav input[type=number]{width:60px;padding:.3rem .4rem;border:1px solid #cbd5e1;border-radius:.35rem;font-size:.85rem;text-align:center}
+@media(min-width:900px){.container{flex-direction:row}.right-panel{flex:1.5}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="container">
+  <div class="left-panel">
+    <div>
+      <h1><i class="fas fa-file-signature"></i> PDF Signature</h1>
+      <p class="subhead">Upload a PDF, create a signature (draw or upload an image), drag it into place, then download or share.</p>
+    </div>
+
+    <!-- PDF upload -->
+    <div class="toolbar">
+      <div class="file-upload">
+        <label for="pdfFileInput"><i class="fas fa-folder-open"></i> Choose PDF</label>
+        <input type="file" id="pdfFileInput" accept=".pdf">
+        <span class="file-name" id="fileNameDisplay">No file selected</span>
+      </div>
+      <button class="btn btn-outline" id="resetAllBtn" disabled><i class="fas fa-undo-alt"></i> Reset</button>
+    </div>
+
+    <!-- Signature source -->
+    <div class="card">
+      <h3><i class="fas fa-signature"></i> Your Signature</h3>
+      <div class="sig-type-toggle">
+        <button id="tabDraw" class="active"><i class="fas fa-pencil-alt"></i> Draw</button>
+        <button id="tabUpload"><i class="fas fa-upload"></i> Upload</button>
+      </div>
+      <div id="drawPanel">
+        <canvas id="signatureCanvas"></canvas>
+        <div class="sig-actions">
+          <button class="btn btn-outline btn-sm" id="clearSignatureBtn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+      </div>
+      <div id="uploadPanel" class="hidden">
+        <label for="sigImageInput" class="btn btn-outline btn-sm" style="padding:.5rem 1.2rem;">
+          <i class="fas fa-image"></i> Choose PNG / JPG
+        </label>
+        <input type="file" id="sigImageInput" accept="image/png,image/jpeg,image/jpg" style="display:none">
+        <div id="uploadedSigContainer" class="uploaded-sig-preview hidden">
+          <img id="uploadedSigImg" alt="signature">
+          <span class="sig-info">Image loaded</span>
+          <button class="remove-sig" id="removeUploadedSig"><i class="fas fa-times"></i> Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Position controls -->
+    <div class="card">
+      <h3><i class="fas fa-crosshairs"></i> Signature Position <span class="badge">Drag or type</span></h3>
+      <div class="pos-grid">
+        <div class="pos-field"><label for="posXInput">X (% from left)</label><input type="number" id="posXInput" min="0" max="100" step="0.1" value="20" disabled></div>
+        <div class="pos-field"><label for="posYInput">Y (% from top)</label><input type="number" id="posYInput" min="0" max="100" step="0.1" value="70" disabled></div>
+        <div class="pos-field"><label for="sizeInput">Width (PDF points)</label><input type="number" id="sizeInput" min="20" max="400" step="1" value="120" disabled></div>
+        <div class="pos-field"><label for="pageInput">Page #</label><input type="number" id="pageInput" min="1" step="1" value="1" disabled></div>
+      </div>
+      <div class="pos-hint">Tip: drag the dashed blue box to move. Drag the blue dot (bottom-right) to resize.</div>
+
+      <div class="flex-row" style="margin-top:.8rem;">
+        <button class="btn btn-primary" id="signPdfBtn" disabled><i class="fas fa-stamp"></i> Apply Signature</button>
+        <button class="btn btn-outline" id="resetPositionBtn" disabled><i class="fas fa-redo"></i> Reset Position</button>
+      </div>
+
+      <div class="flex-row" style="margin-top:.6rem;">
+        <button class="btn btn-success" id="downloadPdfBtn" disabled><i class="fas fa-download"></i> Download PDF</button>
+        <button class="btn btn-outline" id="sharePdfBtn" disabled><i class="fas fa-share-alt"></i> Share</button>
+        <button class="btn btn-outline" id="openPdfBtn" disabled><i class="fas fa-external-link-alt"></i> Open in New Tab</button>
+      </div>
+    </div>
+
+    <div id="statusMessage" class="status-bar info"><i class="fas fa-info-circle"></i> Ready.</div>
+  </div>
+
+  <div class="right-panel">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;">
+      <h3><i class="fas fa-file-pdf"></i> PDF Preview <span class="badge">Drag the blue signature box</span></h3>
+
+      <div class="page-nav">
+        <div class="nav-buttons">
+          <button class="btn btn-outline btn-sm btn-icon" id="prevPageBtn" disabled title="Previous page"><i class="fas fa-chevron-left"></i></button>
+          <button class="btn btn-outline btn-sm btn-icon" id="nextPageBtn" disabled title="Next page"><i class="fas fa-chevron-right"></i></button>
+          <span class="page-label" id="pageLabel">Page – of –</span>
+        </div>
+        <div class="nav-buttons">
+          <label for="pageJumpInput" style="font-size:.8rem;color:#475569;">Go to page:</label>
+          <input type="number" id="pageJumpInput" min="1" value="1" disabled>
+        </div>
+      </div>
+
+      <div class="pdf-wrapper" id="pdfWrapper">
+        <div class="placeholder-text"><i class="fas fa-file-pdf"></i><span>No PDF uploaded yet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function $(id){return document.getElementById(id)}
+
+  // DOM refs
+  var pdfFileInput       = $('pdfFileInput');
+  var fileNameDisplay    = $('fileNameDisplay');
+  var pdfWrapper         = $('pdfWrapper');
+  var signatureCanvas    = $('signatureCanvas');
+  var clearSignatureBtn  = $('clearSignatureBtn');
+  var signPdfBtn         = $('signPdfBtn');
+  var resetAllBtn        = $('resetAllBtn');
+  var resetPositionBtn   = $('resetPositionBtn');
+  var downloadPdfBtn     = $('downloadPdfBtn');
+  var sharePdfBtn        = $('sharePdfBtn');
+  var openPdfBtn         = $('openPdfBtn');
+  var statusMessage      = $('statusMessage');
+  var tabDraw            = $('tabDraw');
+  var tabUpload          = $('tabUpload');
+  var drawPanel          = $('drawPanel');
+  var uploadPanel        = $('uploadPanel');
+  var sigImageInput      = $('sigImageInput');
+  var uploadedSigContainer = $('uploadedSigContainer');
+  var uploadedSigImg     = $('uploadedSigImg');
+  var removeUploadedSig  = $('removeUploadedSig');
+  var posXInput          = $('posXInput');
+  var posYInput          = $('posYInput');
+  var sizeInput          = $('sizeInput');
+  var pageInput          = $('pageInput');
+  var prevPageBtn        = $('prevPageBtn');
+  var nextPageBtn        = $('nextPageBtn');
+  var pageLabel          = $('pageLabel');
+  var pageJumpInput      = $('pageJumpInput');
+
+  // State
+  var currentPdfBytes = null;
+  var pdfJsDoc = null;
+  var signatureImageDataUrl = null;
+  var signatureSource = 'draw';
+  var isDrawing = false;
+  var canvasCtx = signatureCanvas.getContext('2d');
+  var totalPages = 0;
+  var currentPageNum = 1;
+  var DEFAULT_OVERLAY = { xPct: 20, yPct: 70, widthPts: 120 };
+  var overlay = { xPct: 20, yPct: 70, widthPts: 120 };
+  var renderedScale = 1.5;
+  var currentPdfName = 'signed.pdf';
+
+  // --- Status helper ---
+  function setStatus(msg, type){
+    type = type || 'info';
+    statusMessage.className = 'status-bar ' + type;
+    var icon = type === 'success' ? 'fa-check-circle'
+             : type === 'error'   ? 'fa-exclamation-circle'
+             : 'fa-info-circle';
+    statusMessage.innerHTML = '<i class="fas ' + icon + '"></i> ' + msg;
+  }
+
+  // --- Signature canvas ---
+  function initSignatureCanvas(){
+    var r = signatureCanvas.getBoundingClientRect();
+    signatureCanvas.width  = r.width  || 600;
+    signatureCanvas.height = r.height || 160;
+    canvasCtx.fillStyle = '#fff';
+    canvasCtx.fillRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+    canvasCtx.strokeStyle = '#1e293b';
+    canvasCtx.lineWidth = 3;
+    canvasCtx.lineCap = 'round';
+    canvasCtx.lineJoin = 'round';
+  }
+  function isCanvasBlank(){
+    var d = canvasCtx.getImageData(0, 0, signatureCanvas.width, signatureCanvas.height).data;
+    for (var i = 0; i < d.length; i += 4) if (d[i] < 250 || d[i+1] < 250 || d[i+2] < 250) return false;
+    return true;
+  }
+  function clearSignatureCanvas(){
+    canvasCtx.fillStyle = '#fff';
+    canvasCtx.fillRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+    canvasCtx.strokeStyle = '#1e293b';
+    canvasCtx.lineWidth = 3;
+    canvasCtx.lineCap = 'round';
+    canvasCtx.lineJoin = 'round';
+    if (signatureSource === 'draw') signatureImageDataUrl = null;
+    updateButtonStates();
+    refreshOverlay();
+  }
+  function getCanvasPos(e){
+    var r = signatureCanvas.getBoundingClientRect();
+    var sx = signatureCanvas.width / r.width;
+    var sy = signatureCanvas.height / r.height;
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * sx, y: (cy - r.top) * sy };
+  }
+  function startDrawing(e){ isDrawing = true; var p = getCanvasPos(e); canvasCtx.beginPath(); canvasCtx.moveTo(p.x, p.y); e.preventDefault(); }
+  function draw(e){ if (!isDrawing) return; var p = getCanvasPos(e); canvasCtx.lineTo(p.x, p.y); canvasCtx.stroke(); e.preventDefault(); }
+  function stopDrawing(e){
+    if (!isDrawing) return;
+    isDrawing = false;
+    canvasCtx.closePath();
+    if (signatureSource === 'draw' && !isCanvasBlank()) signatureImageDataUrl = signatureCanvas.toDataURL('image/png');
+    updateButtonStates();
+    refreshOverlay();
+    e.preventDefault();
+  }
+
+  // --- Tabs ---
+  function switchTab(tab){
+    signatureSource = tab;
+    if (tab === 'draw'){
+      tabDraw.classList.add('active');
+      tabUpload.classList.remove('active');
+      drawPanel.classList.remove('hidden');
+      uploadPanel.classList.add('hidden');
+      signatureImageDataUrl = !isCanvasBlank() ? signatureCanvas.toDataURL('image/png') : null;
+    } else {
+      tabUpload.classList.add('active');
+      tabDraw.classList.remove('active');
+      uploadPanel.classList.remove('hidden');
+      drawPanel.classList.add('hidden');
+      signatureImageDataUrl = (uploadedSigImg.src && uploadedSigImg.src !== window.location.href) ? uploadedSigImg.src : null;
+    }
+    updateButtonStates();
+    refreshOverlay();
+  }
+
+  // --- Button states ---
+  function updateButtonStates(){
+    var hasPdf = !!currentPdfBytes;
+    var hasSig = !!signatureImageDataUrl;
+    signPdfBtn.disabled      = !(hasPdf && hasSig);
+    resetAllBtn.disabled     = !hasPdf;
+    resetPositionBtn.disabled= !hasPdf;
+    downloadPdfBtn.disabled  = !hasPdf;
+    openPdfBtn.disabled      = !hasPdf;
+    sharePdfBtn.disabled     = !hasPdf;
+    posXInput.disabled       = !hasPdf;
+    posYInput.disabled       = !hasPdf;
+    sizeInput.disabled       = !hasPdf;
+    pageInput.disabled       = !hasPdf;
+    pageJumpInput.disabled   = !hasPdf;
+    prevPageBtn.disabled     = !hasPdf || currentPageNum <= 1;
+    nextPageBtn.disabled     = !hasPdf || currentPageNum >= totalPages;
+    updatePageLabel();
+  }
+  function updatePageLabel(){
+    if (!totalPages){
+      pageLabel.textContent = 'Page – of –';
+      pageJumpInput.value = 1;
+      pageInput.value = 1;
+    } else {
+      pageLabel.textContent = 'Page ' + currentPageNum + ' of ' + totalPages;
+      pageJumpInput.value = currentPageNum;
+      pageInput.value = currentPageNum;
+      pageJumpInput.max = totalPages;
+      pageInput.max = totalPages;
+    }
+  }
+
+  // ================= PDF UPLOAD =================
+  pdfFileInput.addEventListener('change', async function(e){
+    var file = e.target.files[0];
+    if (!file) return;
+    if (file.type !== 'application/pdf'){ setStatus('Please select a valid PDF file.', 'error'); return; }
+    setStatus('Loading PDF…', 'info');
+    try {
+      var buf = await file.arrayBuffer();
+      currentPdfBytes = new Uint8Array(buf);
+      pdfJsDoc = await pdfjsLib.getDocument({ data: currentPdfBytes.slice() }).promise;
+      totalPages = pdfJsDoc.numPages;
+      currentPageNum = 1;
+      fileNameDisplay.textContent = file.name.length > 28 ? file.name.substring(0, 25) + '…' : file.name;
+      currentPdfName = file.name.replace(/\.pdf$/i, '') + '-signed.pdf';
+      overlay = { xPct: DEFAULT_OVERLAY.xPct, yPct: DEFAULT_OVERLAY.yPct, widthPts: DEFAULT_OVERLAY.widthPts };
+      await renderPdfPage(1);
+      updateButtonStates();
+      setStatus('PDF loaded (' + totalPages + ' page' + (totalPages > 1 ? 's' : '') + ').', 'success');
+    } catch (err){
+      console.error(err);
+      setStatus('Error loading PDF: ' + err.message, 'error');
+      currentPdfBytes = null; pdfJsDoc = null; totalPages = 0; currentPageNum = 1;
+      pdfWrapper.innerHTML = '<div class="placeholder-text"><i class="fas fa-file-pdf"></i><span>Error loading PDF</span></div>';
+      fileNameDisplay.textContent = 'No file selected';
+      updateButtonStates();
+    }
+  });
+
+  async function renderPdfPage(pageNum){
+    if (!pdfJsDoc) return;
+    pageNum = Math.max(1, Math.min(pageNum, totalPages));
+    currentPageNum = pageNum;
+    var SCALE = 1.5; renderedScale = SCALE;
+    var page = await pdfJsDoc.getPage(pageNum);
+    var vp = page.getViewport({ scale: SCALE });
+    var w = Math.floor(vp.width), h = Math.floor(vp.height);
+    pdfWrapper.innerHTML =
+      '<div id="pdfPageContainer" style="width:' + w + 'px;height:' + h + 'px;">' +
+        '<canvas id="pdfPageCanvas" width="' + w + '" height="' + h + '"></canvas>' +
+        '<div id="sigOverlay" class="hidden">' +
+          '<span class="handle-label">Drag me</span>' +
+          '<img id="sigOverlayImg" alt="signature">' +
+          '<div class="resize-handle" id="resizeHandle"></div>' +
+        '</div>' +
+      '</div>';
+    var c = document.getElementById('pdfPageCanvas');
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    updatePageLabel();
+    refreshOverlay();
+    attachOverlayEvents();
+    updateButtonStates();
+  }
+
+  // --- Overlay ---
+  function refreshOverlay(){
+    var o = document.getElementById('sigOverlay');
+    if (!o) return;
+    if (!signatureImageDataUrl){ o.classList.add('hidden'); return; }
+    o.classList.remove('hidden');
+    document.getElementById('sigOverlayImg').src = signatureImageDataUrl;
+    var cont = document.getElementById('pdfPageContainer');
+    var cw = cont.clientWidth, ch = cont.clientHeight;
+    o.style.left = ((overlay.xPct / 100) * cw) + 'px';
+    o.style.top  = ((overlay.yPct / 100) * ch) + 'px';
+    o.style.width= (overlay.widthPts * renderedScale) + 'px';
+    posXInput.value = overlay.xPct.toFixed(1);
+    posYInput.value = overlay.yPct.toFixed(1);
+    sizeInput.value = overlay.widthPts;
+  }
+  function updateOverlayFromInputs(){
+    var x = parseFloat(posXInput.value);
+    var y = parseFloat(posYInput.value);
+    var s = parseFloat(sizeInput.value);
+    if (!isNaN(x)) overlay.xPct = Math.max(0, Math.min(100, x));
+    if (!isNaN(y)) overlay.yPct = Math.max(0, Math.min(100, y));
+    if (!isNaN(s)) overlay.widthPts = Math.max(20, Math.min(400, s));
+    refreshOverlay();
+  }
+  function attachOverlayEvents(){
+    var o = document.getElementById('sigOverlay');
+    if (!o) return;
+    var cont = document.getElementById('pdfPageContainer');
+    var rh = document.getElementById('resizeHandle');
+    var dragging = false, dragStart = null, startLeft = 0, startTop = 0;
+
+    o.addEventListener('pointerdown', function(e){
+      if (e.target === rh) return;
+      dragging = true;
+      o.classList.add('dragging');
+      dragStart = { x: e.clientX, y: e.clientY };
+      startLeft = parseFloat(o.style.left) || 0;
+      startTop  = parseFloat(o.style.top)  || 0;
+      o.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    o.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+      var cw = cont.clientWidth, ch = cont.clientHeight;
+      var wPx = o.offsetWidth, hPx = o.offsetHeight;
+      var nl = Math.max(0, Math.min(startLeft + dx, cw - wPx));
+      var nt = Math.max(0, Math.min(startTop  + dy, ch - hPx));
+      o.style.left = nl + 'px';
+      o.style.top  = nt + 'px';
+      overlay.xPct = (nl / cw) * 100;
+      overlay.yPct = (nt / ch) * 100;
+      posXInput.value = overlay.xPct.toFixed(1);
+      posYInput.value = overlay.yPct.toFixed(1);
+    });
+    function endDrag(e){
+      if (!dragging) return;
+      dragging = false;
+      o.classList.remove('dragging');
+      try { o.releasePointerCapture(e.pointerId); } catch(_) {}
+    }
+    o.addEventListener('pointerup', endDrag);
+    o.addEventListener('pointercancel', endDrag);
+
+    var resizing = false, resizeStart = null;
+    rh.addEventListener('pointerdown', function(e){
+      resizing = true;
+      resizeStart = { x: e.clientX, widthPx: o.offsetWidth };
+      rh.setPointerCapture(e.pointerId);
+      e.stopPropagation();
+      e.preventDefault();
+    });
+    rh.addEventListener('pointermove', function(e){
+      if (!resizing) return;
+      var dx = e.clientX - resizeStart.x;
+      var nw = Math.max(30, resizeStart.widthPx + dx);
+      overlay.widthPts = Math.round(nw / renderedScale);
+      sizeInput.value = overlay.widthPts;
+      o.style.width = (overlay.widthPts * renderedScale) + 'px';
+      e.stopPropagation();
+    });
+    function endResize(e){
+      if (!resizing) return;
+      resizing = false;
+      try { rh.releasePointerCapture(e.pointerId); } catch(_) {}
+      e.stopPropagation();
+    }
+    rh.addEventListener('pointerup', endResize);
+    rh.addEventListener('pointercancel', endResize);
+  }
+
+  // ================= APPLY SIGNATURE =================
+  async function applySignature(pageNum){
+    setStatus('Applying signature…', 'info');
+    signPdfBtn.disabled = true;
+    try {
+      var doc = await PDFLib.PDFDocument.load(currentPdfBytes);
+      var pages = doc.getPages();
+      var page = pages[Math.min(pageNum - 1, pages.length - 1)];
+      var sz = page.getSize();
+      var pageW = sz.width, pageH = sz.height;
+
+      var raw = await fetch(signatureImageDataUrl).then(function(r){ return r.arrayBuffer(); });
+      var img;
+      if (/^data:image\/png/i.test(signatureImageDataUrl)) img = await doc.embedPng(raw);
+      else img = await doc.embedJpg(raw);
+
+      var sigW = overlay.widthPts;
+      var sigH = (img.height / img.width) * sigW;
+      var xPt = (overlay.xPct / 100) * pageW;
+      var yTopPt = (overlay.yPct / 100) * pageH;
+      var yPt = pageH - yTopPt - sigH;
+
+      var fx = Math.max(0, Math.min(xPt, pageW - sigW));
+      var fy = Math.max(0, Math.min(yPt, pageH - sigH));
+
+      page.drawImage(img, { x: fx, y: fy, width: sigW, height: sigH });
+
+      var nb = await doc.save();
+      currentPdfBytes = nb;
+      pdfJsDoc = await pdfjsLib.getDocument({ data: currentPdfBytes.slice() }).promise;
+      totalPages = pdfJsDoc.numPages;
+      await renderPdfPage(pageNum);
+      setStatus('Signature placed on page ' + pageNum + '.', 'success');
+    } catch (err){
+      console.error(err);
+      setStatus('Error: ' + err.message, 'error');
+    } finally {
+      updateButtonStates();
+    }
+  }
+
+  // ================= DOWNLOAD / SHARE / OPEN =================
+  function getSignedPdfBlob(){
+    return new Blob([currentPdfBytes], { type: 'application/pdf' });
+  }
+
+  downloadPdfBtn.addEventListener('click', function(){
+    if (!currentPdfBytes){ setStatus('No PDF to download.', 'error'); return; }
+    var blob = getSignedPdfBlob();
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = currentPdfName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setStatus('Download started: ' + currentPdfName, 'success');
+  });
+
+  openPdfBtn.addEventListener('click', function(){
+    if (!currentPdfBytes){ setStatus('No PDF to open.', 'error'); return; }
+    var blob = getSignedPdfBlob();
+    var url = URL.createObjectURL(blob);
+    window.open(url, '_blank', 'noopener');
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    setStatus('Opened in new tab.', 'success');
+  });
+
+  sharePdfBtn.addEventListener('click', async function(){
+    if (!currentPdfBytes){ setStatus('No PDF to share.', 'error'); return; }
+    var blob = getSignedPdfBlob();
+    var file;
+    try {
+      file = new File([blob], currentPdfName, { type: 'application/pdf' });
+    } catch (e){
+      downloadPdfBtn.click();
+      setStatus('Share not supported — downloaded instead.', 'info');
+      return;
+    }
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      try {
+        await navigator.share({ files: [file], title: 'Signed PDF', text: 'Signed document' });
+        setStatus('Shared successfully.', 'success');
+      } catch (err){
+        if (err.name !== 'AbortError'){
+          console.error(err);
+          setStatus('Share failed — downloaded instead.', 'error');
+          downloadPdfBtn.click();
+        }
+      }
+    } else {
+      setStatus('File sharing not supported — downloaded instead.', 'info');
+      downloadPdfBtn.click();
+    }
+  });
+
+  // ================= RESET =================
+  function resetAll(){
+    currentPdfBytes = null; pdfJsDoc = null; totalPages = 0; currentPageNum = 1;
+    overlay = { xPct: DEFAULT_OVERLAY.xPct, yPct: DEFAULT_OVERLAY.yPct, widthPts: DEFAULT_OVERLAY.widthPts };
+    currentPdfName = 'signed.pdf';
+    pdfWrapper.innerHTML = '<div class="placeholder-text"><i class="fas fa-file-pdf"></i><span>No PDF uploaded yet</span></div>';
+    fileNameDisplay.textContent = 'No file selected';
+    pdfFileInput.value = '';
+    clearSignatureCanvas();
+    signatureImageDataUrl = null;
+    uploadedSigImg.src = '';
+    uploadedSigContainer.classList.add('hidden');
+    sigImageInput.value = '';
+    switchTab('draw');
+    updateButtonStates();
+    setStatus('Ready.', 'info');
+  }
+
+  // ================= EVENT BINDING =================
+  // Canvas
+  signatureCanvas.addEventListener('mousedown', startDrawing);
+  signatureCanvas.addEventListener('mousemove', draw);
+  signatureCanvas.addEventListener('mouseup', stopDrawing);
+  signatureCanvas.addEventListener('mouseleave', stopDrawing);
+  signatureCanvas.addEventListener('touchstart', startDrawing, { passive: false });
+  signatureCanvas.addEventListener('touchmove', draw, { passive: false });
+  signatureCanvas.addEventListener('touchend', stopDrawing);
+  signatureCanvas.addEventListener('touchcancel', stopDrawing);
+
+  clearSignatureBtn.addEventListener('click', function(){ clearSignatureCanvas(); setStatus('Canvas cleared.', 'info'); });
+  tabDraw.addEventListener('click', function(){ switchTab('draw'); });
+  tabUpload.addEventListener('click', function(){ switchTab('upload'); });
+
+  sigImageInput.addEventListener('change', function(e){
+    var file = e.target.files[0];
+    if (!file) return;
+    if (!/image\/(png|jpe?g)/i.test(file.type)){ setStatus('Please select a PNG or JPG image.', 'error'); return; }
+    var r = new FileReader();
+    r.onload = function(ev){
+      uploadedSigImg.src = ev.target.result;
+      uploadedSigContainer.classList.remove('hidden');
+      signatureImageDataUrl = ev.target.result;
+      if (signatureSource !== 'upload') switchTab('upload');
+      updateButtonStates();
+      refreshOverlay();
+      setStatus('Signature image loaded.', 'success');
+    };
+    r.readAsDataURL(file);
+  });
+
+  removeUploadedSig.addEventListener('click', function(){
+    uploadedSigImg.src = '';
+    uploadedSigContainer.classList.add('hidden');
+    sigImageInput.value = '';
+    signatureImageDataUrl = null;
+    updateButtonStates();
+    refreshOverlay();
+    setStatus('Uploaded signature removed.', 'info');
+  });
+
+  posXInput.addEventListener('change', updateOverlayFromInputs);
+  posYInput.addEventListener('change', updateOverlayFromInputs);
+  sizeInput.addEventListener('change', updateOverlayFromInputs);
+
+  pageInput.addEventListener('change', function(){ renderPdfPage(parseInt(pageInput.value) || 1); });
+
+  // Page navigator
+  prevPageBtn.addEventListener('click', function(){ if (currentPageNum > 1) renderPdfPage(currentPageNum - 1); });
+  nextPageBtn.addEventListener('click', function(){ if (currentPageNum < totalPages) renderPdfPage(currentPageNum + 1); });
+  pageJumpInput.addEventListener('change', function(){
+    var p = parseInt(pageJumpInput.value) || 1;
+    if (p < 1) p = 1;
+    if (totalPages && p > totalPages) p = totalPages;
+    renderPdfPage(p);
+  });
+
+  signPdfBtn.addEventListener('click', function(){
+    if (!currentPdfBytes || !signatureImageDataUrl){ setStatus('Need a PDF and signature first.', 'error'); return; }
+    applySignature(parseInt(pageInput.value) || 1);
+  });
+
+  resetAllBtn.addEventListener('click', resetAll);
+
+  resetPositionBtn.addEventListener('click', function(){
+    overlay = { xPct: DEFAULT_OVERLAY.xPct, yPct: DEFAULT_OVERLAY.yPct, widthPts: DEFAULT_OVERLAY.widthPts };
+    refreshOverlay();
+    setStatus('Position reset.', 'info');
+  });
+
+  // Boot
+  window.addEventListener('load', function(){
+    initSignatureCanvas();
+    clearSignatureCanvas();
+    switchTab('draw');
+    updateButtonStates();
+  });
+})();
+</script>
+</body>
+</html>

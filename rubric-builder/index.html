@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubric Builder · create a marking table you can print or share</title>
+  <!-- Font Awesome for icons (optional, used for small visual touches) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- global reset & typography ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1e293b;
+    }
+
+    .app-wrapper {
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* ---------- header ---------- */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header h1 i {
+      color: #2563eb;
+      font-size: 2rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .btn i {
+      font-size: 1rem;
+      color: #3b82f6;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: white;
+    }
+
+    .btn-primary i {
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    /* ---------- meta panel (title / description) ---------- */
+    .meta-panel {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: flex-end;
+    }
+
+    .meta-field {
+      flex: 1 1 200px;
+    }
+
+    .meta-field label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 1rem;
+      font-size: 1rem;
+      background: #f8fafc;
+      transition: 0.15s;
+    }
+
+    .meta-field input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    /* ---------- rubric table container (scrollable) ---------- */
+    .table-container {
+      background: white;
+      border-radius: 1.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      overflow-x: auto;
+      margin-bottom: 2rem;
+      padding: 0.25rem;
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 700px;
+      font-size: 0.95rem;
+    }
+
+    .rubric-table th,
+    .rubric-table td {
+      padding: 0.9rem 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid #e9eef3;
+    }
+
+    .rubric-table th {
+      background: #f1f5f9;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .rubric-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rubric-table td {
+      background: white;
+    }
+
+    .criteria-col {
+      min-width: 180px;
+      width: 22%;
+    }
+
+    .level-col {
+      min-width: 140px;
+      width: 19%;
+    }
+
+    /* editable cells */
+    .editable {
+      outline: none;
+      background: transparent;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: 0.15s;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .editable:focus {
+      border-color: #3b82f6;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+
+    .editable[contenteditable="true"] {
+      cursor: text;
+    }
+
+    /* small delete row button */
+    .row-actions {
+      text-align: center;
+      width: 40px;
+    }
+
+    .delete-row-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 2rem;
+      transition: 0.15s;
+    }
+
+    .delete-row-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    /* add row / add column buttons */
+    .table-controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-small {
+      background: white;
+      border: 1px dashed #94a3b8;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-small i {
+      color: #3b82f6;
+    }
+
+    .btn-small:hover {
+      border-style: solid;
+      border-color: #3b82f6;
+      background: #f0f7ff;
+    }
+
+    .btn-small:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #cbd5e1;
+    }
+
+    /* print-friendly adjustments */
+    @media print {
+      body {
+        background: white;
+        padding: 0.5in;
+        display: block;
+      }
+
+      .app-wrapper {
+        max-width: 100%;
+      }
+
+      .header .action-buttons,
+      .meta-panel,
+      .table-controls,
+      .delete-row-btn,
+      .row-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .meta-panel {
+        display: block;
+        border: none;
+        padding: 0 0 1rem 0;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .meta-field input {
+        border: none;
+        background: transparent;
+        padding-left: 0;
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+
+      .meta-field label {
+        display: none;
+      }
+
+      .rubric-table {
+        border: 1px solid #999;
+        min-width: 100%;
+      }
+
+      .rubric-table th,
+      .rubric-table td {
+        border: 1px solid #ccc;
+      }
+
+      .rubric-table th {
+        background: #f0f0f0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .table-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .editable {
+        border: none !important;
+        background: transparent !important;
+        padding: 0.2rem 0.3rem;
+      }
+
+      .rubric-table td {
+        background: white;
+      }
+
+      .criteria-col,
+      .level-col {
+        min-width: auto;
+      }
+    }
+
+    /* small screens */
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+      }
+
+      .meta-panel {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <div class="header">
+      <h1>
+        <i class="fas fa-table"></i> Rubric Builder
+      </h1>
+      <div class="action-buttons no-print">
+        <button class="btn" id="shareBtn" title="Copy shareable link with rubric data">
+          <i class="fas fa-share-alt"></i> Share
+        </button>
+        <button class="btn btn-primary" id="printBtn">
+          <i class="fas fa-print"></i> Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Meta: Title & Description -->
+    <div class="meta-panel">
+      <div class="meta-field">
+        <label>Rubric title</label>
+        <input type="text" id="rubricTitle" value="Assignment Rubric" placeholder="e.g., Essay Rubric">
+      </div>
+      <div class="meta-field">
+        <label>Description / Instructions</label>
+        <input type="text" id="rubricDesc" value="Use this rubric to assess student work." placeholder="Short description">
+      </div>
+    </div>
+
+    <!-- Table container -->
+    <div class="table-container">
+      <table class="rubric-table" id="rubricTable">
+        <thead>
+          <tr>
+            <th class="criteria-col">Criteria</th>
+            <th class="level-col">Excellent (4)</th>
+            <th class="level-col">Good (3)</th>
+            <th class="level-col">Satisfactory (2)</th>
+            <th class="level-col">Needs Improvement (1)</th>
+            <th class="row-actions no-print"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- default rows will be inserted by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table controls (add row / add column) -->
+    <div class="table-controls no-print">
+      <button class="btn-small" id="addRowBtn">
+        <i class="fas fa-plus-circle"></i> Add criteria row
+      </button>
+      <button class="btn-small" id="addColumnBtn">
+        <i class="fas fa-plus-circle"></i> Add level column
+      </button>
+      <span style="font-size: 0.85rem; color: #64748b; margin-left: auto;">
+        <i class="fas fa-pencil-alt"></i> Click any cell to edit
+      </span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --- core references ---
+      const table = document.getElementById('rubricTable');
+      const tbody = document.getElementById('tableBody');
+      const theadRow = table.querySelector('thead tr');
+      const titleInput = document.getElementById('rubricTitle');
+      const descInput = document.getElementById('rubricDesc');
+      const addRowBtn = document.getElementById('addRowBtn');
+      const addColumnBtn = document.getElementById('addColumnBtn');
+      const printBtn = document.getElementById('printBtn');
+      const shareBtn = document.getElementById('shareBtn');
+
+      // default column headers (levels) – we'll manage them as array
+      let levelHeaders = ['Excellent (4)', 'Good (3)', 'Satisfactory (2)', 'Needs Improvement (1)'];
+
+      // --- helper: create a contenteditable cell (div) ---
+      function createEditableCell(text, isHeader = false) {
+        const div = document.createElement('div');
+        div.className = 'editable';
+        div.contentEditable = 'true';
+        div.innerText = text;
+        // prevent enter from creating new lines (but allow line breaks if needed)
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();  // prevent newline; user can use shift+enter for line break
+          }
+        });
+        return div;
+      }
+
+      // --- rebuild the table header from levelHeaders ---
+      function rebuildHeader() {
+        // keep first th (criteria) and last th (empty action)
+        const firstTh = theadRow.cells[0]; // criteria
+        const lastTh = theadRow.cells[theadRow.cells.length - 1]; // action
+        // remove all except first and last
+        while (theadRow.cells.length > 2) {
+          theadRow.deleteCell(1);
+        }
+        // insert new header cells before lastTh
+        levelHeaders.forEach(headerText => {
+          const th = document.createElement('th');
+          th.className = 'level-col';
+          const editable = createEditableCell(headerText, true);
+          editable.addEventListener('blur', function() {
+            // update levelHeaders array on blur
+            const colIndex = Array.from(theadRow.cells).indexOf(this.parentElement) - 1; // minus criteria
+            if (colIndex >= 0 && colIndex < levelHeaders.length) {
+              levelHeaders[colIndex] = this.innerText.trim() || 'Level';
+            }
+          });
+          th.appendChild(editable);
+          theadRow.insertBefore(th, lastTh);
+        });
+      }
+
+      // --- create a new rubric row with given criteria and levels array ---
+      function createRow(criteriaText = 'New criteria', levels = null) {
+        const tr = document.createElement('tr');
+
+        // criteria cell
+        const criteriaTd = document.createElement('td');
+        criteriaTd.className = 'criteria-col';
+        const critEditable = createEditableCell(criteriaText);
+        criteriaTd.appendChild(critEditable);
+        tr.appendChild(criteriaTd);
+
+        // level cells
+        const levelCount = levelHeaders.length;
+        const levelValues = levels || Array(levelCount).fill('Description...');
+        for (let i = 0; i < levelCount; i++) {
+          const td = document.createElement('td');
+          td.className = 'level-col';
+          const editable = createEditableCell(levelValues[i] || '');
+          td.appendChild(editable);
+          tr.appendChild(td);
+        }
+
+        // action cell (delete button)
+        const actionTd = document.createElement('td');
+        actionTd.className = 'row-actions no-print';
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-row-btn';
+        deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+        deleteBtn.title = 'Delete row';
+        deleteBtn.addEventListener('click', function() {
+          tr.remove();
+        });
+        actionTd.appendChild(deleteBtn);
+        tr.appendChild(actionTd);
+
+        return tr;
+      }
+
+      // --- reorder existing rows when column count changes (sync level cells) ---
+      function syncRowsToColumnCount() {
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const cells = row.cells;
+          const currentLevelCells = cells.length - 2; // minus criteria and action
+          const targetCount = levelHeaders.length;
+
+          if (currentLevelCells < targetCount) {
+            // add missing level cells before the last action cell
+            const actionCell = cells[cells.length - 1];
+            for (let i = currentLevelCells; i < targetCount; i++) {
+              const td = document.createElement('td');
+              td.className = 'level-col';
+              const editable = createEditableCell('Description...');
+              td.appendChild(editable);
+              row.insertBefore(td, actionCell);
+            }
+          } else if (currentLevelCells > targetCount) {
+            // remove extra level cells (from the end, before action)
+            for (let i = currentLevelCells - 1; i >= targetCount; i--) {
+              const cellToRemove = row.cells[i + 1]; // +1 because criteria is index 0
+              if (cellToRemove) cellToRemove.remove();
+            }
+          }
+        });
+      }
+
+      // --- add a new row (with default empty levels) ---
+      function addNewRow() {
+        const newRow = createRow('New criteria', Array(levelHeaders.length).fill(''));
+        tbody.appendChild(newRow);
+        // focus on the criteria cell for quick editing
+        const firstEditable = newRow.querySelector('.editable');
+        if (firstEditable) {
+          firstEditable.focus();
+          // select content
+          const range = document.createRange();
+          range.selectNodeContents(firstEditable);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+
+      // --- add a new level column (append to levelHeaders, rebuild header and rows) ---
+      function addLevelColumn() {
+        const newLevelName = `Level ${levelHeaders.length + 1}`;
+        levelHeaders.push(newLevelName);
+        rebuildHeader();
+        syncRowsToColumnCount();
+
+        // optionally fill new column with empty text in existing rows
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const cells = row.cells;
+          // the new column index is levelHeaders.length - 1
+          const targetCellIndex = levelHeaders.length; // because criteria is index 0, so level index +1
+          if (cells.length > targetCellIndex) {
+            const newCell = cells[targetCellIndex];
+            if (newCell && !newCell.querySelector('.editable')?.innerText.trim()) {
+              // keep as is (empty)
+            }
+          }
+        });
+      }
+
+      // --- initialize with default rubric data ---
+      function initDefaultRubric() {
+        // set header values
+        levelHeaders = ['Excellent (4)', 'Good (3)', 'Satisfactory (2)', 'Needs Improvement (1)'];
+        rebuildHeader();
+
+        // clear tbody
+        tbody.innerHTML = '';
+
+        // default rows data
+        const defaultRows = [
+          { criteria: 'Content & Ideas', levels: ['Clear, insightful, and fully developed ideas.', 'Clear and relevant ideas with good development.', 'Basic ideas, some development needed.', 'Ideas are unclear or underdeveloped.'] },
+          { criteria: 'Organization', levels: ['Logical and compelling structure.', 'Clear structure with minor issues.', 'Basic organization, some lapses.', 'Lacks clear structure.'] },
+          { criteria: 'Language & Style', levels: ['Precise, varied, and engaging language.', 'Clear language with some variety.', 'Adequate language, limited variety.', 'Language is unclear or repetitive.'] },
+          { criteria: 'Mechanics & Grammar', levels: ['Nearly flawless grammar and mechanics.', 'Few minor errors.', 'Some errors that may distract.', 'Frequent errors interfere with meaning.'] }
+        ];
+
+        defaultRows.forEach(rowData => {
+          const row = createRow(rowData.criteria, rowData.levels);
+          tbody.appendChild(row);
+        });
+
+        // set meta fields
+        titleInput.value = 'Assignment Rubric';
+        descInput.value = 'Use this rubric to assess student work.';
+      }
+
+      // --- share / copy URL with encoded data ---
+      function shareRubric() {
+        try {
+          // gather title, description, headers, and all rows
+          const title = titleInput.value.trim();
+          const desc = descInput.value.trim();
+          const headers = levelHeaders.slice();
+
+          const rows = [];
+          const rowElements = tbody.querySelectorAll('tr');
+          rowElements.forEach(tr => {
+            const cells = tr.cells;
+            // criteria is first cell
+            const criteriaEditable = cells[0]?.querySelector('.editable');
+            const criteria = criteriaEditable ? criteriaEditable.innerText.trim() : '';
+            const levelTexts = [];
+            // levels start at index 1, up to but not including the last cell (action)
+            for (let i = 1; i < cells.length - 1; i++) {
+              const editable = cells[i]?.querySelector('.editable');
+              levelTexts.push(editable ? editable.innerText.trim() : '');
+            }
+            rows.push({ criteria, levels: levelTexts });
+          });
+
+          const data = { title, desc, headers, rows };
+          const jsonStr = JSON.stringify(data);
+          // encode to base64 (URL-safe)
+          const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+          const currentUrl = window.location.href.split('?')[0].split('#')[0];
+          const shareUrl = `${currentUrl}?rubric=${encodeURIComponent(base64)}`;
+
+          // copy to clipboard
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            alert('Shareable link copied to clipboard!');
+          }).catch(() => {
+            prompt('Copy this link manually:', shareUrl);
+          });
+        } catch (e) {
+          alert('Could not generate share link: ' + e.message);
+        }
+      }
+
+      // --- load rubric from URL query parameter if present ---
+      function loadFromQuery() {
+        const params = new URLSearchParams(window.location.search);
+        const encoded = params.get('rubric');
+        if (!encoded) return false;
+
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(encoded))));
+          const data = JSON.parse(jsonStr);
+          if (!data) return false;
+
+          // restore title / desc
+          if (data.title) titleInput.value = data.title;
+          if (data.desc) descInput.value = data.desc;
+
+          // restore headers
+          if (data.headers && Array.isArray(data.headers) && data.headers.length > 0) {
+            levelHeaders = data.headers.slice();
+          }
+
+          // rebuild header and table body
+          rebuildHeader();
+          tbody.innerHTML = '';
+
+          if (data.rows && Array.isArray(data.rows)) {
+            data.rows.forEach(rowData => {
+              // ensure levels array matches header length; pad or trim
+              let levels = rowData.levels || [];
+              if (levels.length < levelHeaders.length) {
+                levels = levels.concat(Array(levelHeaders.length - levels.length).fill(''));
+              } else if (levels.length > levelHeaders.length) {
+                levels = levels.slice(0, levelHeaders.length);
+              }
+              const row = createRow(rowData.criteria || 'New criteria', levels);
+              tbody.appendChild(row);
+            });
+          }
+
+          // If no rows, add one default
+          if (tbody.children.length === 0) {
+            addNewRow();
+          }
+
+          return true;
+        } catch (e) {
+          console.warn('Could not parse rubric from URL', e);
+          return false;
+        }
+      }
+
+      // --- attach event listeners ---
+      addRowBtn.addEventListener('click', addNewRow);
+      addColumnBtn.addEventListener('click', addLevelColumn);
+      printBtn.addEventListener('click', () => window.print());
+      shareBtn.addEventListener('click', shareRubric);
+
+      // (optional) update levelHeaders when a header cell is edited (already done on blur)
+      // but we also need to keep array updated if user edits header and then adds column.
+      // The blur handler on header updates levelHeaders.
+
+      // --- initialize ---
+      const loaded = loadFromQuery();
+      if (!loaded) {
+        initDefaultRubric();
+      }
+
+      // If loaded from query, we still may need to ensure the table is in sync (already handled)
+      // but also attach blur handlers to header cells (rebuildHeader already did that)
+      // Additional: handle deletion of all rows? Add one row if empty.
+      tbody.addEventListener('click', (e) => {
+        // no-op, but we can watch for empty state after delete
+      });
+
+      // Ensure that if all rows are deleted, we add one row? Not necessary; user can add row.
+      // But we might want to keep it robust: a mutation observer could help but not needed.
+
+      // Also, if the user deletes a row, fine. 
+      // Final touch: make sure level headers blur updates array.
+      // It's already in rebuildHeader.
+
+      // For existing header cells after loadFromQuery, blur handlers are attached.
+      // But if loadFromQuery called rebuildHeader, it's fine.
+
+      // Edge case: when user edits header cell text, we update levelHeaders on blur.
+      // Also when we add a column, we push name "Level X". Good.
+
+      // One more: when we add column, we call rebuildHeader which recreates header cells.
+      // The blur listeners are reattached.
+
+      // All set.
+    })();
+  </script>
+</body>
+</html>

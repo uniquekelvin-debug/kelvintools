@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Word · Cloudflare Pages</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #f8faff 0%, #eef2f9 100%);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.5) inset;
+      padding: 2.5rem 2.2rem;
+      width: 100%; max-width: 680px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    h1 { font-size: 2.2rem; font-weight: 600; color: #0b1b33; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+    h1 span { background: #1e4b8a; color: #fff; font-size: 1rem; padding: 0.2rem 0.8rem; border-radius: 40px; font-weight: 500; margin-left: 0.5rem; }
+    .subhead { color: #3a5670; margin-bottom: 2rem; font-size: 1rem; border-left: 3px solid #3b82f6; padding-left: 1rem; background: rgba(59,130,246,0.06); border-radius: 0 12px 12px 0; line-height: 1.4; }
+    .dropzone { border: 2px dashed #b9cee9; border-radius: 1.5rem; background: #ffffffcc; padding: 2rem 1.5rem; text-align: center; transition: all 0.2s ease; cursor: pointer; margin-bottom: 1.8rem; }
+    .dropzone:hover, .dropzone.drag-over { border-color: #3b82f6; background: #f0f7ff; box-shadow: 0 8px 20px -8px rgba(59,130,246,0.3); }
+    .dropzone svg { color: #3b82f6; margin-bottom: 0.75rem; opacity: 0.8; }
+    .dropzone p { color: #1f3a5f; font-weight: 500; font-size: 1.1rem; }
+    .dropzone small { display: block; color: #6f8aa8; margin-top: 0.4rem; font-size: 0.85rem; }
+    .file-info { display: flex; align-items: center; justify-content: space-between; background: #e9f0fe; padding: 0.8rem 1.2rem; border-radius: 60px; margin: 1rem 0 1.5rem; font-size: 0.95rem; color: #1e3a6b; word-break: break-all; }
+    .file-info .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+    .file-info .size { background: #ffffffb0; padding: 0.2rem 0.8rem; border-radius: 40px; font-size: 0.8rem; font-weight: 500; color: #1e4b8a; }
+    .actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    button { flex: 1 1 auto; border: none; border-radius: 50px; padding: 0.9rem 1.6rem; font-size: 1rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; cursor: pointer; transition: 0.18s ease; background: white; color: #1e3a6b; box-shadow: 0 4px 10px rgba(0,0,0,0.03), 0 0 0 1px #cfdff5; }
+    button.primary { background: #1e4b8a; color: white; box-shadow: 0 12px 22px -10px #1e4b8a80, 0 0 0 1px #1e4b8a; }
+    button.primary:hover:not(:disabled) { background: #12376b; transform: scale(1.01); }
+    button.secondary:hover:not(:disabled) { background: #f4f9ff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 1.2rem; font-size: 0.95rem; color: #1e4b8a; background: #d9e8ff; padding: 0.75rem 1.2rem; border-radius: 40px; display: flex; align-items: center; gap: 0.6rem; word-break: break-word; }
+    .status.error { background: #ffe9e9; color: #b91c1c; }
+    .status.success { background: #e2f8e9; color: #0a6b3b; }
+    .spinner { display: inline-block; width: 1.2rem; height: 1.2rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .footer-note { margin-top: 2rem; font-size: 0.8rem; text-align: center; color: #7e95ae; }
+    .hidden { display: none !important; }
+    .opts { display: flex; gap: 1rem; margin: 0.8rem 0 0.4rem; font-size: 0.85rem; color: #3a5670; }
+    .opts label { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>PDF → Word <span>cloudflare</span></h1>
+    <div class="subhead">
+      Convert PDF to editable DOCX directly in your browser.<br>
+      Layout-aware · No upload · Stays on your device
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="12" y1="18" x2="12" y2="12"/>
+        <polyline points="9 15 12 18 15 15"/>
+      </svg>
+      <p>Click or drag & drop a PDF file</p>
+      <small>Only .pdf — max 20 MB</small>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf" class="hidden" />
+    </div>
+
+    <div id="fileInfo" class="file-info hidden">
+      <span class="name" id="fileName">document.pdf</span>
+      <span class="size" id="fileSize">0 KB</span>
+    </div>
+
+    <div class="opts">
+      <label><input type="checkbox" id="optPageBreaks" checked> Page breaks</label>
+      <label><input type="checkbox" id="optPreserveSpacing" checked> Preserve spacing</label>
+      <label><input type="checkbox" id="optHeadings" checked> Bold larger text</label>
+    </div>
+
+    <div class="actions">
+      <button id="convertBtn" class="primary" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          <polyline points="7 11 12 16 17 11"/>
+          <line x1="12" y1="4" x2="12" y2="16"/>
+        </svg>
+        Convert to Word
+      </button>
+      <button id="resetBtn" class="secondary" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        Clear
+      </button>
+    </div>
+
+    <div id="status" class="status hidden">
+      <span id="statusIcon"></span>
+      <span id="statusText">Ready</span>
+    </div>
+
+    <div class="footer-note">Layout-aware · Powered by pdf.js + docx</div>
+  </div>
+
+  <script>
+    (function() {
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfoDiv = document.getElementById('fileInfo');
+      const fileNameSpan = document.getElementById('fileName');
+      const fileSizeSpan = document.getElementById('fileSize');
+      const convertBtn = document.getElementById('convertBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusDiv = document.getElementById('status');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusText = document.getElementById('statusText');
+      const optPageBreaks = document.getElementById('optPageBreaks');
+      const optPreserveSpacing = document.getElementById('optPreserveSpacing');
+      const optHeadings = document.getElementById('optHeadings');
+
+      let currentFile = null;
+      let isConverting = false;
+
+      function formatBytes(bytes, d = 1) {
+        if (!bytes) return '0 B';
+        const k = 1024, s = ['B','KB','MB','GB'];
+        const i = Math.floor(Math.log(bytes)/Math.log(k));
+        return parseFloat((bytes/Math.pow(k,i)).toFixed(d)) + ' ' + s[i];
+      }
+      function showStatus(msg, type='info', loading=false) {
+        statusDiv.classList.remove('hidden','error','success');
+        if (type==='error') statusDiv.classList.add('error');
+        if (type==='success') statusDiv.classList.add('success');
+        statusText.textContent = msg;
+        statusIcon.innerHTML = loading ? '<span class="spinner"></span>' : '';
+      }
+      function hideStatus() { statusDiv.classList.add('hidden'); statusText.textContent=''; statusIcon.innerHTML=''; }
+
+      function setFile(file) {
+        if (!file) { currentFile=null; fileInfoDiv.classList.add('hidden'); convertBtn.disabled=true; resetBtn.disabled=true; hideStatus(); return; }
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          showStatus('Please select a valid PDF file.','error'); return;
+        }
+        if (file.size > 20*1024*1024) { showStatus('File too large. Max 20 MB.','error'); return; }
+        currentFile = file;
+        fileNameSpan.textContent = file.name;
+        fileSizeSpan.textContent = formatBytes(file.size);
+        fileInfoDiv.classList.remove('hidden');
+        convertBtn.disabled = false;
+        resetBtn.disabled = false;
+        hideStatus();
+      }
+      function resetState() {
+        currentFile = null;
+        fileInput.value = '';
+        fileInfoDiv.classList.add('hidden');
+        convertBtn.disabled = true;
+        resetBtn.disabled = true;
+        hideStatus();
+        dropzone.classList.remove('drag-over');
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => { if (e.target.files.length) setFile(e.target.files[0]); });
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+      dropzone.addEventListener('drop', e => {
+        e.preventDefault(); dropzone.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; setFile(e.dataTransfer.files[0]); }
+      });
+      window.addEventListener('dragover', e => e.preventDefault());
+      window.addEventListener('drop', e => e.preventDefault());
+      resetBtn.addEventListener('click', resetState);
+
+      // ---------- Core: layout-aware conversion ----------
+      async function convertPdfToDocx(file, opts) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, useSystemFonts: true }).promise;
+
+        const { Document, Packer, Paragraph, TextRun, PageBreak } = docx;
+
+        // Build a list of paragraphs across all pages
+        const allParagraphs = [];
+
+        // Determine common font size to normalize (median of all text)
+        const allSizes = [];
+        const pageData = [];
+
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const viewport = page.getViewport({ scale: 1.0 });
+          const textContent = await page.getTextContent({ normalizeWhitespace: false, disableCombineTextItems: false });
+
+          // items: { str, transform, width, height, fontName }
+          const items = textContent.items
+            .filter(it => it.str && it.str.trim().length > 0)
+            .map(it => ({
+              str: it.str,
+              x: it.transform[4],
+              y: it.transform[5],
+              w: it.width,
+              h: it.height,
+              font: it.fontName || '',
+            }));
+
+          items.forEach(it => { if (it.h > 0) allSizes.push(it.h); });
+          pageData.push({ pageNum: p, viewport, items });
+        }
+
+        // Compute median font size for baseline
+        let medianSize = 10;
+        if (allSizes.length) {
+          allSizes.sort((a,b)=>a-b);
+          medianSize = allSizes[Math.floor(allSizes.length/2)] || 10;
+        }
+
+        // Helper: group items into lines by Y proximity
+        function groupIntoLines(items, tolerance = 2) {
+          if (!items.length) return [];
+          const sorted = [...items].sort((a,b)=> b.y - a.y || a.x - b.x);
+          const lines = [];
+          let current = null;
+          for (const it of sorted) {
+            if (!current || Math.abs(current.y - it.y) > tolerance) {
+              current = { y: it.y, items: [it], minX: it.x, maxX: it.x + it.w };
+              lines.push(current);
+            } else {
+              current.items.push(it);
+              current.minX = Math.min(current.minX, it.x);
+              current.maxX = Math.max(current.maxX, it.x + it.w);
+            }
+          }
+          return lines;
+        }
+
+        // Helper: inside a line, compute gaps between consecutive items
+        function buildRunsFromLine(line) {
+          const items = [...line.items].sort((a,b)=> a.x - b.x);
+          const runs = [];
+          let prevEnd = null;
+          for (const it of items) {
+            const text = it.str;
+            // compute gap since previous item
+            let gap = 0;
+            if (prevEnd !== null) gap = it.x - prevEnd;
+            // Determine if we need a space/indent
+            const fontSize = it.h > 0 ? it.h : medianSize;
+            const bold = /bold|black|heavy|semibold/i.test(it.font);
+            const italic = /italic|oblique/i.test(it.font);
+            // For wide gaps, insert tab or spaces
+            let prefix = '';
+            if (opts.preserveSpacing && prevEnd !== null) {
+              const spaceWidth = fontSize * 0.25;
+              const spaces = Math.round(gap / spaceWidth);
+              if (spaces >= 1) prefix = ' '.repeat(Math.min(spaces, 40));
+            }
+            // Determine if this is a "heading": significantly larger than median
+            const isHeading = opts.headings && fontSize > medianSize * 1.4;
+            runs.push(new TextRun({
+              text: prefix + text,
+              bold: bold || isHeading,
+              italics: italic,
+              size: Math.round(fontSize * 2), // half-points
+              font: 'Calibri',
+            }));
+            prevEnd = it.x + it.w;
+          }
+          return runs;
+        }
+
+        // Process each page
+        for (let pi = 0; pi < pageData.length; pi++) {
+          const { pageNum, items } = pageData[pi];
+          if (!items.length) {
+            allParagraphs.push(new Paragraph({ text: '' }));
+            continue;
+          }
+
+          const lines = groupIntoLines(items, Math.max(2, medianSize * 0.25));
+
+          // Compute line height for spacing between paragraphs (based on Y gaps)
+          for (let li = 0; li < lines.length; li++) {
+            const line = lines[li];
+            const runs = buildRunsFromLine(line);
+            if (!runs.length) continue;
+
+            // Compute spacing before based on gap to previous line
+            let spacingBefore = 0;
+            if (li > 0 && opts.preserveSpacing) {
+              const prev = lines[li-1];
+              const gapY = prev.y - line.y;
+              const lineHeight = medianSize * 1.2;
+              if (gapY > lineHeight * 1.6) spacingBefore = Math.min(400, Math.round((gapY - lineHeight) * 10));
+            }
+
+            allParagraphs.push(new Paragraph({
+              children: runs,
+              spacing: { before: spacingBefore, after: 0, line: Math.round(medianSize * 20) },
+            }));
+          }
+
+          // Page break
+          if (opts.pageBreaks && pi < pageData.length - 1) {
+            allParagraphs.push(new Paragraph({ children: [new PageBreak()] }));
+          } else {
+            // Blank line between pages for readability
+            allParagraphs.push(new Paragraph({ text: '' }));
+          }
+        }
+
+        const doc = new Document({
+          sections: [{ properties: {}, children: allParagraphs }],
+          styles: {
+            default: {
+              document: { run: { font: 'Calibri', size: Math.round(medianSize * 2) } },
+            },
+          },
+        });
+
+        return await Packer.toBlob(doc);
+      }
+
+      function downloadBlob(blob, originalName) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const base = originalName.replace(/\.pdf$/i,'') || 'converted';
+        a.href = url;
+        a.download = base + '.docx';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url), 5000);
+      }
+
+      convertBtn.addEventListener('click', async () => {
+        if (!currentFile || isConverting) return;
+        isConverting = true;
+        convertBtn.disabled = true;
+        resetBtn.disabled = true;
+        showStatus('Analyzing layout & extracting text…','info',true);
+        try {
+          const blob = await convertPdfToDocx(currentFile, {
+            pageBreaks: optPageBreaks.checked,
+            preserveSpacing: optPreserveSpacing.checked,
+            headings: optHeadings.checked,
+          });
+          downloadBlob(blob, currentFile.name);
+          showStatus('✅ Word document generated! Download should start automatically.','success');
+        } catch (err) {
+          console.error(err);
+          showStatus('❌ Conversion failed: ' + (err.message || 'Unknown error'),'error');
+        } finally {
+          isConverting = false;
+          convertBtn.disabled = !currentFile;
+          resetBtn.disabled = !currentFile;
+        }
+      });
+
+      resetState();
+    })();
+  </script>
+</body>
+</html>

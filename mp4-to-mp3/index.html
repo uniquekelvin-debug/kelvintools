@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MP4 → MP3 | Cloudflare Pages</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b0f1c 0%, #1a1f33 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: rgba(20, 25, 40, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(90, 140, 255, 0.25);
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      max-width: 720px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff 0%, #b0c4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    h1 span {
+      font-size: 1.9rem;
+      filter: drop-shadow(0 0 6px #3b82f6);
+    }
+
+    .subhead {
+      text-align: center;
+      color: #a0b0e0;
+      margin-bottom: 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      border-bottom: 1px solid rgba(100, 130, 220, 0.2);
+      padding-bottom: 1.2rem;
+    }
+
+    .drop-area {
+      background: rgba(10, 14, 23, 0.7);
+      border: 2px dashed rgba(90, 130, 255, 0.4);
+      border-radius: 2rem;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-bottom: 1.8rem;
+    }
+
+    .drop-area:hover,
+    .drop-area.dragover {
+      border-color: #4f8bff;
+      background: rgba(30, 40, 65, 0.9);
+      box-shadow: 0 0 0 4px rgba(79, 139, 255, 0.15);
+    }
+
+    .file-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .drop-text {
+      font-weight: 500;
+      color: #d0dcff;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .browse-link {
+      color: #6e9aff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .file-info {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #9db0dd;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.6rem 1rem;
+      border-radius: 3rem;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-info strong {
+      color: #ccdbff;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border-radius: 3rem;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e0e8ff;
+      border: 1px solid rgba(120, 160, 255, 0.25);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1e4fd0);
+      border: 1px solid #5a8cff;
+      color: white;
+      box-shadow: 0 8px 18px -6px #1e3a8a;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #3170f0, #2563eb);
+      border-color: #8bb0ff;
+      transform: scale(1.02);
+      box-shadow: 0 12px 22px -8px #1e3a8a;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .status {
+      margin: 1.2rem 0 0.8rem;
+      padding: 0.8rem 1rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 1.5rem;
+      font-size: 0.9rem;
+      color: #b8c8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-left: 3px solid #3b82f6;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .progress-container {
+      margin-top: 1.2rem;
+      background: #0e121f;
+      border-radius: 3rem;
+      height: 0.6rem;
+      overflow: hidden;
+      border: 1px solid #2a3450;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f8bff, #a07aff);
+      border-radius: 3rem;
+      transition: width 0.2s ease;
+      box-shadow: 0 0 8px #4f8bff;
+    }
+
+    .download-area {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .download-btn {
+      background: #1e2a44;
+      border: 1px solid #3b5fb0;
+      color: #c6d9ff;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .download-btn:hover {
+      background: #2a3a60;
+      border-color: #6b93ff;
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 18px -12px #4f8bff;
+    }
+
+    .download-btn.hidden {
+      display: none;
+    }
+
+    .note {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #6a7ba0;
+      text-align: center;
+      border-top: 1px solid rgba(90, 130, 220, 0.15);
+      padding-top: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .note code {
+      background: #1a2035;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.3rem;
+      font-size: 0.7rem;
+      color: #b0c4ff;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      <span>🎵</span> MP4 → MP3
+    </h1>
+    <div class="subhead">Convert video to audio directly in your browser</div>
+
+    <!-- Drop / Select area -->
+    <div id="dropArea" class="drop-area">
+      <div class="file-icon">🎬</div>
+      <div class="drop-text">
+        Drag & drop an MP4 file, or <span class="browse-link">browse</span>
+      </div>
+      <div id="fileInfo" class="file-info hidden"></div>
+      <input type="file" id="fileInput" accept="video/mp4,video/*" style="display: none;">
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <button id="convertBtn" class="btn btn-primary" disabled>
+        <span>⚡</span> Convert to MP3
+      </button>
+      <button id="resetBtn" class="btn" disabled>
+        <span>⟲</span> Reset
+      </button>
+    </div>
+
+    <!-- Status + Progress -->
+    <div id="statusMessage" class="status">
+      <span>ℹ️</span> Ready. Select an MP4 file.
+    </div>
+    <div class="progress-container">
+      <div id="progressBar" class="progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <!-- Download -->
+    <div class="download-area">
+      <a id="downloadLink" class="download-btn hidden" download="audio.mp3">
+        <span>⬇️</span> Download MP3
+      </a>
+    </div>
+
+    <div class="note">
+      <code>ffmpeg.wasm</code> (single‑threaded) · everything happens in your browser · no upload to server
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const dropArea = document.getElementById('dropArea');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfo = document.getElementById('fileInfo');
+      const convertBtn = document.getElementById('convertBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statusMessage = document.getElementById('statusMessage');
+      const progressBar = document.getElementById('progressBar');
+      const downloadLink = document.getElementById('downloadLink');
+
+      // State
+      let selectedFile = null;
+      let isProcessing = false;
+
+      // Single-threaded FFmpeg core instance (module from @ffmpeg/core)
+      let ffmpegCore = null;
+
+      // Helper: update status message with optional emoji
+      function setStatus(text, emoji = 'ℹ️') {
+        statusMessage.innerHTML = `<span>${emoji}</span> ${text}`;
+      }
+
+      // Helper: update progress bar (0-100)
+      function setProgress(percent) {
+        const clamped = Math.min(100, Math.max(0, percent));
+        progressBar.style.width = `${clamped}%`;
+      }
+
+      // Helper: format file size
+      function formatSize(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      // Reset UI and state
+      function resetUI(keepCore = true) {
+        if (isProcessing) return;
+
+        selectedFile = null;
+        fileInput.value = '';
+        fileInfo.classList.add('hidden');
+        fileInfo.innerHTML = '';
+        downloadLink.classList.add('hidden');
+        downloadLink.removeAttribute('href');
+        convertBtn.disabled = true;
+        resetBtn.disabled = true;
+        setProgress(0);
+        setStatus('Ready. Select an MP4 file.', 'ℹ️');
+
+        if (downloadLink.href && downloadLink.href.startsWith('blob:')) {
+          URL.revokeObjectURL(downloadLink.href);
+        }
+
+        if (!keepCore && ffmpegCore) {
+          // In a real cleanup scenario you might call core.exit() but it's not exposed
+          // We simply drop the reference; the WASM module stays in memory.
+          // For a production app you might want to reload the page.
+          ffmpegCore = null;
+        }
+      }
+
+      // Handle file selection
+      function handleFile(file) {
+        if (isProcessing) {
+          setStatus('Cannot change file while converting. Please wait.', '⏳');
+          return;
+        }
+
+        if (!file.type.startsWith('video/') && !file.name.toLowerCase().endsWith('.mp4')) {
+          setStatus('Please select a valid MP4 video file.', '⚠️');
+          return;
+        }
+
+        if (downloadLink.href && downloadLink.href.startsWith('blob:')) {
+          URL.revokeObjectURL(downloadLink.href);
+        }
+        downloadLink.classList.add('hidden');
+        downloadLink.removeAttribute('href');
+
+        selectedFile = file;
+        fileInfo.innerHTML = `<strong>${file.name}</strong> (${formatSize(file.size)})`;
+        fileInfo.classList.remove('hidden');
+        convertBtn.disabled = false;
+        resetBtn.disabled = false;
+        setProgress(0);
+        setStatus(`File loaded: ${file.name}`, '✅');
+      }
+
+      // Load the single‑threaded core module from CDN.
+      // This approach avoids Web Worker issues because the core runs in the main thread.
+      async function ensureCore() {
+        if (ffmpegCore) return ffmpegCore;
+
+        setStatus('Loading FFmpeg core (first time only, ~32 MB)...', '⏳');
+        setProgress(5);
+
+        try {
+          // Pin a specific version of @ffmpeg/core (single‑threaded ESM build)
+          const CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
+          const coreURL = `${CORE_BASE}/ffmpeg-core.js`;
+          const wasmURL = `${CORE_BASE}/ffmpeg-core.wasm`;
+
+          // Dynamically import the core module (Webpack ignore keeps it a native dynamic import)
+          const mod = await import(/* webpackIgnore: true */ coreURL);
+
+          // The default export is a function that initialises the core.
+          // We pass the location of the wasm file via the mainScriptUrlOrBlob trick.
+          const coreFactory = mod.default;
+
+          // Construct the special URL that tells the core where to fetch the .wasm file.
+          // The core expects a JSON payload embedded after the '#' in the script URL.
+          const coreConfig = {
+            wasmURL: wasmURL,
+            workerURL: '' // single-threaded: no worker
+          };
+          const encodedConfig = btoa(JSON.stringify(coreConfig));
+          const mainScriptUrlOrBlob = `${coreURL}#${encodedConfig}`;
+
+          // Initialise the core module.
+          // The returned object exposes a `.exec()` function and a virtual filesystem (FS).
+          ffmpegCore = await coreFactory({
+            mainScriptUrlOrBlob: mainScriptUrlOrBlob,
+            // You can also pass the wasmURL directly if supported by the version
+            wasmURL: wasmURL,
+          });
+
+          // Optional: hook into log messages for debugging
+          if (ffmpegCore.setLogger) {
+            ffmpegCore.setLogger((log) => {
+              // Uncomment for verbose debugging:
+              // console.log('ffmpeg-core:', log);
+            });
+          }
+
+          setStatus('FFmpeg core ready.', '✅');
+          setProgress(0);
+          return ffmpegCore;
+        } catch (err) {
+          console.error('FFmpeg core load error:', err);
+          setStatus('Failed to load FFmpeg core. Check console for details.', '❌');
+          ffmpegCore = null;
+          throw err;
+        }
+      }
+
+      // Convert MP4 to MP3 using the single‑threaded core
+      async function convertToMp3() {
+        if (!selectedFile || isProcessing) return;
+
+        isProcessing = true;
+        convertBtn.disabled = true;
+        resetBtn.disabled = true;
+        downloadLink.classList.add('hidden');
+        setProgress(0);
+
+        try {
+          // Load core if needed
+          const core = await ensureCore();
+          setStatus('Processing video...', '⚙️');
+          setProgress(10);
+
+          // Read the MP4 file into a Uint8Array
+          const fileBuffer = await selectedFile.arrayBuffer();
+          const uint8Array = new Uint8Array(fileBuffer);
+
+          // Write input file to the virtual filesystem
+          const inputName = 'input.mp4';
+          const outputName = 'output.mp3';
+          core.FS.writeFile(inputName, uint8Array);
+          setProgress(30);
+          setStatus('Converting to MP3...', '🎵');
+
+          // Build arguments for ffmpeg
+          const args = [
+            '-i', inputName,
+            '-q:a', '2',
+            '-map', 'a',
+            outputName
+          ];
+
+          // Run the conversion
+          // The single‑threaded core's exec method is synchronous but may return a Promise in some builds.
+          // We'll await it to be safe.
+          await core.exec(...args);
+
+          setProgress(80);
+          setStatus('Finalizing...', '📦');
+
+          // Read the resulting MP3 from the virtual filesystem
+          const outputData = core.FS.readFile(outputName);
+          const mp3Blob = new Blob([outputData.buffer], { type: 'audio/mpeg' });
+
+          // Clean up virtual FS
+          core.FS.unlink(inputName);
+          core.FS.unlink(outputName);
+
+          // Create download link
+          const url = URL.createObjectURL(mp3Blob);
+          downloadLink.href = url;
+          const baseName = selectedFile.name.replace(/\.[^/.]+$/, '');
+          downloadLink.download = `${baseName}.mp3`;
+          downloadLink.classList.remove('hidden');
+
+          setProgress(100);
+          setStatus('Conversion complete! Click download.', '🎉');
+
+        } catch (err) {
+          console.error('Conversion error:', err);
+          setStatus(`Conversion failed: ${err.message || 'unknown error'}`, '❌');
+          setProgress(0);
+        } finally {
+          isProcessing = false;
+          if (selectedFile) {
+            convertBtn.disabled = false;
+            resetBtn.disabled = false;
+          } else {
+            convertBtn.disabled = true;
+            resetBtn.disabled = true;
+          }
+        }
+      }
+
+      // --- Event listeners ---
+
+      dropArea.addEventListener('click', () => {
+        if (!isProcessing) fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          handleFile(e.target.files[0]);
+        }
+        fileInput.value = '';
+      });
+
+      dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (!isProcessing) dropArea.classList.add('dragover');
+      });
+
+      dropArea.addEventListener('dragleave', () => {
+        dropArea.classList.remove('dragover');
+      });
+
+      dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('dragover');
+        if (isProcessing) {
+          setStatus('Please wait, conversion in progress.', '⏳');
+          return;
+        }
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleFile(files[0]);
+        }
+      });
+
+      convertBtn.addEventListener('click', convertToMp3);
+
+      resetBtn.addEventListener('click', () => {
+        if (isProcessing) return;
+        resetUI(true);
+      });
+
+      // Prevent default drag on window so browser doesn't open file
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // Initialise
+      resetUI(false);
+    })();
+  </script>
+</body>
+</html>

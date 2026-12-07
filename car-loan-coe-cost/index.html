@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Loan & COE Cost Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f9 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .calculator-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2.5rem;
+      max-width: 1000px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 18px 0 rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.25rem;
+    }
+    h1 span {
+      background: #1e4e7c;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 500;
+      padding: 0.2rem 0.9rem;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+    .subhead {
+      color: #4a627a;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+    }
+    @media (max-width: 760px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .calculator-card {
+        padding: 1.75rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+    .input-section {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.8rem 1.8rem;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 8px 18px -8px rgba(0, 30, 60, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .input-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b2b4a;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .input-group {
+      margin-bottom: 1.35rem;
+    }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2c3e50;
+      margin-bottom: 0.4rem;
+    }
+    .input-group label .unit {
+      font-size: 0.75rem;
+      color: #6b7f94;
+      font-weight: 400;
+      background: #eef4fa;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #0b2b4a;
+      background: white;
+      border: 1.5px solid #dbe4ed;
+      border-radius: 60px;
+      transition: all 0.15s ease;
+      outline: none;
+      letter-spacing: 0.3px;
+    }
+    .input-group input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+      background: #ffffff;
+    }
+    .input-group input:hover {
+      border-color: #9bb7d4;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .result-section {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.8rem 1.8rem;
+      box-shadow: 0 16px 30px -10px rgba(11, 43, 74, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .result-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b2b4a;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed #dde7f0;
+      font-size: 1rem;
+    }
+    .result-item:last-of-type {
+      border-bottom: none;
+    }
+    .result-item .label {
+      color: #3a5775;
+      font-weight: 450;
+    }
+    .result-item .value {
+      font-weight: 650;
+      color: #0b2b4a;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+    .result-item.highlight {
+      background: #e7f0fd;
+      margin: 0.4rem -0.6rem;
+      padding: 0.9rem 1rem;
+      border-radius: 40px;
+      border-bottom: none;
+    }
+    .result-item.highlight .label {
+      font-weight: 600;
+      color: #1e4e7c;
+    }
+    .result-item.highlight .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0a3a66;
+    }
+    .monthly-breakdown {
+      margin-top: 0.8rem;
+      background: #f5faff;
+      padding: 1rem 1.1rem;
+      border-radius: 1.5rem;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      color: #2c4b6b;
+    }
+    .breakdown-row span:first-child {
+      font-weight: 450;
+    }
+    .breakdown-row span:last-child {
+      font-weight: 600;
+      color: #0b2b4a;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: #6c839c;
+      margin-top: 1.2rem;
+      text-align: center;
+      border-top: 1px solid #e5edf5;
+      padding-top: 1rem;
+    }
+    .footer-credit {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #8da1b5;
+      margin-top: 1.5rem;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card">
+    <h1>
+      🚗 Car Loan + COE
+      <span>SG</span>
+    </h1>
+    <div class="subhead">Estimate your monthly instalment & total cost including COE</div>
+
+    <div class="grid-layout">
+      <!-- LEFT: INPUTS -->
+      <div class="input-section">
+        <h2>📋 Loan details</h2>
+
+        <div class="input-group">
+          <label>Car price (without COE) <span class="unit">SGD</span></label>
+          <input type="number" id="carPrice" value="120000" min="0" step="1000" placeholder="0">
+        </div>
+
+        <div class="input-group">
+          <label>COE price <span class="unit">SGD</span></label>
+          <input type="number" id="coePrice" value="95000" min="0" step="5000" placeholder="0">
+        </div>
+
+        <div class="input-group">
+          <label>Down payment <span class="unit">%</span></label>
+          <input type="number" id="downPaymentPct" value="30" min="0" max="100" step="1" placeholder="e.g. 30">
+        </div>
+
+        <div class="two-col">
+          <div class="input-group">
+            <label>Loan tenure <span class="unit">years</span></label>
+            <input type="number" id="loanYears" value="7" min="1" max="10" step="1" placeholder="1–10">
+          </div>
+          <div class="input-group">
+            <label>Interest rate <span class="unit">% p.a.</span></label>
+            <input type="number" id="interestRate" value="2.8" min="0" max="20" step="0.1" placeholder="e.g. 2.8">
+          </div>
+        </div>
+        <div style="font-size: 0.75rem; color: #6c839c; margin-top: 0.3rem;">
+          ⓘ Interest is typically calculated on the initial loan amount (flat rate).
+        </div>
+      </div>
+
+      <!-- RIGHT: RESULTS -->
+      <div class="result-section">
+        <h2>💰 Cost summary</h2>
+
+        <div class="result-item">
+          <span class="label">Total car price (incl. COE)</span>
+          <span class="value" id="totalCarPrice">S$0</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Down payment (<span id="dpPercentDisplay">30</span>%)</span>
+          <span class="value" id="downPaymentAmount">S$0</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Loan amount</span>
+          <span class="value" id="loanAmount">S$0</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Total interest payable</span>
+          <span class="value" id="totalInterest">S$0</span>
+        </div>
+        <div class="result-item highlight">
+          <span class="label">Monthly instalment</span>
+          <span class="value" id="monthlyInstalment">S$0</span>
+        </div>
+
+        <div class="monthly-breakdown">
+          <div class="breakdown-row">
+            <span>Principal portion (first month)</span>
+            <span id="firstMonthPrincipal">S$0</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Interest portion (first month)</span>
+            <span id="firstMonthInterest">S$0</span>
+          </div>
+          <div class="breakdown-row" style="border-top: 1px solid #d0dfee; padding-top: 0.6rem; margin-top: 0.2rem;">
+            <span>Total payable (loan + downpayment)</span>
+            <span id="totalPayable">S$0</span>
+          </div>
+        </div>
+
+        <div class="note">
+          ⚡ Estimates use flat-rate interest. Actual bank rates may vary.
+        </div>
+      </div>
+    </div>
+    <div class="footer-credit">
+      car loan · COE · Singapore | updated 2025
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const carPriceInput = document.getElementById('carPrice');
+      const coePriceInput = document.getElementById('coePrice');
+      const downPaymentPctInput = document.getElementById('downPaymentPct');
+      const loanYearsInput = document.getElementById('loanYears');
+      const interestRateInput = document.getElementById('interestRate');
+
+      const totalCarPriceEl = document.getElementById('totalCarPrice');
+      const downPaymentAmountEl = document.getElementById('downPaymentAmount');
+      const loanAmountEl = document.getElementById('loanAmount');
+      const totalInterestEl = document.getElementById('totalInterest');
+      const monthlyInstalmentEl = document.getElementById('monthlyInstalment');
+      const firstMonthPrincipalEl = document.getElementById('firstMonthPrincipal');
+      const firstMonthInterestEl = document.getElementById('firstMonthInterest');
+      const totalPayableEl = document.getElementById('totalPayable');
+      const dpPercentDisplay = document.getElementById('dpPercentDisplay');
+
+      // Helper: format to SGD currency style
+      const formatSGD = (value) => {
+        if (!isFinite(value) || isNaN(value)) return 'S$0';
+        const rounded = Math.round(value * 100) / 100;
+        return 'S$' + rounded.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      // Main calculation function
+      function calculate() {
+        // Get raw values
+        const carPrice = parseFloat(carPriceInput.value) || 0;
+        const coePrice = parseFloat(coePriceInput.value) || 0;
+        const downPaymentPct = parseFloat(downPaymentPctInput.value) || 0;
+        const loanYears = parseFloat(loanYearsInput.value) || 1;
+        const annualInterestRate = parseFloat(interestRateInput.value) || 0; // in percent
+
+        // Sanity limits
+        const downPctClamped = Math.min(100, Math.max(0, downPaymentPct));
+        const yearsClamped = Math.min(10, Math.max(1, loanYears));
+        const rateClamped = Math.min(30, Math.max(0, annualInterestRate));
+
+        // Optional: sync input if out of range
+        if (downPaymentPct !== downPctClamped) downPaymentPctInput.value = downPctClamped;
+        if (loanYears !== yearsClamped) loanYearsInput.value = yearsClamped;
+        if (annualInterestRate !== rateClamped) interestRateInput.value = rateClamped;
+
+        // Total car price = car price + COE
+        const totalCarPrice = carPrice + coePrice;
+
+        // Down payment amount
+        const downPaymentAmount = totalCarPrice * (downPctClamped / 100);
+        // Loan amount (principal)
+        const loanAmount = totalCarPrice - downPaymentAmount;
+
+        // Flat interest calculation (common in SG car loans)
+        // Total interest = principal * annualRate% * loan tenure (years)
+        const totalInterest = loanAmount * (rateClamped / 100) * yearsClamped;
+
+        // Total amount payable (loan + interest)
+        const totalLoanRepayment = loanAmount + totalInterest;
+
+        // Number of months
+        const months = Math.round(yearsClamped * 12);
+
+        // Monthly instalment (flat rate)
+        const monthlyInstalment = months > 0 ? totalLoanRepayment / months : 0;
+
+        // First month interest portion (flat: total interest / months)
+        const firstMonthInterest = months > 0 ? totalInterest / months : 0;
+        // First month principal portion (monthly instalment - interest portion)
+        const firstMonthPrincipal = monthlyInstalment - firstMonthInterest;
+
+        // Total payable including down payment
+        const totalPayable = downPaymentAmount + totalLoanRepayment;
+
+        // Update UI
+        totalCarPriceEl.textContent = formatSGD(totalCarPrice);
+        downPaymentAmountEl.textContent = formatSGD(downPaymentAmount);
+        loanAmountEl.textContent = formatSGD(loanAmount);
+        totalInterestEl.textContent = formatSGD(totalInterest);
+        monthlyInstalmentEl.textContent = formatSGD(monthlyInstalment);
+        firstMonthPrincipalEl.textContent = formatSGD(firstMonthPrincipal);
+        firstMonthInterestEl.textContent = formatSGD(firstMonthInterest);
+        totalPayableEl.textContent = formatSGD(totalPayable);
+        dpPercentDisplay.textContent = downPctClamped;
+      }
+
+      // Attach input listeners to all fields
+      const inputs = [carPriceInput, coePriceInput, downPaymentPctInput, loanYearsInput, interestRateInput];
+      inputs.forEach(input => {
+        input.addEventListener('input', calculate);
+        // Also handle change for better UX when using spinner
+        input.addEventListener('change', calculate);
+      });
+
+      // Initial calculation on page load
+      calculate();
+
+      // Optional: handle blur to format? not needed. keep simple.
+      // But ensure negative prevention: use min attribute; also guard inside calculation.
+    })();
+  </script>
+</body>
+</html>

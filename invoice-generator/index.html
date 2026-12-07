@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator | Singapore Freelancers & Small Business</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0b1c33;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subhead {
+            color: #4b5b6b;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .generator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 800px) {
+            .generator-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .form-panel {
+            background: #f9fbfe;
+            border-radius: 18px;
+            padding: 1.5rem;
+            border: 1px solid #e9eef4;
+        }
+
+        .form-panel h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1e2f45;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-panel h2 i {
+            font-size: 1.2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: #4a5a6e;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d0dae8;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row-2cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .items-section {
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .items-section h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e2f45;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 0.8fr 1fr auto;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+
+        .item-row input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #d0dae8;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .item-row input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .item-row button {
+            background: #fee2e2;
+            border: none;
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #b91c1c;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .item-row button:hover {
+            background: #fecaca;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            background: white;
+            color: #1e2f45;
+            border: 1px solid #d0dae8;
+        }
+
+        .btn-primary {
+            background: #0b1c33;
+            color: white;
+            border: 1px solid #0b1c33;
+        }
+
+        .btn-primary:hover {
+            background: #1a2d47;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #d0dae8;
+            color: #1e2f45;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-small {
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .flex-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .gst-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e2f45;
+        }
+
+        .gst-toggle input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0b1c33;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .preview-panel {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #e9eef4;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .preview-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b1c33;
+            letter-spacing: -0.02em;
+        }
+
+        .invoice-badge {
+            background: #eef2ff;
+            color: #1e3a8a;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+        }
+
+        .preview-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-block p {
+            color: #2c3e50;
+            margin-bottom: 0.2rem;
+        }
+
+        .detail-block .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .preview-items {
+            border-top: 1px solid #e9eef4;
+            border-bottom: 1px solid #e9eef4;
+            padding: 1rem 0;
+            margin-bottom: 1rem;
+        }
+
+        .preview-item-row {
+            display: grid;
+            grid-template-columns: 2fr 0.7fr 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eef2f6;
+        }
+
+        .preview-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .preview-item-row .item-name {
+            font-weight: 500;
+            color: #0f1e2e;
+            word-break: break-word;
+        }
+
+        .preview-item-row .item-num {
+            color: #3b4b5e;
+        }
+
+        .preview-item-row .item-total {
+            font-weight: 500;
+            color: #0b1c33;
+        }
+
+        .preview-total-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 0.75rem;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            width: 200px;
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            color: #2c3e50;
+        }
+
+        .total-line.gst-line {
+            color: #2563eb;
+        }
+
+        .total-line.grand-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0b1c33;
+            border-top: 2px solid #d0dae8;
+            padding-top: 0.6rem;
+            margin-top: 0.3rem;
+        }
+
+        .preview-footer {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+            border-top: 1px solid #eef2f6;
+            padding-top: 1rem;
+        }
+
+        .no-items-msg {
+            text-align: center;
+            color: #94a3b8;
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Print / PDF friendly */
+        @media print {
+            body {
+                background: white;
+                padding: 0.5in;
+                display: block;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .form-panel {
+                display: none;
+            }
+            .generator-grid {
+                display: block;
+            }
+            .preview-panel {
+                border: none;
+                padding: 0;
+                box-shadow: none;
+            }
+            .btn, .flex-actions, .gst-toggle {
+                display: none;
+            }
+            .preview-header .invoice-badge {
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="container" id="appContainer">
+        <h1>📄 Invoice Generator</h1>
+        <div class="subhead">Singapore freelancers & small businesses — clean PDF invoice, GST 9% optional</div>
+
+        <div class="generator-grid">
+            <!-- LEFT: INPUT FORM -->
+            <div class="form-panel">
+                <h2><span>✏️</span> Invoice details</h2>
+
+                <div class="input-group">
+                    <label>Your business name</label>
+                    <input type="text" id="businessName" placeholder="e.g. Acme Studio Pte Ltd" value="Acme Studio Pte Ltd">
+                </div>
+                <div class="input-group">
+                    <label>Your email / contact</label>
+                    <input type="text" id="businessContact" placeholder="hello@acme.sg · +65 6123 4567" value="hello@acme.sg">
+                </div>
+
+                <div class="row-2cols">
+                    <div class="input-group">
+                        <label>Invoice number</label>
+                        <input type="text" id="invoiceNumber" placeholder="INV-001" value="INV-001">
+                    </div>
+                    <div class="input-group">
+                        <label>Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Client name</label>
+                    <input type="text" id="clientName" placeholder="Client / Company" value="Client Corp Pte Ltd">
+                </div>
+                <div class="input-group">
+                    <label>Client address / email</label>
+                    <textarea id="clientDetails" placeholder="123 Main St, Singapore · client@email.sg" rows="2">123 Main St, Singapore · client@email.sg</textarea>
+                </div>
+
+                <div class="items-section">
+                    <h3>Line items</h3>
+                    <div id="itemsContainer">
+                        <!-- default row injected by JS -->
+                    </div>
+                    <button class="btn btn-secondary btn-small" id="addItemBtn" type="button">+ Add item</button>
+                </div>
+
+                <div class="flex-actions">
+                    <div class="gst-toggle">
+                        <input type="checkbox" id="gstToggle">
+                        <label for="gstToggle">Add GST (9%)</label>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" id="downloadPdfBtn" type="button">⬇ Download PDF</button>
+                        <button class="btn btn-secondary" id="printBtn" type="button">🖨 Print</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: PREVIEW / PDF-READY INVOICE -->
+            <div class="preview-panel" id="invoicePreview">
+                <div class="preview-header">
+                    <h2 id="previewBusinessName">Acme Studio Pte Ltd</h2>
+                    <span class="invoice-badge" id="previewInvoiceNumber">INV-001</span>
+                </div>
+
+                <div class="preview-details">
+                    <div class="detail-block">
+                        <p class="label">From</p>
+                        <p id="previewBusinessContact">hello@acme.sg</p>
+                    </div>
+                    <div class="detail-block">
+                        <p class="label">Bill to</p>
+                        <p id="previewClientName">Client Corp Pte Ltd</p>
+                        <p id="previewClientDetails" style="font-size: 0.8rem; color: #3b4b5e;">123 Main St, Singapore · client@email.sg</p>
+                    </div>
+                    <div class="detail-block">
+                        <p class="label">Invoice date</p>
+                        <p id="previewInvoiceDate">—</p>
+                    </div>
+                </div>
+
+                <div class="preview-items" id="previewItemsContainer">
+                    <!-- dynamic preview items -->
+                </div>
+
+                <div class="preview-total-section" id="previewTotals">
+                    <div class="total-line">
+                        <span>Subtotal</span>
+                        <span id="previewSubtotal">$0.00</span>
+                    </div>
+                    <div class="total-line gst-line" id="gstLine">
+                        <span>GST (9%)</span>
+                        <span id="previewGst">$0.00</span>
+                    </div>
+                    <div class="total-line grand-total">
+                        <span>Total</span>
+                        <span id="previewTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="preview-footer">
+                    Thank you for your business!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---- Data state ----
+            let items = [
+                { id: Date.now() + 1, name: 'Website design', quantity: 1, price: 1200 },
+                { id: Date.now() + 2, name: 'Hosting (annual)', quantity: 1, price: 240 }
+            ];
+
+            // DOM elements
+            const businessNameInput = document.getElementById('businessName');
+            const businessContactInput = document.getElementById('businessContact');
+            const invoiceNumberInput = document.getElementById('invoiceNumber');
+            const invoiceDateInput = document.getElementById('invoiceDate');
+            const clientNameInput = document.getElementById('clientName');
+            const clientDetailsInput = document.getElementById('clientDetails');
+            const itemsContainer = document.getElementById('itemsContainer');
+            const addItemBtn = document.getElementById('addItemBtn');
+            const gstToggle = document.getElementById('gstToggle');
+
+            // Preview elements
+            const previewBusinessName = document.getElementById('previewBusinessName');
+            const previewBusinessContact = document.getElementById('previewBusinessContact');
+            const previewInvoiceNumber = document.getElementById('previewInvoiceNumber');
+            const previewClientName = document.getElementById('previewClientName');
+            const previewClientDetails = document.getElementById('previewClientDetails');
+            const previewInvoiceDate = document.getElementById('previewInvoiceDate');
+            const previewItemsContainer = document.getElementById('previewItemsContainer');
+            const previewSubtotal = document.getElementById('previewSubtotal');
+            const previewGst = document.getElementById('previewGst');
+            const previewTotal = document.getElementById('previewTotal');
+            const gstLine = document.getElementById('gstLine');
+
+            // Buttons
+            const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+            const printBtn = document.getElementById('printBtn');
+
+            // GST rate (Singapore 9%)
+            const GST_RATE = 0.09;
+
+            // ---- Helper functions ----
+            function formatCurrency(amount) {
+                return '$' + amount.toFixed(2);
+            }
+
+            function calculateSubtotal() {
+                return items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            }
+
+            // ---- Render invoice preview ----
+            function renderPreview() {
+                previewBusinessName.textContent = businessNameInput.value.trim() || 'Your business';
+                previewBusinessContact.textContent = businessContactInput.value.trim() || '—';
+                previewInvoiceNumber.textContent = invoiceNumberInput.value.trim() || 'INV-001';
+                previewClientName.textContent = clientNameInput.value.trim() || 'Client';
+                previewClientDetails.textContent = clientDetailsInput.value.trim() || '—';
+
+                if (invoiceDateInput.value) {
+                    const dateObj = new Date(invoiceDateInput.value + 'T00:00:00');
+                    if (!isNaN(dateObj)) {
+                        previewInvoiceDate.textContent = dateObj.toLocaleDateString('en-SG', { year: 'numeric', month: 'short', day: 'numeric' });
+                    } else {
+                        previewInvoiceDate.textContent = invoiceDateInput.value;
+                    }
+                } else {
+                    previewInvoiceDate.textContent = '—';
+                }
+
+                if (items.length === 0) {
+                    previewItemsContainer.innerHTML = `<div class="no-items-msg">No items added</div>`;
+                } else {
+                    let html = '';
+                    items.forEach(item => {
+                        const name = item.name.trim() || 'Unnamed item';
+                        const qty = item.quantity;
+                        const price = item.price;
+                        const total = qty * price;
+                        html += `
+                            <div class="preview-item-row">
+                                <span class="item-name">${escapeHtml(name)}</span>
+                                <span class="item-num">${qty}</span>
+                                <span class="item-num">${formatCurrency(price)}</span>
+                                <span class="item-total">${formatCurrency(total)}</span>
+                            </div>
+                        `;
+                    });
+                    previewItemsContainer.innerHTML = html;
+                }
+
+                const subtotal = calculateSubtotal();
+                const gstEnabled = gstToggle.checked;
+                const gstAmount = gstEnabled ? subtotal * GST_RATE : 0;
+                const total = subtotal + gstAmount;
+
+                previewSubtotal.textContent = formatCurrency(subtotal);
+                previewGst.textContent = formatCurrency(gstAmount);
+                previewTotal.textContent = formatCurrency(total);
+
+                if (gstEnabled) {
+                    gstLine.classList.remove('hidden');
+                } else {
+                    gstLine.classList.add('hidden');
+                }
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // ---- Render form items ----
+            function renderFormItems() {
+                if (items.length === 0) {
+                    itemsContainer.innerHTML = `<div style="color:#94a3b8; font-style:italic; margin-bottom:0.75rem;">No items. Click "Add item".</div>`;
+                    return;
+                }
+                let html = '';
+                items.forEach((item, index) => {
+                    html += `
+                        <div class="item-row" data-id="${item.id}">
+                            <input type="text" class="item-name-input" placeholder="Item description" value="${escapeHtml(item.name)}" data-index="${index}">
+                            <input type="number" class="item-qty-input" placeholder="Qty" value="${item.quantity}" min="1" step="1" data-index="${index}">
+                            <input type="number" class="item-price-input" placeholder="Price" value="${item.price}" min="0" step="0.01" data-index="${index}">
+                            <button class="remove-item" data-index="${index}" title="Remove item">✕</button>
+                        </div>
+                    `;
+                });
+                itemsContainer.innerHTML = html;
+
+                document.querySelectorAll('.item-name-input').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const idx = parseInt(e.target.dataset.index);
+                        if (!isNaN(idx) && items[idx]) {
+                            items[idx].name = e.target.value;
+                            renderPreview();
+                        }
+                    });
+                });
+                document.querySelectorAll('.item-qty-input').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const idx = parseInt(e.target.dataset.index);
+                        if (!isNaN(idx) && items[idx]) {
+                            let val = parseFloat(e.target.value);
+                            if (isNaN(val) || val < 0) val = 0;
+                            items[idx].quantity = val;
+                            renderPreview();
+                        }
+                    });
+                });
+                document.querySelectorAll('.item-price-input').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const idx = parseInt(e.target.dataset.index);
+                        if (!isNaN(idx) && items[idx]) {
+                            let val = parseFloat(e.target.value);
+                            if (isNaN(val) || val < 0) val = 0;
+                            items[idx].price = val;
+                            renderPreview();
+                        }
+                    });
+                });
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.target.dataset.index);
+                        if (!isNaN(idx) && items[idx]) {
+                            items.splice(idx, 1);
+                            renderFormItems();
+                            renderPreview();
+                        }
+                    });
+                });
+            }
+
+            function bindInputs() {
+                businessNameInput.addEventListener('input', renderPreview);
+                businessContactInput.addEventListener('input', renderPreview);
+                invoiceNumberInput.addEventListener('input', renderPreview);
+                invoiceDateInput.addEventListener('input', renderPreview);
+                clientNameInput.addEventListener('input', renderPreview);
+                clientDetailsInput.addEventListener('input', renderPreview);
+                gstToggle.addEventListener('change', renderPreview);
+            }
+
+            function addItem() {
+                const newItem = {
+                    id: Date.now() + Math.random(),
+                    name: 'New item',
+                    quantity: 1,
+                    price: 0
+                };
+                items.push(newItem);
+                renderFormItems();
+                renderPreview();
+            }
+
+            function setDefaultDate() {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                invoiceDateInput.value = `${yyyy}-${mm}-${dd}`;
+            }
+
+            function downloadPDF() {
+                window.print();
+            }
+
+            function printInvoice() {
+                window.print();
+            }
+
+            addItemBtn.addEventListener('click', addItem);
+            downloadPdfBtn.addEventListener('click', downloadPDF);
+            printBtn.addEventListener('click', printInvoice);
+
+            function init() {
+                setDefaultDate();
+                bindInputs();
+                renderFormItems();
+                renderPreview();
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>

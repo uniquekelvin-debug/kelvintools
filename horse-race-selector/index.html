@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horse Race Selector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #b8e0c8 0%, #e8f6ec 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 960px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(0, 70, 30, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f5c3a;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .title-horse {
+      width: 2em;
+      height: 1.6em;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #3d7a5a;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .controls label {
+      font-weight: 600;
+      color: #1f5c3a;
+    }
+
+    .controls input[type="number"] {
+      width: 80px;
+      padding: 8px 10px;
+      border: 2px solid #8fc9a8;
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .controls input[type="number"]:focus {
+      border-color: #2f8f5b;
+    }
+
+    .controls button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s;
+    }
+
+    .controls button:active {
+      transform: scale(0.96);
+    }
+
+    #startBtn {
+      background: #2f8f5b;
+      color: white;
+    }
+
+    #startBtn:hover {
+      background: #24724a;
+    }
+
+    #startBtn:disabled {
+      background: #a3c9b2;
+      cursor: not-allowed;
+    }
+
+    #resetBtn {
+      background: #e8f6ec;
+      color: #1f5c3a;
+    }
+
+    #resetBtn:hover {
+      background: #d3ecd9;
+    }
+
+    /* Turf track */
+    .track {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #4caf50 0px,
+          #4caf50 40px,
+          #43a047 40px,
+          #43a047 80px
+        );
+      border-radius: 18px;
+      padding: 12px 0;
+      min-height: 120px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 4px solid #2e7d32;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .lane {
+      position: relative;
+      height: 52px;
+      margin: 4px 12px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.45);
+    }
+
+    .lane:last-of-type {
+      border-bottom: none;
+    }
+
+    .lane-label {
+      position: absolute;
+      left: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(31, 92, 58, 0.75);
+      padding: 1px 6px;
+      border-radius: 8px;
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .horse {
+      position: absolute;
+      left: 0;
+      width: 72px;
+      height: 52px;
+      z-index: 1;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+      will-change: left, transform;
+      transform-origin: 50% 80%;
+    }
+
+    /* Gallop stride while running */
+    .horse.running {
+      animation: gallop 0.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes gallop {
+      from { transform: translateY(0) rotate(-4deg); }
+      to   { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    /* Dust puff under the horse */
+    .horse::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 12px;
+      bottom: -3px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      filter: blur(3px);
+    }
+
+    /* Checkered finish post */
+    .finish-line {
+      position: absolute;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: repeating-linear-gradient(
+        180deg,
+        #ffffff 0px,
+        #ffffff 10px,
+        #111111 10px,
+        #111111 20px
+      );
+      border-radius: 3px;
+      z-index: 3;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .results {
+      background: #f2faf5;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .results h2 {
+      font-size: 1.1rem;
+      color: #1f5c3a;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .results ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    .results li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      background: white;
+      font-size: 0.95rem;
+    }
+
+    .results li:first-child {
+      background: #fff8d6;
+      font-weight: 700;
+      border: 2px solid #e6b800;
+    }
+
+    .place {
+      font-weight: 700;
+      color: #2f8f5b;
+      min-width: 44px;
+    }
+
+    .winner-name {
+      flex: 1;
+      padding-left: 8px;
+    }
+
+    .medal {
+      font-size: 1.1rem;
+    }
+
+    .empty-results {
+      text-align: center;
+      color: #7aa88c;
+      font-size: 0.9rem;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app">
+    <h1>
+      <svg class="title-horse" viewBox="0 0 80 60" aria-hidden="true">
+        <use href="#cute-horse"></use>
+      </svg>
+      Horse Race Selector
+    </h1>
+    <p class="subtitle">Pick the number of teams, then let the horses race to determine the full ranking.</p>
+
+    <div class="controls">
+      <label for="teamCount">Number of teams:</label>
+      <input type="number" id="teamCount" min="2" max="20" value="10" />
+      <button id="startBtn">Start Race</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="track" id="track"></div>
+
+    <div class="results" id="results">
+      <h2>Race Results</h2>
+      <div class="empty-results" id="emptyResults">Press "Start Race" to see the finishing order.</div>
+      <ol id="resultList"></ol>
+    </div>
+  </div>
+
+  <!-- Reusable racehorse SVG facing RIGHT -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="cute-horse">
+        <!-- Tail: flowing, behind the body -->
+        <path d="M14 26 Q4 20 2 30 Q6 30 8 34 Q2 34 4 42 Q10 36 16 34 Z"
+              fill="#4a2a10" stroke="#2a1a0a" stroke-width="0.8"/>
+        <path d="M12 28 Q6 26 5 32" stroke="#2a1a0a" stroke-width="0.6" fill="none" opacity="0.6"/>
+
+        <!-- Back legs (in gallop stance) -->
+        <path d="M26 40 Q20 46 18 56 L22 57 Q26 48 30 44 Z"
+              fill="#7a421f" stroke="#4a2a10" stroke-width="1"/>
+        <path d="M32 40 Q30 48 30 56 L34 57 Q35 48 36 44 Z"
+              fill="#8a4a22" stroke="#4a2a10" stroke-width="1"/>
+        <!-- Back hooves -->
+        <rect x="17" y="55" width="6" height="3" rx="1" fill="#1a1008"/>
+        <rect x="29" y="55" width="6" height="3" rx="1" fill="#1a1008"/>
+
+        <!-- Body -->
+        <ellipse cx="38" cy="32" rx="22" ry="11" fill="#a05a2c" stroke="#6b3f1d" stroke-width="1.2"/>
+
+        <!-- Saddle cloth with number (number added per-horse via JS) -->
+        <rect x="34" y="24" width="12" height="12" rx="2" fill="#e63946" stroke="#8a1c26" stroke-width="1"/>
+        <text x="40" y="33" text-anchor="middle" font-size="8" font-weight="700"
+              font-family="system-ui, sans-serif" fill="#ffffff"
+              data-saddle-number=""></text>
+
+        <!-- Neck -->
+        <path d="M56 28 Q62 16 66 10 L72 14 Q68 24 62 36 Z"
+              fill="#a05a2c" stroke="#6b3f1d" stroke-width="1.2"/>
+
+        <!-- Mane: flowing strokes along the neck -->
+        <path d="M60 14 Q54 22 52 34 L58 32 Q60 22 64 16 Z" fill="#4a2a10"/>
+        <path d="M62 12 Q58 20 57 30" stroke="#2a1a0a" stroke-width="0.7" fill="none" opacity="0.7"/>
+
+        <!-- Head -->
+        <path d="M66 12 Q76 6 80 12 Q80 20 72 22 Q68 20 66 12 Z"
+              fill="#a05a2c" stroke="#6b3f1d" stroke-width="1.2"/>
+        <!-- Muzzle (blaze) -->
+        <path d="M76 14 Q80 14 80 17 Q79 20 75 19 Z"
+              fill="#d98a5a" stroke="#6b3f1d" stroke-width="0.8"/>
+        <path d="M76 13 L78 20" stroke="#f5e6d3" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- Ear -->
+        <path d="M68 9 l-2 -7 l6 4 Z" fill="#a05a2c" stroke="#6b3f1d" stroke-width="0.8"/>
+
+        <!-- Eye with highlight -->
+        <circle cx="73" cy="14" r="1.8" fill="#1a1a1a"/>
+        <circle cx="73.6" cy="13.4" r="0.6" fill="#ffffff"/>
+
+        <!-- Front legs (extended forward) -->
+        <path d="M50 40 Q54 46 58 54 L54 56 Q50 48 46 44 Z"
+              fill="#8a4a22" stroke="#4a2a10" stroke-width="1"/>
+        <path d="M44 40 Q50 48 52 56 L48 57 Q44 48 40 44 Z"
+              fill="#7a421f" stroke="#4a2a10" stroke-width="1"/>
+        <!-- Front hooves -->
+        <rect x="53" y="54" width="6" height="3" rx="1" fill="#1a1008"/>
+        <rect x="47" y="55" width="6" height="3" rx="1" fill="#1a1008"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script>
+    const track = document.getElementById('track');
+    const teamCountInput = document.getElementById('teamCount');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultList = document.getElementById('resultList');
+    const emptyResults = document.getElementById('emptyResults');
+
+    // Saddle cloth colors per team (cycles if more than palette)
+    const saddleColors = [
+      { fill: '#e63946', stroke: '#8a1c26' }, // red
+      { fill: '#1d3557', stroke: '#0d1b2e' }, // navy
+      { fill: '#2a9d8f', stroke: '#146a60' }, // teal
+      { fill: '#e9c46a', stroke: '#a8872a' }, // gold
+      { fill: '#f4a261', stroke: '#a5612a' }, // orange
+      { fill: '#8e44ad', stroke: '#5b2c6f' }, // purple
+      { fill: '#2c7da0', stroke: '#1a4a63' }, // blue
+      { fill: '#d63384', stroke: '#8a1c56' }, // pink
+      { fill: '#6c757d', stroke: '#3d4348' }, // gray
+      { fill: '#198754', stroke: '#0d4a2e' }, // green
+      { fill: '#fd7e14', stroke: '#a35109' }, // amber
+      { fill: '#6f42c1', stroke: '#412870' }, // violet
+    ];
+
+    let raceInProgress = false;
+    let animationFrameIds = [];
+
+    function getTeamName(index) {
+      return `Team ${index + 1}`;
+    }
+
+    function stopAllAnimations() {
+      animationFrameIds.forEach(id => cancelAnimationFrame(id));
+      animationFrameIds = [];
+    }
+
+    function makeHorse(index) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 84 60');
+      svg.setAttribute('class', 'horse');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#cute-horse');
+      svg.appendChild(use);
+
+      // Add a text overlay for the saddle number with the team color
+      const color = saddleColors[index % saddleColors.length];
+      const cloth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      cloth.setAttribute('x', '34');
+      cloth.setAttribute('y', '24');
+      cloth.setAttribute('width', '12');
+      cloth.setAttribute('height', '12');
+      cloth.setAttribute('rx', '2');
+      cloth.setAttribute('fill', color.fill);
+      cloth.setAttribute('stroke', color.stroke);
+      cloth.setAttribute('stroke-width', '1');
+
+      const number = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      number.setAttribute('x', '40');
+      number.setAttribute('y', '33');
+      number.setAttribute('text-anchor', 'middle');
+      number.setAttribute('font-size', '8');
+      number.setAttribute('font-weight', '700');
+      number.setAttribute('font-family', 'system-ui, sans-serif');
+      number.setAttribute('fill', '#ffffff');
+      number.textContent = String(index + 1);
+
+      svg.appendChild(cloth);
+      svg.appendChild(number);
+
+      return svg;
+    }
+
+    function buildLanes(count) {
+      track.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const lane = document.createElement('div');
+        lane.className = 'lane';
+        lane.dataset.index = i;
+
+        const label = document.createElement('span');
+        label.className = 'lane-label';
+        label.textContent = getTeamName(i);
+
+        const horse = makeHorse(i);
+        horse.dataset.teamIndex = i;
+
+        lane.appendChild(label);
+        lane.appendChild(horse);
+        track.appendChild(lane);
+      }
+
+      const finish = document.createElement('div');
+      finish.className = 'finish-line';
+      track.appendChild(finish);
+    }
+
+    function resetRace() {
+      if (raceInProgress) return;
+      stopAllAnimations();
+      const count = parseInt(teamCountInput.value, 10) || 10;
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'block';
+    }
+
+    function startRace() {
+      if (raceInProgress) return;
+
+      const count = parseInt(teamCountInput.value, 10);
+      if (count < 2 || count > 20) {
+        alert('Please choose between 2 and 20 teams.');
+        return;
+      }
+
+      raceInProgress = true;
+      startBtn.disabled = true;
+      stopAllAnimations();
+
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'none';
+
+      const trackWidth = track.clientWidth;
+      const finishX = trackWidth - 92; // room for finish post + horse width
+      const horses = track.querySelectorAll('.horse');
+
+      const positions = new Array(count).fill(0);
+      const speeds = new Array(count).fill(0);
+      const finished = new Array(count).fill(false);
+      const finishOrder = [];
+      const startTime = performance.now();
+
+      for (let i = 0; i < count; i++) {
+        speeds[i] = 0.8 + Math.random() * 1.4;
+        horses[i].classList.add('running');
+      }
+
+      function animate(now) {
+        const elapsed = (now - startTime) / 1000;
+
+        for (let i = 0; i < count; i++) {
+          if (finished[i]) continue;
+
+          const wobble = 0.6 + Math.random() * 0.8;
+          const step = speeds[i] * wobble * 1.2;
+          positions[i] += step;
+
+          if (positions[i] >= finishX) {
+            positions[i] = finishX;
+            finished[i] = true;
+            finishOrder.push({
+              index: i,
+              time: elapsed + Math.random() * 0.05
+            });
+            horses[i].classList.remove('running');
+            horses[i].style.opacity = '0.65';
+          }
+
+          horses[i].style.left = Math.min(positions[i], finishX) + 'px';
+        }
+
+        if (finishOrder.length < count) {
+          const id = requestAnimationFrame(animate);
+          animationFrameIds.push(id);
+        } else {
+          raceInProgress = false;
+          startBtn.disabled = false;
+
+          finishOrder.sort((a, b) => a.time - b.time);
+
+          emptyResults.style.display = 'none';
+          finishOrder.forEach((entry, rank) => {
+            const li = document.createElement('li');
+            const place = rank + 1;
+            let medal = '';
+            if (place === 1) medal = '🥇';
+            else if (place === 2) medal = '🥈';
+            else if (place === 3) medal = '🥉';
+
+            li.innerHTML = `
+              <span class="place">#${place}</span>
+              <span class="winner-name">${getTeamName(entry.index)}</span>
+              <span class="medal">${medal}</span>
+            `;
+            resultList.appendChild(li);
+          });
+        }
+      }
+
+      const startId = requestAnimationFrame(animate);
+      animationFrameIds.push(startId);
+    }
+
+    startBtn.addEventListener('click', startRace);
+    resetBtn.addEventListener('click', resetRace);
+    teamCountInput.addEventListener('change', resetRace);
+
+    resetRace();
+  </script>
+</body>
+</html>

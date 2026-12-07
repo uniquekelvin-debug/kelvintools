@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 Random Team Maker</title>
+  <style>
+    /* Modern, clean, cloudflare-friendly style */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f9faff 0%, #eef2f9 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #1a1f36;
+      margin-bottom: 0.25rem;
+    }
+    h1 span {
+      background: #1a1f36;
+      color: white;
+      font-size: 1.2rem;
+      padding: 0.2rem 1rem;
+      border-radius: 100px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .subhead {
+      color: #5b677b;
+      font-size: 1.05rem;
+      margin-bottom: 2.25rem;
+      border-left: 4px solid #6c8cff;
+      padding-left: 1rem;
+      background: rgba(108, 140, 255, 0.06);
+      border-radius: 0 12px 12px 0;
+      padding: 0.75rem 1rem;
+      font-weight: 450;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+      border: 1px solid #ffffff;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1 1 200px;
+    }
+    .input-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #3d4a5e;
+      margin-left: 0.25rem;
+    }
+    .input-group input {
+      padding: 0.8rem 1rem;
+      border-radius: 1.5rem;
+      border: 1.5px solid #dbe1ed;
+      background: #fbfdff;
+      font-size: 1rem;
+      transition: all 0.15s ease;
+      outline: none;
+      font-weight: 500;
+      color: #1a1f36;
+    }
+    .input-group input:focus {
+      border-color: #6c8cff;
+      box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.2);
+      background: white;
+    }
+    .input-group input::placeholder {
+      color: #a8b2c9;
+      font-weight: 400;
+    }
+    .team-size-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 0 1 160px;
+    }
+    .team-size-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #3d4a5e;
+      margin-left: 0.25rem;
+    }
+    .team-size-group input {
+      padding: 0.8rem 1rem;
+      border-radius: 1.5rem;
+      border: 1.5px solid #dbe1ed;
+      background: #fbfdff;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+      transition: all 0.15s ease;
+      font-weight: 500;
+      text-align: center;
+    }
+    .team-size-group input:focus {
+      border-color: #6c8cff;
+      box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.2);
+      background: white;
+    }
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      background: white;
+      color: #1a1f36;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 0 0 1px #d0d9e8 inset;
+    }
+    .btn-primary {
+      background: #1a1f36;
+      color: white;
+      box-shadow: 0 8px 16px -6px rgba(26, 31, 54, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    }
+    .btn-primary:hover {
+      background: #262e4a;
+      transform: scale(1.02);
+      box-shadow: 0 12px 20px -8px rgba(26, 31, 54, 0.4);
+    }
+    .btn-secondary {
+      background: #f0f4fe;
+      color: #1f2b48;
+      box-shadow: 0 0 0 1px #cddaf0 inset;
+    }
+    .btn-secondary:hover {
+      background: #e3ebfd;
+      transform: scale(1.02);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      transform: none;
+      pointer-events: none;
+    }
+
+    /* Teams grid & cards */
+    .teams-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0 0.25rem;
+    }
+    .teams-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a1f36;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .badge {
+      background: #1a1f36;
+      color: white;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+    .team-card {
+      background: white;
+      border-radius: 1.75rem;
+      padding: 1.5rem 1.5rem 1.25rem;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .team-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(108, 140, 255, 0.2);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .team-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1a1f36;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px dashed #e2e9f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .team-title .team-count {
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: #eef2fc;
+      color: #3d4a5e;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      letter-spacing: 0.2px;
+    }
+    .member-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .member-list li {
+      background: #f8faff;
+      padding: 0.6rem 0.9rem;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1f2a44;
+      border: 1px solid #eef2fc;
+      transition: all 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .member-list li::before {
+      content: "👤";
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 2rem;
+      border: 2px dashed #cad5e8;
+      color: #6a7a92;
+      font-size: 1.1rem;
+      font-weight: 450;
+      backdrop-filter: blur(4px);
+    }
+    .empty-state span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+    .error-message {
+      background: #ffe9e9;
+      color: #b32323;
+      padding: 0.7rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin: 0.5rem 0 0;
+      border: 1px solid #ffc9c9;
+      display: inline-block;
+    }
+    .footer-credit {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8b99b0;
+      border-top: 1px solid #dce3f0;
+      padding-top: 1.5rem;
+      letter-spacing: 0.3px;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1.75rem 1.25rem; border-radius: 2rem; }
+      h1 { font-size: 2rem; }
+      .controls { padding: 1.25rem; }
+      .button-group { margin-left: 0; width: 100%; justify-content: stretch; }
+      .btn { flex: 1; justify-content: center; }
+      .team-size-group { flex: 1 1 100%; }
+      .input-group { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="container">
+  <h1>
+    🎲 Random Team Maker
+    <span>beta</span>
+  </h1>
+  <div class="subhead">
+    Add names (one per line or comma separated), set team size, and shuffle into balanced teams.
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="input-group" style="flex: 2 1 300px;">
+      <label>Participants</label>
+      <input type="text" id="namesInput" placeholder="e.g. Alice, Bob, Charlie, Diana, Eve, Frank, Grace" value="Alice, Bob, Charlie, Diana, Eve, Frank, Grace, Henry, Ivy, Jack">
+    </div>
+    <div class="team-size-group">
+      <label>Team size</label>
+      <input type="number" id="teamSizeInput" min="1" max="20" value="3" step="1">
+    </div>
+    <div class="button-group">
+      <button class="btn btn-secondary" id="clearBtn" title="Clear all names and teams">🗑️ Clear</button>
+      <button class="btn btn-primary" id="generateBtn">✨ Generate Teams</button>
+    </div>
+  </div>
+
+  <!-- Error / info message -->
+  <div id="messageContainer" style="min-height: 32px;"></div>
+
+  <!-- Teams display -->
+  <div class="teams-header">
+    <h2>📋 Teams <span class="badge" id="teamCountBadge">0</span></h2>
+  </div>
+  <div id="teamsContainer">
+    <!-- dynamic team cards appear here -->
+    <div class="empty-state" id="emptyState">
+      <span>👥</span>
+      No teams yet. Add names and click “Generate Teams”.
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    ⚡ Random team maker · works offline · cloudflare pages ready
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const namesInput = document.getElementById('namesInput');
+    const teamSizeInput = document.getElementById('teamSizeInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const teamsContainer = document.getElementById('teamsContainer');
+    const messageContainer = document.getElementById('messageContainer');
+    const teamCountBadge = document.getElementById('teamCountBadge');
+
+    // Helper: parse names from input string (split by newline or comma, trim, filter empty)
+    function parseNames(raw) {
+      if (!raw || raw.trim() === '') return [];
+      // split by comma or newline (and also trim spaces)
+      const parts = raw.split(/[\n,]+/);
+      const names = parts
+        .map(s => s.trim())
+        .filter(name => name.length > 0);
+      // remove duplicates? we keep duplicates because sometimes people may have same names
+      // but we'll remove empty strings only.
+      return names;
+    }
+
+    // Helper: shuffle array (Fisher–Yates)
+    function shuffleArray(arr) {
+      const array = [...arr];
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Helper: create teams from names array and team size
+    function createTeams(names, teamSize) {
+      if (!names.length) return [];
+      const shuffled = shuffleArray(names);
+      const teams = [];
+      // Distribute into teams of size at most teamSize, but try to balance
+      // Approach: compute number of teams = ceil(total / teamSize), then fill round-robin
+      // This gives teams of nearly equal size (difference at most 1)
+      const total = shuffled.length;
+      const numTeams = Math.ceil(total / teamSize);
+      // initialize teams
+      for (let i = 0; i < numTeams; i++) {
+        teams.push([]);
+      }
+      // distribute shuffled names round-robin
+      for (let i = 0; i < total; i++) {
+        const teamIndex = i % numTeams;
+        teams[teamIndex].push(shuffled[i]);
+      }
+      // Optional: shuffle each team's internal order? not necessary, but can keep as is.
+      // However the distribution is already random because names are shuffled.
+      return teams;
+    }
+
+    // Render teams to UI
+    function renderTeams(teams) {
+      // Update badge count
+      teamCountBadge.textContent = teams.length;
+
+      if (!teams || teams.length === 0) {
+        // Show empty state
+        teamsContainer.innerHTML = `
+          <div class="empty-state" id="emptyState">
+            <span>👥</span>
+            No teams yet. Add names and click “Generate Teams”.
+          </div>
+        `;
+        return;
+      }
+
+      // Build team cards
+      let html = '<div class="teams-grid">';
+      teams.forEach((team, idx) => {
+        const teamNumber = idx + 1;
+        const memberCount = team.length;
+        html += `
+          <div class="team-card">
+            <div class="team-title">
+              Team ${teamNumber}
+              <span class="team-count">${memberCount} ${memberCount === 1 ? 'member' : 'members'}</span>
+            </div>
+            <ul class="member-list">
+        `;
+        team.forEach(member => {
+          // Escape HTML to prevent XSS (basic)
+          const safeMember = member.replace(/[&<>"]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            if (m === '"') return '&quot;';
+            return m;
+          });
+          html += `<li>${safeMember}</li>`;
+        });
+        html += `
+            </ul>
+          </div>
+        `;
+      });
+      html += '</div>';
+      teamsContainer.innerHTML = html;
+    }
+
+    // Show message (error or info)
+    function showMessage(text, isError = true) {
+      if (!text) {
+        messageContainer.innerHTML = '';
+        return;
+      }
+      const cls = isError ? 'error-message' : '';
+      messageContainer.innerHTML = `<div class="${cls}">${text}</div>`;
+    }
+
+    // Main generate handler
+    function handleGenerate() {
+      // Clear previous messages
+      showMessage('');
+
+      // Get raw names input and parse
+      const rawNames = namesInput.value;
+      const names = parseNames(rawNames);
+
+      // Get team size
+      let teamSize = parseInt(teamSizeInput.value, 10);
+
+      // Validation
+      if (names.length === 0) {
+        showMessage('⚠️ Please enter at least one name.', true);
+        renderTeams([]);
+        return;
+      }
+
+      if (isNaN(teamSize) || teamSize < 1) {
+        showMessage('⚠️ Team size must be a positive number (1 or more).', true);
+        teamSizeInput.value = 3; // reset to default
+        teamSize = 3;
+      }
+
+      // Optional: if teamSize > names.length, we just create one team with all members
+      // but we could also warn. No problem: team count will be 1, size = names.length.
+      // We'll generate teams
+      const teams = createTeams(names, teamSize);
+
+      // Render
+      renderTeams(teams);
+    }
+
+    // Clear all
+    function handleClear() {
+      namesInput.value = '';
+      teamSizeInput.value = 3;
+      showMessage('');
+      renderTeams([]);
+    }
+
+    // Event listeners
+    generateBtn.addEventListener('click', handleGenerate);
+
+    clearBtn.addEventListener('click', handleClear);
+
+    // Also allow pressing "Enter" on inputs to generate
+    namesInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleGenerate();
+      }
+    });
+    teamSizeInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleGenerate();
+      }
+    });
+
+    // Initialize with example teams
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default names if empty (already set in HTML)
+      // But generate first view for demo
+      handleGenerate();
+    });
+  })();
+</script>
+</body>
+</html>

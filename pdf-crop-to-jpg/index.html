@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop PDF → JPG · Cloudflare Pages ready</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <style>
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        body {
+            margin: 0; min-height: 100vh; background: #f1f5f9;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            padding: 1rem;
+        }
+        .app-card {
+            max-width: 1200px; width: 100%; background: white;
+            border-radius: 1.5rem; box-shadow: 0 20px 35px -8px rgba(0,0,0,0.2);
+            padding: 1.5rem; display: flex; flex-direction: column;
+        }
+        h1 { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; font-size: 1.6rem; color: #0f172a; margin: 0 0 1rem 0; }
+        h1 span { background: #e2e8f0; border-radius: 100px; padding: 0.2rem 0.8rem; font-size: 0.8rem; font-weight: 500; color: #334155; }
+
+        .upload-area {
+            background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 1.5rem;
+            padding: 3rem 2rem; text-align: center; cursor: pointer; transition: 0.2s;
+        }
+        .upload-area:hover { border-color: #3b82f6; background: #eff6ff; }
+        .upload-area input { display: none; }
+        .upload-area label { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: #1e293b; font-weight: 500; cursor: pointer; }
+        .upload-area label svg { stroke: #3b82f6; width: 48px; height: 48px; }
+
+        .workspace { display: none; flex-direction: column; gap: 1rem; }
+        .workspace.active { display: flex; }
+
+        .toolbar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+            background: #f8fafc; padding: 0.6rem 1rem; border-radius: 100px;
+            justify-content: space-between; font-size: 0.9rem;
+        }
+        .toolbar .group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .toolbar .filename { font-weight: 500; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .badge { background: #3b82f6; color: white; padding: 0.15rem 0.7rem; border-radius: 100px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+
+        /* page navigation */
+        .page-nav {
+            display: flex; align-items: center; gap: 0.4rem;
+            background: white; border: 1px solid #e2e8f0; border-radius: 100px;
+            padding: 0.15rem 0.4rem;
+        }
+        .page-nav button {
+            padding: 0.3rem 0.6rem; font-size: 0.85rem; background: transparent;
+            color: #1e293b; box-shadow: none; font-weight: 700;
+        }
+        .page-nav button:hover { background: #f1f5f9; transform: none; }
+        .page-nav button:disabled { opacity: 0.3; }
+        .page-nav .page-indicator {
+            font-size: 0.85rem; font-weight: 600; color: #334155;
+            min-width: 4.5rem; text-align: center; font-family: ui-monospace, monospace;
+        }
+        .page-nav input {
+            width: 3rem; text-align: center; border: 1px solid #cbd5e1;
+            border-radius: 8px; padding: 0.15rem 0.25rem; font-size: 0.8rem;
+            font-family: ui-monospace, monospace;
+        }
+
+        .canvas-wrap {
+            background: #1e293b; border-radius: 1rem; padding: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+            height: 60vh; min-height: 300px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        #pdfCanvas { display: block; max-width: 100%; max-height: 100%; cursor: crosshair; border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+        .loading-overlay {
+            position: absolute; inset: 0; background: rgba(15,23,42,0.7);
+            display: none; align-items: center; justify-content: center;
+            color: white; font-weight: 600; border-radius: 1rem; z-index: 10;
+        }
+        .loading-overlay.active { display: flex; }
+        .spinner {
+            width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.8s linear infinite; margin-right: 0.75rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .crop-controls {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+            background: #f8fafc; padding: 0.6rem 1rem; border-radius: 100px;
+            justify-content: space-between;
+        }
+        .coordinates { display: flex; gap: 0.6rem; font-size: 0.85rem; color: #334155; font-weight: 500; flex-wrap: wrap; }
+        .coordinates span { background: #eef2ff; padding: 0.2rem 0.6rem; border-radius: 100px; font-family: ui-monospace, monospace; white-space: nowrap; }
+
+        button {
+            border: none; background: #3b82f6; color: white; font-weight: 600;
+            padding: 0.55rem 1.1rem; border-radius: 100px; font-size: 0.85rem;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+            gap: 0.4rem; transition: 0.15s; box-shadow: 0 4px 10px -2px #3b82f650; white-space: nowrap;
+        }
+        button:hover { background: #2563eb; transform: translateY(-1px); }
+        button:active { transform: translateY(1px); box-shadow: none; }
+        button.secondary { background: white; color: #1e293b; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        button.secondary:hover { background: #f1f5f9; }
+        button:disabled { opacity: 0.5; pointer-events: none; filter: grayscale(0.3); }
+        button.icon { padding: 0.45rem 0.7rem; font-size: 1rem; }
+
+        .error-msg { background: #fee2e2; color: #b91c1c; padding: 0.7rem 1.2rem; border-radius: 100px; font-size: 0.85rem; font-weight: 500; }
+        .footer-note { margin-top: 1rem; font-size: 0.75rem; color: #64748b; text-align: center; }
+        .hidden { display: none !important; }
+
+        .jpg-options {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+            background: #f1f5f9; padding: 0.6rem 1rem; border-radius: 100px; font-size: 0.85rem;
+        }
+        .jpg-options label { display: flex; align-items: center; gap: 0.4rem; font-weight: 500; color: #334155; }
+        .jpg-options select, .jpg-options input[type="range"] {
+            border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.25rem 0.5rem;
+            font-size: 0.85rem; background: white; color: #1e293b;
+        }
+        .jpg-options input[type="range"] { padding: 0; }
+        #qualityValue { font-family: ui-monospace, monospace; min-width: 2.5rem; display: inline-block; }
+
+        .preview-box {
+            display: none; flex-direction: column; gap: 0.5rem;
+            background: #f8fafc; border-radius: 1rem; padding: 1rem;
+        }
+        .preview-box.active { display: flex; }
+        .preview-box h3 { margin: 0; font-size: 0.95rem; color: #334155; }
+        .preview-box img { max-width: 100%; max-height: 200px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); align-self: flex-start; }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="app-card">
+    <h1>🖼️ Crop PDF → JPG <span>visual</span></h1>
+
+    <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept="application/pdf">
+        <label for="fileInput">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m3.75 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span style="font-size:1.1rem;">Select a PDF file</span>
+            <span style="font-size:0.8rem; color:#64748b;">or drop it here</span>
+        </label>
+    </div>
+
+    <div id="errorMsg" class="error-msg hidden"></div>
+
+    <div class="workspace" id="workspace">
+        <div class="toolbar">
+            <div class="group">
+                <span class="filename" id="fileNameDisplay">document.pdf</span>
+                <div class="page-nav">
+                    <button id="firstPageBtn" title="First page">«</button>
+                    <button id="prevPageBtn" title="Previous page">‹</button>
+                    <span class="page-indicator">
+                        <input type="number" id="pageInput" min="1" value="1" style="width:2.5rem;">
+                        <span id="pageCount" style="font-weight:500;">/ 1</span>
+                    </span>
+                    <button id="nextPageBtn" title="Next page">›</button>
+                    <button id="lastPageBtn" title="Last page">»</button>
+                </div>
+            </div>
+            <div class="group">
+                <button class="secondary icon" id="zoomOutBtn" title="Zoom out">−</button>
+                <span id="zoomLevel" style="font-weight:600; min-width:3.2rem; text-align:center;">100%</span>
+                <button class="secondary icon" id="zoomInBtn" title="Zoom in">+</button>
+                <button class="secondary" id="resetCropBtn">Reset crop</button>
+                <button class="secondary" id="newPdfBtn">New PDF</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="pdfCanvas"></canvas>
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <span id="loadingText">Loading page…</span>
+            </div>
+        </div>
+
+        <div class="crop-controls">
+            <div class="coordinates">
+                <span>x: <b id="cropX">0</b></span>
+                <span>y: <b id="cropY">0</b></span>
+                <span>w: <b id="cropW">0</b></span>
+                <span>h: <b id="cropH">0</b></span>
+            </div>
+            <div class="group">
+                <button id="cropAndDownloadBtn">📥 Crop & Download JPG</button>
+            </div>
+        </div>
+
+        <div class="jpg-options">
+            <label>Resolution:
+                <select id="resolutionSelect">
+                    <option value="1">Standard (1×)</option>
+                    <option value="2" selected>High (2×)</option>
+                    <option value="3">Very High (3×)</option>
+                    <option value="4">Ultra (4×)</option>
+                </select>
+            </label>
+            <label>JPG quality:
+                <input type="range" id="qualitySlider" min="30" max="100" value="92" step="1">
+                <span id="qualityValue">92%</span>
+            </label>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+            <h3>Preview of cropped JPG</h3>
+            <img id="previewImg" alt="Cropped preview">
+        </div>
+    </div>
+
+    <div class="footer-note">Drag on the page to draw a crop • Drag inside to move • Drag handles to resize • All processing is local</div>
+</div>
+
+<script>
+(function () {
+    // ---------- DOM ----------
+    const fileInput = document.getElementById('fileInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const workspace = document.getElementById('workspace');
+    const errorMsgDiv = document.getElementById('errorMsg');
+    const pdfCanvas = document.getElementById('pdfCanvas');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const ctx = pdfCanvas.getContext('2d');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const cropXSpan = document.getElementById('cropX');
+    const cropYSpan = document.getElementById('cropY');
+    const cropWSpan = document.getElementById('cropW');
+    const cropHSpan = document.getElementById('cropH');
+    const resetCropBtn = document.getElementById('resetCropBtn');
+    const newPdfBtn = document.getElementById('newPdfBtn');
+    const cropAndDownloadBtn = document.getElementById('cropAndDownloadBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomLevel = document.getElementById('zoomLevel');
+    const resolutionSelect = document.getElementById('resolutionSelect');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityValue = document.getElementById('qualityValue');
+    const previewBox = document.getElementById('previewBox');
+    const previewImg = document.getElementById('previewImg');
+    const pageInput = document.getElementById('pageInput');
+    const pageCount = document.getElementById('pageCount');
+    const firstPageBtn = document.getElementById('firstPageBtn');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const lastPageBtn = document.getElementById('lastPageBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+
+    // ---------- State ----------
+    let currentFilename = 'document.pdf';
+    let pdfDoc = null;
+    let currentPageNum = 1;
+    let totalPages = 1;
+    let originalPageWidth = 0;
+    let originalPageHeight = 0;
+
+    let renderScale = 1.5;
+    let fitScale = 1;
+
+    let cropRect = { x: 0, y: 0, w: 0, h: 0 };
+
+    let mode = 'none';
+    let resizeHandle = null;
+    let dragStart = { x: 0, y: 0 };
+    let rectAtStart = null;
+
+    const HANDLE_SIZE = 14;
+
+    const offscreenCanvas = document.createElement('canvas');
+    const offscreenCtx = offscreenCanvas.getContext('2d');
+
+    // ---------- Helpers ----------
+    function showError(msg) { errorMsgDiv.textContent = msg; errorMsgDiv.classList.remove('hidden'); }
+    function hideError() { errorMsgDiv.classList.add('hidden'); }
+
+    function showLoading(text) {
+        loadingText.textContent = text || 'Loading…';
+        loadingOverlay.classList.add('active');
+    }
+    function hideLoading() { loadingOverlay.classList.remove('active'); }
+
+    function updateCropDisplay() {
+        const toPdfPt = (v) => {
+            const s = originalPageWidth / offscreenCanvas.width;
+            return Math.round(v * s * 10) / 10;
+        };
+        cropXSpan.textContent = toPdfPt(cropRect.x);
+        cropYSpan.textContent = toPdfPt(cropRect.y);
+        cropWSpan.textContent = toPdfPt(cropRect.w);
+        cropHSpan.textContent = toPdfPt(cropRect.h);
+    }
+
+    function drawCanvasWithCrop() {
+        if (!offscreenCanvas.width || !offscreenCanvas.height) return;
+        pdfCanvas.width = offscreenCanvas.width;
+        pdfCanvas.height = offscreenCanvas.height;
+        ctx.clearRect(0, 0, pdfCanvas.width, pdfCanvas.height);
+        ctx.drawImage(offscreenCanvas, 0, 0);
+
+        if (cropRect.w > 1 && cropRect.h > 1) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+            ctx.beginPath();
+            ctx.rect(0, 0, pdfCanvas.width, pdfCanvas.height);
+            ctx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+            ctx.fill('evenodd');
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+            ctx.restore();
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            const hs = HANDLE_SIZE / 2;
+            getHandlePositions(cropRect).forEach(([hx, hy]) => {
+                ctx.beginPath();
+                ctx.rect(hx - hs, hy - hs, HANDLE_SIZE, HANDLE_SIZE);
+                ctx.fill();
+                ctx.stroke();
+            });
+        }
+        updateCropDisplay();
+    }
+
+    function getHandlePositions(r) {
+        return [
+            [r.x, r.y],
+            [r.x + r.w / 2, r.y],
+            [r.x + r.w, r.y],
+            [r.x + r.w, r.y + r.h / 2],
+            [r.x + r.w, r.y + r.h],
+            [r.x + r.w / 2, r.y + r.h],
+            [r.x, r.y + r.h],
+            [r.x, r.y + r.h / 2],
+        ];
+    }
+    const HANDLE_KEYS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+
+    function hitTest(px, py) {
+        if (cropRect.w > 1 && cropRect.h > 1) {
+            const positions = getHandlePositions(cropRect);
+            const hs = HANDLE_SIZE;
+            for (let i = 0; i < positions.length; i++) {
+                const [hx, hy] = positions[i];
+                if (px >= hx - hs && px <= hx + hs && py >= hy - hs && py <= hy + hs) {
+                    return { type: 'resize', handle: HANDLE_KEYS[i] };
+                }
+            }
+            if (px >= cropRect.x && px <= cropRect.x + cropRect.w &&
+                py >= cropRect.y && py <= cropRect.y + cropRect.h) {
+                return { type: 'move' };
+            }
+        }
+        return { type: 'draw' };
+    }
+
+    function getCanvasCoords(e) {
+        const rect = pdfCanvas.getBoundingClientRect();
+        const scaleX = pdfCanvas.width / rect.width;
+        const scaleY = pdfCanvas.height / rect.height;
+        let x = (e.clientX - rect.left) * scaleX;
+        let y = (e.clientY - rect.top) * scaleY;
+        x = Math.max(0, Math.min(x, pdfCanvas.width));
+        y = Math.max(0, Math.min(y, pdfCanvas.height));
+        return { x, y };
+    }
+
+    function applyFitScale() {
+        if (!offscreenCanvas.width) return;
+        const wrapRect = canvasWrap.getBoundingClientRect();
+        // account for padding 16px each side
+        const availW = wrapRect.width - 32;
+        const availH = wrapRect.height - 32;
+        const scaleX = availW / offscreenCanvas.width;
+        const scaleY = availH / offscreenCanvas.height;
+        fitScale = Math.min(scaleX, scaleY, 1.5);
+        const cssW = offscreenCanvas.width * fitScale;
+        const cssH = offscreenCanvas.height * fitScale;
+        pdfCanvas.style.width = cssW + 'px';
+        pdfCanvas.style.height = cssH + 'px';
+        zoomLevel.textContent = Math.round(fitScale * 100) + '%';
+    }
+
+    // Render current page to offscreen canvas
+    async function rerenderOffscreen() {
+        if (!pdfDoc) return;
+        const page = await pdfDoc.getPage(currentPageNum);
+        const viewport = page.getViewport({ scale: renderScale });
+        offscreenCanvas.width = viewport.width;
+        offscreenCanvas.height = viewport.height;
+        // white background for consistent rendering
+        offscreenCtx.fillStyle = '#ffffff';
+        offscreenCtx.fillRect(0, 0, offscreenCanvas.width, offscreenCanvas.height);
+        await page.render({ canvasContext: offscreenCtx, viewport: viewport }).promise;
+
+        const orig = page.getViewport({ scale: 1 });
+        originalPageWidth = orig.width;
+        originalPageHeight = orig.height;
+
+        drawCanvasWithCrop();
+        applyFitScale();
+    }
+
+    // Navigate to a specific page
+    async function goToPage(pageNum) {
+        if (!pdfDoc) return;
+        pageNum = Math.max(1, Math.min(pageNum, totalPages));
+        if (pageNum === currentPageNum && offscreenCanvas.width > 0) return;
+
+        showLoading(`Loading page ${pageNum}…`);
+        try {
+            currentPageNum = pageNum;
+            pageInput.value = pageNum;
+
+            // Reset crop when switching pages
+            cropRect = { x: 0, y: 0, w: 0, h: 0 };
+            previewBox.classList.remove('active');
+
+            await rerenderOffscreen();
+            updatePageNavState();
+            hideError();
+        } catch (err) {
+            console.error(err);
+            showError('Failed to load page: ' + (err.message || 'error'));
+        } finally {
+            hideLoading();
+        }
+    }
+
+    function updatePageNavState() {
+        pageInput.value = currentPageNum;
+        pageCount.textContent = `/ ${totalPages}`;
+        pageInput.max = totalPages;
+        firstPageBtn.disabled = currentPageNum <= 1;
+        prevPageBtn.disabled = currentPageNum <= 1;
+        nextPageBtn.disabled = currentPageNum >= totalPages;
+        lastPageBtn.disabled = currentPageNum >= totalPages;
+    }
+
+    async function loadPdf(arrayBuffer, filename) {
+        hideError();
+        try {
+            currentFilename = filename || 'document.pdf';
+            fileNameDisplay.textContent = currentFilename;
+
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            pdfDoc = await loadingTask.promise;
+            totalPages = pdfDoc.numPages;
+            currentPageNum = 1;
+
+            cropRect = { x: 0, y: 0, w: 0, h: 0 };
+            previewBox.classList.remove('active');
+
+            showLoading('Loading page 1…');
+            await rerenderOffscreen();
+            hideLoading();
+
+            updatePageNavState();
+
+            uploadArea.style.display = 'none';
+            workspace.classList.add('active');
+        } catch (err) {
+            hideLoading();
+            console.error(err);
+            showError('Failed to load PDF: ' + (err.message || 'unknown error'));
+            workspace.classList.remove('active');
+            uploadArea.style.display = 'block';
+        }
+    }
+
+    function resetToUpload() {
+        fileInput.value = '';
+        workspace.classList.remove('active');
+        uploadArea.style.display = 'block';
+        pdfDoc = null;
+        cropRect = { x: 0, y: 0, w: 0, h: 0 };
+        offscreenCanvas.width = 0;
+        offscreenCanvas.height = 0;
+        ctx.clearRect(0, 0, pdfCanvas.width, pdfCanvas.height);
+        pdfCanvas.style.width = '';
+        pdfCanvas.style.height = '';
+        previewBox.classList.remove('active');
+        hideError();
+    }
+
+    function resetCrop() {
+        cropRect = { x: 0, y: 0, w: 0, h: 0 };
+        drawCanvasWithCrop();
+        previewBox.classList.remove('active');
+    }
+
+    // ---------- Page navigation handlers ----------
+    firstPageBtn.addEventListener('click', () => goToPage(1));
+    prevPageBtn.addEventListener('click', () => goToPage(currentPageNum - 1));
+    nextPageBtn.addEventListener('click', () => goToPage(currentPageNum + 1));
+    lastPageBtn.addEventListener('click', () => goToPage(totalPages));
+
+    pageInput.addEventListener('change', () => {
+        const val = parseInt(pageInput.value, 10);
+        if (!isNaN(val)) goToPage(val);
+        else pageInput.value = currentPageNum;
+    });
+    pageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            pageInput.blur();
+            const val = parseInt(pageInput.value, 10);
+            if (!isNaN(val)) goToPage(val);
+            else pageInput.value = currentPageNum;
+        }
+    });
+
+    // ---------- Mouse ----------
+    pdfCanvas.addEventListener('mousedown', (e) => {
+        if (!pdfDoc) return;
+        e.preventDefault();
+        const { x, y } = getCanvasCoords(e);
+        const hit = hitTest(x, y);
+        dragStart = { x, y };
+        rectAtStart = { ...cropRect };
+
+        if (hit.type === 'draw') {
+            mode = 'draw';
+            cropRect = { x, y, w: 0, h: 0 };
+        } else if (hit.type === 'move') {
+            mode = 'move';
+        } else if (hit.type === 'resize') {
+            mode = 'resize';
+            resizeHandle = hit.handle;
+        }
+        drawCanvasWithCrop();
+    });
+
+    pdfCanvas.addEventListener('mousemove', (e) => {
+        if (!pdfDoc) return;
+        const { x, y } = getCanvasCoords(e);
+
+        if (mode === 'none') {
+            const hit = hitTest(x, y);
+            if (hit.type === 'move') pdfCanvas.style.cursor = 'move';
+            else if (hit.type === 'resize') {
+                const cursors = { nw:'nwse-resize', n:'ns-resize', ne:'nesw-resize', e:'ew-resize', se:'nwse-resize', s:'ns-resize', sw:'nesw-resize', w:'ew-resize' };
+                pdfCanvas.style.cursor = cursors[hit.handle];
+            } else pdfCanvas.style.cursor = 'crosshair';
+            return;
+        }
+
+        e.preventDefault();
+        if (mode === 'draw') {
+            let w = x - dragStart.x;
+            let h = y - dragStart.y;
+            let rx = w < 0 ? x : dragStart.x;
+            let ry = h < 0 ? y : dragStart.y;
+            cropRect = { x: rx, y: ry, w: Math.abs(w), h: Math.abs(h) };
+        } else if (mode === 'move') {
+            const dx = x - dragStart.x;
+            const dy = y - dragStart.y;
+            let nx = rectAtStart.x + dx;
+            let ny = rectAtStart.y + dy;
+            nx = Math.max(0, Math.min(nx, pdfCanvas.width - rectAtStart.w));
+            ny = Math.max(0, Math.min(ny, pdfCanvas.height - rectAtStart.h));
+            cropRect = { x: nx, y: ny, w: rectAtStart.w, h: rectAtStart.h };
+        } else if (mode === 'resize') {
+            const dx = x - dragStart.x;
+            const dy = y - dragStart.y;
+            let { x: rx, y: ry, w: rw, h: rh } = rectAtStart;
+            let left = rx, top = ry, right = rx + rw, bottom = ry + rh;
+
+            const h = resizeHandle;
+            if (h.includes('w')) left = Math.min(right - 4, Math.max(0, left + dx));
+            if (h.includes('e')) right = Math.max(left + 4, Math.min(pdfCanvas.width, right + dx));
+            if (h.includes('n')) top = Math.min(bottom - 4, Math.max(0, top + dy));
+            if (h.includes('s')) bottom = Math.max(top + 4, Math.min(pdfCanvas.height, bottom + dy));
+
+            cropRect = { x: left, y: top, w: right - left, h: bottom - top };
+        }
+        drawCanvasWithCrop();
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (mode === 'none') return;
+        if (mode === 'draw' && (cropRect.w < 5 || cropRect.h < 5)) {
+            cropRect = { x: 0, y: 0, w: 0, h: 0 };
+        }
+        cropRect.x = Math.max(0, Math.min(cropRect.x, pdfCanvas.width));
+        cropRect.y = Math.max(0, Math.min(cropRect.y, pdfCanvas.height));
+        cropRect.w = Math.min(cropRect.w, pdfCanvas.width - cropRect.x);
+        cropRect.h = Math.min(cropRect.h, pdfCanvas.height - cropRect.y);
+
+        mode = 'none';
+        resizeHandle = null;
+        rectAtStart = null;
+        drawCanvasWithCrop();
+        pdfCanvas.style.cursor = 'crosshair';
+    });
+
+    // ---------- Zoom ----------
+    function zoomBy(factor) {
+        if (!pdfDoc) return;
+        const currentCssW = parseFloat(pdfCanvas.style.width) || offscreenCanvas.width;
+        const currentCssH = parseFloat(pdfCanvas.style.height) || offscreenCanvas.height;
+        let newW = currentCssW * factor;
+        let newH = currentCssH * factor;
+        const wrapRect = canvasWrap.getBoundingClientRect();
+        const maxW = wrapRect.width * 5;
+        const maxH = wrapRect.height * 5;
+        if (newW < 80 || newH < 80) return;
+        if (newW > maxW || newH > maxH) return;
+        pdfCanvas.style.width = newW + 'px';
+        pdfCanvas.style.height = newH + 'px';
+        const scale = newW / offscreenCanvas.width;
+        zoomLevel.textContent = Math.round(scale * 100) + '%';
+    }
+    zoomInBtn.addEventListener('click', () => zoomBy(1.2));
+    zoomOutBtn.addEventListener('click', () => zoomBy(1 / 1.2));
+
+    window.addEventListener('resize', () => {
+        if (pdfDoc && offscreenCanvas.width) {
+            applyFitScale();
+            drawCanvasWithCrop();
+        }
+    });
+
+    // ---------- File input ----------
+    fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            showError('Please select a valid PDF file.');
+            fileInput.value = '';
+            return;
+        }
+        const buf = await file.arrayBuffer();
+        await loadPdf(buf, file.name);
+    });
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#3b82f6';
+        uploadArea.style.background = '#eff6ff';
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#cbd5e1';
+        uploadArea.style.background = '#f8fafc';
+    });
+    uploadArea.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#cbd5e1';
+        uploadArea.style.background = '#f8fafc';
+        const file = e.dataTransfer.files[0];
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            showError('Please drop a PDF file.');
+            return;
+        }
+        const buf = await file.arrayBuffer();
+        await loadPdf(buf, file.name);
+    });
+
+    // ---------- Buttons ----------
+    resetCropBtn.addEventListener('click', () => resetCrop());
+    newPdfBtn.addEventListener('click', () => resetToUpload());
+
+    qualitySlider.addEventListener('input', () => {
+        qualityValue.textContent = qualitySlider.value + '%';
+    });
+
+    // ---------- Crop → JPG ----------
+    cropAndDownloadBtn.addEventListener('click', async () => {
+        if (!pdfDoc) { showError('No PDF loaded.'); return; }
+        if (cropRect.w < 2 || cropRect.h < 2) { showError('Please draw a crop rectangle first.'); return; }
+
+        try {
+            cropAndDownloadBtn.disabled = true;
+            cropAndDownloadBtn.textContent = 'Rendering…';
+
+            const multiplier = parseFloat(resolutionSelect.value) || 2;
+            const quality = parseInt(qualitySlider.value, 10) / 100;
+
+            // Render CURRENT page at high resolution
+            const page = await pdfDoc.getPage(currentPageNum);
+            const hiViewport = page.getViewport({ scale: renderScale * multiplier });
+
+            const hiCanvas = document.createElement('canvas');
+            hiCanvas.width = Math.floor(hiViewport.width);
+            hiCanvas.height = Math.floor(hiViewport.height);
+            const hiCtx = hiCanvas.getContext('2d');
+            hiCtx.fillStyle = '#ffffff';
+            hiCtx.fillRect(0, 0, hiCanvas.width, hiCanvas.height);
+
+            await page.render({ canvasContext: hiCtx, viewport: hiViewport }).promise;
+
+            // Map cropRect (in offscreen px) to hiCanvas px
+            const factor = multiplier;
+            const sx = cropRect.x * factor;
+            const sy = cropRect.y * factor;
+            const sw = cropRect.w * factor;
+            const sh = cropRect.h * factor;
+
+            const sx0 = Math.max(0, Math.floor(sx));
+            const sy0 = Math.max(0, Math.floor(sy));
+            const sw0 = Math.min(hiCanvas.width - sx0, Math.ceil(sw));
+            const sh0 = Math.min(hiCanvas.height - sy0, Math.ceil(sh));
+
+            if (sw0 < 2 || sh0 < 2) { showError('Crop area too small.'); return; }
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = sw0;
+            outCanvas.height = sh0;
+            const outCtx = outCanvas.getContext('2d');
+            outCtx.fillStyle = '#ffffff';
+            outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+            outCtx.drawImage(hiCanvas, sx0, sy0, sw0, sh0, 0, 0, sw0, sh0);
+
+            previewImg.src = outCanvas.toDataURL('image/jpeg', quality);
+            previewBox.classList.add('active');
+
+            outCanvas.toBlob((blob) => {
+                if (!blob) { showError('Could not create JPG.'); return; }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const base = currentFilename.replace(/\.pdf$/i, '');
+                a.download = `${base}_page${currentPageNum}_cropped.jpg`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                hideError();
+            }, 'image/jpeg', quality);
+
+        } catch (err) {
+            console.error(err);
+            showError('Cropping failed: ' + (err.message || 'error'));
+        } finally {
+            cropAndDownloadBtn.disabled = false;
+            cropAndDownloadBtn.textContent = '📥 Crop & Download JPG';
+        }
+    });
+
+    pdfCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    workspace.classList.remove('active');
+    uploadArea.style.display = 'block';
+})();
+</script>
+</body>
+</html>

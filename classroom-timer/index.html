@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom Timer · countdown with sound</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1e2b3c 0%, #0f1a26 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      padding: 1rem;
+      margin: 0;
+    }
+
+    .timer-card {
+      background: rgba(22, 34, 48, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 4rem 4rem 3rem 3rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), inset 0 1px 3px rgba(255, 255, 255, 0.08);
+      padding: 2.5rem 2.5rem 2.8rem;
+      max-width: 780px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+
+    .display {
+      background: #0b1219;
+      border-radius: 5rem;
+      padding: 0.5rem 1rem;
+      box-shadow: inset 0 8px 12px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(255, 255, 255, 0.02);
+      border: 1px solid #2a3b4e;
+      margin-bottom: 2.5rem;
+    }
+
+    .time {
+      font-size: clamp(5rem, 22vw, 9rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 8px;
+      color: #e8f4ff;
+      text-shadow: 0 0 15px #7abfff, 0 0 8px #1e90ff;
+      line-height: 1.1;
+      text-align: center;
+      font-family: 'Courier New', 'SF Mono', 'Fira Code', monospace;
+      word-break: break-word;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .time.warning {
+      color: #ffb347;
+      text-shadow: 0 0 18px #ff9f1c, 0 0 8px #ff7b00;
+    }
+
+    .time.danger {
+      color: #ff6b6b;
+      text-shadow: 0 0 22px #ff3b3b, 0 0 12px #b30000;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      100% { opacity: 0.75; text-shadow: 0 0 30px #ff2e2e, 0 0 18px #ff0000; }
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .preset-btn {
+      background: #1d2b3a;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #c9dbe9;
+      box-shadow: 0 6px 0 #0a121b, 0 8px 16px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: all 0.1s ease;
+      border: 1px solid #364b60;
+      letter-spacing: 0.5px;
+      flex: 0 1 auto;
+    }
+
+    .preset-btn:hover {
+      background: #253b4e;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #0a121b, 0 12px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .preset-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0a121b, 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .control-btn {
+      background: #253d56;
+      border: none;
+      border-radius: 3rem;
+      padding: 1.1rem 2.4rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #e2efff;
+      box-shadow: 0 6px 0 #0e1a26, 0 8px 16px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: all 0.1s ease;
+      border: 1px solid #3e5c7a;
+      letter-spacing: 0.7px;
+      flex: 1 1 auto;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .control-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0e1a26, 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.45;
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #0e1a26;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+
+    .control-btn.start {
+      background: #2f6f4f;
+      border-color: #49a377;
+      box-shadow: 0 6px 0 #1b3e2c;
+    }
+
+    .control-btn.pause {
+      background: #9e6b2e;
+      border-color: #d49a4a;
+      box-shadow: 0 6px 0 #6b481f;
+    }
+
+    .control-btn.reset {
+      background: #3b4c60;
+      border-color: #5b7189;
+    }
+
+    .control-btn.sound-toggle {
+      background: #343e4d;
+      border-color: #4f5f72;
+      font-size: 1.2rem;
+    }
+
+    .status-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+      color: #9fb8cf;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 3rem;
+      padding: 0.7rem 1.5rem;
+      width: fit-content;
+      margin: 0 auto;
+      border: 1px solid #2a3e51;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      background: #2c4b66;
+      padding: 0.2rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: #d3e7ff;
+    }
+
+    .badge.running {
+      background: #1e6b46;
+      color: #d0ffdd;
+      box-shadow: 0 0 10px #2ecc71;
+    }
+
+    .badge.paused {
+      background: #9e6b2e;
+      color: #ffe6c2;
+    }
+
+    .badge.finished {
+      background: #a13d3d;
+      color: #ffe0e0;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* Custom minute input */
+    .custom-set {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .custom-set label {
+      color: #a7bfd6;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .custom-set input {
+      background: #101e2b;
+      border: 2px solid #2e4a62;
+      border-radius: 2.5rem;
+      padding: 0.7rem 1.2rem;
+      font-size: 1.2rem;
+      width: 110px;
+      text-align: center;
+      color: #e1f0ff;
+      font-weight: 600;
+      outline: none;
+      font-family: inherit;
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .custom-set input:focus {
+      border-color: #5d9bdf;
+      box-shadow: 0 0 0 3px rgba(80, 150, 255, 0.3), inset 0 4px 8px black;
+    }
+
+    .custom-set button {
+      background: #2f5070;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #132433;
+      transition: 0.08s ease;
+      border: 1px solid #45698b;
+      font-size: 1rem;
+    }
+
+    .custom-set button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #132433;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #5d7a94;
+      letter-spacing: 0.3px;
+    }
+
+    .icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .timer-card {
+        padding: 1.8rem 1.2rem 2rem;
+        border-radius: 3rem 3rem 2rem 2rem;
+      }
+      .preset-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 1rem;
+      }
+      .control-btn {
+        padding: 0.9rem 1.2rem;
+        font-size: 1.1rem;
+        min-width: 110px;
+      }
+      .time {
+        letter-spacing: 4px;
+      }
+      .status-indicator {
+        font-size: 0.95rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="timer-card">
+    <div class="display">
+      <div id="timeDisplay" class="time" aria-live="polite">10:00</div>
+    </div>
+
+    <!-- preset durations -->
+    <div class="presets">
+      <button class="preset-btn" data-minutes="1">1 min</button>
+      <button class="preset-btn" data-minutes="5">5 min</button>
+      <button class="preset-btn" data-minutes="10">10 min</button>
+      <button class="preset-btn" data-minutes="15">15 min</button>
+      <button class="preset-btn" data-minutes="20">20 min</button>
+      <button class="preset-btn" data-minutes="30">30 min</button>
+      <button class="preset-btn" data-minutes="45">45 min</button>
+      <button class="preset-btn" data-minutes="60">60 min</button>
+    </div>
+
+    <!-- custom minutes -->
+    <div class="custom-set">
+      <label for="customMinutes">Custom (min):</label>
+      <input type="number" id="customMinutes" min="1" max="180" value="10" step="1">
+      <button id="setCustomBtn">Set</button>
+    </div>
+
+    <!-- main controls -->
+    <div class="controls">
+      <button id="startBtn" class="control-btn start">
+        <span class="icon">▶</span> Start
+      </button>
+      <button id="pauseBtn" class="control-btn pause" disabled>
+        <span class="icon">⏸</span> Pause
+      </button>
+      <button id="resetBtn" class="control-btn reset">
+        <span class="icon">↺</span> Reset
+      </button>
+      <button id="soundToggleBtn" class="control-btn sound-toggle" aria-label="Toggle sound">
+        <span class="icon">🔊</span> Sound
+      </button>
+    </div>
+
+    <!-- status badge -->
+    <div class="status-indicator">
+      <span>Status:</span>
+      <span id="statusBadge" class="badge">ready</span>
+      <span id="soundStatus" style="margin-left: 0.5rem;">🔊 on</span>
+    </div>
+
+    <div class="footer-note">
+      ⏱️ big countdown · sound at 0:00
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM refs ----------
+      const timeDisplay = document.getElementById('timeDisplay');
+      const startBtn = document.getElementById('startBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const statusBadge = document.getElementById('statusBadge');
+      const soundStatus = document.getElementById('soundStatus');
+      const customMinutesInput = document.getElementById('customMinutes');
+      const setCustomBtn = document.getElementById('setCustomBtn');
+      const presetButtons = document.querySelectorAll('.preset-btn');
+
+      // ---------- State ----------
+      let totalSeconds = 600;          // 10 minutes default
+      let remainingSeconds = 600;
+      let timerInterval = null;
+      let isRunning = false;
+      let soundEnabled = true;
+
+      // Web Audio context (created lazily)
+      let audioCtx = null;
+
+      // ---------- Helper: format time as MM:SS ----------
+      function formatTime(sec) {
+        if (sec < 0) sec = 0;
+        const mins = Math.floor(sec / 60);
+        const secs = sec % 60;
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      // ---------- Update display + warning classes ----------
+      function updateDisplay() {
+        timeDisplay.textContent = formatTime(remainingSeconds);
+
+        // Remove existing warning classes
+        timeDisplay.classList.remove('warning', 'danger');
+
+        if (remainingSeconds <= 0) {
+          // finished look
+          timeDisplay.classList.add('danger');
+        } else if (remainingSeconds <= 30) {
+          timeDisplay.classList.add('danger');
+        } else if (remainingSeconds <= 60) {
+          timeDisplay.classList.add('warning');
+        }
+      }
+
+      // ---------- Update status badge ----------
+      function setStatus(text, type = 'ready') {
+        statusBadge.textContent = text;
+        statusBadge.className = 'badge'; // reset
+        if (type === 'running') statusBadge.classList.add('running');
+        if (type === 'paused') statusBadge.classList.add('paused');
+        if (type === 'finished') statusBadge.classList.add('finished');
+      }
+
+      // ---------- Update button states ----------
+      function updateControls() {
+        if (isRunning) {
+          startBtn.disabled = true;
+          pauseBtn.disabled = false;
+        } else {
+          // Not running
+          startBtn.disabled = remainingSeconds <= 0;  // can't start if finished
+          pauseBtn.disabled = true;
+        }
+        // If remaining is 0, reset is always enabled, but start should be disabled (already)
+        if (remainingSeconds <= 0) {
+          startBtn.disabled = true;
+        }
+      }
+
+      // ---------- Sound (beep) ----------
+      function playBeep() {
+        if (!soundEnabled) return;
+        try {
+          // Create audio context if needed
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+
+          // Two quick beeps (like an alarm)
+          const beepCount = 3;
+          for (let i = 0; i < beepCount; i++) {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.type = 'sine';
+            oscillator.frequency.value = 880; // A5 note
+
+            gainNode.gain.setValueAtTime(0, now + i * 0.25);
+            gainNode.gain.linearRampToValueAtTime(0.4, now + i * 0.25 + 0.02);
+            gainNode.gain.linearRampToValueAtTime(0, now + i * 0.25 + 0.15);
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscillator.start(now + i * 0.25);
+            oscillator.stop(now + i * 0.25 + 0.16);
+          }
+
+          // extra descending "ding" at the end to make it obvious
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(660, now + 0.75);
+          osc2.frequency.exponentialRampToValueAtTime(440, now + 1.1);
+          gain2.gain.setValueAtTime(0, now + 0.75);
+          gain2.gain.linearRampToValueAtTime(0.35, now + 0.8);
+          gain2.gain.linearRampToValueAtTime(0, now + 1.2);
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.start(now + 0.75);
+          osc2.stop(now + 1.2);
+        } catch (e) {
+          console.warn('Audio playback failed:', e);
+        }
+      }
+
+      // ---------- Stop timer and cleanup ----------
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        isRunning = false;
+      }
+
+      // ---------- Core tick function ----------
+      function tick() {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+          updateDisplay();
+
+          // Play warning beep? No, only at zero.
+
+          if (remainingSeconds === 0) {
+            // Timer finished
+            stopTimer();
+            updateDisplay();      // shows 00:00 + danger class
+            setStatus('finished', 'finished');
+            updateControls();     // start disabled, pause disabled
+            playBeep();           // alarm sound
+          } else {
+            // update status (still running)
+            if (isRunning) setStatus('running', 'running');
+            updateControls();
+          }
+        } else {
+          // should not happen, but safety
+          stopTimer();
+          updateControls();
+        }
+      }
+
+      // ---------- Start timer ----------
+      function startTimer() {
+        if (isRunning) return;
+        if (remainingSeconds <= 0) return; // nothing to start
+
+        // If we were paused/finished, but remaining > 0, start
+        stopTimer(); // just in case
+
+        isRunning = true;
+        setStatus('running', 'running');
+
+        // Start interval (every second)
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateDisplay();
+
+            if (remainingSeconds === 0) {
+              // finished
+              stopTimer();               // clears interval, isRunning = false
+              updateDisplay();
+              setStatus('finished', 'finished');
+              updateControls();
+              playBeep();
+            } else {
+              // still running
+              updateControls();
+            }
+          } else {
+            // if 0, stop everything
+            stopTimer();
+            updateControls();
+          }
+        }, 1000);
+
+        updateControls();
+        updateDisplay();
+      }
+
+      // ---------- Pause timer ----------
+      function pauseTimer() {
+        if (!isRunning) return;
+        stopTimer();          // clears interval, isRunning = false
+        setStatus('paused', 'paused');
+        updateControls();
+        updateDisplay();
+      }
+
+      // ---------- Reset timer (to totalSeconds) ----------
+      function resetTimer() {
+        stopTimer();
+        remainingSeconds = totalSeconds;
+        isRunning = false;
+        updateDisplay();
+        setStatus('ready', 'ready');
+        updateControls();
+      }
+
+      // ---------- Set new duration in minutes ----------
+      function setDurationFromMinutes(minutes) {
+        // sanitize
+        let mins = Math.floor(Number(minutes));
+        if (isNaN(mins) || mins < 1) mins = 1;
+        if (mins > 180) mins = 180;   // max 3 hours
+
+        // stop any running timer
+        stopTimer();
+        isRunning = false;
+
+        totalSeconds = mins * 60;
+        remainingSeconds = totalSeconds;
+
+        updateDisplay();
+        setStatus('ready', 'ready');
+        updateControls();
+
+        // update custom input to reflect (optional)
+        if (customMinutesInput) customMinutesInput.value = mins;
+      }
+
+      // ---------- Event listeners ----------
+
+      // Preset buttons
+      presetButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mins = btn.getAttribute('data-minutes');
+          if (mins) {
+            setDurationFromMinutes(Number(mins));
+          }
+        });
+      });
+
+      // Custom set button
+      setCustomBtn.addEventListener('click', () => {
+        const val = customMinutesInput.value.trim();
+        if (val === '') return;
+        setDurationFromMinutes(Number(val));
+      });
+
+      // Also listen for Enter in custom input
+      customMinutesInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          setCustomBtn.click();
+        }
+      });
+
+      // Start button
+      startBtn.addEventListener('click', startTimer);
+
+      // Pause button
+      pauseBtn.addEventListener('click', pauseTimer);
+
+      // Reset button
+      resetBtn.addEventListener('click', resetTimer);
+
+      // Sound toggle
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          soundStatus.textContent = '🔊 on';
+          soundToggleBtn.innerHTML = '<span class="icon">🔊</span> Sound';
+          // try to resume audio context if it exists (user gesture)
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(()=>{});
+          }
+        } else {
+          soundStatus.textContent = '🔇 off';
+          soundToggleBtn.innerHTML = '<span class="icon">🔇</span> Sound';
+        }
+      });
+
+      // ---------- Initialization ----------
+      function init() {
+        // set default 10 minutes
+        totalSeconds = 600;
+        remainingSeconds = 600;
+        updateDisplay();
+        setStatus('ready', 'ready');
+        updateControls();
+        soundStatus.textContent = '🔊 on';
+        soundToggleBtn.innerHTML = '<span class="icon">🔊</span> Sound';
+
+        // Ensure custom input shows 10
+        if (customMinutesInput) customMinutesInput.value = 10;
+
+        // Some browsers require user gesture for audio; we create context on first beep
+        // Also resume on any user interaction via start button (handled inside beep)
+      }
+
+      // run initialization
+      init();
+
+      // Ensure audio context can resume after user interaction (extra safety)
+      document.addEventListener('click', function resumeAudio() {
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(()=>{});
+        }
+      }, { once: false });
+
+    })();
+  </script>
+</body>
+</html>

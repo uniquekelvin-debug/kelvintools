@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro · Study Timer</title>
+  <style>
+    /* Global reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b1a2e 0%, #1a2f3f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #eef5ff;
+    }
+
+    .timer-card {
+      background: rgba(18, 30, 41, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2rem 2.8rem;
+      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      width: 100%;
+      max-width: 550px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    /* Mode indicator */
+    .mode-badge {
+      text-align: center;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #9bb8da;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mode-badge span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.02);
+    }
+
+    /* Timer digits */
+    .timer-display {
+      font-size: clamp(5rem, 28vw, 8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      letter-spacing: 8px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(100, 180, 255, 0.5), 0 8px 20px rgba(0, 0, 0, 0.4);
+      margin: 0.3rem 0 0.6rem;
+      transition: color 0.2s;
+    }
+
+    /* Progress bar */
+    .progress-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      margin: 1rem 0 1.8rem;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3cc8b4, #4e9eff);
+      border-radius: 100px;
+      transition: width 0.3s linear, background 0.3s;
+      box-shadow: 0 0 12px #4e9effaa;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f0f7ff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 0 1 auto;
+      min-width: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2e6b9b, #1d4a6e);
+      border-color: #4e9eff80;
+      box-shadow: 0 8px 18px -4px #1d4a6e, 0 0 0 1px #4e9eff40;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #3a7fb0, #25608a);
+      border-color: #6aaeff;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Session info / counter */
+    .session-counter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+      color: #aac2dd;
+      margin-top: 1.2rem;
+      padding: 0.5rem 0;
+    }
+
+    .session-counter div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4e9eff;
+      box-shadow: 0 0 8px #4e9eff;
+    }
+
+    .dot.break-dot {
+      background: #3cc8b4;
+      box-shadow: 0 0 8px #3cc8b4;
+    }
+
+    /* Mode button group (focus / break) */
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #b8d0e8;
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      backdrop-filter: blur(4px);
+    }
+
+    .mode-btn.active {
+      background: #4e9eff22;
+      border-color: #4e9effaa;
+      color: white;
+      box-shadow: 0 0 12px #4e9eff44;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .timer-card {
+        padding: 2rem 1.2rem 2rem;
+        border-radius: 2.5rem;
+      }
+      .timer-display {
+        font-size: 5rem;
+        letter-spacing: 4px;
+      }
+      .btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 1rem;
+        min-width: 80px;
+      }
+      .controls {
+        gap: 0.6rem;
+      }
+      .session-counter {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+      .session-counter div {
+        justify-content: center;
+      }
+    }
+
+    /* Accessible focus */
+    .btn:focus-visible, .mode-btn:focus-visible {
+      outline: 2px solid #7fc9ff;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="timer-card" role="application" aria-label="Pomodoro study timer">
+    <!-- mode indicator -->
+    <div class="mode-badge">
+      <span id="modeLabel">FOCUS</span>
+    </div>
+
+    <!-- timer digits -->
+    <div class="timer-display" id="timerDisplay">25:00</div>
+
+    <!-- progress bar -->
+    <div class="progress-container">
+      <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+    </div>
+
+    <!-- main controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="startPauseBtn" aria-label="Start timer">▶ Start</button>
+      <button class="btn btn-reset" id="resetBtn" aria-label="Reset timer">↺ Reset</button>
+      <button class="btn" id="skipBtn" aria-label="Skip to next session">⏭ Skip</button>
+    </div>
+
+    <!-- mode switch (focus / break) -->
+    <div class="mode-switch">
+      <button class="mode-btn active" id="focusModeBtn" data-mode="focus">🍅 Focus · 25m</button>
+      <button class="mode-btn" id="breakModeBtn" data-mode="break">☕ Break · 5m</button>
+    </div>
+
+    <!-- session counter -->
+    <div class="session-counter">
+      <div>
+        <span class="dot"></span>
+        <span>Focus sessions: <strong id="focusCount">0</strong></span>
+      </div>
+      <div>
+        <span class="dot break-dot"></span>
+        <span>Break sessions: <strong id="breakCount">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- constants ----------
+      const FOCUS_DURATION = 25 * 60;        // 25 minutes in seconds
+      const BREAK_DURATION = 5 * 60;         // 5 minutes in seconds
+
+      // ---------- DOM elements ----------
+      const timerDisplay = document.getElementById('timerDisplay');
+      const progressFill = document.getElementById('progressFill');
+      const startPauseBtn = document.getElementById('startPauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const skipBtn = document.getElementById('skipBtn');
+      const modeLabel = document.getElementById('modeLabel');
+      const focusModeBtn = document.getElementById('focusModeBtn');
+      const breakModeBtn = document.getElementById('breakModeBtn');
+      const focusCountSpan = document.getElementById('focusCount');
+      const breakCountSpan = document.getElementById('breakCount');
+
+      // ---------- state ----------
+      let currentMode = 'focus';           // 'focus' or 'break'
+      let timeLeft = FOCUS_DURATION;        // seconds remaining
+      let isRunning = false;
+      let timerInterval = null;
+
+      // completed session counters
+      let focusSessions = 0;
+      let breakSessions = 0;
+
+      // ---------- helper: format time as MM:SS ----------
+      function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      // ---------- update UI based on current timeLeft, mode, running state ----------
+      function updateUI() {
+        // 1. timer digits
+        timerDisplay.textContent = formatTime(timeLeft);
+
+        // 2. progress bar (percentage of time elapsed in current session)
+        const totalDuration = currentMode === 'focus' ? FOCUS_DURATION : BREAK_DURATION;
+        const elapsed = totalDuration - timeLeft;
+        const percent = totalDuration > 0 ? (elapsed / totalDuration) * 100 : 0;
+        progressFill.style.width = `${Math.min(percent, 100)}%`;
+
+        // 3. mode label (uppercase)
+        modeLabel.textContent = currentMode === 'focus' ? 'FOCUS' : 'BREAK';
+
+        // 4. highlight active mode button
+        if (currentMode === 'focus') {
+          focusModeBtn.classList.add('active');
+          breakModeBtn.classList.remove('active');
+        } else {
+          breakModeBtn.classList.add('active');
+          focusModeBtn.classList.remove('active');
+        }
+
+        // 5. start/pause button text
+        startPauseBtn.textContent = isRunning ? '⏸ Pause' : '▶ Start';
+        startPauseBtn.setAttribute('aria-label', isRunning ? 'Pause timer' : 'Start timer');
+
+        // 6. update session counters
+        focusCountSpan.textContent = focusSessions;
+        breakCountSpan.textContent = breakSessions;
+
+        // 7. change progress color based on mode (optional)
+        if (currentMode === 'focus') {
+          progressFill.style.background = 'linear-gradient(90deg, #3cc8b4, #4e9eff)';
+        } else {
+          progressFill.style.background = 'linear-gradient(90deg, #3cc8b4, #8bc9ff)';
+        }
+      }
+
+      // ---------- stop the timer interval (clean) ----------
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        isRunning = false;
+      }
+
+      // ---------- handle session completion (timeLeft reaches 0) ----------
+      function handleSessionComplete() {
+        // stop timer (no interval should be running when this is called)
+        stopTimer();
+
+        // Increment the appropriate session counter based on the mode that just finished
+        if (currentMode === 'focus') {
+          focusSessions++;
+          // Auto-switch to break after a focus session
+          switchMode('break', false); // don't reset isRunning false already, but we call switchMode
+        } else {
+          breakSessions++;
+          // Auto-switch to focus after a break
+          switchMode('focus', false);
+        }
+        // After switching mode, we ensure timer is not running
+        // switchMode sets timeLeft accordingly and calls updateUI.
+        // But we need to make sure isRunning is false and startPauseBtn reflects that.
+        // switchMode already sets isRunning = false and stops timer, so fine.
+
+        // Update UI (switchMode already does, but call again to be safe)
+        updateUI();
+      }
+
+      // ---------- tick function: called every second when timer is running ----------
+      function tick() {
+        if (timeLeft <= 0) {
+          // Timer hit zero: stop timer and handle completion
+          stopTimer();
+          handleSessionComplete();
+          return;
+        }
+
+        // Decrement time
+        timeLeft--;
+        updateUI();
+
+        // Check if we've reached zero after decrement
+        if (timeLeft === 0) {
+          stopTimer();
+          handleSessionComplete();
+        }
+      }
+
+      // ---------- start the timer ----------
+      function startTimer() {
+        if (isRunning) return;          // already running
+        if (timeLeft <= 0) {
+          // If time left is zero (edge case), reset to full duration for current mode
+          timeLeft = currentMode === 'focus' ? FOCUS_DURATION : BREAK_DURATION;
+        }
+        isRunning = true;
+        timerInterval = setInterval(tick, 1000);
+        updateUI();
+      }
+
+      // ---------- pause the timer ----------
+      function pauseTimer() {
+        if (!isRunning) return;
+        stopTimer();   // sets isRunning = false and clears interval
+        updateUI();
+      }
+
+      // ---------- toggle start / pause ----------
+      function toggleStartPause() {
+        if (isRunning) {
+          pauseTimer();
+        } else {
+          startTimer();
+        }
+      }
+
+      // ---------- reset timer to the full duration of the current mode ----------
+      function resetTimer() {
+        // stop any running timer
+        stopTimer();
+        // set time left to full duration based on mode
+        timeLeft = currentMode === 'focus' ? FOCUS_DURATION : BREAK_DURATION;
+        updateUI();
+      }
+
+      // ---------- switch mode (focus <-> break) ----------
+      function switchMode(mode, resetTimerIfSame = true) {
+        // mode must be 'focus' or 'break'
+        if (mode !== 'focus' && mode !== 'break') return;
+
+        // Stop any running timer before switching
+        stopTimer();
+        isRunning = false;
+
+        // If same mode and resetTimerIfSame is true, reset timer (but we usually call from manual mode switch with reset)
+        // For manual switch we want to reset time
+        const modeChanged = (currentMode !== mode);
+
+        currentMode = mode;
+
+        // Set the time left to the full duration of the new mode
+        timeLeft = currentMode === 'focus' ? FOCUS_DURATION : BREAK_DURATION;
+
+        // Update the UI
+        updateUI();
+      }
+
+      // ---------- skip to next session (increments session counter and switches mode) ----------
+      function skipSession() {
+        // Stop timer first
+        stopTimer();
+        isRunning = false;
+
+        // Increment counter for the current mode (since we're skipping it, we count it as "completed"?)
+        // Typically skip means: count as if session finished, then move to next.
+        if (currentMode === 'focus') {
+          focusSessions++;
+          // switch to break
+          currentMode = 'break';
+        } else {
+          breakSessions++;
+          // switch to focus
+          currentMode = 'focus';
+        }
+
+        // Set time to full duration of the new mode
+        timeLeft = currentMode === 'focus' ? FOCUS_DURATION : BREAK_DURATION;
+
+        // Make sure timer is not running and buttons reflect that
+        isRunning = false;
+        updateUI();
+      }
+
+      // ---------- set up event listeners ----------
+      function init() {
+        // start / pause
+        startPauseBtn.addEventListener('click', toggleStartPause);
+
+        // reset
+        resetBtn.addEventListener('click', resetTimer);
+
+        // skip
+        skipBtn.addEventListener('click', skipSession);
+
+        // mode switch buttons
+        focusModeBtn.addEventListener('click', () => {
+          if (currentMode !== 'focus') {
+            switchMode('focus', true);
+          } else {
+            // if already in focus mode, clicking focus just resets? or does nothing? let's reset for usability
+            // but we can also just reset the timer to full focus duration
+            // if we want consistent behavior: reset timer on same mode click (common in pomodoro apps)
+            resetTimer();
+          }
+        });
+
+        breakModeBtn.addEventListener('click', () => {
+          if (currentMode !== 'break') {
+            switchMode('break', true);
+          } else {
+            resetTimer();   // reset break timer if already in break mode
+          }
+        });
+
+        // Optional: when window is unloaded, clear interval to avoid ghosts (but page unload clears everything)
+        window.addEventListener('beforeunload', function() {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        });
+
+        // Initialize UI with default focus mode
+        // Ensure counters are 0 and timeLeft is FOCUS_DURATION
+        currentMode = 'focus';
+        timeLeft = FOCUS_DURATION;
+        isRunning = false;
+        focusSessions = 0;
+        breakSessions = 0;
+        updateUI();
+
+        // Also set progress bar to 0% manually (already done by updateUI)
+        // Make sure progressFill width is set correctly
+      }
+
+      // start the app
+      init();
+
+    })();
+  </script>
+</body>
+</html>

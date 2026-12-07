@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest & Savings Calculator</title>
+    <!-- Google Fonts for a clean, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f0f5fe 0%, #e9f0fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .calculator-card {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 20, 60, 0.25), 0 8px 20px -8px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0a2540;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        h1 i {
+            color: #2e7d5e;
+            background: #e2f0e9;
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+            font-size: 1.6rem;
+        }
+
+        .subhead {
+            color: #4b5b6b;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            border-left: 4px solid #2e7d5e;
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e3a5f;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.01em;
+        }
+
+        .input-group label i {
+            color: #2e7d5e;
+            font-size: 0.9rem;
+            width: 1.1rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .currency-symbol {
+            position: absolute;
+            left: 1rem;
+            font-weight: 600;
+            color: #0a2540;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.2rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            border: 2px solid #d9e2ef;
+            border-radius: 1.2rem;
+            background: #ffffff;
+            transition: border 0.2s, box-shadow 0.2s;
+            color: #0a2540;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2e7d5e;
+            box-shadow: 0 0 0 4px rgba(46, 125, 94, 0.15);
+        }
+
+        .input-wrapper input:hover {
+            border-color: #a0b8d4;
+        }
+
+        .input-wrapper input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .input-wrapper input[type="number"]::-webkit-outer-spin-button,
+        .input-wrapper input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* For percentage fields */
+        .input-wrapper .suffix {
+            position: absolute;
+            right: 1rem;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        /* Adjust padding for percentage inputs */
+        .input-wrapper.percent input {
+            padding-right: 2.5rem;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: #1e3a5f;
+            border: 2px solid #d9e2ef;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-primary {
+            background: #2e7d5e;
+            color: white;
+            border: 2px solid #2e7d5e;
+            box-shadow: 0 8px 18px -6px rgba(46, 125, 94, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #1f5e46;
+            border-color: #1f5e46;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -8px rgba(46, 125, 94, 0.5);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            border: 2px solid #d0ddea;
+            color: #1e3a5f;
+        }
+
+        .btn-secondary:hover {
+            background: #f6faff;
+            border-color: #b3c7dd;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            background: #f5faff;
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            margin-top: 0.5rem;
+            border: 1px solid #e2edf9;
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.8), 0 6px 14px rgba(0, 20, 30, 0.06);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .result-header i {
+            color: #2e7d5e;
+            font-size: 1.2rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .result-item {
+            background: #ffffff;
+            padding: 1.4rem 1.2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.04);
+            border: 1px solid #eaf1fb;
+            transition: transform 0.15s;
+        }
+
+        .result-item:hover {
+            transform: scale(1.01);
+            border-color: #cbdbe9;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4a5c6e;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .result-label i {
+            color: #2e7d5e;
+            font-size: 0.85rem;
+        }
+
+        .result-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0a2540;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .result-value .small-currency {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2e7d5e;
+            margin-right: 0.1rem;
+        }
+
+        .result-sub {
+            font-size: 0.8rem;
+            color: #6a7e94;
+            margin-top: 0.3rem;
+            font-weight: 400;
+        }
+
+        .breakdown {
+            margin-top: 1.8rem;
+            border-top: 2px dashed #d3e2f2;
+            padding-top: 1.5rem;
+        }
+
+        .breakdown summary {
+            font-weight: 600;
+            color: #1e3a5f;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+            font-size: 0.95rem;
+            padding: 0.4rem 0;
+        }
+
+        .breakdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .breakdown summary i {
+            color: #2e7d5e;
+            transition: transform 0.2s;
+        }
+
+        .breakdown[open] summary i {
+            transform: rotate(90deg);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #e3edf8;
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 480px;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.8rem 1rem;
+            background: #eef6fe;
+            color: #1e3a5f;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid #d3e2f2;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #ecf3fa;
+            color: #1f384e;
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fcff;
+        }
+
+        .highlight-number {
+            color: #2e7d5e;
+            font-weight: 700;
+        }
+
+        .footnote {
+            font-size: 0.75rem;
+            color: #6b7f94;
+            margin-top: 1.2rem;
+            text-align: center;
+            border-top: 1px solid #dfeaf5;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .calculator-card {
+                padding: 1.8rem;
+                border-radius: 1.8rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-value {
+                font-size: 1.7rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .calculator-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .result-section {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* Tooltip / info icon */
+        .info-tip {
+            font-size: 0.75rem;
+            color: #6f8aa3;
+            margin-left: 0.3rem;
+            cursor: help;
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="calculator-card">
+        <h1>
+            <i class="fas fa-chart-line"></i> Compound & Savings
+        </h1>
+        <div class="subhead">
+            See how your savings grow with compound interest.
+        </div>
+
+        <!-- Inputs -->
+        <div class="input-grid">
+            <!-- Initial Deposit -->
+            <div class="input-group">
+                <label><i class="fas fa-coins"></i> Initial Deposit</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="initialDeposit" value="10000" min="0" step="100">
+                </div>
+            </div>
+
+            <!-- Monthly Contribution -->
+            <div class="input-group">
+                <label><i class="fas fa-calendar-plus"></i> Monthly Contribution</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="monthlyContribution" value="500" min="0" step="50">
+                </div>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <!-- Annual Interest Rate -->
+            <div class="input-group">
+                <label><i class="fas fa-percent"></i> Annual Interest Rate</label>
+                <div class="input-wrapper percent">
+                    <input type="number" id="annualRate" value="5.0" min="0" max="100" step="0.1">
+                    <span class="suffix">%</span>
+                </div>
+            </div>
+
+            <!-- Years to Grow -->
+            <div class="input-group">
+                <label><i class="fas fa-hourglass-half"></i> Years to Grow</label>
+                <div class="input-wrapper">
+                    <input type="number" id="years" value="10" min="1" max="70" step="1">
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="calculateBtn"><i class="fas fa-calculator"></i> Calculate Growth</button>
+            <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset Defaults</button>
+        </div>
+
+        <!-- Results -->
+        <div class="result-section" id="resultSection">
+            <div class="result-header">
+                <i class="fas fa-chart-pie"></i> Projection Summary
+            </div>
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="result-label"><i class="fas fa-piggy-bank"></i> Future Balance</div>
+                    <div class="result-value" id="futureBalance">$0</div>
+                    <div class="result-sub" id="futureBalanceSub">after 10 years</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label"><i class="fas fa-hand-holding-dollar"></i> Total Contributions</div>
+                    <div class="result-value" id="totalContributions">$0</div>
+                    <div class="result-sub" id="totalContributionsSub">initial + monthly</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label"><i class="fas fa-arrow-trend-up"></i> Interest Earned</div>
+                    <div class="result-value" id="interestEarned">$0</div>
+                    <div class="result-sub">compound growth</div>
+                </div>
+            </div>
+
+            <!-- Yearly breakdown (collapsible) -->
+            <details class="breakdown">
+                <summary><i class="fas fa-chevron-right"></i> Yearly breakdown</summary>
+                <div class="table-wrapper">
+                    <table id="breakdownTable">
+                        <thead>
+                            <tr><th>Year</th><th>Starting Balance</th><th>Contributions</th><th>Interest</th><th>Ending Balance</th></tr>
+                        </thead>
+                        <tbody id="breakdownBody">
+                            <!-- filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </div>
+
+        <div class="footnote">
+            <i class="fas fa-circle-info"></i> Interest compounded monthly. Contributions made at the end of each month.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const initialDepositInput = document.getElementById('initialDeposit');
+            const monthlyContributionInput = document.getElementById('monthlyContribution');
+            const annualRateInput = document.getElementById('annualRate');
+            const yearsInput = document.getElementById('years');
+
+            const futureBalanceEl = document.getElementById('futureBalance');
+            const totalContributionsEl = document.getElementById('totalContributions');
+            const interestEarnedEl = document.getElementById('interestEarned');
+            const futureBalanceSub = document.getElementById('futureBalanceSub');
+            const totalContributionsSub = document.getElementById('totalContributionsSub');
+
+            const breakdownBody = document.getElementById('breakdownBody');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Format currency
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(amount);
+            }
+
+            // Format currency without cents for large display (optional, but we keep full precision inside)
+            function formatCurrencyCompact(amount) {
+                // For main results, show full cents for clarity
+                return formatCurrency(amount);
+            }
+
+            // Get numeric values
+            function getInputs() {
+                const initial = parseFloat(initialDepositInput.value) || 0;
+                const monthly = parseFloat(monthlyContributionInput.value) || 0;
+                const rate = parseFloat(annualRateInput.value) || 0;
+                let years = parseInt(yearsInput.value) || 1;
+                // clamp years between 1 and 70
+                if (years < 1) years = 1;
+                if (years > 70) years = 70;
+                yearsInput.value = years; // update display if clamped
+
+                return { initial, monthly, rate, years };
+            }
+
+            // Core calculation
+            function calculateProjection(initial, monthly, annualRate, years) {
+                const monthlyRate = (annualRate / 100) / 12;
+                let balance = initial;
+                let totalContributions = initial; // initial deposit counts as contribution
+
+                const yearlyData = [];
+
+                for (let year = 1; year <= years; year++) {
+                    const startingBalance = balance;
+                    let yearlyInterest = 0;
+                    let yearlyContributions = 0;
+
+                    // For each month in the year
+                    for (let month = 0; month < 12; month++) {
+                        // Interest for the month (on starting balance + any previous month's contributions/interest)
+                        const interest = balance * monthlyRate;
+                        balance += interest;
+                        yearlyInterest += interest;
+
+                        // Add monthly contribution at the end of the month (after interest)
+                        if (monthly > 0) {
+                            balance += monthly;
+                            yearlyContributions += monthly;
+                            totalContributions += monthly;
+                        }
+                    }
+
+                    yearlyData.push({
+                        year,
+                        startingBalance,
+                        contributions: yearlyContributions + (year === 1 ? initial : 0), // first year includes initial? Actually we show initial in year1 starting? Better to reflect: contributions during the year.
+                        // Actually to be transparent: contributions during the year = monthly*12, but initial is already in starting balance.
+                        // We'll show "Contributions" as monthly contributions made during that year (not including initial), but to avoid confusion we'll label "Monthly Contributions" in table? 
+                        // Better: Show "Contributions" as total added during year (monthly *12). But user wants to see total contributions overall.
+                        // We'll adjust: in breakdown, show "Contributions" = monthly contributions during that year.
+                        interest: yearlyInterest,
+                        endingBalance: balance
+                    });
+                }
+
+                return {
+                    futureBalance: balance,
+                    totalContributions: totalContributions,
+                    totalInterest: balance - totalContributions,
+                    yearlyData
+                };
+            }
+
+            // Render results and breakdown
+            function render() {
+                const { initial, monthly, rate, years } = getInputs();
+                const result = calculateProjection(initial, monthly, rate, years);
+
+                // Update main summary cards
+                futureBalanceEl.textContent = formatCurrencyCompact(result.futureBalance);
+                totalContributionsEl.textContent = formatCurrencyCompact(result.totalContributions);
+                interestEarnedEl.textContent = formatCurrencyCompact(result.totalInterest);
+
+                // Update subtexts
+                futureBalanceSub.textContent = `after ${years} year${years > 1 ? 's' : ''}`;
+                totalContributionsSub.textContent = `initial + monthly`;
+
+                // Clear and rebuild breakdown table
+                breakdownBody.innerHTML = '';
+
+                if (result.yearlyData.length === 0) {
+                    // show no data (shouldn't happen)
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td colspan="5" style="text-align:center; padding:1.5rem; color:#6a7e94;">No data to display</td>`;
+                    breakdownBody.appendChild(row);
+                    return;
+                }
+
+                result.yearlyData.forEach(item => {
+                    const row = document.createElement('tr');
+
+                    // Year
+                    const yearCell = document.createElement('td');
+                    yearCell.textContent = item.year;
+                    yearCell.style.fontWeight = '600';
+                    yearCell.style.color = '#0a2540';
+
+                    // Starting balance
+                    const startCell = document.createElement('td');
+                    startCell.textContent = formatCurrency(item.startingBalance);
+                    startCell.style.fontWeight = '500';
+
+                    // Contributions during year (monthly * 12)
+                    const contribCell = document.createElement('td');
+                    // Calculate contributions during this year: for year 1, we don't include the initial deposit because it's already in starting balance.
+                    // For all years, the monthly contributions are what's added during the year.
+                    const yearlyContrib = monthly * 12;
+                    contribCell.textContent = formatCurrency(yearlyContrib);
+                    contribCell.style.color = '#2e7d5e';
+                    contribCell.style.fontWeight = '600';
+
+                    // Interest earned during year
+                    const interestCell = document.createElement('td');
+                    interestCell.textContent = formatCurrency(item.interest);
+                    interestCell.style.color = '#0f6b4a';
+                    interestCell.style.fontWeight = '600';
+
+                    // Ending balance
+                    const endCell = document.createElement('td');
+                    endCell.textContent = formatCurrency(item.endingBalance);
+                    endCell.style.fontWeight = '700';
+                    endCell.style.color = '#0a2540';
+
+                    row.appendChild(yearCell);
+                    row.appendChild(startCell);
+                    row.appendChild(contribCell);
+                    row.appendChild(interestCell);
+                    row.appendChild(endCell);
+                    breakdownBody.appendChild(row);
+                });
+            }
+
+            // Reset to default values
+            function resetToDefaults() {
+                initialDepositInput.value = 10000;
+                monthlyContributionInput.value = 500;
+                annualRateInput.value = 5.0;
+                yearsInput.value = 10;
+                render();
+            }
+
+            // Validate inputs on the fly (min/max)
+            function clampInputs() {
+                // initial deposit min 0
+                if (parseFloat(initialDepositInput.value) < 0) initialDepositInput.value = 0;
+                // monthly contribution min 0
+                if (parseFloat(monthlyContributionInput.value) < 0) monthlyContributionInput.value = 0;
+                // annual rate between 0 and 100
+                let rate = parseFloat(annualRateInput.value);
+                if (rate < 0) annualRateInput.value = 0;
+                if (rate > 100) annualRateInput.value = 100;
+                // years between 1 and 70
+                let years = parseInt(yearsInput.value);
+                if (years < 1) yearsInput.value = 1;
+                if (years > 70) yearsInput.value = 70;
+            }
+
+            // Debounced render for smoother updates while typing
+            let timeoutId = null;
+            function scheduleRender() {
+                if (timeoutId) clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                    clampInputs();
+                    render();
+                    timeoutId = null;
+                }, 200);
+            }
+
+            // Event listeners: recalculate on input change with debounce for typing
+            [initialDepositInput, monthlyContributionInput, annualRateInput, yearsInput].forEach(input => {
+                input.addEventListener('input', scheduleRender);
+                input.addEventListener('blur', () => {
+                    // immediate validate and render on blur
+                    if (timeoutId) {
+                        clearTimeout(timeoutId);
+                        timeoutId = null;
+                    }
+                    clampInputs();
+                    render();
+                });
+            });
+
+            // Button listeners
+            calculateBtn.addEventListener('click', () => {
+                clampInputs();
+                render();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                resetToDefaults();
+            });
+
+            // Initial render
+            render();
+        })();
+    </script>
+</body>
+</html>

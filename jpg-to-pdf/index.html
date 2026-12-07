@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPG to PDF Converter — Fast, Private & Client-Side</title>
+  <meta name="description" content="Convert JPG, JPEG, PNG, and WebP images to a single PDF directly in your browser. 100% private client-side processing with drag-and-drop reordering, page size controls, and instant download." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .drop-active {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+    }
+    .sortable-ghost {
+      opacity: 0.4;
+      transform: scale(0.98);
+    }
+    .sortable-drag {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">JPG to PDF</h1>
+          <p class="text-xs text-slate-500">100% Browser-Based • No Server Uploads</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Private & Offline-Ready
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Dropzone & Image Grid -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Drop Zone -->
+        <div id="dropZone"
+          class="border-2 border-dashed border-slate-300 bg-white rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 shadow-sm">
+          <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
+          <div class="mx-auto w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+          </div>
+          <h2 class="text-base sm:text-lg font-semibold text-slate-900">Drop JPG / PNG images here or click to browse</h2>
+          <p class="text-sm text-slate-500 mt-1">Supports multiple files • Drag thumbnails to reorder pages</p>
+          <button type="button" id="browseBtn"
+            class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition shadow-sm">
+            Select Images
+          </button>
+        </div>
+
+        <!-- Toolbar (Visible when images are loaded) -->
+        <div id="toolbar" class="hidden bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span id="imageCount" class="text-sm font-semibold text-slate-800">0 images</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-xs text-slate-500">Drag cards to reorder</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="addMoreBtn"
+              class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+              + Add More
+            </button>
+            <button type="button" id="sortNameBtn"
+              class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+              title="Sort alphabetically by filename">
+              Sort A–Z
+            </button>
+            <button type="button" id="clearAllBtn"
+              class="px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview Grid -->
+        <div id="imageGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Right Column: PDF Settings & Export -->
+      <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5 lg:sticky lg:top-24">
+        <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">PDF Output Settings</h3>
+
+        <!-- Filename -->
+        <div>
+          <label for="pdfFilename" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Output File Name
+          </label>
+          <div class="flex rounded-lg border border-slate-300 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
+            <input type="text" id="pdfFilename" value="converted-images"
+              class="w-full px-3 py-2 text-sm text-slate-800 focus:outline-none" placeholder="document" />
+            <span class="bg-slate-100 text-slate-500 text-sm px-3 py-2 border-l border-slate-300 select-none">.pdf</span>
+          </div>
+        </div>
+
+        <!-- Page Size -->
+        <div>
+          <label for="pageSize" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Page Size
+          </label>
+          <select id="pageSize"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            <option value="a4" selected>A4 (210 × 297 mm)</option>
+            <option value="letter">US Letter (8.5 × 11 in)</option>
+            <option value="fit">Fit to Image Size (Original)</option>
+          </select>
+        </div>
+
+        <!-- Orientation -->
+        <div id="orientationGroup">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Page Orientation
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-orientation="auto"
+              class="orient-btn active-orient px-3 py-2 text-xs font-medium rounded-lg border border-blue-600 bg-blue-50 text-blue-700 transition">
+              Auto
+            </button>
+            <button type="button" data-orientation="portrait"
+              class="orient-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              Portrait
+            </button>
+            <button type="button" data-orientation="landscape"
+              class="orient-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              Landscape
+            </button>
+          </div>
+        </div>
+
+        <!-- Margin -->
+        <div id="marginGroup">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Page Margin
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-margin="0"
+              class="margin-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              None
+            </button>
+            <button type="button" data-margin="20"
+              class="margin-btn active-margin px-3 py-2 text-xs font-medium rounded-lg border border-blue-600 bg-blue-50 text-blue-700 transition">
+              Small
+            </button>
+            <button type="button" data-margin="48"
+              class="margin-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              Large
+            </button>
+          </div>
+        </div>
+
+        <!-- Image Compression / Quality -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label for="jpegQuality" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              JPEG Compression Quality
+            </label>
+            <span id="qualityValue" class="text-xs font-semibold text-blue-600">92%</span>
+          </div>
+          <input type="range" id="jpegQuality" min="40" max="100" value="92"
+            class="w-full accent-blue-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+            <span>Smaller file</span>
+            <span>Original clarity</span>
+          </div>
+        </div>
+
+        <!-- Convert Button -->
+        <div class="pt-2">
+          <button type="button" id="convertBtn" disabled
+            class="w-full py-3 px-4 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-md hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed disabled:shadow-none transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span id="convertBtnText">Convert & Download PDF</span>
+          </button>
+          <p id="statusText" class="text-xs text-center text-slate-500 mt-2.5 min-h-[1rem]"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Files are processed locally on your device using Web APIs &amp; pdf-lib. Nothing is uploaded to any server.</p>
+      <p>Hosted on Cloudflare Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    const { PDFDocument } = PDFLib;
+
+    // Application state
+    let images = []; // { id, file, name, dataUrl, rotation }
+    let selectedOrientation = 'auto';
+    let selectedMargin = 20;
+
+    // DOM Elements
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const browseBtn = document.getElementById('browseBtn');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+    const sortNameBtn = document.getElementById('sortNameBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const toolbar = document.getElementById('toolbar');
+    const imageCount = document.getElementById('imageCount');
+    const imageGrid = document.getElementById('imageGrid');
+    const pageSizeSelect = document.getElementById('pageSize');
+    const orientationGroup = document.getElementById('orientationGroup');
+    const marginGroup = document.getElementById('marginGroup');
+    const jpegQuality = document.getElementById('jpegQuality');
+    const qualityValue = document.getElementById('qualityValue');
+    const pdfFilename = document.getElementById('pdfFilename');
+    const convertBtn = document.getElementById('convertBtn');
+    const convertBtnText = document.getElementById('convertBtnText');
+    const statusText = document.getElementById('statusText');
+
+    // Initialize SortableJS for drag-and-drop page reordering
+    new Sortable(imageGrid, {
+      animation: 150,
+      ghostClass: 'sortable-ghost',
+      dragClass: 'sortable-drag',
+      onEnd: () => {
+        const newOrderIds = Array.from(imageGrid.children).map(el => el.dataset.id);
+        images = newOrderIds.map(id => images.find(img => img.id === id));
+        updatePageBadges();
+      }
+    });
+
+    // Event Listeners: File Selection
+    browseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dropZone.addEventListener('click', () => fileInput.click());
+    addMoreBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+      fileInput.value = '';
+    });
+
+    // Event Listeners: Drag and Drop Upload
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drop-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drop-active');
+      });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer?.files?.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    // Toolbar Actions
+    sortNameBtn.addEventListener('click', () => {
+      images.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+      renderGrid();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      images = [];
+      renderGrid();
+      statusText.textContent = '';
+    });
+
+    // Settings Controls
+    pageSizeSelect.addEventListener('change', () => {
+      const isFit = pageSizeSelect.value === 'fit';
+      orientationGroup.classList.toggle('opacity-40', isFit);
+      orientationGroup.classList.toggle('pointer-events-none', isFit);
+      marginGroup.classList.toggle('opacity-40', isFit);
+      marginGroup.classList.toggle('pointer-events-none', isFit);
+    });
+
+    document.querySelectorAll('.orient-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.orient-btn').forEach(b => {
+          b.className = 'orient-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition';
+        });
+        btn.className = 'orient-btn px-3 py-2 text-xs font-medium rounded-lg border border-blue-600 bg-blue-50 text-blue-700 transition';
+        selectedOrientation = btn.dataset.orientation;
+      });
+    });
+
+    document.querySelectorAll('.margin-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.margin-btn').forEach(b => {
+          b.className = 'margin-btn px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition';
+        });
+        btn.className = 'margin-btn px-3 py-2 text-xs font-medium rounded-lg border border-blue-600 bg-blue-50 text-blue-700 transition';
+        selectedMargin = parseInt(btn.dataset.margin, 10);
+      });
+    });
+
+    jpegQuality.addEventListener('input', () => {
+      qualityValue.textContent = `${jpegQuality.value}%`;
+    });
+
+    // Process uploaded files
+    async function handleFiles(fileList) {
+      const validFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!validFiles.length) {
+        statusText.textContent = 'Please select valid JPG, PNG, or WebP images.';
+        return;
+      }
+
+      statusText.textContent = `Loading ${validFiles.length} image(s)...`;
+
+      for (const file of validFiles) {
+        const dataUrl = await readFileAsDataURL(file);
+        images.push({
+          id: crypto.randomUUID(),
+          file,
+          name: file.name,
+          dataUrl,
+          rotation: 0
+        });
+      }
+
+      statusText.textContent = '';
+      renderGrid();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderGrid() {
+      imageGrid.innerHTML = '';
+      const hasImages = images.length > 0;
+      toolbar.classList.toggle('hidden', !hasImages);
+      convertBtn.disabled = !hasImages;
+      imageCount.textContent = `${images.length} ${images.length === 1 ? 'image' : 'images'}`;
+
+      images.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.dataset.id = item.id;
+        card.className = 'group relative bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition cursor-grab select-none flex flex-col';
+
+        card.innerHTML = `
+          <div class="relative aspect-[3/4] bg-slate-100 flex items-center justify-center overflow-hidden p-2">
+            <img src="${item.dataUrl}" alt="${escapeHtml(item.name)}"
+              style="transform: rotate(${item.rotation}deg);"
+              class="max-w-full max-h-full object-contain transition-transform duration-200 rounded" />
+            <span class="page-badge absolute top-2 left-2 bg-slate-900/75 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md backdrop-blur-sm">
+              Page ${index + 1}
+            </span>
+            <div class="absolute top-2 right-2 flex gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <button type="button" data-action="rotate" title="Rotate 90°"
+                class="w-7 h-7 rounded-md bg-white/90 hover:bg-white text-slate-700 shadow flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+              <button type="button" data-action="remove" title="Remove image"
+                class="w-7 h-7 rounded-md bg-white/90 hover:bg-rose-500 hover:text-white text-rose-600 shadow flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="px-2.5 py-2 border-t border-slate-100 bg-white">
+            <p class="text-xs font-medium text-slate-700 truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</p>
+          </div>
+        `;
+
+        card.querySelector('[data-action="rotate"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          item.rotation = (item.rotation + 90) % 360;
+          const imgEl = card.querySelector('img');
+          imgEl.style.transform = `rotate(${item.rotation}deg)`;
+        });
+
+        card.querySelector('[data-action="remove"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          images = images.filter(img => img.id !== item.id);
+          renderGrid();
+        });
+
+        imageGrid.appendChild(card);
+      });
+    }
+
+    function updatePageBadges() {
+      const badges = imageGrid.querySelectorAll('.page-badge');
+      badges.forEach((badge, idx) => {
+        badge.textContent = `Page ${idx + 1}`;
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Normalize image via offscreen canvas (applies rotation, converts WebP/PNG to clean JPEG bytes)
+    function prepareImageBytes(dataUrl, rotation, quality) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const isRotated90 = rotation === 90 || rotation === 270;
+
+          canvas.width = isRotated90 ? img.height : img.width;
+          canvas.height = isRotated90 ? img.width : img.height;
+
+          // Fill white background for transparent PNGs/WebPs
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate((rotation * Math.PI) / 180);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+
+          canvas.toBlob((blob) => {
+            if (!blob) return reject(new Error('Canvas conversion failed'));
+            blob.arrayBuffer().then(buf => {
+              resolve({
+                bytes: new Uint8Array(buf),
+                width: canvas.width,
+                height: canvas.height
+              });
+            });
+          }, 'image/jpeg', quality);
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+
+    // Generate & Download PDF
+    convertBtn.addEventListener('click', async () => {
+      if (!images.length) return;
+
+      convertBtn.disabled = true;
+      convertBtnText.textContent = 'Generating PDF...';
+      statusText.textContent = 'Processing pages locally...';
+
+      try {
+        const pdfDoc = await PDFDocument.create();
+        const quality = parseInt(jpegQuality.value, 10) / 100;
+        const pageSizeMode = pageSizeSelect.value;
+
+        // Standard PDF dimensions in points (72 pt = 1 inch)
+        const SIZES = {
+          a4: [595.28, 841.89],
+          letter: [612, 792]
+        };
+
+        for (let i = 0; i < images.length; i++) {
+          statusText.textContent = `Embedding page ${i + 1} of ${images.length}...`;
+          const { bytes, width, height } = await prepareImageBytes(images[i].dataUrl, images[i].rotation, quality);
+          const embeddedImg = await pdfDoc.embedJpg(bytes);
+
+          if (pageSizeMode === 'fit') {
+            const page = pdfDoc.addPage([width, height]);
+            page.drawImage(embeddedImg, { x: 0, y: 0, width, height });
+          } else {
+            let [pageW, pageH] = SIZES[pageSizeMode];
+
+            // Determine orientation
+            const isLandscapeImg = width > height;
+            if (selectedOrientation === 'landscape' || (selectedOrientation === 'auto' && isLandscapeImg)) {
+              [pageW, pageH] = [pageH, pageW];
+            }
+
+            const page = pdfDoc.addPage([pageW, pageH]);
+            const availW = Math.max(pageW - selectedMargin * 2, 10);
+            const availH = Math.max(pageH - selectedMargin * 2, 10);
+
+            const scale = Math.min(availW / width, availH / height);
+            const drawW = width * scale;
+            const drawH = height * scale;
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+
+            page.drawImage(embeddedImg, { x, y, width: drawW, height: drawH });
+          }
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+
+        const rawName = pdfFilename.value.trim() || 'converted-images';
+        const finalName = rawName.toLowerCase().endsWith('.pdf') ? rawName : `${rawName}.pdf`;
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = finalName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        statusText.textContent = `Done! Downloaded "${finalName}" (${(blob.size / 1024).toFixed(1)} KB).`;
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = 'Error creating PDF. Please try again.';
+      } finally {
+        convertBtn.disabled = false;
+        convertBtnText.textContent = 'Convert & Download PDF';
+      }
+    });
+  </script>
+</body>
+</html>

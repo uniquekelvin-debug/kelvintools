@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo card generator · any words</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #f7f9fc 0%, #e9eef5 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .app {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.6);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1a2639;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 span {
+      background: #1a2639;
+      color: #f0f4fa;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 0.2rem 1rem;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .subhead {
+      color: #3e4d62;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      border-left: 5px solid #7f9fce;
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+
+    .input-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      align-items: flex-end;
+    }
+
+    .input-group {
+      flex: 1 1 300px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #2b3a4f;
+      margin-bottom: 0.5rem;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 1.5rem;
+      border: 2px solid #cfddee;
+      background: white;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 130px;
+      transition: 0.2s;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #5b7fb0;
+      box-shadow: 0 0 0 4px rgba(91, 127, 176, 0.15);
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 0.7rem;
+      background: white;
+      padding: 0.4rem;
+      border-radius: 3rem;
+      border: 2px solid #cfddee;
+    }
+
+    .size-btn {
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.6rem 1.3rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      color: #3a4c64;
+      transition: all 0.15s;
+    }
+
+    .size-btn.active {
+      background: #1e2e44;
+      color: white;
+      box-shadow: 0 6px 10px -4px rgba(0,0,0,0.2);
+    }
+
+    .size-btn:not(.active):hover {
+      background: #e5ecf5;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      border: none;
+      background: #1e2e44;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+      box-shadow: 0 10px 18px -8px rgba(0, 20, 40, 0.3);
+      letter-spacing: 0.2px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn:hover {
+      background: #0f1a2b;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 24px -10px #0f1a2b80;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 5px 12px -6px #0f1a2b;
+    }
+
+    .btn-secondary {
+      background: #ffffffd9;
+      color: #1e2e44;
+      box-shadow: 0 8px 16px -8px rgba(0,0,0,0.1);
+      border: 1px solid #b7c8de;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #0f1a2b;
+      box-shadow: 0 12px 20px -10px #00000030;
+    }
+
+    .hint {
+      color: #4c5e77;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-left: auto;
+      font-weight: 500;
+    }
+
+    .hint svg {
+      opacity: 0.7;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .bingo-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem 1.5rem 1.2rem;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25), 0 0 0 1px #ffffff80, 0 0 0 2px #e2eaf3;
+      width: fit-content;
+      transition: 0.2s;
+      animation: cardPop 0.3s ease-out;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding: 0 0.2rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: #19273b;
+      font-size: 1.3rem;
+      letter-spacing: -0.3px;
+      background: #f0f6fe;
+      padding: 0.2rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #b9cde2;
+    }
+
+    .card-badge {
+      background: #1e2e44;
+      color: #d4e2f5;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 0.5rem;
+      background: #eef4fb;
+      padding: 0.5rem;
+      border-radius: 1.5rem;
+    }
+
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: white;
+      font-weight: 500;
+      color: #0b1a2b;
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.2rem;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02), 0 0 0 1px #d7e2f0;
+      transition: 0.1s;
+      word-break: break-word;
+      line-height: 1.2;
+      min-height: 70px;
+      overflow: hidden;
+    }
+
+    .cell.free {
+      background: #d9e6fb;
+      color: #1e2e44;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+      border: 1px solid #a3bbdd;
+    }
+
+    .empty-state {
+      padding: 4rem 2rem;
+      background: #f4f8ff;
+      border-radius: 3rem;
+      text-align: center;
+      color: #5d728b;
+      font-size: 1.2rem;
+      border: 2px dashed #b8cee7;
+      width: 100%;
+    }
+
+    .empty-state strong {
+      color: #1e2e44;
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5e728b;
+      border-top: 1px solid #cbdae9;
+      padding-top: 1.5rem;
+    }
+
+    /* responsive grid cell size */
+    .bingo-card[data-size="3"] .grid {
+      grid-template-columns: repeat(3, minmax(100px, 1fr));
+    }
+    .bingo-card[data-size="4"] .grid {
+      grid-template-columns: repeat(4, minmax(90px, 1fr));
+    }
+    .bingo-card[data-size="5"] .grid {
+      grid-template-columns: repeat(5, minmax(80px, 1fr));
+    }
+    .bingo-card[data-size="6"] .grid {
+      grid-template-columns: repeat(6, minmax(70px, 1fr));
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* small adjustment for very small screens */
+    @media (max-width: 600px) {
+      .app { padding: 1.5rem; }
+      h1 { font-size: 1.8rem; }
+      .cell { font-size: 0.7rem; min-height: 60px; }
+      .bingo-card { padding: 1rem; }
+      .size-btn { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="app">
+  <h1>
+    🎲 Bingo card generator
+    <span>any words</span>
+  </h1>
+  <div class="subhead">Turn any word list into unique bingo cards — perfect for classrooms, parties, or brain breaks.</div>
+
+  <!-- input area -->
+  <div class="input-section">
+    <div class="input-group">
+      <label>📝 Your words / terms (one per line)</label>
+      <textarea id="wordInput" placeholder="Example:&#10;Apple&#10;Banana&#10;Cherry&#10;Dragonfruit&#10;Elderberry&#10;Fig&#10;Grape&#10;Honeydew">Apple
+Banana
+Cherry
+Dragonfruit
+Elderberry
+Fig
+Grape
+Honeydew</textarea>
+    </div>
+    <div class="input-group" style="flex: 0 1 auto;">
+      <label>📐 Card size</label>
+      <div class="size-selector" id="sizeSelector">
+        <button class="size-btn" data-size="3">3×3</button>
+        <button class="size-btn active" data-size="5">5×5</button>
+        <button class="size-btn" data-size="4">4×4</button>
+        <button class="size-btn" data-size="6">6×6</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- actions -->
+  <div class="action-bar">
+    <button class="btn" id="generateBtn">
+      🎯 Generate bingo card
+    </button>
+    <button class="btn btn-secondary" id="shuffleBtn">
+      🔀 Shuffle & new card
+    </button>
+    <div class="hint">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 16v-4M12 8h.01"></path>
+      </svg>
+      free center on odd sizes
+    </div>
+  </div>
+
+  <!-- card output -->
+  <div id="cardsContainer" class="cards-container">
+    <!-- dynamic bingo cards appear here -->
+  </div>
+
+  <div class="footer-note">
+    ⚡ Works offline · Hosted on Cloudflare Pages · click "Generate" for a fresh card
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- state -----
+    let currentSize = 5;          // default
+    const cardsContainer = document.getElementById('cardsContainer');
+    const wordInput = document.getElementById('wordInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const sizeButtons = document.querySelectorAll('.size-btn');
+
+    // ----- helper: parse words from textarea -----
+    function getWordsFromInput() {
+      const raw = wordInput.value;
+      // split by newlines, trim, filter empty lines
+      const lines = raw.split(/\r?\n/);
+      const words = lines
+        .map(line => line.trim())
+        .filter(word => word.length > 0);
+      return words;
+    }
+
+    // ----- update active size button -----
+    function setActiveSize(size) {
+      currentSize = size;
+      sizeButtons.forEach(btn => {
+        if (parseInt(btn.dataset.size) === size) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // ----- shuffle array (Fisher–Yates) -----
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ----- generate a single bingo card data (array of strings + free flag) -----
+    function generateCardData(words, size) {
+      const totalCells = size * size;
+      const hasFreeCenter = (size % 2 === 1); // odd sizes get free space
+      const freeIndex = hasFreeCenter ? Math.floor(totalCells / 2) : -1;
+
+      // how many words we need (excluding free cell)
+      const neededWordCount = totalCells - (hasFreeCenter ? 1 : 0);
+
+      // prepare word pool
+      let pool = [...words];
+      if (pool.length === 0) {
+        // fallback: use placeholder words if list is empty
+        pool = ['Bingo!', 'Word', 'Term', 'Phrase', 'Idea', 'Concept', 'Note', 'Topic', 'Item', 'Entry', 'Choice', 'Pick'];
+      }
+
+      // if we have fewer words than needed, repeat words with shuffle
+      let selectedWords = [];
+      if (pool.length >= neededWordCount) {
+        // just take a random subset (shuffle and slice)
+        selectedWords = shuffleArray(pool).slice(0, neededWordCount);
+      } else {
+        // repeat words to fill
+        while (selectedWords.length < neededWordCount) {
+          const shuffled = shuffleArray(pool);
+          const remaining = neededWordCount - selectedWords.length;
+          selectedWords = selectedWords.concat(shuffled.slice(0, remaining));
+        }
+      }
+
+      // now build the grid array with free cell if needed
+      const gridCells = [];
+      let wordIdx = 0;
+      for (let i = 0; i < totalCells; i++) {
+        if (i === freeIndex) {
+          gridCells.push({ type: 'free', text: 'FREE' });
+        } else {
+          // safety: if wordIdx exceeded (shouldn't happen) use '★'
+          const word = selectedWords[wordIdx] || '★';
+          gridCells.push({ type: 'word', text: word });
+          wordIdx++;
+        }
+      }
+
+      return gridCells;
+    }
+
+    // ----- render a single card as DOM element -----
+    function renderCard(cardData, size) {
+      const cardDiv = document.createElement('div');
+      cardDiv.className = 'bingo-card';
+      cardDiv.dataset.size = size;
+
+      // header
+      const header = document.createElement('div');
+      header.className = 'card-header';
+      header.innerHTML = `
+        <div class="card-title">BINGO</div>
+        <div class="card-badge">${size}×${size}</div>
+      `;
+      cardDiv.appendChild(header);
+
+      // grid
+      const gridDiv = document.createElement('div');
+      gridDiv.className = 'grid';
+
+      // append cells
+      cardData.forEach(cell => {
+        const cellDiv = document.createElement('div');
+        cellDiv.className = 'cell';
+        if (cell.type === 'free') {
+          cellDiv.classList.add('free');
+        }
+        cellDiv.textContent = cell.text;
+        gridDiv.appendChild(cellDiv);
+      });
+
+      cardDiv.appendChild(gridDiv);
+      return cardDiv;
+    }
+
+    // ----- main: generate & display a new card -----
+    function generateAndDisplayCard() {
+      const words = getWordsFromInput();
+      const size = currentSize;
+
+      // Generate card data (only one card to keep it simple & clean)
+      const cardData = generateCardData(words, size);
+
+      // Clear container
+      cardsContainer.innerHTML = '';
+
+      // If words array is empty, show a friendly message? but we generate with fallback so still show card
+      // But we can note if list is empty (optional)
+      if (words.length === 0) {
+        // still show card, but maybe hint? we just show fallback card.
+        // The card will use placeholder words. 
+        // We can optionally add a note inside the card? Not needed.
+      }
+
+      // Create card element and append
+      const cardElement = renderCard(cardData, size);
+      cardsContainer.appendChild(cardElement);
+    }
+
+    // ----- shuffle only: regenerate with same size and word list (new random selection) -----
+    function shuffleAndDisplayCard() {
+      // Same as generate but forced to pick new random words from the pool
+      // Actually generateAndDisplayCard already randomly selects words each time,
+      // but we want it to feel like shuffle – so we just call generate.
+      generateAndDisplayCard();
+    }
+
+    // ----- event listeners -----
+    // size buttons
+    sizeButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const newSize = parseInt(e.target.dataset.size);
+        setActiveSize(newSize);
+        // Automatically regenerate card when size changes (feels responsive)
+        generateAndDisplayCard();
+      });
+    });
+
+    // generate button
+    generateBtn.addEventListener('click', generateAndDisplayCard);
+
+    // shuffle button
+    shuffleBtn.addEventListener('click', shuffleAndDisplayCard);
+
+    // Also generate on page load (initial card)
+    window.addEventListener('DOMContentLoaded', () => {
+      // Ensure active state matches currentSize
+      setActiveSize(currentSize);
+      generateAndDisplayCard();
+    });
+
+    // Optional: regenerate if user clicks "Enter" in textarea? Not needed.
+    // Also we can auto-update on input? Not necessary, but nice to have the button.
+    // We'll keep manual generate for stability.
+  })();
+</script>
+</body>
+</html>

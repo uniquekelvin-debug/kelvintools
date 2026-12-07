@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabbit Race Selector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #d4f0c4 0%, #eefbe6 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 960px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(40, 100, 40, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e6b3a;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .title-bunny {
+      width: 1.6em;
+      height: 2em;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #4e7a5a;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .controls label {
+      font-weight: 600;
+      color: #2e6b3a;
+    }
+
+    .controls input[type="number"] {
+      width: 80px;
+      padding: 8px 10px;
+      border: 2px solid #a8d8b0;
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .controls input[type="number"]:focus {
+      border-color: #4e9a5a;
+    }
+
+    .controls button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s;
+    }
+
+    .controls button:active {
+      transform: scale(0.96);
+    }
+
+    #startBtn {
+      background: #4e9a5a;
+      color: white;
+    }
+
+    #startBtn:hover {
+      background: #3d7f48;
+    }
+
+    #startBtn:disabled {
+      background: #b8d8bc;
+      cursor: not-allowed;
+    }
+
+    #resetBtn {
+      background: #eefbe6;
+      color: #2e6b3a;
+    }
+
+    #resetBtn:hover {
+      background: #dff2d5;
+    }
+
+    /* Meadow track */
+    .track {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #8fd16a 0px,
+          #8fd16a 40px,
+          #7fc65c 40px,
+          #7fc65c 80px
+        );
+      border-radius: 18px;
+      padding: 12px 0;
+      min-height: 120px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 4px solid #4e9a5a;
+      box-shadow: inset 0 0 20px rgba(40, 100, 40, 0.15);
+    }
+
+    .lane {
+      position: relative;
+      height: 56px;
+      margin: 4px 12px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.5);
+    }
+
+    .lane:last-of-type {
+      border-bottom: none;
+    }
+
+    .lane-label {
+      position: absolute;
+      left: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(46, 107, 58, 0.8);
+      padding: 1px 6px;
+      border-radius: 8px;
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .bunny {
+      position: absolute;
+      left: 0;
+      width: 56px;
+      height: 60px;
+      z-index: 1;
+      filter: drop-shadow(0 3px 3px rgba(40, 80, 40, 0.25));
+      will-change: left, transform;
+      transform-origin: 50% 85%;
+    }
+
+    /* Bouncy hop while running */
+    .bunny.hopping {
+      animation: hop 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes hop {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-7px) rotate(5deg); }
+    }
+
+    /* Little dust puff under the bunny */
+    .bunny::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 14px;
+      bottom: -2px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      filter: blur(2.5px);
+    }
+
+    /* Checkered finish post */
+    .finish-line {
+      position: absolute;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: repeating-linear-gradient(
+        180deg,
+        #ffffff 0px,
+        #ffffff 10px,
+        #111111 10px,
+        #111111 20px
+      );
+      border-radius: 3px;
+      z-index: 3;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .results {
+      background: #f3fbf0;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .results h2 {
+      font-size: 1.1rem;
+      color: #2e6b3a;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .results ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    .results li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      background: white;
+      font-size: 0.95rem;
+    }
+
+    .results li:first-child {
+      background: #fff8d6;
+      font-weight: 700;
+      border: 2px solid #e6b800;
+    }
+
+    .place {
+      font-weight: 700;
+      color: #4e9a5a;
+      min-width: 44px;
+    }
+
+    .winner-name {
+      flex: 1;
+      padding-left: 8px;
+    }
+
+    .medal {
+      font-size: 1.1rem;
+    }
+
+    .empty-results {
+      text-align: center;
+      color: #8ab88e;
+      font-size: 0.9rem;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app">
+    <h1>
+      <svg class="title-bunny" viewBox="0 0 60 72" aria-hidden="true">
+        <use href="#cute-bunny"></use>
+      </svg>
+      Rabbit Race Selector
+    </h1>
+    <p class="subtitle">Pick the number of teams, then let the bunnies hop to the finish for the full ranking.</p>
+
+    <div class="controls">
+      <label for="teamCount">Number of teams:</label>
+      <input type="number" id="teamCount" min="2" max="20" value="10" />
+      <button id="startBtn">Start Race</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="track" id="track"></div>
+
+    <div class="results" id="results">
+      <h2>Race Results</h2>
+      <div class="empty-results" id="emptyResults">Press "Start Race" to see the finishing order.</div>
+      <ol id="resultList"></ol>
+    </div>
+  </div>
+
+  <!-- Reusable cute bunny SVG facing RIGHT -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="cute-bunny">
+        <!-- Tail (fluffy cotton, behind body) -->
+        <circle cx="10" cy="44" r="7" fill="#ffffff" stroke="#d8cfc0" stroke-width="1"/>
+
+        <!-- Back foot -->
+        <ellipse cx="22" cy="60" rx="9" ry="5" fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1"/>
+
+        <!-- Body -->
+        <ellipse cx="30" cy="48" rx="19" ry="14" fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1.3"/>
+
+        <!-- Front foot -->
+        <ellipse cx="44" cy="60" rx="9" ry="5" fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1"/>
+
+        <!-- Head -->
+        <circle cx="42" cy="28" r="14" fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1.3"/>
+
+        <!-- Left ear (back) -->
+        <path d="M34 18 Q28 -2 32 -4 Q38 0 40 16 Z"
+              fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1.2"/>
+        <path d="M34 14 Q31 2 33 0 Q36 3 37 14 Z" fill="#ffc2d1"/>
+
+        <!-- Right ear (front) -->
+        <path d="M42 16 Q42 -6 48 -8 Q54 -2 50 15 Z"
+              fill="#fdf7ec" stroke="#d8cfc0" stroke-width="1.2"/>
+        <path d="M45 12 Q46 -3 49 -5 Q51 -1 48 12 Z" fill="#ffc2d1"/>
+
+        <!-- Eye (big and shiny) -->
+        <ellipse cx="48" cy="26" rx="3" ry="3.6" fill="#2a2320"/>
+        <circle cx="49" cy="24.8" r="1.1" fill="#ffffff"/>
+        <circle cx="47" cy="27.4" r="0.55" fill="#ffffff"/>
+
+        <!-- Nose -->
+        <path d="M54 30 Q57 29 57 31 Q56 33 54 32 Z" fill="#ff8fa8" stroke="#e0708a" stroke-width="0.6"/>
+
+        <!-- Mouth -->
+        <path d="M54 32 Q54 35 51 35" stroke="#c9a99a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        <path d="M54 32 Q54 35 57 34" stroke="#c9a99a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+
+        <!-- Whiskers -->
+        <path d="M56 31 L62 29" stroke="#c9a99a" stroke-width="0.7" stroke-linecap="round"/>
+        <path d="M56 32 L62 32" stroke="#c9a99a" stroke-width="0.7" stroke-linecap="round"/>
+        <path d="M56 33 L62 35" stroke="#c9a99a" stroke-width="0.7" stroke-linecap="round"/>
+
+        <!-- Cheek blush -->
+        <circle cx="45" cy="33" r="2.2" fill="#ffb3c1" opacity="0.65"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script>
+    const track = document.getElementById('track');
+    const teamCountInput = document.getElementById('teamCount');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultList = document.getElementById('resultList');
+    const emptyResults = document.getElementById('emptyResults');
+
+    let raceInProgress = false;
+    let animationFrameIds = [];
+
+    function getTeamName(index) {
+      return `Team ${index + 1}`;
+    }
+
+    function stopAllAnimations() {
+      animationFrameIds.forEach(id => cancelAnimationFrame(id));
+      animationFrameIds = [];
+    }
+
+    function makeBunny() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 60 72');
+      svg.setAttribute('class', 'bunny');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#cute-bunny');
+      svg.appendChild(use);
+      return svg;
+    }
+
+    function buildLanes(count) {
+      track.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const lane = document.createElement('div');
+        lane.className = 'lane';
+        lane.dataset.index = i;
+
+        const label = document.createElement('span');
+        label.className = 'lane-label';
+        label.textContent = getTeamName(i);
+
+        const bunny = makeBunny();
+        bunny.dataset.teamIndex = i;
+
+        lane.appendChild(label);
+        lane.appendChild(bunny);
+        track.appendChild(lane);
+      }
+
+      const finish = document.createElement('div');
+      finish.className = 'finish-line';
+      track.appendChild(finish);
+    }
+
+    function resetRace() {
+      if (raceInProgress) return;
+      stopAllAnimations();
+      const count = parseInt(teamCountInput.value, 10) || 10;
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'block';
+    }
+
+    function startRace() {
+      if (raceInProgress) return;
+
+      const count = parseInt(teamCountInput.value, 10);
+      if (count < 2 || count > 20) {
+        alert('Please choose between 2 and 20 teams.');
+        return;
+      }
+
+      raceInProgress = true;
+      startBtn.disabled = true;
+      stopAllAnimations();
+
+      buildLanes(count);
+      resultList.innerHTML = '';
+      emptyResults.style.display = 'none';
+
+      const trackWidth = track.clientWidth;
+      const finishX = trackWidth - 76;
+      const bunnies = track.querySelectorAll('.bunny');
+
+      const positions = new Array(count).fill(0);
+      const speeds = new Array(count).fill(0);
+      const finished = new Array(count).fill(false);
+      const finishOrder = [];
+      const startTime = performance.now();
+
+      for (let i = 0; i < count; i++) {
+        // Quick, springy base speeds
+        speeds[i] = 1.0 + Math.random() * 1.6;
+        bunnies[i].classList.add('hopping');
+      }
+
+      function animate(now) {
+        const elapsed = (now - startTime) / 1000;
+
+        for (let i = 0; i < count; i++) {
+          if (finished[i]) continue;
+
+          const wobble = 0.6 + Math.random() * 0.8;
+          const step = speeds[i] * wobble * 1.1;
+          positions[i] += step;
+
+          if (positions[i] >= finishX) {
+            positions[i] = finishX;
+            finished[i] = true;
+            finishOrder.push({
+              index: i,
+              time: elapsed + Math.random() * 0.05
+            });
+            bunnies[i].classList.remove('hopping');
+            bunnies[i].style.opacity = '0.65';
+          }
+
+          bunnies[i].style.left = Math.min(positions[i], finishX) + 'px';
+        }
+
+        if (finishOrder.length < count) {
+          const id = requestAnimationFrame(animate);
+          animationFrameIds.push(id);
+        } else {
+          raceInProgress = false;
+          startBtn.disabled = false;
+
+          finishOrder.sort((a, b) => a.time - b.time);
+
+          emptyResults.style.display = 'none';
+          finishOrder.forEach((entry, rank) => {
+            const li = document.createElement('li');
+            const place = rank + 1;
+            let medal = '';
+            if (place === 1) medal = '🥇';
+            else if (place === 2) medal = '🥈';
+            else if (place === 3) medal = '🥉';
+
+            li.innerHTML = `
+              <span class="place">#${place}</span>
+              <span class="winner-name">${getTeamName(entry.index)}</span>
+              <span class="medal">${medal}</span>
+            `;
+            resultList.appendChild(li);
+          });
+        }
+      }
+
+      const startId = requestAnimationFrame(animate);
+      animationFrameIds.push(startId);
+    }
+
+    startBtn.addEventListener('click', startRace);
+    resetBtn.addEventListener('click', resetRace);
+    teamCountInput.addEventListener('change', resetRace);
+
+    resetRace();
+  </script>
+</body>
+</html>

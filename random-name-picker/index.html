@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 Random Name Picker</title>
+  <style>
+    /* Global reset & design tokens */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f9fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: #dbeafe;
+      --success: #10b981;
+      --success-hover: #059669;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #f1f5f9 0%, #e6ecf4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .picker-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 700px;
+      padding: 2rem 1.8rem 2rem 1.8rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid var(--primary-light);
+      padding-left: 1rem;
+    }
+
+    /* Name input section */
+    .input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-section label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .name-input-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .name-input-group input {
+      flex: 1 1 200px;
+      padding: 0.9rem 1.2rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      transition: border 0.15s, box-shadow 0.15s;
+      outline: none;
+      background: #fafcff;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .name-input-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .name-input-group input::placeholder {
+      color: #a0aec0;
+      font-weight: 400;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+      background: white;
+      border: 2px solid transparent;
+      white-space: nowrap;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      box-shadow: 0 8px 16px -6px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 2px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-success:hover {
+      background: var(--success-hover);
+    }
+
+    .btn-success:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.3);
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 2px dashed var(--border);
+      color: var(--text-muted);
+      padding: 0.7rem 1.2rem;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0f7ff;
+    }
+
+    .btn-small {
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* names list */
+    .names-list-section {
+      margin-top: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .names-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .names-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 40px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .names-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--border);
+      min-height: 80px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .empty-message {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .name-tag {
+      background: white;
+      border-radius: 40px;
+      padding: 0.45rem 1rem 0.45rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.1s;
+      animation: popIn 0.15s ease;
+    }
+
+    .name-tag .remove-btn {
+      background: none;
+      border: none;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.1s;
+      line-height: 1;
+      box-shadow: none;
+    }
+
+    .name-tag .remove-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* result display */
+    .result-area {
+      background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1rem;
+      margin: 1.8rem 0 1.5rem 0;
+      text-align: center;
+      border: 1px solid var(--primary-light);
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .result-name {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      word-break: break-word;
+      transition: all 0.2s;
+      min-height: 4rem;
+    }
+
+    .result-name.empty {
+      color: #94a3b8;
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .action-buttons button {
+      flex: 1 1 auto;
+      min-width: 130px;
+    }
+
+    /* status / counter */
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .total-names {
+      font-weight: 600;
+    }
+
+    /* scrollbar style */
+    .names-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .names-container::-webkit-scrollbar-track {
+      background: #eef2f6;
+      border-radius: 10px;
+    }
+
+    .names-container::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .picker-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .result-name {
+        font-size: 2.2rem;
+      }
+
+      .name-input-group input {
+        padding: 0.8rem 1rem;
+      }
+
+      .action-buttons button {
+        min-width: 100%;
+      }
+
+      .btn-success {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <div class="picker-card">
+    <h1>
+      <span>🎲</span> Random Name Picker
+    </h1>
+    <div class="subhead">Add names, spin the wheel of fate — fair & simple.</div>
+
+    <!-- Add name input -->
+    <div class="input-section">
+      <label for="nameInput">➕ Add a name</label>
+      <div class="name-input-group">
+        <input type="text" id="nameInput" placeholder="e.g. Alex, Maria, Jamal..." autocomplete="off" maxlength="50">
+        <button class="btn-primary" id="addNameBtn" aria-label="Add name">Add</button>
+        <button class="btn-secondary btn-small" id="clearAllBtn" aria-label="Clear all names">Clear all</button>
+      </div>
+    </div>
+
+    <!-- Names list (tags) -->
+    <div class="names-list-section">
+      <div class="names-header">
+        <h2>
+          📋 Name list
+          <span class="badge" id="nameCount">0</span>
+        </h2>
+      </div>
+      <div class="names-container" id="namesContainer">
+        <!-- dynamically filled with name tags, or empty message -->
+      </div>
+    </div>
+
+    <!-- Result display & main pick button -->
+    <div class="result-area">
+      <div class="result-label">✨ The chosen one ✨</div>
+      <div class="result-name empty" id="resultDisplay">—</div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-success" id="pickRandomBtn" aria-label="Pick a random name">🎲 Pick random name</button>
+      <button class="btn-ghost" id="resetResultBtn" aria-label="Reset result">↺ Reset result</button>
+    </div>
+
+    <div class="footer-meta">
+      <span>Total names: <span class="total-names" id="totalNamesFooter">0</span></span>
+      <span>⚡ cloudflare ready</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- STATE -----
+      let names = [];                 // array of name strings (case-sensitive, but we keep original)
+      let currentResult = null;       // last picked name or null
+
+      // ----- DOM ELEMENTS -----
+      const nameInput = document.getElementById('nameInput');
+      const addNameBtn = document.getElementById('addNameBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const namesContainer = document.getElementById('namesContainer');
+      const nameCountBadge = document.getElementById('nameCount');
+      const totalNamesFooter = document.getElementById('totalNamesFooter');
+      const pickRandomBtn = document.getElementById('pickRandomBtn');
+      const resetResultBtn = document.getElementById('resetResultBtn');
+      const resultDisplay = document.getElementById('resultDisplay');
+
+      // ----- HELPER: update UI (names list, counts, result display) -----
+      function updateUI() {
+        // Update names container
+        renderNamesList();
+
+        // Update counts
+        const count = names.length;
+        nameCountBadge.textContent = count;
+        totalNamesFooter.textContent = count;
+
+        // Update result display if currentResult is not in names anymore (e.g., removed)
+        if (currentResult !== null && !names.includes(currentResult)) {
+          currentResult = null;
+        }
+
+        // Update result display text
+        if (currentResult === null) {
+          resultDisplay.textContent = '—';
+          resultDisplay.classList.add('empty');
+        } else {
+          resultDisplay.textContent = currentResult;
+          resultDisplay.classList.remove('empty');
+        }
+
+        // Enable/disable pick button based on names length
+        // But keep it enabled if names.length > 0? We'll disable if 0 names
+        if (names.length === 0) {
+          pickRandomBtn.disabled = true;
+          // pickRandomBtn.style.opacity = '0.5'; // handled by disabled attribute style
+        } else {
+          pickRandomBtn.disabled = false;
+        }
+
+        // if names array is empty, also reset result if any
+        if (names.length === 0) {
+          currentResult = null;
+          resultDisplay.textContent = '—';
+          resultDisplay.classList.add('empty');
+        }
+      }
+
+      // Render all name tags inside the container
+      function renderNamesList() {
+        // Clear container
+        namesContainer.innerHTML = '';
+
+        if (names.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-message';
+          emptyDiv.textContent = 'No names yet. Add some below 👇';
+          namesContainer.appendChild(emptyDiv);
+          return;
+        }
+
+        // Create a tag for each name
+        names.forEach((name, index) => {
+          const tag = document.createElement('div');
+          tag.className = 'name-tag';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = name;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'remove-btn';
+          removeBtn.setAttribute('aria-label', `Remove ${name}`);
+          removeBtn.innerHTML = '✕'; // multiplication sign
+          removeBtn.dataset.index = index;
+          removeBtn.dataset.name = name; // for safety, but we use index
+
+          // Attach remove event
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(e.currentTarget.dataset.index, 10);
+            removeNameByIndex(idx);
+          });
+
+          tag.appendChild(nameSpan);
+          tag.appendChild(removeBtn);
+          namesContainer.appendChild(tag);
+        });
+      }
+
+      // Remove a name by its index in the array
+      function removeNameByIndex(index) {
+        if (index < 0 || index >= names.length) return;
+        const removedName = names[index];
+        names.splice(index, 1);
+
+        // If the removed name was the current result, clear result
+        if (currentResult === removedName) {
+          // But only if there's no duplicate of that name? 
+          // If there are duplicates, we should not clear unless the removed one was the one that is 'currentResult'
+          // Better: if currentResult is the removed string AND it no longer exists in names, clear it
+          // Actually we can check after splice: if currentResult not in names, clear.
+          // But we should also clear if the removed name is same as currentResult but still exists? 
+          // That would be tricky: if there are duplicates, removing one instance of the same name should keep result if another exists.
+          // Let's check after splice if currentResult is still in names.
+          if (!names.includes(currentResult)) {
+            currentResult = null;
+          }
+        }
+
+        updateUI();
+      }
+
+      // Add a new name from input
+      function addNameFromInput() {
+        let rawName = nameInput.value.trim();
+
+        if (rawName === '') {
+          // optional: shake or ignore
+          nameInput.focus();
+          return;
+        }
+
+        // Avoid duplicates? We allow duplicates, because real name pickers often have repeated names.
+        // But we can still allow. If you want no duplicates, change below:
+        // if (names.includes(rawName)) { alert... } — we allow duplicates.
+
+        // Add name (preserve original case)
+        names.push(rawName);
+
+        // Clear input & focus
+        nameInput.value = '';
+        nameInput.focus();
+
+        // Update UI
+        updateUI();
+      }
+
+      // Pick a random name (uniform)
+      function pickRandomName() {
+        if (names.length === 0) {
+          // Disabled state but just in case
+          return;
+        }
+
+        const randomIndex = Math.floor(Math.random() * names.length);
+        const pickedName = names[randomIndex];
+        currentResult = pickedName;
+
+        // Update display
+        resultDisplay.textContent = pickedName;
+        resultDisplay.classList.remove('empty');
+
+        // Add a tiny animation effect (pulse) - optional
+        resultDisplay.style.transform = 'scale(1.04)';
+        setTimeout(() => {
+          resultDisplay.style.transform = 'scale(1)';
+        }, 150);
+      }
+
+      // Reset result (clear the chosen one)
+      function resetResult() {
+        currentResult = null;
+        resultDisplay.textContent = '—';
+        resultDisplay.classList.add('empty');
+      }
+
+      // Clear all names
+      function clearAllNames() {
+        if (names.length === 0) return;
+
+        // optional: confirm? For better UX, no confirm, but we can add if you want.
+        // if (confirm('Delete all names?')) { ... }
+        // I'll just do it directly for simplicity, but it's okay.
+        names = [];
+        currentResult = null;
+        updateUI();
+
+        // also clear input
+        nameInput.value = '';
+        nameInput.focus();
+      }
+
+      // ----- EVENT LISTENERS -----
+      addNameBtn.addEventListener('click', addNameFromInput);
+
+      // Allow pressing Enter in the input field to add name
+      nameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addNameFromInput();
+        }
+      });
+
+      clearAllBtn.addEventListener('click', clearAllNames);
+
+      pickRandomBtn.addEventListener('click', pickRandomName);
+
+      resetResultBtn.addEventListener('click', resetResult);
+
+      // Bonus: keyboard shortcut for pick (Ctrl+Enter)
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          if (names.length > 0) {
+            pickRandomName();
+          }
+        }
+      });
+
+      // Initialize UI
+      updateUI();
+
+      // Add a few example names for demo (so it's not empty on first load)
+      // But we can add them programmatically; however it's nicer to start empty and let user add.
+      // I'll add a small set of sample names to demonstrate functionality immediately.
+      // (These are optional, comment out if you prefer empty start)
+      // We'll use a small default list.
+      function addDefaultNames() {
+        const defaultNames = ['Alex', 'Maria', 'Jamal', 'Chen', 'Sofia', 'Diego'];
+        names.push(...defaultNames);
+        updateUI();
+      }
+      // Uncomment the next line if you want default names.
+      // addDefaultNames();
+
+      // I think it's better to start empty for a clean slate, but to show how it works,
+      // I'll add default names? Since it's a random name picker, starting with examples is nice.
+      // I'll add them after a 50ms delay to ensure everything is set.
+      // But to keep it clean for production, I'll add one demo set – user can clear all.
+      // Yes, let's add default names for a better first impression.
+      setTimeout(() => {
+        if (names.length === 0) {
+          // Add sample names only if still empty (no user added anything during load)
+          // But we must avoid overwriting if user already added. setTimeout runs after initial script.
+          // Check names.length again.
+          if (names.length === 0) {
+            names = ['Alex', 'Maria', 'Jamal', 'Chen', 'Sofia', 'Diego', 'Aisha', 'Liam'];
+            currentResult = null; // ensure reset
+            updateUI();
+          }
+        }
+      }, 50);
+    })();
+  </script>
+</body>
+</html>

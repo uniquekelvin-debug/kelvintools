@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>blur faces & details · client‑side</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0e1217;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .app-card {
+      background: #1a1f26;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      padding: 1.8rem 2rem 2rem 2rem;
+      max-width: 1000px;
+      width: fit-content;
+      margin: 0 auto;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #f0f4fa;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid #2e3843;
+      padding-bottom: 1rem;
+    }
+
+    h1 span {
+      background: #2f3b47;
+      border-radius: 100px;
+      padding: 0.15rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #b7c9da;
+      letter-spacing: 0.3px;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      background: #0b0e11;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      box-shadow: 0 12px 25px -8px black;
+      cursor: crosshair;
+      background: #1e242a;
+      transition: filter 0.1s;
+      touch-action: none; /* prevent scroll while dragging on canvas */
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #2f3b47;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #e8eef3;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+      border: 1px solid #3c4a58;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .file-label:hover {
+      background: #3e4d5c;
+      border-color: #5b6f80;
+    }
+
+    .file-label input[type="file"] {
+      display: none;
+    }
+
+    .brush-control {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #222a33;
+      padding: 0.3rem 1rem 0.3rem 1.2rem;
+      border-radius: 3rem;
+      border: 1px solid #34404d;
+    }
+
+    .brush-control label {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #a2b6c9;
+      letter-spacing: 0.2px;
+    }
+
+    .brush-control input[type="range"] {
+      width: 140px;
+      accent-color: #5f9ef0;
+      background: #2c3743;
+      height: 4px;
+      border-radius: 4px;
+    }
+
+    .strength-indicator {
+      min-width: 2.5rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #bdd4eb;
+      background: #1c242c;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-left: auto;
+    }
+
+    .btn {
+      border: none;
+      background: #2f3b47;
+      padding: 0.6rem 1.3rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #eef4fa;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #3f4e5c;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.2px;
+    }
+
+    .btn:hover {
+      background: #3f5061;
+      border-color: #5f7a91;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn.primary {
+      background: #335c8c;
+      border-color: #4a7ab0;
+      color: white;
+    }
+
+    .btn.primary:hover {
+      background: #4070a8;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      color: #8f9eb0;
+      border-top: 1px solid #29343f;
+      padding-top: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hint i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .download-area {
+      margin-left: auto;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: #1a1f26;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f4e5c;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-card">
+    <h1>
+      ✦ blur faces / details
+      <span>brush & blur</span>
+    </h1>
+
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="mainCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <label class="file-label">
+        📂 upload image
+        <input type="file" id="imageLoader" accept="image/*">
+      </label>
+
+      <div class="brush-control">
+        <label>brush</label>
+        <input type="range" id="brushSize" min="8" max="120" value="40" step="1">
+        <span class="strength-indicator" id="brushSizeDisplay">40px</span>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn" id="undoBtn" title="undo last blur step">↩ undo</button>
+        <button class="btn" id="resetBtn" title="reload original image">⟲ reset</button>
+        <button class="btn primary" id="downloadBtn" title="download blurred image">⬇ download</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="hint">
+        <i>🖌️</i> click & drag on the image to blur faces / details
+      </div>
+      <div id="infoMessage" class="download-area" style="color:#a0b8d0;">ready</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // ----- canvas & context -----
+      const canvas = document.getElementById('mainCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      // UI elements
+      const imageLoader = document.getElementById('imageLoader');
+      const brushSizeInput = document.getElementById('brushSize');
+      const brushSizeDisplay = document.getElementById('brushSizeDisplay');
+      const undoBtn = document.getElementById('undoBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const infoMessage = document.getElementById('infoMessage');
+
+      // ----- state -----
+      let originalImage = null;            // HTMLImageElement (original loaded)
+      let currentImageData = null;         // ImageData snapshot of the *current* canvas (for undo)
+      let historyStack = [];               // array of ImageData (max 12)
+      const MAX_HISTORY = 12;
+
+      let isDrawing = false;
+      let lastX = 0, lastY = 0;
+      let brushSize = 40;                  // matches default slider
+
+      // canvas dimensions & display flags
+      let hasImage = false;
+
+      // ----- utility: update info message -----
+      function setInfo(msg, isGood = true) {
+        infoMessage.textContent = msg;
+        infoMessage.style.color = isGood ? '#a0d0b0' : '#e09b9b';
+        // auto fade back after 3 sec if it's not the default
+        if (msg !== 'ready' && msg !== 'loaded') {
+          setTimeout(() => {
+            if (infoMessage.textContent === msg) {
+              infoMessage.textContent = hasImage ? 'ready' : 'no image';
+              infoMessage.style.color = '#a0b8d0';
+            }
+          }, 2800);
+        }
+      }
+
+      // ----- push current canvas state to history (before modification) -----
+      function pushHistory() {
+        if (!hasImage) return;
+        try {
+          const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          historyStack.push(snapshot);
+          if (historyStack.length > MAX_HISTORY) {
+            historyStack.shift();
+          }
+        } catch (e) {
+          console.warn('could not push history', e);
+        }
+      }
+
+      // ----- restore from history (undo) -----
+      function undo() {
+        if (!hasImage || historyStack.length === 0) {
+          setInfo('nothing to undo', false);
+          return;
+        }
+        const previous = historyStack.pop();
+        ctx.putImageData(previous, 0, 0);
+        // keep currentImageData in sync for reset consistency? we don't need it for undo anymore.
+        // but we can update currentImageData (optional)
+        setInfo('undo applied');
+        // enable/disable undo button based on stack
+        updateUndoButtonState();
+      }
+
+      // ----- update undo button state -----
+      function updateUndoButtonState() {
+        undoBtn.disabled = !hasImage || historyStack.length === 0;
+      }
+
+      // ----- reset to original image (clear history) -----
+      function resetToOriginal() {
+        if (!originalImage) {
+          setInfo('no image to reset', false);
+          return;
+        }
+        // draw original image onto canvas at original dimensions
+        canvas.width = originalImage.naturalWidth;
+        canvas.height = originalImage.naturalHeight;
+        ctx.drawImage(originalImage, 0, 0);
+
+        // clear history and push the fresh original state
+        historyStack = [];
+        // push original state as base? we don't need because undo on base does nothing.
+        // but we can add the original to history so first blur can be undone.
+        // Actually we want undo to go back to original. So after reset we push the original into history
+        // so that first blur can be undone to original.
+        const originalSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        historyStack.push(originalSnapshot); // base state in history
+
+        // but we only want undo to be enabled when there is *more than one* state? No: we want to undo the first blur.
+        // So we keep base in history: after first blur, stack = [original, blurred]; undo -> pops blurred, restores original.
+        // that's correct. But if we undo when stack has only original, we would restore original but no change.
+        // we'll allow undo when stack length > 1? Actually undo pops and restores; if stack has only original, pop gives original,
+        // then stack empty, canvas becomes original (no visual change) and undo disabled. That's fine.
+        // so we keep original in stack.
+        // But we also want to be able to undo after reset? reset resets history to [original] -> undo would do nothing visually.
+        // better: after reset, we set historyStack = [originalSnapshot] and disable undo if length <=1? 
+        // Let's handle: we will allow undo whenever historyStack.length > 1? But then after first blur, length=2, undo works.
+        // But we might want to undo even when only one entry? Not needed.
+        // For simplicity: allow undo if historyStack.length > 1, OR we allow length>0 but we need to avoid restoring the same.
+        // Let's adjust: we push original at reset. Then when user blurs, we push blurred? Wait, we push BEFORE modification.
+        // So sequence: reset -> stack=[original]. User blurs -> pushHistory adds original? No we call pushHistory before drawing blur.
+        // So after reset stack=[original]. First blur: pushHistory() adds the current canvas (original) -> stack=[original, original] (duplicate!). 
+        // That is wrong. We need to avoid pushing if current canvas equals last.
+        // Better approach: after reset, we set historyStack = [] and push original once as base,
+        // but then every blur we push the current state BEFORE modification, so stack = [original, original] -> undo brings original, still ok.
+        // but duplicate. Let's fix: we will not push original at reset, instead we will keep history empty.
+        // Then first blur: pushHistory() adds original -> stack=[original]. Then blur modifies canvas.
+        // undo -> pops original -> restores. stack empty. undo disabled. Perfect.
+        // So reset should clear history completely.
+        historyStack = [];  // empty, means no undo available until first blur
+        // but we need to have the original for future reset? we already have originalImage.
+        // disable undo button
+        updateUndoButtonState();
+        setInfo('reset to original');
+      }
+
+      // ----- load image and set canvas size -----
+      function loadImage(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            originalImage = img;
+            hasImage = true;
+
+            // set canvas size to image natural size
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            // draw
+            ctx.drawImage(img, 0, 0);
+
+            // reset history and push nothing -> no undo yet
+            historyStack = [];
+            updateUndoButtonState();
+
+            // set info
+            setInfo('image loaded – start blurring', true);
+            // also update brush size display if needed
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ----- apply blur at given canvas coordinates (using brush size) -----
+      function applyBlurAt(clientX, clientY) {
+        if (!hasImage) return;
+
+        // get canvas relative coords
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;   // canvas physical width / css width
+        const scaleY = canvas.height / rect.height;
+
+        // mouse position relative to canvas (css pixels)
+        const cssX = clientX - rect.left;
+        const cssY = clientY - rect.top;
+
+        // convert to canvas pixel coordinates
+        let canvasX = cssX * scaleX;
+        let canvasY = cssY * scaleY;
+
+        // clamp to canvas boundaries
+        canvasX = Math.min(Math.max(canvasX, 0), canvas.width - 1);
+        canvasY = Math.min(Math.max(canvasY, 0), canvas.height - 1);
+
+        // brush size in canvas pixels: adjust based on scale? 
+        // brushSize is in "css-like" pixels? we want consistent visual brush size on screen.
+        // So we scale brushSize by average scale factor to keep visual brush size roughly same.
+        const avgScale = (scaleX + scaleY) / 2;
+        const canvasBrushSize = brushSize * avgScale;
+
+        // calculate square region
+        const half = canvasBrushSize / 2;
+        let startX = Math.round(canvasX - half);
+        let startY = Math.round(canvasY - half);
+        let endX = Math.round(canvasX + half);
+        let endY = Math.round(canvasY + half);
+
+        // clamp to canvas
+        startX = Math.max(0, startX);
+        startY = Math.max(0, startY);
+        endX = Math.min(canvas.width, endX);
+        endY = Math.min(canvas.height, endY);
+
+        const w = endX - startX;
+        const h = endY - startY;
+        if (w <= 0 || h <= 0) return;
+
+        // get image data from region
+        let regionData;
+        try {
+          regionData = ctx.getImageData(startX, startY, w, h);
+        } catch (e) {
+          console.warn('cannot get image data', e);
+          return;
+        }
+
+        const data = regionData.data;
+        const pixelCount = w * h;
+
+        // --- strong pixelation + blur effect (blur faces/details) ---
+        // 1. pixelation (block size depends on brush size, min 4, max 12)
+        const blockSize = Math.max(4, Math.min(12, Math.floor(canvasBrushSize / 6)));
+        // ensure block size not larger than region
+        const effectiveBlock = Math.max(1, Math.min(blockSize, Math.floor(Math.min(w, h) / 2)));
+
+        // copy original data for pixelation reference (avoid in-place mess)
+        const originalData = new Uint8ClampedArray(data);
+
+        // pixelate: for each block, average colors
+        for (let yBlock = 0; yBlock < h; yBlock += effectiveBlock) {
+          for (let xBlock = 0; xBlock < w; xBlock += effectiveBlock) {
+            const blockW = Math.min(effectiveBlock, w - xBlock);
+            const blockH = Math.min(effectiveBlock, h - yBlock);
+
+            let rSum = 0, gSum = 0, bSum = 0, aSum = 0;
+            let count = 0;
+
+            for (let by = 0; by < blockH; by++) {
+              for (let bx = 0; bx < blockW; bx++) {
+                const idx = ((yBlock + by) * w + (xBlock + bx)) * 4;
+                rSum += originalData[idx];
+                gSum += originalData[idx + 1];
+                bSum += originalData[idx + 2];
+                aSum += originalData[idx + 3];
+                count++;
+              }
+            }
+
+            if (count === 0) continue;
+            const rAvg = rSum / count;
+            const gAvg = gSum / count;
+            const bAvg = bSum / count;
+            const aAvg = aSum / count;
+
+            // fill block with average color
+            for (let by = 0; by < blockH; by++) {
+              for (let bx = 0; bx < blockW; bx++) {
+                const idx = ((yBlock + by) * w + (xBlock + bx)) * 4;
+                data[idx] = rAvg;
+                data[idx + 1] = gAvg;
+                data[idx + 2] = bAvg;
+                data[idx + 3] = aAvg;
+              }
+            }
+          }
+        }
+
+        // 2. additional strong blur by averaging 3x3 neighborhood (enhances blur)
+        // clone current pixelated data
+        const blurredData = new Uint8ClampedArray(data);
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const idx = (y * w + x) * 4;
+            let r = 0, g = 0, b = 0, a = 0;
+            // 3x3 kernel
+            for (let dy = -1; dy <= 1; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                const nIdx = ((y + dy) * w + (x + dx)) * 4;
+                r += data[nIdx];
+                g += data[nIdx + 1];
+                b += data[nIdx + 2];
+                a += data[nIdx + 3];
+              }
+            }
+            blurredData[idx] = r / 9;
+            blurredData[idx + 1] = g / 9;
+            blurredData[idx + 2] = b / 9;
+            blurredData[idx + 3] = a / 9;
+          }
+        }
+        // also handle edges simply (copy from pixelated data to avoid dark borders)
+        for (let x = 0; x < w; x++) {
+          const topIdx = (0 * w + x) * 4;
+          const bottomIdx = ((h - 1) * w + x) * 4;
+          blurredData[topIdx] = data[topIdx];
+          blurredData[topIdx + 1] = data[topIdx + 1];
+          blurredData[topIdx + 2] = data[topIdx + 2];
+          blurredData[topIdx + 3] = data[topIdx + 3];
+          blurredData[bottomIdx] = data[bottomIdx];
+          blurredData[bottomIdx + 1] = data[bottomIdx + 1];
+          blurredData[bottomIdx + 2] = data[bottomIdx + 2];
+          blurredData[bottomIdx + 3] = data[bottomIdx + 3];
+        }
+        for (let y = 0; y < h; y++) {
+          const leftIdx = (y * w + 0) * 4;
+          const rightIdx = (y * w + (w - 1)) * 4;
+          blurredData[leftIdx] = data[leftIdx];
+          blurredData[leftIdx + 1] = data[leftIdx + 1];
+          blurredData[leftIdx + 2] = data[leftIdx + 2];
+          blurredData[leftIdx + 3] = data[leftIdx + 3];
+          blurredData[rightIdx] = data[rightIdx];
+          blurredData[rightIdx + 1] = data[rightIdx + 1];
+          blurredData[rightIdx + 2] = data[rightIdx + 2];
+          blurredData[rightIdx + 3] = data[rightIdx + 3];
+        }
+
+        // overwrite regionData data with blurred result
+        regionData.data.set(blurredData);
+
+        // put back into canvas
+        ctx.putImageData(regionData, startX, startY);
+      }
+
+      // ----- drawing event handlers -----
+      function startDrawing(e) {
+        if (!hasImage) {
+          setInfo('upload an image first', false);
+          return;
+        }
+        e.preventDefault(); // avoid unwanted scrolling on touch
+
+        // push current canvas state to history before modification
+        pushHistory();
+
+        isDrawing = true;
+
+        // get pointer position
+        let clientX, clientY;
+        if (e.touches) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+
+        // store last position
+        const rect = canvas.getBoundingClientRect();
+        lastX = clientX;
+        lastY = clientY;
+
+        // apply blur at first point
+        applyBlurAt(clientX, clientY);
+
+        // update undo button
+        updateUndoButtonState();
+      }
+
+      function drawMove(e) {
+        if (!isDrawing || !hasImage) return;
+        e.preventDefault();
+
+        let clientX, clientY;
+        if (e.touches) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+
+        // to make the stroke continuous, interpolate between last and current
+        const steps = 5; // small steps for smoothness
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          const interX = lastX + (clientX - lastX) * t;
+          const interY = lastY + (clientY - lastY) * t;
+          applyBlurAt(interX, interY);
+        }
+
+        lastX = clientX;
+        lastY = clientY;
+      }
+
+      function stopDrawing(e) {
+        if (isDrawing) {
+          e.preventDefault();
+          isDrawing = false;
+          setInfo('brush applied', true);
+          updateUndoButtonState();
+        }
+      }
+
+      // ----- attach events -----
+      canvas.addEventListener('mousedown', startDrawing);
+      canvas.addEventListener('mousemove', drawMove);
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseleave', stopDrawing);
+
+      canvas.addEventListener('touchstart', startDrawing, { passive: false });
+      canvas.addEventListener('touchmove', drawMove, { passive: false });
+      canvas.addEventListener('touchend', stopDrawing);
+      canvas.addEventListener('touchcancel', stopDrawing);
+
+      // prevent context menu on right-click over canvas
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // brush size slider
+      brushSizeInput.addEventListener('input', (e) => {
+        brushSize = Number(e.target.value);
+        brushSizeDisplay.textContent = brushSize + 'px';
+      });
+
+      // image upload
+      imageLoader.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        loadImage(file);
+        // reset file input to allow reloading same file
+        imageLoader.value = '';
+      });
+
+      // undo button
+      undoBtn.addEventListener('click', undo);
+
+      // reset button
+      resetBtn.addEventListener('click', () => {
+        if (originalImage) {
+          resetToOriginal();
+        } else {
+          setInfo('no image loaded', false);
+        }
+      });
+
+      // download button
+      downloadBtn.addEventListener('click', () => {
+        if (!hasImage) {
+          setInfo('no image to download', false);
+          return;
+        }
+        try {
+          const link = document.createElement('a');
+          link.download = `blurred_${Date.now()}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          setInfo('download started');
+        } catch (e) {
+          setInfo('download failed', false);
+        }
+      });
+
+      // initialize undo button disabled
+      updateUndoButtonState();
+
+      // load a default sample image? optional: create a placeholder with text
+      // to make demo usable without uploading, we generate a simple placeholder with text
+      (function createPlaceholder() {
+        // if no image, draw a subtle placeholder canvas
+        canvas.width = 800;
+        canvas.height = 500;
+        ctx.fillStyle = '#1e262e';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = 'bold 28px system-ui, sans-serif';
+        ctx.fillStyle = '#3e5063';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('upload an image', canvas.width/2, canvas.height/2 - 20);
+        ctx.font = '18px system-ui';
+        ctx.fillStyle = '#4c6379';
+        ctx.fillText('then brush to blur faces / details', canvas.width/2, canvas.height/2 + 40);
+
+        // set hasImage = false, but we still want the canvas to show placeholder
+        // originalImage remains null; reset won't work
+        hasImage = false;
+        historyStack = [];
+        updateUndoButtonState();
+        setInfo('no image – upload to start');
+      })();
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPF Housing Usage & Accrued Interest Calculator</title>
+  <!-- Google Font & basic styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f9ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .calculator-card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(0, 67, 156, 0.08);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #003366;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 3px solid #d9e9ff;
+      padding-bottom: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    h1 span {
+      background: #004a99;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-left: auto;
+      letter-spacing: 0.3px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .calculator-card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        flex-wrap: wrap;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e3d66;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .field label i {
+      color: #0066cc;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .field input {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #cbdbe9;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      background: #fbfdff;
+      transition: 0.2s;
+      width: 100%;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #004a99;
+      box-shadow: 0 0 0 3px rgba(0, 74, 153, 0.15);
+      background: #ffffff;
+    }
+
+    .field input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .field input[type="number"]::-webkit-outer-spin-button,
+    .field input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .field .hint {
+      font-size: 0.75rem;
+      color: #5e7c9b;
+      margin-top: 0.15rem;
+      font-weight: 400;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #e2edff, transparent);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .results {
+      background: #eef5fe;
+      border-radius: 1.6rem;
+      padding: 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      border: 1px solid #d1e3fb;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed #b7d1f0;
+      padding-bottom: 0.6rem;
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #1d3e6b;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .result-value {
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #003366;
+      letter-spacing: -0.01em;
+      background: white;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .result-value small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4b688b;
+      margin-left: 0.2rem;
+    }
+
+    .result-highlight {
+      background: #004a99;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      color: white;
+    }
+
+    .result-highlight .label {
+      font-weight: 600;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .result-highlight .value {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .result-highlight .value small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .note {
+      font-size: 0.72rem;
+      color: #6682a3;
+      margin-top: 1.5rem;
+      text-align: center;
+      border-top: 1px solid #d5e4f5;
+      padding-top: 1rem;
+      line-height: 1.5;
+    }
+
+    .note strong {
+      color: #004a99;
+      font-weight: 600;
+    }
+
+    .btn-calc {
+      background: #004a99;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      padding: 0.9rem 1.8rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 12px -4px rgba(0, 74, 153, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #0050a6;
+      margin-top: 0.5rem;
+    }
+
+    .btn-calc:hover {
+      background: #003b7a;
+      box-shadow: 0 10px 18px -6px rgba(0, 74, 153, 0.5);
+      transform: scale(1.01);
+    }
+
+    .btn-calc:active {
+      transform: scale(0.99);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.3rem;
+    }
+
+    .btn-reset {
+      background: white;
+      border: 1.5px solid #b7cce0;
+      color: #1e3d66;
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .btn-reset:hover {
+      background: #e6f0fd;
+      border-color: #8aa9c9;
+    }
+
+    .input-icon {
+      font-size: 1.1rem;
+    }
+
+    .error-msg {
+      color: #b22234;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="calculator-card">
+    <h1>
+      🏠 CPF Housing Usage & Accrued Interest
+      <span>SG</span>
+    </h1>
+
+    <div class="grid-2col">
+      <!-- LEFT: Inputs -->
+      <div class="input-group">
+        <div class="field">
+          <label><i>💰</i> Housing Loan Amount (SGD)</label>
+          <input type="number" id="loanAmount" value="350000" min="0" step="1000" placeholder="e.g. 350000">
+          <div class="hint">Outstanding loan or total CPF used for housing</div>
+        </div>
+
+        <div class="field">
+          <label><i>📅</i> Usage Period (Years)</label>
+          <input type="number" id="years" value="5" min="0" step="0.5" placeholder="e.g. 5">
+          <div class="hint">Number of years CPF has been used for housing</div>
+        </div>
+
+        <div class="field">
+          <label><i>📈</i> CPF Accrued Interest Rate (% p.a.)</label>
+          <input type="number" id="interestRate" value="2.5" min="0" step="0.1" placeholder="e.g. 2.5">
+          <div class="hint">CPF OA interest rate (typically 2.5%)</div>
+        </div>
+
+        <div class="field">
+          <label><i>🏦</i> Outstanding Housing Loan (SGD) <span style="font-weight:400; color:#577b9c;">(optional)</span></label>
+          <input type="number" id="outstandingLoan" value="280000" min="0" step="1000" placeholder="e.g. 280000">
+          <div class="hint">Used to estimate net CPF refund after sale</div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-calc" id="calculateBtn">Calculate ↻</button>
+          <button class="btn-reset" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="results" id="resultsPanel">
+        <div class="result-item">
+          <span class="result-label">💸 Total CPF Used</span>
+          <span class="result-value" id="totalCpfUsed">S$350,000</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">📊 Accrued Interest</span>
+          <span class="result-value" id="accruedInterest">S$46,156</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">🔹 Total CPF + Interest</span>
+          <span class="result-value" id="totalWithInterest">S$396,156</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">🏡 Outstanding Loan</span>
+          <span class="result-value" id="outstandingDisplay">S$280,000</span>
+        </div>
+
+        <div class="result-highlight">
+          <span class="label">💰 Estimated Net CPF Refund</span>
+          <span class="value" id="netRefund">S$116,156</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>ℹ️ How it works:</strong> Accrued interest is calculated on the CPF amount used for housing at the given rate over the usage period (simple interest). 
+      Net CPF Refund = (Total CPF Used + Accrued Interest) − Outstanding Housing Loan. <br>
+      * This is an estimation tool. Actual CPF accrued interest and refunds depend on CPF board’s computation and your specific case.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const loanAmountInput = document.getElementById('loanAmount');
+      const yearsInput = document.getElementById('years');
+      const interestRateInput = document.getElementById('interestRate');
+      const outstandingLoanInput = document.getElementById('outstandingLoan');
+
+      const totalCpfUsedSpan = document.getElementById('totalCpfUsed');
+      const accruedInterestSpan = document.getElementById('accruedInterest');
+      const totalWithInterestSpan = document.getElementById('totalWithInterest');
+      const outstandingDisplaySpan = document.getElementById('outstandingDisplay');
+      const netRefundSpan = document.getElementById('netRefund');
+
+      const calculateBtn = document.getElementById('calculateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Format as SGD currency with no decimals (or maybe 2 decimal? use 0 for readability)
+      function formatSGD(amount) {
+        if (isNaN(amount) || amount === null) amount = 0;
+        return new Intl.NumberFormat('en-SG', {
+          style: 'currency',
+          currency: 'SGD',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      // Also a slightly different version if negative - handle sign gracefully
+      function formatSGDWithSign(amount) {
+        if (isNaN(amount) || amount === null) amount = 0;
+        return new Intl.NumberFormat('en-SG', {
+          style: 'currency',
+          currency: 'SGD',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        }).format(amount);
+      }
+
+      // Core calculation function
+      function calculate() {
+        // Parse inputs with fallback
+        let loanAmount = parseFloat(loanAmountInput.value);
+        let years = parseFloat(yearsInput.value);
+        let interestRate = parseFloat(interestRateInput.value);
+        let outstandingLoan = parseFloat(outstandingLoanInput.value);
+
+        // Validation / default zero if empty or NaN
+        if (isNaN(loanAmount) || loanAmount < 0) loanAmount = 0;
+        if (isNaN(years) || years < 0) years = 0;
+        if (isNaN(interestRate) || interestRate < 0) interestRate = 0;
+        if (isNaN(outstandingLoan) || outstandingLoan < 0) outstandingLoan = 0;
+
+        // 1. Total CPF used = loanAmount (principal)
+        const totalCpfUsed = loanAmount;
+
+        // 2. Accrued interest = simple interest over the period
+        // Formula: interest = principal * rate/100 * years
+        const interestDecimal = interestRate / 100;
+        const accruedInterest = totalCpfUsed * interestDecimal * years;
+
+        // 3. Total CPF + interest
+        const totalWithInterest = totalCpfUsed + accruedInterest;
+
+        // 4. Net refund = total with interest - outstanding loan (can be negative, but we display as is)
+        let netRefund = totalWithInterest - outstandingLoan;
+
+        // Update UI
+        totalCpfUsedSpan.textContent = formatSGD(totalCpfUsed);
+        accruedInterestSpan.textContent = formatSGD(accruedInterest);
+        totalWithInterestSpan.textContent = formatSGD(totalWithInterest);
+        outstandingDisplaySpan.textContent = formatSGD(outstandingLoan);
+        netRefundSpan.textContent = formatSGDWithSign(netRefund);
+
+        // Add small visual cue if net refund negative (optional: change color)
+        if (netRefund < 0) {
+          netRefundSpan.style.color = '#ffd966'; // light yellow on blue background
+        } else {
+          netRefundSpan.style.color = 'white';
+        }
+      }
+
+      // Reset to default values (initial values)
+      function resetToDefaults() {
+        loanAmountInput.value = 350000;
+        yearsInput.value = 5;
+        interestRateInput.value = 2.5;
+        outstandingLoanInput.value = 280000;
+        calculate(); // update results
+      }
+
+      // Attach event listeners
+      calculateBtn.addEventListener('click', calculate);
+
+      resetBtn.addEventListener('click', resetToDefaults);
+
+      // Also recalc when user changes any input? That could be nice but might be too jumpy, but we want live update?
+      // The user can click calculate, but also we can add "input" event for real-time. I'll add input events with debounce.
+      // But for simplicity, we'll just add change event (loses focus) or input? Use input for immediate feedback but it might be fine.
+      // I'll add 'input' event to all fields with a small debounce.
+      function debounce(func, delay) {
+        let timer;
+        return function(...args) {
+          clearTimeout(timer);
+          timer = setTimeout(() => func.apply(this, args), delay);
+        };
+      }
+
+      const debouncedCalculate = debounce(calculate, 250);
+
+      loanAmountInput.addEventListener('input', debouncedCalculate);
+      yearsInput.addEventListener('input', debouncedCalculate);
+      interestRateInput.addEventListener('input', debouncedCalculate);
+      outstandingLoanInput.addEventListener('input', debouncedCalculate);
+
+      // Initial calculation on page load
+      calculate();
+
+      // Also add enter key support on any input to trigger calculate immediately
+      const inputs = [loanAmountInput, yearsInput, interestRateInput, outstandingLoanInput];
+      inputs.forEach(inp => {
+        inp.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            calculate();
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

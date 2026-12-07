@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Maker · random teams</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f7 100%);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #0b2a3c;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -10px rgba(0, 20, 30, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            max-width: 1000px;
+            width: 100%;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #0d3e5c;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #4f6d7f;
+            margin-bottom: 2rem;
+            border-left: 4px solid #46b3e6;
+            padding-left: 1rem;
+            font-weight: 400;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
+            color: #1e4a66;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        label i {
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border-radius: 1.5rem;
+            border: 1.5px solid #cbdde9;
+            background: white;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-family: 'Inter', system-ui, sans-serif;
+            resize: vertical;
+            min-height: 150px;
+            box-shadow: 0 4px 12px rgba(0, 20, 30, 0.02);
+            transition: border 0.15s, box-shadow 0.15s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #46b3e6;
+            box-shadow: 0 0 0 4px rgba(70, 179, 230, 0.15);
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .size-control {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1 1 200px;
+        }
+
+        .size-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: white;
+            padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+            border-radius: 3rem;
+            border: 1.5px solid #cbdde9;
+            box-shadow: 0 4px 12px rgba(0, 20, 30, 0.02);
+        }
+
+        .size-input-wrapper span {
+            font-weight: 500;
+            color: #2b5b7a;
+            white-space: nowrap;
+        }
+
+        input[type="number"] {
+            padding: 0.8rem 0.5rem;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 80px;
+            text-align: center;
+            border-radius: 2rem;
+            background: #f0f7fc;
+            color: #0b2a3c;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input[type="number"]:focus {
+            outline: 2px solid #46b3e6;
+            outline-offset: 2px;
+            background: white;
+        }
+
+        .btn {
+            border: none;
+            background: #0d3e5c;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 1rem 1.8rem;
+            border-radius: 3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 10px 20px -8px rgba(13, 62, 92, 0.4);
+            letter-spacing: 0.01em;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn:hover {
+            background: #1a557a;
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -8px rgba(13, 62, 92, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn.secondary {
+            background: white;
+            color: #0d3e5c;
+            border: 1.5px solid #b9d2e3;
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.05);
+        }
+
+        .btn.secondary:hover {
+            background: #f2faff;
+            border-color: #46b3e6;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .teams-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-top: 0.75rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 1.3rem 1.2rem;
+            box-shadow: 0 10px 20px -8px rgba(0, 40, 60, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.1s ease;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .team-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 25px -10px rgba(0, 60, 90, 0.2);
+        }
+
+        .team-header {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0d3e5c;
+            padding-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #d7e9f3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .team-member-count {
+            background: #e2f0f9;
+            border-radius: 2rem;
+            padding: 0.2rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e5e7e;
+        }
+
+        .member-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .member-list li {
+            background: #f5faff;
+            padding: 0.55rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #173e55;
+            border-left: 3px solid #46b3e6;
+            word-break: break-word;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: background 0.1s;
+        }
+
+        .member-list li:hover {
+            background: #e2f0f9;
+        }
+
+        .member-badge {
+            font-size: 0.75rem;
+            background: #d4e8f5;
+            color: #0d3e5c;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: #f6fbfe;
+            border-radius: 2rem;
+            color: #3a657e;
+            font-size: 1rem;
+            border: 1.5px dashed #b9d2e3;
+            margin-top: 0.5rem;
+        }
+
+        .empty-state span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7795a8;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-message {
+            background: #ffeaea;
+            color: #b33b3b;
+            padding: 0.9rem 1.3rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0.5rem 0 0;
+            border-left: 5px solid #d95b5b;
+        }
+
+        .shuffle-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: #5f7e92;
+            background: #f0f7fc;
+            padding: 0.3rem 0.9rem;
+            border-radius: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 0.8rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            .row { gap: 1rem; }
+            .btn { padding: 0.9rem 1.4rem; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="card">
+        <h1>
+            <span>👥</span> Group Maker
+        </h1>
+        <div class="subtitle">
+            Paste a class list · choose group size · get random teams
+        </div>
+
+        <!-- Class list input -->
+        <div class="input-group">
+            <label for="studentList">
+                <i>📋</i> Class list <span style="font-weight:400; color:#5f7e92; margin-left:0.2rem;">(one name per line)</span>
+            </label>
+            <textarea id="studentList" placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana&#10;Ethan&#10;Fiona&#10;George&#10;Hannah&#10;..."></textarea>
+        </div>
+
+        <!-- Controls row -->
+        <div class="row">
+            <div class="size-control">
+                <label for="groupSize"><i>🔢</i> Group size</label>
+                <div class="size-input-wrapper">
+                    <span>👥</span>
+                    <input type="number" id="groupSize" value="3" min="1" max="50" step="1">
+                    <span style="font-weight:400; color:#5f7e92;">students / group</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                <button class="btn" id="generateBtn">
+                    🎲 Generate groups
+                </button>
+                <button class="btn secondary" id="reshuffleBtn" title="Shuffle again">
+                    🔄 Shuffle
+                </button>
+            </div>
+        </div>
+
+        <!-- Error message placeholder -->
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <!-- Teams output -->
+        <div class="teams-container">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <h2 style="font-size: 1.3rem; font-weight: 600; color: #1e4a66; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🏆</span> Teams
+                </h2>
+                <span class="shuffle-hint" id="teamCountHint">— groups</span>
+            </div>
+            <div id="teamsGrid" class="teams-grid">
+                <!-- Empty state default -->
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <span>✨</span>
+                    Paste your class list, set a group size, and click <strong>Generate groups</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            ⚡ Every shuffle creates new random teams · no data leaves your browser
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const studentListEl = document.getElementById('studentList');
+            const groupSizeEl = document.getElementById('groupSize');
+            const generateBtn = document.getElementById('generateBtn');
+            const reshuffleBtn = document.getElementById('reshuffleBtn');
+            const teamsGrid = document.getElementById('teamsGrid');
+            const errorMessage = document.getElementById('errorMessage');
+            const teamCountHint = document.getElementById('teamCountHint');
+
+            // Store last parsed names (for reshuffle without re-parsing the same list unless it changed)
+            let lastNames = [];
+            let lastGroupSize = 0;
+
+            // Helper: clear error
+            function clearError() {
+                errorMessage.style.display = 'none';
+                errorMessage.textContent = '';
+            }
+
+            // Helper: show error
+            function showError(msg) {
+                errorMessage.textContent = msg;
+                errorMessage.style.display = 'block';
+            }
+
+            // Parse names from textarea: split by newline, trim, filter empty
+            function parseNames() {
+                const raw = studentListEl.value;
+                const lines = raw.split(/\r?\n/);
+                const names = lines
+                    .map(line => line.trim())
+                    .filter(name => name.length > 0);
+                return names;
+            }
+
+            // Validate group size: integer >= 1
+            function getValidGroupSize() {
+                const rawVal = groupSizeEl.value.trim();
+                if (rawVal === '') return null;
+                const num = Number(rawVal);
+                if (!Number.isInteger(num) || num < 1) return null;
+                return num;
+            }
+
+            // Shuffle array (Fisher–Yates)
+            function shuffleArray(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            // Split names into groups of given size (last group may be smaller)
+            function splitIntoGroups(names, size) {
+                if (names.length === 0) return [];
+                const groups = [];
+                for (let i = 0; i < names.length; i += size) {
+                    groups.push(names.slice(i, i + size));
+                }
+                return groups;
+            }
+
+            // Render teams to the UI
+            function renderTeams(groups) {
+                if (!groups || groups.length === 0) {
+                    teamsGrid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <span>📭</span>
+                            No students to group. Paste a list above.
+                        </div>`;
+                    teamCountHint.textContent = '0 groups';
+                    return;
+                }
+
+                const totalGroups = groups.length;
+                teamCountHint.textContent = `${totalGroups} group${totalGroups !== 1 ? 's' : ''}`;
+
+                let html = '';
+                groups.forEach((group, index) => {
+                    const membersCount = group.length;
+                    html += `
+                        <div class="team-card">
+                            <div class="team-header">
+                                <span>Team ${index + 1}</span>
+                                <span class="team-member-count">${membersCount} 👤</span>
+                            </div>
+                            <ul class="member-list">
+                                ${group.map((name, idx) => `
+                                    <li>
+                                        <span class="member-badge">${idx + 1}</span>
+                                        ${escapeHtml(name)}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+
+                teamsGrid.innerHTML = html;
+            }
+
+            // Simple HTML escape for names (avoid XSS)
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // Main generate function (using current textarea + group size)
+            function generateFromInput() {
+                clearError();
+
+                const names = parseNames();
+                if (names.length === 0) {
+                    showError('Please enter at least one student name (one per line).');
+                    teamsGrid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <span>📝</span>
+                            Paste a class list to get started.
+                        </div>`;
+                    teamCountHint.textContent = '0 groups';
+                    lastNames = [];
+                    lastGroupSize = 0;
+                    return;
+                }
+
+                const size = getValidGroupSize();
+                if (size === null) {
+                    showError('Group size must be a whole number ≥ 1.');
+                    return;
+                }
+
+                // Save for reshuffle
+                lastNames = [...names];
+                lastGroupSize = size;
+
+                // Shuffle and split
+                const shuffled = shuffleArray(names);
+                const groups = splitIntoGroups(shuffled, size);
+                renderTeams(groups);
+            }
+
+            // Reshuffle using last saved names & size (if valid), else generate from input
+            function reshuffle() {
+                clearError();
+
+                // If no last names or textarea was modified significantly, regenerate from input
+                const currentNames = parseNames();
+                const currentSize = getValidGroupSize();
+
+                // If current list is empty → use last if exists, else error
+                if (currentNames.length === 0 && lastNames.length === 0) {
+                    showError('Nothing to shuffle. Paste a class list first.');
+                    return;
+                }
+
+                // Prefer current textarea if it has valid names and size, otherwise fallback to last
+                let namesToUse = currentNames;
+                let sizeToUse = currentSize;
+
+                // If current size is invalid or current list empty, try last saved
+                if (namesToUse.length === 0 || sizeToUse === null) {
+                    if (lastNames.length > 0 && lastGroupSize >= 1) {
+                        namesToUse = lastNames;
+                        sizeToUse = lastGroupSize;
+                    } else {
+                        if (namesToUse.length === 0) {
+                            showError('No students to shuffle. Please enter names.');
+                        } else {
+                            showError('Group size must be a whole number ≥ 1.');
+                        }
+                        return;
+                    }
+                }
+
+                // Final validation
+                if (namesToUse.length === 0) {
+                    showError('No students to group.');
+                    return;
+                }
+                if (sizeToUse === null || sizeToUse < 1) {
+                    showError('Group size must be a whole number ≥ 1.');
+                    return;
+                }
+
+                // Update last saved (in case we used fallback or current)
+                lastNames = [...namesToUse];
+                lastGroupSize = sizeToUse;
+
+                // Shuffle and render
+                const shuffled = shuffleArray(namesToUse);
+                const groups = splitIntoGroups(shuffled, sizeToUse);
+                renderTeams(groups);
+            }
+
+            // Event listeners
+            generateBtn.addEventListener('click', generateFromInput);
+            reshuffleBtn.addEventListener('click', reshuffle);
+
+            // Optional: pressing Enter in group size field triggers generate
+            groupSizeEl.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    generateFromInput();
+                }
+            });
+
+            // Automatically clear error when user types in textarea
+            studentListEl.addEventListener('input', clearError);
+
+            // Initialize hint and empty state
+            (function init() {
+                teamCountHint.textContent = '0 groups';
+                // Set a friendly default textarea example (optional)
+                if (studentListEl.value.trim() === '') {
+                    // uncomment next line if you want a sample list
+                    // studentListEl.placeholder = 'Alice\nBob\nCharlie\nDiana\nEthan\nFiona\nGeorge\nHannah';
+                }
+            })();
+
+        })();
+    </script>
+</body>
+</html>

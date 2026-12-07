@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF page numbers · Cloudflare ready</title>
+  <!-- PDF-lib for modifying PDFs, and fontkit for custom fonts (optional) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <!-- Fontkit is not strictly required for standard fonts, but we keep it for robustness -->
+  <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 30, 0.25), 0 8px 18px -6px rgba(0, 0, 0, 0.1);
+      max-width: 700px;
+      width: 100%;
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b2b3d;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    h1 span {
+      background: #0b2b3d;
+      color: white;
+      font-size: 1rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .subhead {
+      font-size: 1rem;
+      color: #3e5e70;
+      margin-bottom: 2rem;
+      border-left: 4px solid #2b8cbe;
+      padding-left: 1rem;
+    }
+    .upload-area {
+      border: 2px dashed #b9d2e3;
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: #fafdff;
+      transition: all 0.15s;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+    }
+    .upload-area:hover {
+      border-color: #2b8cbe;
+      background: #f2f9ff;
+    }
+    .upload-area.dragover {
+      border-color: #1d6f95;
+      background: #e3f0fa;
+      box-shadow: 0 0 0 4px rgba(43, 140, 190, 0.15);
+    }
+    .upload-icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      color: #2b8cbe;
+    }
+    .upload-text {
+      font-weight: 500;
+      color: #1d4e66;
+      margin-bottom: 0.25rem;
+    }
+    .upload-hint {
+      font-size: 0.85rem;
+      color: #6c8b9c;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e7f0f7;
+      padding: 0.85rem 1.2rem;
+      border-radius: 1rem;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+      color: #16394c;
+      font-weight: 500;
+    }
+    .file-badge {
+      background: #ffffff;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      color: #0b2b3d;
+    }
+    .file-badge.empty {
+      background: #d9e5ee;
+      color: #5c7d90;
+      font-style: italic;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin: 1.5rem 0 1.8rem;
+    }
+    .position-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .position-selector label {
+      font-weight: 500;
+      color: #1d4e66;
+      font-size: 0.95rem;
+    }
+    .position-selector select {
+      padding: 0.6rem 1.8rem 0.6rem 1rem;
+      border-radius: 60px;
+      border: 1.5px solid #cbdae6;
+      background: white;
+      font-weight: 500;
+      color: #0b2b3d;
+      font-size: 0.95rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233e5e70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+    }
+    .position-selector select:focus {
+      outline: none;
+      border-color: #2b8cbe;
+      box-shadow: 0 0 0 3px rgba(43, 140, 190, 0.2);
+    }
+    .btn {
+      background: #0b2b3d;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: all 0.15s;
+      box-shadow: 0 8px 18px -8px rgba(11, 43, 61, 0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn:hover:not(:disabled) {
+      background: #12455f;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -10px #0b2b3d;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 4px 10px -6px #0b2b3d;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+      background: #587687;
+    }
+    .btn-secondary {
+      background: white;
+      color: #0b2b3d;
+      border: 1.5px solid #cbdae6;
+      box-shadow: 0 4px 10px -8px rgba(0,0,0,0.1);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #f2f9ff;
+      border-color: #2b8cbe;
+      color: #0b2b3d;
+      box-shadow: 0 8px 16px -10px #2b8cbe;
+    }
+    .status {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      min-height: 2rem;
+      padding: 0.5rem 0;
+      color: #1d4e66;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .status.error {
+      color: #b13e3e;
+    }
+    .status.success {
+      color: #1f7a4a;
+    }
+    .spinner {
+      display: inline-block;
+      width: 1.2rem;
+      height: 1.2rem;
+      border: 2.5px solid rgba(43, 140, 190, 0.2);
+      border-top-color: #2b8cbe;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .footer-note {
+      font-size: 0.8rem;
+      color: #7b98aa;
+      text-align: center;
+      margin-top: 1.8rem;
+      border-top: 1px solid #d9e5ee;
+      padding-top: 1rem;
+    }
+    .footer-note a {
+      color: #2b8cbe;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <h1>
+      📄 Page numbers
+      <span>PDF</span>
+    </h1>
+    <div class="subhead">
+      Add clean page numbers to any PDF. Works entirely in your browser — no uploads.
+    </div>
+
+    <!-- Upload area -->
+    <div class="upload-area" id="dropZone">
+      <div class="upload-icon">⬆️</div>
+      <div class="upload-text">Drop your PDF here or click to browse</div>
+      <div class="upload-hint">Only .pdf files · processed locally</div>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf">
+    </div>
+
+    <!-- File info -->
+    <div class="info-row">
+      <span>📎 Selected file</span>
+      <span class="file-badge empty" id="fileName">No file chosen</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="position-selector">
+        <label for="positionSelect">Position:</label>
+        <select id="positionSelect">
+          <option value="bottom-center" selected>Bottom center</option>
+          <option value="bottom-right">Bottom right</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="top-center">Top center</option>
+          <option value="top-right">Top right</option>
+          <option value="top-left">Top left</option>
+        </select>
+      </div>
+      <button class="btn" id="processBtn" disabled>
+        <span>✏️</span> Add page numbers
+      </button>
+      <button class="btn btn-secondary" id="resetBtn" disabled>
+        <span>↺</span> Reset
+      </button>
+    </div>
+
+    <!-- Status message -->
+    <div class="status" id="statusMessage">
+      <span>Ready when you are.</span>
+    </div>
+
+    <!-- Download area (button appears after processing) -->
+    <div id="downloadSection" class="hidden" style="margin-top: 1rem;">
+      <button class="btn" id="downloadBtn" style="width: 100%;">
+        <span>⬇️</span> Download PDF with page numbers
+      </button>
+    </div>
+
+    <div class="footer-note">
+      Built with <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a> · Works on Cloudflare Pages & any static host
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --- DOM elements ---
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const fileNameEl = document.getElementById('fileName');
+      const processBtn = document.getElementById('processBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const positionSelect = document.getElementById('positionSelect');
+      const statusMessage = document.getElementById('statusMessage');
+      const downloadSection = document.getElementById('downloadSection');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      // --- state ---
+      let currentFile = null;           // original File object
+      let processedPdfBytes = null;     // Uint8Array of modified PDF
+      let processedFileName = '';       // suggested filename
+
+      // --- helpers ---
+      function setStatus(message, type = 'info', isLoading = false) {
+        statusMessage.innerHTML = '';
+        statusMessage.className = 'status';
+        if (type === 'error') statusMessage.classList.add('error');
+        if (type === 'success') statusMessage.classList.add('success');
+        
+        if (isLoading) {
+          const spinner = document.createElement('span');
+          spinner.className = 'spinner';
+          statusMessage.appendChild(spinner);
+        }
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+        statusMessage.appendChild(textSpan);
+      }
+
+      function clearStatus() {
+        statusMessage.innerHTML = '<span>Ready when you are.</span>';
+        statusMessage.className = 'status';
+      }
+
+      function resetUI() {
+        // Reset file & buttons
+        currentFile = null;
+        processedPdfBytes = null;
+        processedFileName = '';
+        fileInput.value = '';
+        fileNameEl.textContent = 'No file chosen';
+        fileNameEl.classList.add('empty');
+        processBtn.disabled = true;
+        resetBtn.disabled = true;
+        downloadSection.classList.add('hidden');
+        clearStatus();
+        // Remove any leftover download href
+        downloadBtn.removeAttribute('href');
+        downloadBtn.removeAttribute('download');
+      }
+
+      // --- read file as arrayBuffer ---
+      function readFileAsArrayBuffer(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.onerror = (e) => reject(new Error('Failed to read file'));
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      // --- core: add page numbers using pdf-lib ---
+      async function addPageNumbersToPdf(pdfBytes, position) {
+        const { PDFDocument, rgb, StandardFonts } = PDFLib;
+        // 1. Load document
+        const pdfDoc = await PDFDocument.load(pdfBytes);
+        // 2. Embed standard font (Helvetica, bold for better visibility)
+        const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        // 3. Get pages array
+        const pages = pdfDoc.getPages();
+        const total = pages.length;
+
+        // 4. Iterate over each page
+        for (let i = 0; i < total; i++) {
+          const page = pages[i];
+          const { width, height } = page.getSize();
+          const pageNumber = i + 1;
+          const text = `${pageNumber} / ${total}`;
+          const fontSize = 12;
+          const textWidth = font.widthOfTextAtSize(text, fontSize);
+          const textHeight = font.heightAtSize(fontSize);
+
+          // Margins and coordinates
+          const margin = 40;  // points from edge
+          let x, y;
+
+          // Vertical position: 'top' => near top, 'bottom' => near bottom
+          const isTop = position.startsWith('top');
+          // Horizontal alignment: left, center, right
+          const align = position.split('-')[1]; // 'left', 'center', 'right'
+
+          // Y coordinate (pdf-lib origin is bottom-left)
+          if (isTop) {
+            // Top: leave some space above text
+            y = height - margin - textHeight;
+          } else {
+            // Bottom
+            y = margin;
+          }
+
+          // X coordinate based on alignment
+          if (align === 'left') {
+            x = margin;
+          } else if (align === 'center') {
+            x = (width - textWidth) / 2;
+          } else { // right
+            x = width - margin - textWidth;
+          }
+
+          // Draw text with a subtle semi-transparent background for readability?
+          // We'll just draw solid dark gray text (rgb 0.15, 0.15, 0.15)
+          page.drawText(text, {
+            x,
+            y,
+            size: fontSize,
+            font: font,
+            color: rgb(0.15, 0.15, 0.15),
+          });
+        }
+
+        // 5. Save PDF with compressed output
+        const modifiedBytes = await pdfDoc.save({ useObjectStreams: true });
+        return modifiedBytes;
+      }
+
+      // --- handle file selection ---
+      async function handleFile(file) {
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          setStatus('Please select a PDF file.', 'error');
+          return;
+        }
+
+        // Reset previous processed data
+        processedPdfBytes = null;
+        processedFileName = '';
+        downloadSection.classList.add('hidden');
+        downloadBtn.removeAttribute('href');
+        downloadBtn.removeAttribute('download');
+
+        currentFile = file;
+        fileNameEl.textContent = file.name;
+        fileNameEl.classList.remove('empty');
+        processBtn.disabled = false;
+        resetBtn.disabled = false;
+        setStatus(`Loaded: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, 'info');
+      }
+
+      // --- process pdf (add page numbers) ---
+      async function processPdf() {
+        if (!currentFile) {
+          setStatus('No file selected.', 'error');
+          return;
+        }
+
+        const position = positionSelect.value;
+        setStatus('Adding page numbers…', 'info', true);
+        processBtn.disabled = true;
+        downloadSection.classList.add('hidden');
+
+        try {
+          // Read file
+          const arrayBuffer = await readFileAsArrayBuffer(currentFile);
+          // Add page numbers
+          const modifiedBytes = await addPageNumbersToPdf(arrayBuffer, position);
+
+          // Store results
+          processedPdfBytes = modifiedBytes;
+          // Build output filename
+          const baseName = currentFile.name.replace(/\.pdf$/i, '');
+          processedFileName = `${baseName}_numbered.pdf`;
+
+          // Show download section
+          downloadSection.classList.remove('hidden');
+          setStatus(`✅ Page numbers added (${position.replace('-', ' ')}). Ready to download.`, 'success');
+        } catch (err) {
+          console.error(err);
+          setStatus(`❌ Error: ${err.message || 'Could not process PDF.'}`, 'error');
+          downloadSection.classList.add('hidden');
+        } finally {
+          processBtn.disabled = false;
+        }
+      }
+
+      // --- trigger download ---
+      function downloadProcessed() {
+        if (!processedPdfBytes) {
+          setStatus('No processed PDF available. Please add page numbers first.', 'error');
+          return;
+        }
+        // Create Blob and download link
+        const blob = new Blob([processedPdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = processedFileName || 'numbered.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        // Revoke after a short delay
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus(`⬇️ Download started: ${processedFileName}`, 'success');
+      }
+
+      // --- event listeners ---
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleFile(files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      processBtn.addEventListener('click', processPdf);
+
+      resetBtn.addEventListener('click', () => {
+        resetUI();
+        // Also clear any object URLs if needed (no persistent URL)
+      });
+
+      downloadBtn.addEventListener('click', downloadProcessed);
+
+      // Prevent default drag behaviors on window (avoid browser opening PDF)
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // Optional: if position changes after processing, hide download to avoid confusion
+      positionSelect.addEventListener('change', () => {
+        if (processedPdfBytes) {
+          setStatus('Position changed. Click "Add page numbers" to regenerate.', 'info');
+          downloadSection.classList.add('hidden');
+          processedPdfBytes = null;
+          processedFileName = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

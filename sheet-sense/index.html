@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SheetSense — Instant Excel Insights</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root {
+    --bg: #0f172a; 
+    --card: #1e293b; 
+    --accent: #38bdf8; 
+    --text: #e2e8f0; 
+    --muted: #94a3b8; 
+    --border: #334155;
+  }
+  
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  body { 
+    font-family: system-ui, -apple-system, sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+    min-height: 100vh; 
+    padding: 2rem 1rem; 
+  }
+
+  header { text-align: center; margin-bottom: 1.5rem; }
+  header h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
+  header p { color: var(--muted); }
+  
+  main { max-width: 1200px; margin: 0 auto; }
+  
+  #drop-label { 
+    display: block; 
+    border: 2px dashed var(--accent); 
+    border-radius: 12px; 
+    padding: 2.5rem 1rem; 
+    text-align: center; 
+    cursor: pointer; 
+    transition: background 0.2s; 
+  }
+  #drop-label:hover, #drop-label.dragover { background: rgba(56,189,248,0.1); }
+  #drop-label span { display: block; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  #drop-label small { color: var(--muted); }
+  #status { text-align: center; color: var(--muted); margin-top: 0.75rem; font-size: 0.9rem; }
+
+  #sheet-tabs { display: flex; gap: 0.5rem; margin: 1.5rem 0 1rem; flex-wrap: wrap; }
+  .sheet-tab { 
+    padding: 0.5rem 1rem; 
+    border-radius: 6px; 
+    background: var(--card); 
+    color: var(--muted); 
+    border: none; 
+    cursor: pointer; 
+    font-size: 0.9rem; 
+  }
+  .sheet-tab.active { background: var(--accent); color: #0f172a; font-weight: 600; }
+
+  /* 
+   * PURE VERTICAL LAYOUT
+   * Everything is stacked top-to-bottom. 
+   * No flexbox row, no grid. 
+   */
+  #picker {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .picker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%; /* Strict 100% width */
+  }
+  
+  .picker-field label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  
+  /* Standard Native Select, forced to fit */
+  .picker-field select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .picker-field select:focus { outline: 2px solid var(--accent); }
+
+  /* Buttons Container */
+  .picker-controls { 
+    display: flex; 
+    flex-direction: row;
+    align-items: center; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+  }
+
+  .btn { 
+    background: var(--accent); 
+    color: #0f172a; 
+    border: none; 
+    border-radius: 6px; 
+    padding: 0.6rem 1.1rem; 
+    font-weight: 600; 
+    cursor: pointer; 
+    font-size: 0.9rem; 
+    white-space: nowrap; 
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.secondary { background: var(--border); color: var(--text); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .toggle-field { display: flex; align-items: center; gap: 0.5rem; }
+  .toggle-field input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); }
+  .toggle-field label { font-size: 0.85rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+
+  /* Summary Cards */
+  #summary-cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); 
+    gap: 1rem; 
+    margin-bottom: 1rem; 
+  }
+  .card { background: var(--card); border-radius: 8px; padding: 1rem; }
+  .card h3 { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem; }
+  .card .value { font-size: 1.5rem; font-weight: 700; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* Charts */
+  #charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+  .chart-box { background: var(--card); border-radius: 8px; padding: 1rem; }
+  .chart-box h3 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent); }
+  .chart-box .chart { width: 100%; height: 320px; }
+  .chart-box.full { grid-column: 1 / -1; }
+  .chart-box.full .chart { height: 480px; }
+
+  .hint { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 1rem; }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+  <h1>📊 SheetSense</h1>
+  <p>Drop a spreadsheet — get instant insights &amp; charts.</p>
+</header>
+
+<main>
+  <section id="upload-zone">
+    <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden />
+    <label for="file-input" id="drop-label">
+      <span>Click or drag &amp; drop your spreadsheet here</span>
+      <small>.xlsx · .xls · .csv</small>
+    </label>
+    <div id="status"></div>
+  </section>
+
+  <section id="results" hidden>
+    <div id="sheet-tabs"></div>
+
+    <div id="picker">
+      <div class="picker-field">
+        <label for="num-select">Numeric column</label>
+        <select id="num-select"></select>
+      </div>
+      
+      <div class="picker-field">
+        <label for="cat-select">Category column</label>
+        <select id="cat-select"></select>
+      </div>
+      
+      <div class="picker-controls">
+        <div class="toggle-field">
+          <input type="checkbox" id="outlier-toggle" />
+          <label for="outlier-toggle">Exclude outliers</label>
+        </div>
+        <button class="btn" id="refresh-btn">Refresh</button>
+        <button class="btn secondary" id="export-btn">⬇ Export PNG</button>
+      </div>
+    </div>
+
+    <div id="summary-cards"></div>
+    <div id="charts"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fileInput = $('file-input');
+const dropLabel = $('drop-label');
+const statusEl = $('status');
+const results = $('results');
+const sheetTabs = $('sheet-tabs');
+const summaryCards = $('summary-cards');
+const chartsEl = $('charts');
+const numSelect = $('num-select');
+const catSelect = $('cat-select');
+const outlierToggle = $('outlier-toggle');
+
+let workbook = null;
+let activeSheet = null;
+let rows = [];
+let filteredRows = [];
+let numericCols = [];
+let categoryCols = [];
+let dateCols = [];
+const chartInstances = [];
+let scatterChartInstance = null;
+
+fileInput.addEventListener('change', e => e.target.files[0] && handleFile(e.target.files[0]));
+['dragover', 'dragenter'].forEach(evt => dropLabel.addEventListener(evt, e => { e.preventDefault(); dropLabel.classList.add('dragover'); }));
+['dragleave', 'drop'].forEach(evt => dropLabel.addEventListener(evt, e => { e.preventDefault(); dropLabel.classList.remove('dragover'); }));
+dropLabel.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+
+async function handleFile(file) {
+  try {
+    statusEl.textContent = `Reading ${file.name}…`;
+    const data = await file.arrayBuffer();
+    const isCSV = /\.csv$/i.test(file.name);
+    workbook = XLSX.read(data, { type: 'array', cellDates: true, ...(isCSV && { raw: false, codepage: 65001 }) });
+    if (!workbook.SheetNames.length) throw new Error('No sheets found.');
+    results.hidden = false;
+    statusEl.textContent = `Loaded ${file.name}${isCSV ? ' (CSV)' : ''}`;
+    loadSheet(workbook.SheetNames[0]);
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = `Error: ${err.message}`;
+    results.hidden = true;
+  }
+}
+
+function renderSheetTabs() {
+  sheetTabs.innerHTML = '';
+  workbook.SheetNames.forEach(name => {
+    const btn = document.createElement('button');
+    btn.className = 'sheet-tab' + (name === activeSheet ? ' active' : '');
+    btn.textContent = name;
+    btn.onclick = () => loadSheet(name);
+    sheetTabs.appendChild(btn);
+  });
+}
+
+function loadSheet(name) {
+  activeSheet = name;
+  renderSheetTabs();
+  rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { defval: null });
+  if (!rows.length) {
+    summaryCards.innerHTML = '<p class="hint">This sheet is empty.</p>';
+    chartsEl.innerHTML = '';
+    return;
+  }
+  analyzeColumns();
+  populatePickers();
+  renderDashboard();
+}
+
+function analyzeColumns() {
+  const cols = Object.keys(rows[0]).map(c => c.replace(/^\ufeff/, ''));
+  numericCols = []; categoryCols = []; dateCols = [];
+  cols.forEach(c => {
+    const vals = rows.map(r => r[c]).filter(v => v !== null && v !== '');
+    if (!vals.length) return;
+    const dateCount = vals.filter(v => v instanceof Date && !isNaN(v.getTime())).length;
+    if (dateCount / vals.length > 0.8) { dateCols.push(c); return; }
+    const numCount = vals.filter(v => typeof v === 'number' && !isNaN(v)).length;
+    if (numCount / vals.length > 0.8) numericCols.push(c);
+    else categoryCols.push(c);
+  });
+}
+
+function populatePickers() {
+  numSelect.innerHTML = numericCols.map(c => `<option value="${c}">${c}</option>`).join('') || '<option value="">(none)</option>';
+  catSelect.innerHTML = categoryCols.map(c => `<option value="${c}">${c}</option>`).join('') || '<option value="">(none)</option>';
+}
+
+$('refresh-btn').addEventListener('click', renderDashboard);
+outlierToggle.addEventListener('change', renderDashboard);
+$('export-btn').addEventListener('click', exportPNG);
+
+function renderDashboard() {
+  chartInstances.length = 0;
+  if (scatterChartInstance) { scatterChartInstance.dispose(); scatterChartInstance = null; }
+  filteredRows = outlierToggle.checked ? removeOutliers(rows, numSelect.value) : [...rows];
+  const numCol = numSelect.value;
+  const catCol = catSelect.value;
+  renderSummary(numCol, catCol);
+  renderCharts(numCol, catCol, filteredRows);
+}
+
+function renderSummary(numCol, catCol) {
+  const totalCells = rows.length * Object.keys(rows[0]).length;
+  const missing = countMissing(rows);
+  const numValues = numCol ? filteredRows.map(r => Number(r[numCol])).filter(v => !isNaN(v)) : [];
+  const mean = numValues.length ? (numValues.reduce((a, b) => a + b, 0) / numValues.length) : 0;
+  const outliers = numCol ? countOutliers(rows.map(r => Number(r[numCol])).filter(v => !isNaN(v))) : 0;
+  const topCat = catCol ? getTopCategory(filteredRows, catCol) : null;
+  
+  summaryCards.innerHTML = `
+    <div class="card"><h3>Rows</h3><div class="value">${filteredRows.length.toLocaleString()}</div>
+      ${outlierToggle.checked && filteredRows.length !== rows.length ? `<div class="sub">${rows.length - filteredRows.length} outlier rows excluded</div>` : ''}</div>
+    <div class="card"><h3>Columns</h3><div class="value">${Object.keys(rows[0]).length}</div></div>
+    <div class="card"><h3>Missing Values</h3><div class="value">${missing.toLocaleString()}</div>
+      <div class="sub">${totalCells ? ((missing / totalCells) * 100).toFixed(1) : 0}% of all cells</div></div>
+    ${numCol ? `<div class="card"><h3>Avg "${numCol}"</h3><div class="value">${formatNum(mean)}</div>
+      <div class="sub">${outliers} outlier${outliers === 1 ? '' : 's'} (z &gt; 2)</div></div>` : ''}
+    ${topCat ? `<div class="card"><h3>Top "${catCol}"</h3><div class="value" style="font-size:1.1rem">${escapeHTML(topCat.name)}</div>
+      <div class="sub">${topCat.count.toLocaleString()} rows</div></div>` : ''}
+  `;
+}
+
+function countMissing(rows) { return rows.reduce((sum, r) => sum + Object.values(r).filter(v => v === null || v === '').length, 0); }
+function countOutliers(values) {
+  if (values.length < 4) return 0;
+  const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  const sd = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length);
+  if (sd === 0) return 0;
+  return values.filter(v => Math.abs((v - mean) / sd) > 2).length;
+}
+function removeOutliers(data, col) {
+  if (!col) return data;
+  const vals = data.map(r => Number(r[col])).filter(v => !isNaN(v));
+  if (vals.length < 4) return data;
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const sd = Math.sqrt(vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length);
+  if (sd === 0) return data;
+  return data.filter(r => { const v = Number(r[col]); if (isNaN(v)) return true; return Math.abs((v - mean) / sd) <= 2; });
+}
+function getTopCategory(data, col) {
+  const counts = {};
+  data.forEach(r => { const k = String(r[col] ?? '(blank)'); counts[k] = (counts[k] || 0) + 1; });
+  const [name, count] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || ['—', 0];
+  return { name, count };
+}
+
+function renderCharts(numCol, catCol, data) {
+  chartsEl.innerHTML = '';
+  if (dateCols.length && numCol) addTimeSeriesChart(dateCols[0], numCol, data);
+  if (numCol && catCol) {
+    const agg = {};
+    data.forEach(r => { const k = String(r[catCol] ?? '(blank)'); agg[k] = (agg[k] || 0) + (Number(r[numCol]) || 0); });
+    const entries = Object.entries(agg).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    addChart(`Sum of "${numCol}" by "${catCol}" (top 12)`, {
+      tooltip: { trigger: 'axis' }, grid: { left: 60, right: 20, top: 20, bottom: 70 },
+      xAxis: { type: 'category', data: entries.map(e => e[0]), axisLabel: { rotate: 35, color: '#94a3b8' } },
+      yAxis: { type: 'value', axisLabel: { color: '#94a3b8' } },
+      series: [{ type: 'bar', data: entries.map(e => e[1]), itemStyle: { color: '#38bdf8' } }]
+    });
+  }
+  if (numCol) {
+    const values = data.map(r => Number(r[numCol])).filter(v => !isNaN(v));
+    const hist = buildHistogram(values, 12);
+    addChart(`Distribution of "${numCol}"`, {
+      tooltip: { trigger: 'axis' }, grid: { left: 60, right: 20, top: 20, bottom: 60 },
+      xAxis: { type: 'category', data: hist.map(h => h[0]), axisLabel: { rotate: 30, color: '#94a3b8' } },
+      yAxis: { type: 'value', axisLabel: { color: '#94a3b8' } },
+      series: [{ type: 'bar', data: hist.map(h => h[1]), itemStyle: { color: '#818cf8' } }]
+    });
+  }
+  if (catCol) {
+    const counts = {};
+    data.forEach(r => { const k = String(r[catCol] ?? '(blank)'); counts[k] = (counts[k] || 0) + 1; });
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    addChart(`Composition by "${catCol}" (top 8)`, {
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      series: [{ type: 'pie', radius: ['30%', '65%'], data: entries.map(([n, v]) => ({ name: n, value: v })), label: { color: '#e2e8f0' } }]
+    });
+  }
+  if (numericCols.length >= 2) addCorrelationHeatmap(data);
+}
+
+function addTimeSeriesChart(dateCol, numCol, data) {
+  const points = data.map(r => ({ date: r[dateCol] instanceof Date ? r[dateCol] : new Date(r[dateCol]), value: Number(r[numCol]) }))
+    .filter(p => !isNaN(p.date.getTime()) && !isNaN(p.value)).sort((a, b) => a.date - b.date);
+  if (points.length < 2) return;
+  addChart(`📈 "${numCol}" over time (${dateCol})`, {
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}<br/>${numCol}: ${p[0].data}` },
+    grid: { left: 60, right: 20, top: 20, bottom: 60 },
+    xAxis: { type: 'category', data: points.map(p => p.date.toISOString().split('T')[0]), axisLabel: { color: '#94a3b8', rotate: 30 } },
+    yAxis: { type: 'value', axisLabel: { color: '#94a3b8' } },
+    series: [{ type: 'line', data: points.map(p => p.value), smooth: true, symbol: 'circle', symbolSize: 4, lineStyle: { color: '#38bdf8', width: 2 }, itemStyle: { color: '#38bdf8' }, areaStyle: { color: 'rgba(56,189,248,0.1)' } }]
+  });
+}
+
+function addCorrelationHeatmap(data) {
+  const cols = numericCols;
+  const matrix = [];
+  for (let i = 0; i < cols.length; i++) {
+    for (let j = 0; j < cols.length; j++) matrix.push([i, j, pearson(data, cols[i], cols[j])]);
+  }
+  const heatData = matrix.map(([i, j, v]) => [i, j, isNaN(v) ? 0 : Number(v.toFixed(2))]);
+  const box = document.createElement('div');
+  box.className = 'chart-box full';
+  box.innerHTML = '<h3>🔥 Correlation Heatmap (click any cell for scatter plot)</h3><div class="chart" id="heatmap-chart"></div>';
+  chartsEl.appendChild(box);
+  const chart = echarts.init($('heatmap-chart'));
+  chart.setOption({
+    tooltip: { position: 'top', formatter: p => `${cols[p.data[0]]} ↔ ${cols[p.data[1]]}<br/><b>r = ${p.data[2]}</b>` },
+    grid: { left: 140, right: 40, top: 20, bottom: 120 },
+    xAxis: { type: 'category', data: cols, axisLabel: { rotate: 45, color: '#94a3b8' }, splitArea: { show: true } },
+    yAxis: { type: 'category', data: cols, axisLabel: { color: '#94a3b8' }, splitArea: { show: true } },
+    visualMap: { min: -1, max: 1, calculable: true, orient: 'horizontal', left: 'center', bottom: 10, inRange: { color: ['#1e40af', '#0f172a', '#b91c1c'] }, textStyle: { color: '#94a3b8' } },
+    series: [{ type: 'heatmap', data: heatData, label: { show: cols.length <= 10, color: '#e2e8f0', fontSize: 10 }, emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.5)' } } }]
+  });
+  chart.on('click', { seriesType: 'heatmap' }, params => {
+    const [i, j] = params.data; const colX = cols[i], colY = cols[j];
+    if (colX !== colY) showScatterPlot(colX, colY, data);
+  });
+  chartInstances.push(chart);
+  window.addEventListener('resize', () => chart.resize());
+}
+
+function showScatterPlot(colX, colY, data) {
+  const old = document.getElementById('scatter-drilldown'); if (old) old.remove();
+  if (scatterChartInstance) { scatterChartInstance.dispose(); scatterChartInstance = null; }
+  const pairs = data.map(r => [Number(r[colX]), Number(r[colY])]).filter(([a, b]) => !isNaN(a) && !isNaN(b));
+  if (pairs.length < 2) return;
+  const box = document.createElement('div');
+  box.className = 'chart-box full'; box.id = 'scatter-drilldown';
+  box.innerHTML = `<h3>🔍 "${colX}" vs "${colY}" scatter plot (${pairs.length} points)</h3><div class="chart" id="scatter-chart"></div>`;
+  chartsEl.appendChild(box);
+  scatterChartInstance = echarts.init($('scatter-chart'));
+  scatterChartInstance.setOption({
+    tooltip: { formatter: p => `${colX}: ${p.data[0]}<br/>${colY}: ${p.data[1]}` },
+    grid: { left: 70, right: 30, top: 20, bottom: 60 },
+    xAxis: { type: 'value', name: colX, nameLocation: 'middle', nameGap: 30, axisLabel: { color: '#94a3b8' }, nameTextStyle: { color: '#94a3b8' } },
+    yAxis: { type: 'value', name: colY, nameLocation: 'middle', nameGap: 50, axisLabel: { color: '#94a3b8' }, nameTextStyle: { color: '#94a3b8' } },
+    series: [{ type: 'scatter', data: pairs, symbolSize: 6, itemStyle: { color: '#38bdf8', opacity: 0.7 } }]
+  });
+  window.addEventListener('resize', () => scatterChartInstance && scatterChartInstance.resize());
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function pearson(data, colA, colB) {
+  const pairs = data.map(r => [Number(r[colA]), Number(r[colB])]).filter(([a, b]) => !isNaN(a) && !isNaN(b));
+  const n = pairs.length; if (n < 2) return NaN;
+  const meanA = pairs.reduce((s, p) => s + p[0], 0) / n, meanB = pairs.reduce((s, p) => s + p[1], 0) / n;
+  let num = 0, da = 0, db = 0;
+  for (const [a, b] of pairs) { const x = a - meanA, y = b - meanB; num += x * y; da += x * x; db += y * y; }
+  const denom = Math.sqrt(da * db); return denom === 0 ? 0 : num / denom;
+}
+
+function buildHistogram(values, bins) {
+  if (!values.length) return [];
+  const min = Math.min(...values), max = Math.max(...values);
+  const size = (max - min) / bins || 1;
+  const buckets = Array(bins).fill(0);
+  values.forEach(v => { const i = Math.min(bins - 1, Math.floor((v - min) / size)); buckets[i]++; });
+  return buckets.map((count, i) => [(min + i * size).toFixed(1), count]);
+}
+
+function addChart(title, option, full = false) {
+  const box = document.createElement('div');
+  box.className = 'chart-box' + (full ? ' full' : '');
+  const h = document.createElement('h3'); h.textContent = title;
+  const chartDiv = document.createElement('div'); chartDiv.className = 'chart';
+  box.append(h, chartDiv); chartsEl.appendChild(box);
+  const chart = echarts.init(chartDiv);
+  chart.setOption(option); chartInstances.push(chart);
+  window.addEventListener('resize', () => chart.resize());
+}
+
+async function exportPNG() {
+  const btn = $('export-btn'); const original = btn.textContent; btn.textContent = 'Exporting…'; btn.disabled = true;
+  try {
+    const canvas = await html2canvas($('results'), { backgroundColor: '#0f172a', scale: 2, useCORS: true });
+    const link = document.createElement('a'); link.download = `sheetsense-${activeSheet || 'report'}.png`;
+    link.href = canvas.toDataURL('image/png'); link.click();
+  } catch (err) { alert('Export failed: ' + err.message); }
+  finally { btn.textContent = original; btn.disabled = false; }
+}
+
+function formatNum(n) { if (!isFinite(n)) return '—'; if (Math.abs(n) >= 1000) return n.toLocaleString(undefined, { maximumFractionDigits: 1 }); return n.toFixed(2); }
+function escapeHTML(str) { return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s])); }
+</script>
+</body>
+</html>

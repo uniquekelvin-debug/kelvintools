@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDSR / MSR Calculator · Singapore Mortgage Affordability</title>
+  <!-- Simple, clean, responsive design -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f2f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .card {
+      max-width: 960px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b1e33;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      color: #5a6f83;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+      border-left: 4px solid #2b7fc1;
+      padding-left: 1rem;
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      padding: 0.75rem 1rem;
+      line-height: 1.4;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .input-group label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .input-group label .unit {
+      font-weight: 400;
+      color: #6b7f94;
+      font-size: 0.85rem;
+      margin-left: 0.25rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: 1.5px solid #d6e0ea;
+      border-radius: 16px;
+      background: #fafcff;
+      transition: 0.2s;
+      color: #102a44;
+      outline: none;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #2b7fc1;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(43, 127, 193, 0.15);
+    }
+
+    .input-wrapper .currency-symbol {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 500;
+      color: #5a6f83;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .input-wrapper input[data-currency] {
+      padding-left: 2.2rem;
+    }
+
+    .slider-container {
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .slider-container input[type="range"] {
+      flex: 1;
+      height: 6px;
+      border-radius: 10px;
+      background: #d6e2f0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #2b7fc1;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .slider-container .slider-value {
+      font-weight: 600;
+      color: #1e3a5f;
+      min-width: 4.5rem;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    .result-section {
+      background: #f1f9fe;
+      border-radius: 24px;
+      padding: 1.75rem 1.75rem 1.5rem;
+      margin-top: 1.75rem;
+      border: 1px solid #cde3f5;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 500px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #d9e9f7;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4c6a85;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0b2e4a;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .result-value small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3c5c7a;
+    }
+
+    .result-note {
+      font-size: 0.8rem;
+      color: #3f5e7c;
+      margin-top: 0.3rem;
+      border-top: 1px dashed #b7d3ec;
+      padding-top: 0.3rem;
+    }
+
+    .binding-rule {
+      text-align: center;
+      background: #e3f0fb;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      color: #103a5e;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .binding-rule strong {
+      background: #ffffffd0;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      color: #0b2e4a;
+      font-weight: 700;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #687e94;
+      margin-top: 2rem;
+      text-align: center;
+      border-top: 1px solid #dde7f0;
+      padding-top: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn-reset {
+      background: white;
+      border: 1.5px solid #cbdae8;
+      color: #1f4a72;
+      font-weight: 500;
+      padding: 0.5rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-reset:hover {
+      background: #f0f6fc;
+      border-color: #2b7fc1;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: #d9eaf9;
+      color: #134b7c;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <div class="card">
+    <div class="flex-between">
+      <h1>
+        <span>🏦 TDSR / MSR</span>
+      </h1>
+      <span class="badge">Singapore</span>
+    </div>
+    <div class="subhead">
+      Estimate your maximum property loan based on <strong>TDSR</strong> (Total Debt Servicing Ratio) and <strong>MSR</strong> (Mortgage Servicing Ratio). The lower of the two limits applies.
+    </div>
+
+    <!-- INPUT SECTION -->
+    <div class="grid-2">
+      <!-- Left: income & debts -->
+      <div>
+        <div class="input-group">
+          <label>💰 Gross monthly income <span class="unit">(SGD)</span></label>
+          <div class="input-wrapper">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="incomeInput" data-currency value="12000" min="0" step="100" placeholder="0">
+          </div>
+          <div class="slider-container">
+            <input type="range" id="incomeSlider" min="2000" max="40000" value="12000" step="500">
+            <span class="slider-value" id="incomeSliderValue">$12,000</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>📉 Monthly debt obligations <span class="unit">(SGD)</span></label>
+          <div class="input-wrapper">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="debtInput" data-currency value="1500" min="0" step="100" placeholder="0">
+          </div>
+          <div class="slider-container">
+            <input type="range" id="debtSlider" min="0" max="20000" value="1500" step="100">
+            <span class="slider-value" id="debtSliderValue">$1,500</span>
+          </div>
+          <div style="font-size:0.75rem; color:#5d7c9b; margin-top:0.2rem;">Car loan, personal loan, credit card min., etc.</div>
+        </div>
+      </div>
+
+      <!-- Right: property & rates -->
+      <div>
+        <div class="input-group">
+          <label>🏠 Property price <span class="unit">(SGD)</span></label>
+          <div class="input-wrapper">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="propertyInput" data-currency value="1500000" min="0" step="10000" placeholder="0">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>📆 Loan tenure <span class="unit">(years)</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="tenureInput" value="25" min="5" max="35" step="1">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>📊 Interest rate <span class="unit">(% p.a.)</span></label>
+          <div class="input-wrapper">
+            <input type="number" id="rateInput" value="3.5" min="0.1" max="12" step="0.1">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div class="result-section">
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="result-label">TDSR limit (55%)</div>
+          <div class="result-value" id="tdsrLoan">$0</div>
+          <div class="result-note">max monthly repayment</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">MSR limit (30%)</div>
+          <div class="result-value" id="msrLoan">$0</div>
+          <div class="result-note">max monthly repayment</div>
+        </div>
+        <div class="result-card" style="background:#e5f2fd; border-color:#b3d4f0;">
+          <div class="result-label">✅ Maximum loan</div>
+          <div class="result-value" id="maxLoan">$0</div>
+          <div class="result-note">based on binding ratio</div>
+        </div>
+      </div>
+
+      <div class="binding-rule" id="bindingRule">
+        ⚖️ Binding ratio: <strong id="bindingText">TDSR</strong>
+      </div>
+    </div>
+
+    <div class="flex-between" style="margin-top: 1.5rem;">
+      <button class="btn-reset" id="resetBtn">↻ Reset to defaults</button>
+      <span style="font-size:0.75rem; color:#7b93aa;">MAS TDSR 55% · MSR 30%</span>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ This calculator provides an estimate only. Actual loan quantum is subject to bank credit assessment, stress-test interest rate (e.g., +1% or 4% floor), and property type (HDB/private). <br>
+      TDSR applies to all property loans; MSR applies to HDB flats and new ECs. The lower of the two caps is used.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const incomeInput = document.getElementById('incomeInput');
+      const incomeSlider = document.getElementById('incomeSlider');
+      const incomeSliderValue = document.getElementById('incomeSliderValue');
+      
+      const debtInput = document.getElementById('debtInput');
+      const debtSlider = document.getElementById('debtSlider');
+      const debtSliderValue = document.getElementById('debtSliderValue');
+      
+      const propertyInput = document.getElementById('propertyInput');
+      const tenureInput = document.getElementById('tenureInput');
+      const rateInput = document.getElementById('rateInput');
+
+      const tdsrLoanEl = document.getElementById('tdsrLoan');
+      const msrLoanEl = document.getElementById('msrLoan');
+      const maxLoanEl = document.getElementById('maxLoan');
+      const bindingTextEl = document.getElementById('bindingText');
+
+      // Constants
+      const TDSR_LIMIT = 0.55;      // 55%
+      const MSR_LIMIT = 0.30;       // 30%
+
+      // helper to format currency
+      function formatCurrency(amount) {
+        if (isNaN(amount) || amount === null) amount = 0;
+        return new Intl.NumberFormat('en-SG', {
+          style: 'currency',
+          currency: 'SGD',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        }).format(amount).replace('SGD', '$').replace('SGD', '$').trim();
+      }
+
+      // helper to format short number (no currency symbol, just $)
+      function formatShort(amount) {
+        if (isNaN(amount) || amount === null) amount = 0;
+        return '$' + Math.round(amount).toLocaleString('en-SG');
+      }
+
+      // Compute maximum loan from monthly repayment using standard mortgage formula
+      // PV = PMT * [1 - (1 + r)^-n] / r
+      function maxLoanFromMonthly(monthlyPayment, annualRatePercent, years) {
+        if (monthlyPayment <= 0) return 0;
+        const monthlyRate = (annualRatePercent / 100) / 12;
+        const months = years * 12;
+        if (monthlyRate === 0) {
+          return monthlyPayment * months; // zero interest
+        }
+        return monthlyPayment * (1 - Math.pow(1 + monthlyRate, -months)) / monthlyRate;
+      }
+
+      // Main calculation & update
+      function calculate() {
+        // Parse values
+        const grossIncome = parseFloat(incomeInput.value) || 0;
+        const monthlyDebt = parseFloat(debtInput.value) || 0;
+        const propertyPrice = parseFloat(propertyInput.value) || 0;
+        const tenure = parseFloat(tenureInput.value) || 25;
+        const interestRate = parseFloat(rateInput.value) || 3.5;
+
+        // --- TDSR logic ---
+        // Total debt servicing ratio: max total monthly repayment for all debts = 55% of gross income
+        // But existing monthly debt already counts; so property monthly repayment allowed = (55% * income) - existing debts
+        const maxTotalMonthlyTDSR = grossIncome * TDSR_LIMIT;
+        let allowedMonthlyRepaymentTDSR = maxTotalMonthlyTDSR - monthlyDebt;
+        if (allowedMonthlyRepaymentTDSR < 0) allowedMonthlyRepaymentTDSR = 0;
+
+        // Convert allowed monthly repayment to loan amount (TDSR)
+        const tdsrMaxLoan = maxLoanFromMonthly(allowedMonthlyRepaymentTDSR, interestRate, tenure);
+
+        // --- MSR logic ---
+        // Mortgage Servicing Ratio: property monthly repayment ≤ 30% of gross income
+        // Note: MSR is applied on the property loan only, not affected by other debts.
+        const maxMonthlyRepaymentMSR = grossIncome * MSR_LIMIT;
+        const msrMaxLoan = maxLoanFromMonthly(maxMonthlyRepaymentMSR, interestRate, tenure);
+
+        // Also, the loan amount cannot exceed property price (obviously)
+        // But we show loan quantum independent of price for clarity; but we can note that actual loan is min of computed and price.
+        // For display purposes we show the computed loan from income constraints.
+        // But we should also show the binding ratio based on which monthly repayment is lower? Actually the max loan is the lower of the two loan amounts derived from TDSR and MSR.
+        // However MSR is only relevant for HDB/EC; but we present both for education.
+        // Standard practice: max loan = min(TDSR-derived loan, MSR-derived loan). 
+        // But we also need to ensure TDSR uses total debt, so it's already correct.
+
+        // However there is a nuance: TDSR loan is the total loan amount for property that results in monthly repayment <= (55% income - other debts)
+        // MSR loan is the loan amount where monthly repayment <= 30% income.
+        // The maximum property loan allowed is min(tdsrMaxLoan, msrMaxLoan). But also cannot exceed property price (though buyer might pay cash).
+        // We'll display the max loan as min(tdsr, msr), but also show a note if it exceeds property price? Not necessary.
+
+        let binding = 'TDSR';
+        let maxLoan = tdsrMaxLoan;
+        if (msrMaxLoan < tdsrMaxLoan) {
+          binding = 'MSR';
+          maxLoan = msrMaxLoan;
+        }
+
+        // If both zero, still TDSR as label.
+        if (tdsrMaxLoan === 0 && msrMaxLoan === 0) binding = 'TDSR';
+
+        // Cap maxLoan to property price? Not strictly necessary for the calculator since user wants to know borrowing capacity.
+        // But we could show both values.
+
+        // Update UI
+        tdsrLoanEl.textContent = formatCurrency(tdsrMaxLoan);
+        msrLoanEl.textContent = formatCurrency(msrMaxLoan);
+        maxLoanEl.textContent = formatCurrency(maxLoan);
+        bindingTextEl.textContent = binding;
+
+        // Also update slider labels
+        incomeSliderValue.textContent = formatShort(grossIncome);
+        debtSliderValue.textContent = formatShort(monthlyDebt);
+
+        // Sync slider and input values
+        // (Handled by separate listeners)
+      }
+
+      // Sync income input -> slider
+      function syncIncomeFromInput() {
+        let val = parseFloat(incomeInput.value) || 0;
+        if (val < 0) val = 0;
+        incomeSlider.value = val;
+        incomeSliderValue.textContent = formatShort(val);
+        calculate();
+      }
+
+      function syncIncomeFromSlider() {
+        const val = parseFloat(incomeSlider.value) || 0;
+        incomeInput.value = val;
+        incomeSliderValue.textContent = formatShort(val);
+        calculate();
+      }
+
+      // Sync debt input -> slider
+      function syncDebtFromInput() {
+        let val = parseFloat(debtInput.value) || 0;
+        if (val < 0) val = 0;
+        debtSlider.value = val;
+        debtSliderValue.textContent = formatShort(val);
+        calculate();
+      }
+
+      function syncDebtFromSlider() {
+        const val = parseFloat(debtSlider.value) || 0;
+        debtInput.value = val;
+        debtSliderValue.textContent = formatShort(val);
+        calculate();
+      }
+
+      // Format on blur for input fields
+      function formatInputOnBlur(e) {
+        let val = parseFloat(e.target.value);
+        if (isNaN(val) || val < 0) val = 0;
+        // For income and debt we want integer display, but allow decimals? keep as is.
+        e.target.value = Math.round(val);
+        if (e.target === incomeInput) {
+          incomeSlider.value = val;
+          incomeSliderValue.textContent = formatShort(val);
+        } else if (e.target === debtInput) {
+          debtSlider.value = val;
+          debtSliderValue.textContent = formatShort(val);
+        }
+        calculate();
+      }
+
+      // Reset to defaults
+      function resetToDefaults() {
+        incomeInput.value = 12000;
+        incomeSlider.value = 12000;
+        incomeSliderValue.textContent = '$12,000';
+
+        debtInput.value = 1500;
+        debtSlider.value = 1500;
+        debtSliderValue.textContent = '$1,500';
+
+        propertyInput.value = 1500000;
+        tenureInput.value = 25;
+        rateInput.value = 3.5;
+
+        calculate();
+      }
+
+      // Attach event listeners
+      incomeInput.addEventListener('input', syncIncomeFromInput);
+      incomeSlider.addEventListener('input', syncIncomeFromSlider);
+      debtInput.addEventListener('input', syncDebtFromInput);
+      debtSlider.addEventListener('input', syncDebtFromSlider);
+
+      // For property, tenure, rate — just update on input
+      propertyInput.addEventListener('input', calculate);
+      tenureInput.addEventListener('input', calculate);
+      rateInput.addEventListener('input', calculate);
+
+      // Blur formatting (ensure integer for income/debt)
+      incomeInput.addEventListener('blur', formatInputOnBlur);
+      debtInput.addEventListener('blur', formatInputOnBlur);
+
+      // reset button
+      document.getElementById('resetBtn').addEventListener('click', resetToDefaults);
+
+      // initialize
+      // ensure sliders and input match initial values
+      incomeInput.value = 12000;
+      incomeSlider.value = 12000;
+      incomeSliderValue.textContent = '$12,000';
+      debtInput.value = 1500;
+      debtSlider.value = 1500;
+      debtSliderValue.textContent = '$1,500';
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
