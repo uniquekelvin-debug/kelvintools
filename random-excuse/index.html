@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 Random Excuse Generator</title>
+  <style>
+    /* Modern, clean reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-gradient-start: #0f172a;
+      --bg-gradient-end: #1e293b;
+      --card-bg: rgba(30, 41, 59, 0.8);
+      --accent: #f97316;
+      --accent-glow: #fb923c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --border-light: #334155;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    /* Main card – glassmorphism effect */
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      border-radius: 2.5rem;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    /* Heading with subtle emoji */
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(to right, #fbbf24, #f97316, #ef4444);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 1.25rem;
+    }
+
+    /* The excuse display box */
+    .excuse-box {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #475569;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3), 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .excuse-text {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #fff8eb;
+      word-break: break-word;
+      line-height: 1.4;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.01em;
+      animation: fadePop 0.3s ease-out;
+    }
+
+    /* animation for new excuse */
+    @keyframes fadePop {
+      0% {
+        opacity: 0.3;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Button styling */
+    .generate-btn {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      border: none;
+      border-radius: 3rem;
+      padding: 1rem 2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      box-shadow: 0 12px 25px -8px rgba(249, 115, 22, 0.5);
+      transition: all 0.15s ease;
+      width: 100%;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .generate-btn:hover {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      transform: scale(1.02);
+      box-shadow: 0 18px 30px -8px rgba(249, 115, 22, 0.7);
+    }
+
+    .generate-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 8px 15px -5px #ea580c;
+    }
+
+    .generate-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* subtle footer */
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span {
+      opacity: 0.8;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 500px) {
+      .container {
+        padding: 2rem 1.25rem;
+        border-radius: 2rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        gap: 0.4rem;
+      }
+
+      .excuse-text {
+        font-size: 1.3rem;
+      }
+
+      .excuse-box {
+        padding: 1.5rem 1rem;
+        min-height: 150px;
+      }
+
+      .generate-btn {
+        font-size: 1.1rem;
+        padding: 0.9rem 1rem;
+      }
+    }
+
+    /* for very small screens */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      .excuse-text {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* focus ring for accessibility */
+    .generate-btn:focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <span>🎲</span> Random Excuse <span>⚡</span>
+    </h1>
+    <div class="subhead">Need a way out? Click for a perfectly plausible excuse.</div>
+
+    <!-- excuse display area -->
+    <div class="excuse-box" aria-live="polite" aria-atomic="true">
+      <div id="excuseDisplay" class="excuse-text">Press the button to generate an excuse...</div>
+    </div>
+
+    <!-- generate button -->
+    <button id="generateBtn" class="generate-btn" type="button">
+      <span>✨</span> Get Excuse <span>✨</span>
+    </button>
+
+    <div class="footer-note">
+      <span>🚀 Cloudflare Pages ready</span>
+      <span>•</span>
+      <span>💡 Infinite excuses</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ========== EXCUSE DATABASE ==========
+      // A rich collection of parts to combine into endless excuses.
+      // Organized by categories for variety and logical mixing.
+
+      // 1. Subjects / who or what is involved
+      const subjects = [
+        "My dog", "My cat", "My neighbor's parrot", "My little brother", "My roommate",
+        "A rogue squirrel", "The delivery guy", "My internet provider", "My landlord",
+        "The elevator", "A mysterious stranger", "My car", "The city bus", "A flock of pigeons",
+        "My phone", "The office printer", "My coffee machine", "The weather", "Mercury retrograde",
+        "The traffic lights", "A wild shopping cart", "My alarm clock", "The vending machine",
+        "My Wi-Fi router", "The building's fire alarm", "A stray cat", "The mail carrier",
+        "My gym trainer", "The pizza delivery", "A swarm of bees", "The self-checkout machine",
+        "My smartwatch", "The bus driver", "A marching band", "My noisy upstairs neighbor",
+        "The automatic doors", "A flock of seagulls", "My virtual assistant", "The cloud backup",
+        "The street sweeper", "A surprise parade", "The power grid", "My coffee order",
+        "The office chair", "A friendly ghost", "The thermostat", "My left sock",
+        "The microwave", "A random TikTok algorithm", "The moon phase", "A cosmic ray"
+      ];
+
+      // 2. Actions / verbs / what happened (past tense)
+      const actions = [
+        "ate my homework", "hid my keys", "stole my lunch", "reset my router",
+        "spilled coffee on my laptop", "sprinted across the street", "started a dance party",
+        "blocked my driveway", "ate my charging cable", "tangled my headphones",
+        "rearranged my furniture", "changed all the clocks", "sent my call to voicemail",
+        "froze my phone", "disconnected my Wi-Fi", "hoarded all the toilet paper",
+        "locked me out", "destroyed my umbrella", "canceled my alarm", "ordered 100 pizzas to my address",
+        "rerouted my GPS", "triggered the fire alarm", "stole my left shoe", "knocked over my plant",
+        "flooded the bathroom", "confiscated my charger", "muted my microphone", "auto-corrected my email",
+        "pocket-dialed my boss", "deleted my draft", "spilled glitter everywhere", "set off the car alarm",
+        "turned off my alarm", "burned my toast", "stuck my zipper", "unplugged the fridge",
+        "hid the remote", "started a flash mob", "sang the wrong lyrics", "shuffled my playlist"
+      ];
+
+      // 3. Consequences / reasons / because ... (often with 'so' or 'and')
+      const consequences = [
+        "so I had to walk 3 miles", "and now I'm late", "so I can't find my badge",
+        "and my car won't start", "so I missed the bus", "and my phone died",
+        "so I'm stuck in traffic", "and I have to wait for the repair guy",
+        "so I'm locked out", "and my clothes are in the wash", "so I have to reschedule",
+        "and I can't access my files", "so I'm not feeling well", "and I'm waiting for a call",
+        "so I need to handle this", "and I'm on hold with support", "so I can't make it",
+        "and I have a flat tire", "so I'm supervising the plumber", "and I lost track of time",
+        "so I need to take a rain check", "and my leg fell asleep", "so I'm dealing with a crisis",
+        "and the delivery is late", "so I'm in the middle of a rescue mission",
+        "and I'm waiting for the fire department", "so I'm chasing a runaway Roomba",
+        "and I'm trapped in a meeting", "so I have to defrost my freezer",
+        "and my smart home went rogue", "so I'm helping a neighbor",
+        "and I'm on the phone with tech support", "so I'm rewriting my presentation",
+        "and my contact lens fell out", "so I'm stuck in an escape room"
+      ];
+
+      // 4. Extra flourishes / random tails (optional) to add flavor
+      const flourishes = [
+        "— it's a whole thing.", "— you know how it is.", "— please don't ask.",
+        "— long story short, no.", "— I swear it's true.", "— typical Tuesday.",
+        "— the universe is against me.", "— I'm not even kidding.",
+        "— I blame the squirrels.", "— anyway, I owe you one.",
+        "— that's my story and I'm sticking to it.", "— it's been a day.",
+        "— I'm as surprised as you are.", "— thanks for understanding.",
+        "— I'll make it up to you.", "— I'm hiding under my desk.",
+        "— send help.", "— it's a sign from above.", "— I give up.",
+        "— but I'm fine. probably."
+      ];
+
+      // ========== HELPER FUNCTIONS ==========
+      // Get a random element from an array
+      const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      // Generate a completely random excuse by combining parts
+      function generateExcuse() {
+        // Pick one random item from each category
+        const subject = randomFrom(subjects);
+        const action = randomFrom(actions);
+        const consequence = randomFrom(consequences);
+        // 30% chance to add a flourish at the end (adds variety)
+        const includeFlourish = Math.random() < 0.3;
+        const flourish = includeFlourish ? ' ' + randomFrom(flourishes) : '';
+
+        // Construct the excuse
+        // Pattern: [Subject] [action], [consequence][flourish]
+        // Capitalize first letter of subject (just in case, though our subjects are lowercase except some)
+        const subjectCapitalized = subject.charAt(0).toUpperCase() + subject.slice(1);
+        // Make sure action starts lowercase unless it's a proper noun (all our actions are lowercase)
+        let excuse = `${subjectCapitalized} ${action}, ${consequence}${flourish}`;
+        
+        // Clean up any double spaces or odd punctuation (just in case)
+        excuse = excuse.replace(/\s+/g, ' ').trim();
+        
+        // Ensure it ends with a period or exclamation if missing
+        if (!/[.!?]$/.test(excuse)) {
+          excuse += '.';
+        }
+        
+        return excuse;
+      }
+
+      // ========== DOM ELEMENTS ==========
+      const excuseDisplay = document.getElementById('excuseDisplay');
+      const generateBtn = document.getElementById('generateBtn');
+
+      // Optional: Keep track of previous excuse to avoid immediate repetition
+      let lastExcuse = '';
+
+      // Update the excuse display with a new random excuse
+      function displayNewExcuse() {
+        let newExcuse = generateExcuse();
+        // Avoid repeating the exact same excuse consecutively (optional)
+        let attempts = 0;
+        while (newExcuse === lastExcuse && attempts < 10) {
+          newExcuse = generateExcuse();
+          attempts++;
+        }
+        lastExcuse = newExcuse;
+        
+        // Apply the new excuse with a small animation
+        excuseDisplay.textContent = newExcuse;
+        
+        // Re-trigger animation by removing and re-adding a class
+        excuseDisplay.style.animation = 'none';
+        // Force reflow
+        void excuseDisplay.offsetWidth;
+        excuseDisplay.style.animation = 'fadePop 0.3s ease-out';
+      }
+
+      // Initialize with a random excuse on page load
+      window.addEventListener('DOMContentLoaded', () => {
+        // Generate first excuse but keep initial placeholder visible for a moment
+        // Actually, better to show a real excuse immediately
+        const firstExcuse = generateExcuse();
+        excuseDisplay.textContent = firstExcuse;
+        lastExcuse = firstExcuse;
+      });
+
+      // Add click event listener to the button
+      generateBtn.addEventListener('click', displayNewExcuse);
+
+      // Also allow pressing the spacebar or enter key when button focused (standard)
+      // But let's add an extra: if user presses 'g' or 'G' anywhere (optional easter egg)
+      // (Not necessary, but fun). We'll skip it to keep clean.
+      // Instead, ensure the button is accessible via keyboard (already is).
+
+      // Tiny improvement: prevent button double-click from causing rapid changes? No, it's fine.
+      // Maybe add a small haptic feedback? Not needed.
+
+      // The generator will use the comprehensive arrays above.
+      // No external dependencies, fully self-contained.
+
+      // Expose generateExcuse for console fun (optional)
+      // window.generateExcuse = generateExcuse; // uncomment if you want
+    })();
+  </script>
+</body>
+</html>

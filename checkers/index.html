@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Checkers · AI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; user-select: none; }
+  body {
+    background: #1a1a1a; min-height: 100vh; display: flex;
+    justify-content: center; align-items: center;
+    font-family: system-ui, 'Segoe UI', sans-serif; padding: 16px;
+  }
+  #game {
+    background: #3a2f24; padding: 20px 20px 16px; border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6);
+  }
+  canvas { display: block; border-radius: 8px; cursor: pointer; }
+  #controls {
+    display: flex; gap: 10px; margin-top: 14px; align-items: center;
+    flex-wrap: wrap;
+  }
+  #status {
+    flex: 1; background: #111; color: #fff; padding: 9px 14px;
+    border-radius: 8px; text-align: center; font-weight: 600;
+    font-size: 14px; min-width: 180px;
+  }
+  select, button {
+    padding: 9px 14px; border-radius: 8px; border: none;
+    font-weight: 700; cursor: pointer; font-size: 14px;
+    background: #e8d9b8; color: #2b1e0c;
+  }
+  button:active { transform: translateY(1px); }
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="canvas" width="560" height="560"></canvas>
+  <div id="controls">
+    <select id="level">
+      <option value="1">Normal</option>
+      <option value="2" selected>Expert</option>
+      <option value="3">Master</option>
+    </select>
+    <div id="status">Your turn (White)</div>
+    <button id="newGame">New Game</button>
+  </div>
+</div>
+<script>
+/* ============================================================
+   CHECKERS — play as White (moves up) against an AI
+   Board: 8x8, only dark squares playable.
+   board[row][col], row 0 = top (Black home), row 7 = bottom (White home).
+   Uppercase = White (player), lowercase = Black (AI), 0 = empty.
+   'W'/'B' = kings.
+   ============================================================ */
+var N = 8;
+var board, turn, selected, gameOver, depth, lastMove;
+var pendingChain; // {row, col} of piece that must continue jumping
+
+function isWhite(p) { return p === 'W' || p === 'w'; }
+function isBlack(p) { return p === 'B' || p === 'b'; }
+function isKing(p)  { return p === 'W' || p === 'B'; }
+function pieceSide(p) { return isWhite(p) ? 'w' : 'b'; }
+function opponent(s) { return s === 'w' ? 'b' : 'w'; }
+function inB(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
+function isDark(r, c) { return (r + c) % 2 === 1; }
+
+function newBoard() {
+  var b = [];
+  for (var r = 0; r < N; r++) {
+    b.push([]);
+    for (var c = 0; c < N; c++) b[r].push(0);
+  }
+  // Black on rows 0-2 (dark squares)
+  for (var r = 0; r < 3; r++)
+    for (var c = 0; c < N; c++)
+      if (isDark(r, c)) b[r][c] = 'b';
+  // White on rows 5-7 (dark squares)
+  for (var r = 5; r < 8; r++)
+    for (var c = 0; c < N; c++)
+      if (isDark(r, c)) b[r][c] = 'w';
+  return b;
+}
+
+/* ---------- Move generation ----------
+   Returns an array of moves. Each move is:
+   { from:[r,c], to:[r,c], captured:[r,c]|null, promotion:boolean }
+   For multi-jump sequences, the generator returns single jumps;
+   chain continuation is handled by the caller (getAllMoves returns
+   the full set of complete sequences as arrays of single steps).
+*/
+
+function pieceMoves(b, r, c) {
+  var p = b[r][c];
+  if (!p) return { jumps: [], slides: [] };
+  var side = pieceSide(p);
+  var king = isKing(p);
+  var jumps = [], slides = [];
+
+  var dirs = [];
+  if (king) {
+    dirs = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  } else if (side === 'w') {
+    dirs = [[-1,-1],[-1,1]];
+  } else {
+    dirs = [[1,-1],[1,1]];
+  }
+
+  for (var i = 0; i < dirs.length; i++) {
+    var dr = dirs[i][0], dc = dirs[i][1];
+    var mr = r + dr, mc = c + dc, tr = r + 2*dr, tc = c + 2*dc;
+    // jump
+    if (inB(tr, tc) && inB(mr, mc)) {
+      var mid = b[mr][mc];
+      if (mid && pieceSide(mid) !== side && b[tr][tc] === 0) {
+        jumps.push({ from: [r, c], to: [tr, tc], captured: [mr, mc] });
+      }
+    }
+    // slide
+    if (inB(mr, mc) && b[mr][mc] === 0) {
+      slides.push({ from: [r, c], to: [mr, mc], captured: null });
+    }
+  }
+  return { jumps: jumps, slides: slides };
+}
+
+// Find all moves for a side. If any jump exists, only jumps are legal.
+// Returns array of move-sequences; each sequence is an array of single steps.
+function allMoves(b, side) {
+  var allJumps = [];
+  var allSlides = [];
+  var foundJumps = false;
+
+  for (var r = 0; r < N; r++) {
+    for (var c = 0; c < N; c++) {
+      var p = b[r][c];
+      if (!p || pieceSide(p) !== side) continue;
+      var pm = pieceMoves(b, r, c);
+      if (pm.jumps.length > 0) foundJumps = true;
+    }
+  }
+
+  if (foundJumps) {
+    // return all complete jump sequences
+    for (var r2 = 0; r2 < N; r2++) {
+      for (var c2 = 0; c2 < N; c2++) {
+        var p2 = b[r2][c2];
+        if (!p2 || pieceSide(p2) !== side) continue;
+        var seqs = expandJumps(b, r2, c2, []);
+        for (var s = 0; s < seqs.length; s++) allJumps.push(seqs[s]);
+      }
+    }
+    return allJumps;
+  }
+
+  // no jumps → simple slides
+  for (var r3 = 0; r3 < N; r3++) {
+    for (var c3 = 0; c3 < N; c3++) {
+      var p3 = b[r3][c3];
+      if (!p3 || pieceSide(p3) !== side) continue;
+      var pm3 = pieceMoves(b, r3, c3);
+      for (var i = 0; i < pm3.slides.length; i++) {
+        allSlides.push([pm3.slides[i]]);
+      }
+    }
+  }
+  return allSlides;
+}
+
+// Recursively expand a jump from (r,c) until no more jumps available.
+// Returns array of full sequences (each sequence is array of single steps).
+function expandJumps(b, r, c, path) {
+  var p = b[r][c];
+  var side = pieceSide(p);
+  var pm = pieceMoves(b, r, c);
+  var jumps = pm.jumps;
+
+  if (jumps.length === 0) {
+    return path.length > 0 ? [path] : [];
+  }
+
+  var results = [];
+  for (var i = 0; i < jumps.length; i++) {
+    var j = jumps[i];
+    // apply
+    var savedMid = b[j.captured[0]][j.captured[1]];
+    b[j.to[0]][j.to[1]] = p;
+    b[r][c] = 0;
+    b[j.captured[0]][j.captured[1]] = 0;
+
+    // Promotion mid-chain ends the chain
+    var promoted = false;
+    if (!isKing(p)) {
+      if ((side === 'w' && j.to[0] === 0) || (side === 'b' && j.to[0] === N-1)) {
+        b[j.to[0]][j.to[1]] = side === 'w' ? 'W' : 'B';
+        promoted = true;
+      }
+    }
+
+    var newPath = path.concat([j]);
+    var continuations;
+    if (promoted) {
+      continuations = [newPath];   // chain ends after promotion
+    } else {
+      continuations = expandJumps(b, j.to[0], j.to[1], newPath);
+    }
+    for (var k = 0; k < continuations.length; k++) results.push(continuations[k]);
+
+    // undo
+    b[r][c] = p;
+    b[j.to[0]][j.to[1]] = 0;
+    b[j.captured[0]][j.captured[1]] = savedMid;
+  }
+  return results;
+}
+
+// Apply a full move sequence to the board (mutates). Assumes validity.
+function applySequence(b, seq) {
+  var first = seq[0];
+  var r = first.from[0], c = first.from[1];
+  var p = b[r][c];
+  var side = pieceSide(p);
+  var captured = [];
+
+  for (var i = 0; i < seq.length; i++) {
+    var step = seq[i];
+    captured.push(step.captured);
+    b[step.to[0]][step.to[1]] = p;
+    b[r][c] = 0;
+    if (step.captured) b[step.captured[0]][step.captured[1]] = 0;
+    r = step.to[0]; c = step.to[1];
+  }
+
+  // promotion at end
+  if (!isKing(p)) {
+    if ((side === 'w' && r === 0) || (side === 'b' && r === N-1)) {
+      b[r][c] = side === 'w' ? 'W' : 'B';
+    }
+  }
+  return captured;
+}
+
+/* ---------- Evaluation (from White's perspective) ---------- */
+function evaluate(b) {
+  var score = 0;
+  for (var r = 0; r < N; r++) {
+    for (var c = 0; c < N; c++) {
+      var p = b[r][c];
+      if (!p) continue;
+      var v;
+      if (isKing(p)) v = 175;
+      else {
+        v = 100;
+        // advancement bonus for men
+        if (isWhite(p)) v += (7 - r) * 4;
+        else v += r * 4;
+        // back-row safety
+        if (isWhite(p) && r === 7) v += 8;
+        if (isBlack(p) && r === 0) v += 8;
+      }
+      if (isWhite(p)) score += v;
+      else score -= v;
+    }
+  }
+  return score;
+}
+
+/* ---------- Search ---------- */
+function search(b, d, alpha, beta, isMax) {
+  var side = isMax ? 'b' : 'w';
+  var moves = allMoves(b, side);
+
+  if (moves.length === 0) {
+    // no moves → side to move loses
+    return isMax ? -100000 - d : 100000 + d;
+  }
+  if (d === 0) {
+    var s = evaluate(b);
+    return isMax ? -s : s;
+  }
+
+  // order: prefer sequences that capture more
+  moves.sort(function (a, c) {
+    return c.length - a.length;
+  });
+
+  if (isMax) {
+    var best = -Infinity;
+    for (var i = 0; i < moves.length; i++) {
+      var snap = snapshot(b);
+      applySequence(b, moves[i]);
+      var v = search(b, d-1, alpha, beta, false);
+      restore(b, snap);
+      if (v > best) best = v;
+      if (best > alpha) alpha = best;
+      if (beta <= alpha) break;
+    }
+    return best;
+  } else {
+    var best2 = Infinity;
+    for (var j = 0; j < moves.length; j++) {
+      var snap2 = snapshot(b);
+      applySequence(b, moves[j]);
+      var v2 = search(b, d-1, alpha, beta, true);
+      restore(b, snap2);
+      if (v2 < best2) best2 = v2;
+      if (best2 < beta) beta = best2;
+      if (beta <= alpha) break;
+    }
+    return best2;
+  }
+}
+
+function snapshot(b) {
+  var s = [];
+  for (var r = 0; r < N; r++) s.push(b[r].slice());
+  return s;
+}
+function restore(b, snap) {
+  for (var r = 0; r < N; r++) b[r] = snap[r].slice();
+}
+
+function findAIMove() {
+  var moves = allMoves(board, 'b');
+  if (moves.length === 0) return null;
+
+  moves.sort(function (a, c) { return c.length - a.length; });
+
+  var bestMove = moves[0];
+  var bestScore = Infinity;
+
+  for (var i = 0; i < moves.length; i++) {
+    var snap = snapshot(board);
+    applySequence(board, moves[i]);
+    var v = search(board, depth - 1, -Infinity, Infinity, true);
+    restore(board, snap);
+    if (v < bestScore) { bestScore = v; bestMove = moves[i]; }
+  }
+  return bestMove;
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+var canvas = document.getElementById('canvas');
+var ctx = canvas.getContext('2d');
+var statusEl = document.getElementById('status');
+var levelEl = document.getElementById('level');
+var newBtn = document.getElementById('newGame');
+
+var SQ = 62, OX = 32, OY = 32;
+
+function sqX(c) { return OX + c * SQ; }
+function sqY(r) { return OY + r * SQ; }
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // board
+  for (var r = 0; r < N; r++) {
+    for (var c = 0; c < N; c++) {
+      ctx.fillStyle = isDark(r, c) ? '#5a3e28' : '#e6cfa5';
+      ctx.fillRect(sqX(c), sqY(r), SQ, SQ);
+    }
+  }
+  // border
+  ctx.strokeStyle = '#2b1c10';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(OX - 1, OY - 1, N * SQ + 2, N * SQ + 2);
+
+  // last move highlight
+  if (lastMove) {
+    var from = lastMove[0].from;
+    var to = lastMove[lastMove.length - 1].to;
+    ctx.fillStyle = 'rgba(255, 230, 100, 0.55)';
+    ctx.fillRect(sqX(from[1]), sqY(from[0]), SQ, SQ);
+    ctx.fillRect(sqX(to[1]), sqY(to[0]), SQ, SQ);
+  }
+
+  // selected highlight
+  if (selected) {
+    ctx.fillStyle = 'rgba(255, 200, 0, 0.6)';
+    ctx.fillRect(sqX(selected[1]), sqY(selected[0]), SQ, SQ);
+  }
+
+  // pieces
+  for (var r2 = 0; r2 < N; r2++) {
+    for (var c2 = 0; c2 < N; c2++) {
+      var p = board[r2][c2];
+      if (!p) continue;
+      var cx = sqX(c2) + SQ/2;
+      var cy = sqY(r2) + SQ/2;
+      var radius = SQ * 0.38;
+
+      // shadow
+      ctx.beginPath();
+      ctx.arc(cx + 2, cy + 3, radius, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fill();
+
+      // base
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI*2);
+      ctx.fillStyle = isWhite(p) ? '#f6eedb' : '#2a2a2a';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = isWhite(p) ? '#8a7a5a' : '#000000';
+      ctx.stroke();
+
+      // inner ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.72, 0, Math.PI*2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isWhite(p) ? '#b8a482' : '#444';
+      ctx.stroke();
+
+      // crown for kings
+      if (isKing(p)) {
+        ctx.fillStyle = isWhite(p) ? '#b88a00' : '#e0c040';
+        ctx.font = 'bold ' + Math.floor(SQ*0.5) + 'px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('\u265A', cx, cy + 1);
+      }
+    }
+  }
+
+  // legal-move hints
+  if (selected && !pendingChain) {
+    var moves = allMoves(board, 'w');
+    var seen = {};
+    for (var i = 0; i < moves.length; i++) {
+      var mv = moves[i];
+      if (mv[0].from[0] !== selected[0] || mv[0].from[1] !== selected[1]) continue;
+      var dest = mv[mv.length - 1].to;
+      var key = dest[0] + ',' + dest[1];
+      if (seen[key]) continue;
+      seen[key] = true;
+      var mx = sqX(dest[1]) + SQ/2;
+      var my = sqY(dest[0]) + SQ/2;
+      var isCapture = mv.length > 1 || mv[0].captured;
+      if (isCapture) {
+        ctx.beginPath();
+        ctx.arc(mx, my, SQ*0.42, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(220, 40, 40, 0.9)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(mx, my, SQ*0.18, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(60, 180, 80, 0.75)';
+        ctx.fill();
+      }
+    }
+  }
+  // pending-chain: highlight the piece that must continue
+  if (pendingChain) {
+    ctx.beginPath();
+    ctx.arc(sqX(pendingChain[1]) + SQ/2, sqY(pendingChain[0]) + SQ/2, SQ*0.45, 0, Math.PI*2);
+    ctx.strokeStyle = '#ffcc00';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  }
+}
+
+/* ============================================================
+   GAME FLOW
+   ============================================================ */
+function setStatus(t) { statusEl.textContent = t; }
+
+function reset() {
+  board = newBoard();
+  turn = 'w';
+  selected = null;
+  gameOver = false;
+  lastMove = null;
+  pendingChain = null;
+  depth = parseInt(levelEl.value, 10);
+  setStatus('Your turn (White)');
+  draw();
+}
+
+function checkEnd() {
+  var wm = allMoves(board, 'w');
+  var bm = allMoves(board, 'b');
+  if (wm.length === 0 && bm.length === 0) {
+    gameOver = true;
+    setStatus('Draw — no moves');
+    draw();
+    return true;
+  }
+  if (turn === 'w' && wm.length === 0) {
+    gameOver = true;
+    setStatus('Black wins — White has no moves');
+    draw();
+    return true;
+  }
+  if (turn === 'b' && bm.length === 0) {
+    gameOver = true;
+    setStatus('White wins — Black has no moves');
+    draw();
+    return true;
+  }
+  return false;
+}
+
+// Given the player's click destination, find the matching move sequence
+// among all legal White sequences.
+function findPlayerSequence(fr, fc, tr, tc) {
+  var moves = allMoves(board, 'w');
+  for (var i = 0; i < moves.length; i++) {
+    var mv = moves[i];
+    if (mv[0].from[0] !== fr || mv[0].from[1] !== fc) continue;
+    var dest = mv[mv.length - 1].to;
+    if (dest[0] === tr && dest[1] === tc) return mv;
+  }
+  return null;
+}
+
+// Find a sequence that continues from pendingChain to (tr,tc)
+function findChainContinuation(tr, tc) {
+  var moves = allMoves(board, 'w');
+  for (var i = 0; i < moves.length; i++) {
+    var mv = moves[i];
+    if (mv[0].from[0] !== pendingChain[0] || mv[0].from[1] !== pendingChain[1]) continue;
+    if (mv[0].to[0] === tr && mv[0].to[1] === tc) return mv;
+  }
+  return null;
+}
+
+function doAIMove() {
+  if (gameOver || turn !== 'b') return;
+  var mv = findAIMove();
+  if (!mv) { turn = 'b'; checkEnd(); return; }
+  applySequence(board, mv);
+  lastMove = mv;
+  turn = 'w';
+  selected = null;
+  pendingChain = null;
+  draw();
+  if (!checkEnd()) setStatus('Your turn (White)');
+}
+
+/* ---------- Click handler ---------- */
+canvas.addEventListener('click', function (e) {
+  if (gameOver || turn !== 'w') return;
+
+  var rect = canvas.getBoundingClientRect();
+  var x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  var y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  var col = Math.floor((x - OX) / SQ);
+  var row = Math.floor((y - OY) / SQ);
+  if (!inB(row, col)) return;
+
+  // ---- mid-chain: player must continue with the same piece ----
+  if (pendingChain) {
+    if (row === pendingChain[0] && col === pendingChain[1]) return; // clicked self
+    var cont = findChainContinuation(row, col);
+    if (!cont) return;
+    applySequence(board, cont);
+    lastMove = (lastMove || []).concat(cont);
+    // check if more jumps available from the destination
+    var dest = cont[cont.length - 1].to;
+    var piece = board[dest[0]][dest[1]];
+    if (piece && !isKing(piece)) {
+      var pm = pieceMoves(board, dest[0], dest[1]);
+      // only continue if jumps remain
+      if (pm.jumps.length > 0) {
+        pendingChain = dest;
+        draw();
+        setStatus('Continue jumping');
+        return;
+      }
+    } else if (piece && isKing(piece)) {
+      var pmK = pieceMoves(board, dest[0], dest[1]);
+      if (pmK.jumps.length > 0) {
+        pendingChain = dest;
+        draw();
+        setStatus('Continue jumping');
+        return;
+      }
+    }
+    pendingChain = null;
+    selected = null;
+    turn = 'b';
+    draw();
+    if (checkEnd()) return;
+    setStatus('AI thinking...');
+    setTimeout(doAIMove, 30);
+    return;
+  }
+
+  var p = board[row][col];
+
+  // ---- selection ----
+  if (!selected) {
+    if (p && isWhite(p)) { selected = [row, col]; draw(); }
+    return;
+  }
+
+  // ---- click same square: deselect ----
+  if (selected[0] === row && selected[1] === col) {
+    selected = null; draw(); return;
+  }
+
+  // ---- click own piece: reselect ----
+  if (p && isWhite(p)) {
+    selected = [row, col]; draw(); return;
+  }
+
+  // ---- try to make a move ----
+  var seq = findPlayerSequence(selected[0], selected[1], row, col);
+  if (!seq) { selected = null; draw(); return; }
+
+  applySequence(board, seq);
+  lastMove = seq;
+
+  // If it was a jump and more jumps are available from the destination,
+  // force a chain continuation.
+  var dest = seq[seq.length - 1].to;
+  var movedPiece = board[dest[0]][dest[1]];
+  if (movedPiece && (seq.length > 1 || seq[0].captured)) {
+    var pm2 = pieceMoves(board, dest[0], dest[1]);
+    if (pm2.jumps.length > 0) {
+      pendingChain = dest;
+      selected = null;
+      draw();
+      setStatus('Continue jumping');
+      return;
+    }
+  }
+
+  selected = null;
+  turn = 'b';
+  draw();
+  if (checkEnd()) return;
+  setStatus('AI thinking...');
+  setTimeout(doAIMove, 30);
+});
+
+levelEl.addEventListener('change', function () { depth = parseInt(levelEl.value, 10); });
+newBtn.addEventListener('click', reset);
+
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast My Startup 🔥</title>
+  <!-- Google Fonts for a modern, punchy look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0b0a0c;
+      background-image: radial-gradient(circle at 20% 30%, #2a1e2e 0%, #0b0a0c 70%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #f0eaea;
+      line-height: 1.5;
+    }
+
+    /* Main card */
+    .roast-card {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(18, 16, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 120, 80, 0.2);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 180, 100, 0.1) inset;
+      transition: box-shadow 0.3s;
+    }
+
+    .roast-card:hover {
+      box-shadow: 0 30px 60px -15px #ff5e0066, 0 0 0 1px rgba(255, 200, 120, 0.2) inset;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #ff9f4b, #ff5e3a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 8px #ff5e0040);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #b9a8b0;
+      background: #1e1a1f;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #3e2e38;
+      letter-spacing: 0.3px;
+    }
+
+    /* Input area */
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-left: 0.3rem;
+    }
+
+    .label-row label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #e7c8b8;
+      opacity: 0.9;
+    }
+
+    .char-count {
+      font-size: 0.75rem;
+      color: #8f7d86;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .input-wrapper input {
+      flex: 1 1 260px;
+      padding: 1rem 1.4rem;
+      border-radius: 60px;
+      border: 1.5px solid #3d2d36;
+      background: #121014;
+      color: #f5e9e4;
+      font-size: 1.1rem;
+      font-weight: 400;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #6f5e66;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #ff6a3d;
+      box-shadow: 0 0 0 4px #ff6a3d20, 0 0 20px #ff6a3d30;
+    }
+
+    .input-wrapper button {
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      border: none;
+      background: linear-gradient(135deg, #ff8c4b, #ff4d2e);
+      color: #130e0c;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.15s;
+      box-shadow: 0 8px 20px -6px #ff4d2e80;
+      white-space: nowrap;
+      font-family: inherit;
+      border: 1px solid #ffb08c30;
+    }
+
+    .input-wrapper button:hover {
+      background: linear-gradient(135deg, #ff9f62, #ff5e3a);
+      transform: scale(1.02);
+      box-shadow: 0 10px 28px -6px #ff5e3acc;
+    }
+
+    .input-wrapper button:active {
+      transform: scale(0.98);
+    }
+
+    /* Roast display */
+    .roast-container {
+      background: #0e0b0e;
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem 1.8rem;
+      border: 1px solid #33222b;
+      box-shadow: inset 0 4px 12px #00000055, 0 8px 18px #00000030;
+      transition: border 0.2s;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roast-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px dashed #3c2c34;
+      padding-bottom: 0.75rem;
+    }
+
+    .roast-header .fire-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px #ff7a2b80);
+    }
+
+    .roast-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffb08c;
+    }
+
+    .roast-header .startup-name-display {
+      margin-left: auto;
+      background: #221b20;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #dbb9ac;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 1px solid #4b333e;
+    }
+
+    .roast-text {
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #f5e3db;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-height: 80px;
+      word-break: break-word;
+      transition: opacity 0.2s;
+    }
+
+    .roast-text .placeholder-message {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #7a646b;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .roast-text .roast-content {
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Action row */
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .share-btn {
+      background: transparent;
+      border: 1.5px solid #3e2e38;
+      color: #cbb4be;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s, border 0.2s, color 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+
+    .share-btn:hover {
+      background: #241e23;
+      border-color: #ff6a3d;
+      color: #ffb08c;
+    }
+
+    .share-btn:active {
+      background: #2e242b;
+    }
+
+    .counter-badge {
+      font-size: 0.8rem;
+      color: #9b8a92;
+      font-weight: 500;
+      background: #171317;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #2d232a;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #5b4b53;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      .roast-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      .logo span {
+        font-size: 1.7rem;
+      }
+      .input-wrapper button {
+        padding: 1rem 1.5rem;
+        width: 100%;
+        justify-content: center;
+      }
+      .input-wrapper input {
+        font-size: 1rem;
+        padding: 0.9rem 1.2rem;
+      }
+      .roast-text {
+        font-size: 1.15rem;
+      }
+      .roast-header {
+        flex-wrap: wrap;
+      }
+      .roast-header .startup-name-display {
+        margin-left: 0;
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="roast-card">
+    <div class="header">
+      <div class="logo">
+        <span>🔥</span> RoastMyStartup
+      </div>
+      <div class="tagline">brutally honest • instant</div>
+    </div>
+
+    <div class="input-area">
+      <div class="label-row">
+        <label for="startupInput">Your startup idea</label>
+        <span class="char-count"><span id="charCounter">0</span>/64</span>
+      </div>
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="startupInput"
+          placeholder="e.g. Uber for dogs, AI toothbrush..."
+          maxlength="64"
+          autocomplete="off"
+          aria-label="Enter your startup idea"
+        />
+        <button id="roastBtn" aria-label="Roast my startup">
+          🔥 Roast it
+        </button>
+      </div>
+    </div>
+
+    <div class="roast-container">
+      <div class="roast-header">
+        <span class="fire-icon">🔥</span>
+        <h2>The Roast</h2>
+        <div class="startup-name-display" id="startupNameDisplay">—</div>
+      </div>
+      <div class="roast-text" id="roastText">
+        <div class="placeholder-message">
+          ⚡ Your startup idea is safe... for now.
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="share-btn" id="shareBtn" aria-label="Copy roast to clipboard">
+        📋 Copy roast
+      </button>
+      <div class="counter-badge" id="roastCounter">0 roasts served</div>
+    </div>
+
+    <div class="footer-note">
+      press <kbd>Enter</kbd> or hit Roast · no feelings spared
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --- Data: brutal startup roasts ---
+      const roastTemplates = [
+        "So you're building {idea}. That's just a feature, not a company.",
+        "I've seen {idea} pitch decks. They're all in the same circular file.",
+        "{idea}? Sounds like you're solving a problem nobody has, for people who don't exist.",
+        "The only thing {idea} will disrupt is your own savings account.",
+        "You know what's harder than {idea}? Selling it to investors after this roast.",
+        "Even your mom would swipe left on {idea}.",
+        "{idea} is the kind of idea that gets a 'let's circle back' email.",
+        "I'd tell you to pivot, but {idea} is already facing the wrong direction.",
+        "Your runway for {idea} is shorter than this roast.",
+        "If {idea} were a real business, it would be out of business already.",
+        "{idea}? That's not a startup, that's a cry for help.",
+        "You've got the ambition of Elon and the execution of a MySpace page. {idea} is proof.",
+        "I've seen more promise in a fortune cookie than in {idea}.",
+        "The fact you typed '{idea}' with a straight face is the real innovation.",
+        "{idea} is like a screen door on a submarine: pointless and dangerous.",
+        "Somewhere, a VC just felt a cold chill. They don't know why. It's {idea}.",
+        "Congratulations! You've invented {idea} — the solution to a problem that didn't exist.",
+        "You call it {idea}. I call it a tax write-off.",
+        "The market for {idea} is so small it could fit in a Tinder bio.",
+        "{idea} has all the appeal of a root canal and half the profitability.",
+        "I'd roast {idea} harder, but there's nothing left to burn.",
+        "Your product {idea} is the human equivalent of a 404 error.",
+        "Even ChatGPT is struggling to write a compelling pitch for {idea}.",
+        "If {idea} were a superhero, its power would be disappointing people.",
+        "{idea} is the startup equivalent of a participation trophy.",
+        "You have a better chance of winning the lottery than making {idea} work. And you don't play.",
+        "The only thing {idea} will scale is your therapy bills.",
+        "I've seen better product-market fit in a broken vending machine.",
+        "{idea}? That's not an elevator pitch, that's a trapdoor.",
+        "Your idea has the charisma of a wet paper towel. But hey, {idea}!",
+        "I'm not saying {idea} is bad, but I've seen better ideas on a bathroom wall.",
+        "The term 'moat' for {idea} is just a puddle of tears.",
+        "You're not disrupting anything with {idea} except the peace of your investors.",
+        "{idea} is so derivative it could be a Netflix reboot.",
+        "Your startup is the 'before' picture in a business makeover show. {idea}!",
+        "If {idea} were a flavor, it would be plain toast.",
+        "The most valuable part of {idea} is the domain name.",
+        "I'd invest in {idea} — if I had a time machine and a grudge against money.",
+        "You know what {idea} needs? A miracle. And a better idea.",
+        "Your pitch for {idea} should come with a refund policy.",
+        "I've seen better traction on a slip 'n slide than {idea}.",
+        "The only thing 'disruptive' about {idea} is how quickly it'll fail.",
+        "You have the perfect idea for a startup — in 2005. {idea}!",
+        "If {idea} were a movie, it would go straight to VHS.",
+        "{idea} is the reason the term 'bootstrap' exists.",
+        "Your idea is so 2020 — and not in a good way. Actually, {idea}.",
+        "I've seen more innovation in a flip phone than in {idea}.",
+        "You might as well call {idea} 'Project Hail Mary' because that's what you'll be doing.",
+        "The only thing {idea} will disrupt is your sleep schedule.",
+        "Your idea {idea} is like a chocolate teapot — useless and melts under pressure.",
+        "I'd say {idea} has potential, but I'd be lying.",
+        "You know what's worse than {idea}? Nothing. Absolutely nothing.",
+        "Even your spellcheck is embarrassed by {idea}.",
+        "Your startup {idea} is the reason investors ghost people.",
+        "I've seen better ideas in a 'worst startup ideas' listicle. {idea} is top 10.",
+        "The market for {idea} is 'meh' and shrinking.",
+        "You're not a founder, you're a founder of a future failed startup. {idea}!",
+        "If {idea} were a pill, it would be a placebo.",
+        "I'm not a doctor, but I'd prescribe a new idea. {idea} is terminal.",
+        "Your pitch deck for {idea} is just a list of buzzwords and hope.",
+        "The only 'AI' in {idea} is 'Absurdly Insipid'.",
+        "You've got a great future in something else. Anything else. {idea} isn't it.",
+        "Your idea is the equivalent of bringing a spork to a knife fight. {idea}!",
+        "I've seen better returns on a scratch-off ticket than on {idea}.",
+        "The only thing {idea} will disrupt is the space-time continuum of your bank account.",
+        "You're one pivot away from a real job. {idea} just isn't it.",
+        "Your startup is the reason 'thoughts and prayers' was invented. {idea}!",
+        "If {idea} were a plant, it would be plastic. And dead.",
+        "I'd tell you to go back to the drawing board, but {idea} suggests you never left.",
+        "Your idea is so bad it could be a case study in what not to do. {idea}!",
+        "You've got the charisma of a dial tone and the idea to match. {idea}!",
+        "The only thing {idea} will disrupt is the unemployment line. For you.",
+        "Even your shadow is embarrassed to be associated with {idea}.",
+        "Your idea {idea} is like a screen door on a submarine — completely useless.",
+        "I've seen better ideas in a fortune cookie. And it was expired.",
+        "The only scalability {idea} has is in your imagination.",
+        "You know what {idea} is? A masterclass in missing the point.",
+        "Your startup idea has the same energy as a 'we're hiring' post for a company that doesn't exist.",
+        "The best thing about {idea} is that it will make a great 'lessons learned' blog post.",
+        "I'd invest in {idea} if I wanted to lose money fast. But there's a casino for that.",
+        "You're not solving a problem, you're creating one. {idea}!",
+        "Your idea is so 2010. And not in a retro-cool way. {idea}!",
+        "The only thing {idea} will disrupt is your ability to pay rent.",
+        "You've got the product vision of a potato. {idea}!",
+        "I've seen more innovation in a pet rock. {idea}!",
+        "Your startup is like a chocolate teapot — useless and melts under pressure. {idea}!",
+        "The market for {idea} is so niche it's just you and your cat.",
+        "You've got a better chance of finding a unicorn in your backyard than making {idea} work.",
+        "Your idea is the startup equivalent of a rickroll — disappointing and outdated.",
+        "The only thing {idea} will disrupt is the space-time continuum of your bank account. Again.",
+        "Even your autocorrect tried to change {idea}. That's a sign.",
+        "I've seen better traction on a slip 'n slide than {idea}.",
+        "Your idea is so bad it could be a case study in what not to do. {idea}!",
+        "You've got the ambition of a sloth and the execution of a dial-up modem. {idea}!",
+        "The only thing {idea} will disrupt is the unemployment line. For you.",
+        "Even your shadow is embarrassed to be associated with {idea}.",
+        "Your idea {idea} is like a screen door on a submarine — completely useless.",
+        "I've seen better ideas in a fortune cookie. And it was expired.",
+        "The only scalability {idea} has is in your imagination. {idea}!",
+        "You know what {idea} is? A masterclass in missing the point.",
+        "Your startup idea has the same energy as a 'we're hiring' post for a company that doesn't exist. {idea}!",
+        "The best thing about {idea} is that it will make a great 'lessons learned' blog post.",
+        "I'd invest in {idea} if I wanted to lose money fast. But there's a casino for that.",
+        "You're not solving a problem, you're creating one. {idea}!"
+      ];
+
+      // DOM elements
+      const startupInput = document.getElementById('startupInput');
+      const roastBtn = document.getElementById('roastBtn');
+      const roastText = document.getElementById('roastText');
+      const startupNameDisplay = document.getElementById('startupNameDisplay');
+      const charCounter = document.getElementById('charCounter');
+      const shareBtn = document.getElementById('shareBtn');
+      const roastCounter = document.getElementById('roastCounter');
+
+      // State
+      let totalRoasts = 0;
+      let lastRoast = '';
+
+      // Helper: sanitize input (basic XSS prevention via textContent later)
+      function sanitizeIdea(raw) {
+        return raw.trim().replace(/\s+/g, ' ').slice(0, 64) || 'that idea';
+      }
+
+      // Update character counter
+      function updateCharCount() {
+        const len = startupInput.value.length;
+        charCounter.textContent = len;
+      }
+
+      // Update roast counter display
+      function updateRoastCounterDisplay() {
+        roastCounter.textContent = `${totalRoasts} roast${totalRoasts === 1 ? '' : 's'} served`;
+      }
+
+      // Generate a roast from input
+      function generateRoast(ideaText) {
+        const safeIdea = sanitizeIdea(ideaText);
+        // pick a random template
+        const randomIndex = Math.floor(Math.random() * roastTemplates.length);
+        let template = roastTemplates[randomIndex];
+        // Replace {idea} with the safe input (case preserved as typed)
+        const roast = template.replace(/{idea}/g, safeIdea);
+        return roast;
+      }
+
+      // Display the roast with animation
+      function displayRoast(roastString) {
+        // Clear and add content with a slide animation
+        roastText.innerHTML = '';
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'roast-content';
+        contentDiv.textContent = roastString; // textContent prevents HTML injection
+        roastText.appendChild(contentDiv);
+      }
+
+      // Main roast handler
+      function handleRoast() {
+        const rawInput = startupInput.value;
+        if (!rawInput.trim()) {
+          // treat empty as prompt
+          roastText.innerHTML = `<div class="placeholder-message">🤔 Enter a startup idea first. I can't roast air.</div>`;
+          startupNameDisplay.textContent = '—';
+          lastRoast = '';
+          // reset copy button maybe?
+          return;
+        }
+
+        const idea = sanitizeIdea(rawInput);
+        // Update display name
+        startupNameDisplay.textContent = idea;
+
+        // Generate roast
+        const roast = generateRoast(idea);
+        lastRoast = roast;
+
+        // Display
+        displayRoast(roast);
+
+        // increment counter
+        totalRoasts += 1;
+        updateRoastCounterDisplay();
+      }
+
+      // Copy roast to clipboard
+      async function copyRoastToClipboard() {
+        if (!lastRoast) {
+          // If no roast yet, generate one? Or prompt? Let's generate if input exists.
+          if (startupInput.value.trim()) {
+            handleRoast();
+          } else {
+            // Flash message in roast area
+            roastText.innerHTML = `<div class="placeholder-message">🔥 Roast something first, then copy!</div>`;
+            setTimeout(() => {
+              if (!lastRoast) {
+                roastText.innerHTML = `<div class="placeholder-message">⚡ Your startup idea is safe... for now.</div>`;
+              }
+            }, 1800);
+            return;
+          }
+        }
+
+        if (!lastRoast) return;
+
+        try {
+          await navigator.clipboard.writeText(lastRoast);
+          // visual feedback
+          const originalText = shareBtn.textContent;
+          shareBtn.textContent = '✅ Copied!';
+          setTimeout(() => {
+            shareBtn.textContent = originalText;
+          }, 1500);
+        } catch (err) {
+          // fallback for older browsers
+          const textarea = document.createElement('textarea');
+          textarea.value = lastRoast;
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            shareBtn.textContent = '✅ Copied!';
+            setTimeout(() => {
+              shareBtn.textContent = '📋 Copy roast';
+            }, 1500);
+          } catch (e) {
+            alert('Press Ctrl+C to copy the roast');
+          }
+          document.body.removeChild(textarea);
+        }
+      }
+
+      // Event listeners
+      roastBtn.addEventListener('click', handleRoast);
+      startupInput.addEventListener('input', updateCharCount);
+
+      // Enter key triggers roast
+      startupInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleRoast();
+        }
+      });
+
+      shareBtn.addEventListener('click', copyRoastToClipboard);
+
+      // Initialize counter display
+      updateRoastCounterDisplay();
+      updateCharCount();
+
+      // Optional: seed with a fun example on page load? Not necessary, but we can keep placeholder.
+      // Set default display name to '—' already.
+
+      // If user clicks on placeholder text, maybe focus input? Not needed but good.
+      // Focus input on page load for convenience.
+      window.addEventListener('load', () => {
+        startupInput.focus();
+      });
+
+      // Add a subtle hover to the card (already in css)
+
+      // Expose lastRoast for debugging? Not needed.
+
+      // Make sure the shareBtn initial text is correct.
+      shareBtn.textContent = '📋 Copy roast';
+    })();
+  </script>
+</body>
+</html>

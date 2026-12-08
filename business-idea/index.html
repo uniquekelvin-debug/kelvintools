@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💡 Random Business Idea Generator</title>
+    <meta name="description" content="Generate your next startup idea instantly. Hosted on Cloudflare Pages.">
+    <!-- Font Awesome for icons (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #1a2332 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 1.5rem;
+            color: #e9f1fc;
+        }
+
+        .card {
+            background: rgba(22, 30, 46, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(90, 140, 255, 0.2);
+            border-radius: 2.5rem;
+            padding: 2.5rem 2rem;
+            max-width: 760px;
+            width: 100%;
+            box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(120, 160, 255, 0.1) inset;
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .header i {
+            font-size: 2.5rem;
+            color: #7aa9ff;
+            filter: drop-shadow(0 0 10px #3d6eff);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #b8d0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .idea-box {
+            background: #0e1625;
+            border-radius: 2rem;
+            padding: 2.5rem 1.8rem;
+            margin: 1.8rem 0 2rem;
+            border: 1px solid #2d3f5e;
+            box-shadow: 0 15px 25px -10px #030711, 0 0 0 1px #2a3a58 inset;
+            transition: all 0.3s ease;
+        }
+
+        .idea-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+            word-break: break-word;
+            color: #f0f6ff;
+            text-shadow: 0 2px 5px rgba(0, 40, 120, 0.5);
+            min-height: 6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .idea-label {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #8da2c9;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .idea-label i {
+            font-size: 0.9rem;
+            color: #5f8aff;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            background: #1e2c44;
+            color: #d3e3ff;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #364f75;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            flex: 1 1 auto;
+            justify-content: center;
+            letter-spacing: 0.2px;
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #2b4b9e, #1d3a7a);
+            border-color: #6a93ff;
+            color: white;
+            box-shadow: 0 10px 20px -5px #1e3b8a, 0 0 0 1px #7aa0ff inset;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #345bb8, #24428a);
+            border-color: #9bbaff;
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -5px #1d3b9b, 0 0 0 1px #a0baff inset;
+        }
+
+        .btn-secondary:hover {
+            background: #2a3d5c;
+            border-color: #6d8fd0;
+            transform: scale(1.01);
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6e85ad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            border-top: 1px solid #23324b;
+            padding-top: 1.5rem;
+        }
+
+        .footer-note i {
+            color: #4d77d4;
+        }
+
+        .badge {
+            background: #182a44;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #98b4e8;
+            border: 1px solid #2e456b;
+        }
+
+        /* responsiveness */
+        @media (max-width: 540px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 1.8rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .header i {
+                font-size: 2rem;
+            }
+
+            .idea-text {
+                font-size: 1.4rem;
+                min-height: 5rem;
+            }
+
+            .btn {
+                font-size: 1rem;
+                padding: 0.9rem 1.2rem;
+            }
+
+            .button-group {
+                gap: 0.7rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .btn {
+                font-size: 0.9rem;
+                padding: 0.8rem 1rem;
+            }
+            .btn i {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <i class="fas fa-lightbulb"></i>
+            <h1>Random Business Idea</h1>
+        </div>
+
+        <div class="idea-box">
+            <div class="idea-text" id="ideaDisplay">
+                <!-- initial placeholder, will be replaced by JS -->
+                Loading ideas...
+            </div>
+            <div class="idea-label">
+                <i class="fas fa-arrow-down"></i>
+                your next venture
+                <i class="fas fa-arrow-down"></i>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" id="generateBtn">
+                <i class="fas fa-dice-d6"></i> Generate Idea
+            </button>
+            <button class="btn btn-secondary" id="copyBtn">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>ready for Cloudflare Pages</span>
+            <span class="badge">1 file</span>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            // ---------- IDEA DATABASE ----------
+            // 5 categories, each with 10+ original ideas => total 50+ combinations
+            const categories = {
+                tech: [
+                    "AI-powered personal styling app that suggests outfits based on your mood and the weather.",
+                    "Subscription-based smart home security system for renters (no drilling, easy install).",
+                    "Blockchain-based digital identity wallet for freelancers to prove work history.",
+                    "Augmented reality app that helps you assemble IKEA furniture with step-by-step 3D overlays.",
+                    "Localized farm-to-table delivery platform connecting small farms to urban households.",
+                    "Noise-cancelling smart earplugs that also track sleep and mindfulness.",
+                    "Peer-to-peer car sharing platform for electric vehicles only, with community charging hubs.",
+                    "On-demand tech support for seniors via video call, with simplified screen sharing.",
+                    "AI-powered meeting summarizer that integrates with Zoom, Teams, and Slack.",
+                    "Virtual interior design service using 3D scans of your room and AI-generated layouts."
+                ],
+                eco: [
+                    "Zero-waste refill truck that delivers household cleaning products to your door.",
+                    "Upcycled furniture marketplace where local artisans transform old items.",
+                    "Carbon footprint tracker for small businesses, with reduction challenges and rewards.",
+                    "Rental service for gardening tools and outdoor equipment (neighbor-to-neighbor).",
+                    "Composting pickup service for apartment buildings, turning waste into local soil.",
+                    "Sustainable baby clothes subscription box (organic, grow-with-me designs).",
+                    "Solar panel community co-op for apartment dwellers to invest in shared solar farms.",
+                    "Repair café franchise that fixes electronics and appliances to reduce e-waste.",
+                    "Plant-based meal kit focused on locally sourced, seasonal ingredients.",
+                    "Water-saving smart irrigation system for urban community gardens."
+                ],
+                health: [
+                    "Mental health check-in app for remote teams, with anonymous mood tracking.",
+                    "On-demand IV drip therapy for hangovers and hydration, delivered to your home.",
+                    "Senior companionship service that matches elders with students for weekly visits.",
+                    "Personalized vitamin subscription based on quarterly blood tests.",
+                    "Wearable device that monitors posture and reminds you to stretch during desk work.",
+                    "Virtual therapy platform for new parents dealing with postpartum challenges.",
+                    "Healthy vending machine franchise that stocks fresh salads and protein snacks.",
+                    "Sleep coaching app that uses CBT-I techniques and pairs with smart mattresses.",
+                    "Corporate wellness program with gamified step challenges and team rewards.",
+                    "Mobile sauna rental for events and home use, with wellness packages."
+                ],
+                education: [
+                    "Micro-learning platform for busy professionals, 5-minute daily lessons.",
+                    "Tutoring marketplace that connects high school students with college mentors.",
+                    "Language learning app that uses local news and podcasts for immersion.",
+                    "Virtual reality field trips for schools that can't afford travel.",
+                    "Career-switching bootcamp with income-share agreements.",
+                    "Parenting course subscription that delivers weekly expert advice and community.",
+                    "DIY coding kit for kids that teaches robotics through story-based projects.",
+                    "Online music school with AI feedback on your practice sessions.",
+                    "Financial literacy app for teens, with real-life budgeting simulations.",
+                    "Peer-to-peer skill swap platform (e.g., guitar lessons for coding help)."
+                ],
+                food: [
+                    "Ghost kitchen franchise that only makes healthy meal-prep bowls for delivery.",
+                    "Wine subscription box featuring small-batch vineyards and virtual tastings.",
+                    "Mobile coffee cart for offices and events, with barista-quality drinks.",
+                    "Fermented food starter kits (kombucha, kimchi, sourdough) with online workshops.",
+                    "Meal-sharing app that connects home cooks with neighbors (like a food Airbnb).",
+                    "Automated herb garden that grows fresh herbs indoors with app reminders.",
+                    "Chocolate of the month club with single-origin, ethically sourced bars.",
+                    "Food waste reduction service that sells surplus groceries from restaurants.",
+                    "Personalized nutrition bar subscription based on your DNA and preferences.",
+                    "Ice cream truck franchise with dairy-free and adaptogen-infused flavors."
+                ]
+            };
+
+            // Flatten all ideas into one array for simple random selection
+            const allIdeas = [];
+            for (const key in categories) {
+                categories[key].forEach(idea => allIdeas.push(idea));
+            }
+
+            // Also add a few extra unique ideas to increase randomness
+            const extraIdeas = [
+                "Pet-friendly workspace subscription that includes dog walking and grooming.",
+                "Subscription box for home bartenders: premium mixers and recipe cards.",
+                "Virtual assistant service specialized in helping creative freelancers.",
+                "Neighborhood tool library with online booking and delivery.",
+                "Smart mailbox that notifies you of deliveries and holds packages securely."
+            ];
+            extraIdeas.forEach(idea => allIdeas.push(idea));
+
+            // ---------- DOM ELEMENTS ----------
+            const ideaDisplay = document.getElementById('ideaDisplay');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // ---------- STATE ----------
+            let currentIdea = "";
+
+            // ---------- HELPER: pick random idea ----------
+            function getRandomIdea() {
+                const randomIndex = Math.floor(Math.random() * allIdeas.length);
+                return allIdeas[randomIndex];
+            }
+
+            // ---------- RENDER IDEA ----------
+            function renderIdea(idea) {
+                currentIdea = idea;
+                ideaDisplay.textContent = idea;
+            }
+
+            // ---------- GENERATE AND RENDER ----------
+            function generateAndDisplay() {
+                // Add a little "loading" feel? Not needed, but we can do a subtle effect.
+                const newIdea = getRandomIdea();
+                renderIdea(newIdea);
+                // tiny animation effect on the box (optional)
+                const box = document.querySelector('.idea-box');
+                box.style.transition = 'all 0.15s ease';
+                box.style.transform = 'scale(0.99)';
+                setTimeout(() => {
+                    box.style.transform = 'scale(1)';
+                }, 80);
+            }
+
+            // ---------- COPY TO CLIPBOARD ----------
+            async function copyIdeaToClipboard() {
+                if (!currentIdea) {
+                    // If there's no idea yet (should not happen), generate one
+                    generateAndDisplay();
+                }
+                try {
+                    await navigator.clipboard.writeText(currentIdea);
+                    // Visual feedback
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check-circle"></i> Copied!';
+                    copyBtn.disabled = true;
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                        copyBtn.disabled = false;
+                    }, 1500);
+                } catch (err) {
+                    // fallback for older browsers / if clipboard fails
+                    alert('Press Ctrl+C to copy the idea:\n\n' + currentIdea);
+                }
+            }
+
+            // ---------- INIT ----------
+            function init() {
+                // Load a random idea on page load
+                generateAndDisplay();
+
+                // Event listeners
+                generateBtn.addEventListener('click', generateAndDisplay);
+                copyBtn.addEventListener('click', copyIdeaToClipboard);
+
+                // Optional: press spacebar to generate (if not focused on button)
+                window.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space' && e.target === document.body) {
+                        e.preventDefault(); // prevent scrolling
+                        generateAndDisplay();
+                    }
+                });
+            }
+
+            // start the app
+            init();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🥠 AI Fortune Cookie · infinite wisdom</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #2b1b0e 0%, #4a2e1a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .cookie-card {
+      max-width: 780px;
+      width: 100%;
+      background: #fef5e7;
+      background-image: radial-gradient(circle at 30% 20%, #fff6e5 0%, #fae6cf 90%);
+      border-radius: 72px 72px 64px 64px;
+      box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 2px #d9b382, 0 0 0 6px #a57c54;
+      padding: 2rem 2rem 2.5rem;
+      transition: transform 0.2s ease;
+      border: 2px solid #c9a77b;
+      position: relative;
+    }
+
+    /* subtle fortune-cookie "fold" lines */
+    .cookie-card::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border-radius: 60px;
+      border: 2px dashed rgba(160, 110, 60, 0.25);
+      pointer-events: none;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #3e2a14;
+      text-shadow: 2px 2px 0 #f0dbb8;
+      margin: 0 0 0.25rem 0;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+    }
+
+    .subhead {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #6b4f2b;
+      margin-bottom: 2rem;
+      font-style: italic;
+      font-weight: 400;
+      border-bottom: 1px solid #ddc7a8;
+      padding-bottom: 0.75rem;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .fortune-display {
+      background: #fffdf8;
+      border-radius: 48px;
+      padding: 2.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: inset 0 6px 12px rgba(120, 80, 40, 0.12), 0 10px 20px -10px #b48c5c;
+      border: 2px solid #e7cfb0;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background-image: radial-gradient(circle at 20% 30%, #fffcf5, #fff7eb);
+    }
+
+    .fortune-text {
+      font-size: 1.9rem;
+      line-height: 1.4;
+      font-weight: 500;
+      color: #2d1e0e;
+      text-align: center;
+      word-break: break-word;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      transition: all 0.3s ease;
+      max-width: 90%;
+    }
+
+    .fortune-text .ai-badge {
+      font-size: 0.9rem;
+      background: #d4b185;
+      color: #2d1e0e;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 1px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 1.2rem;
+      display: inline-block;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      border: 1px solid #b89564;
+    }
+
+    .fortune-text.loading {
+      color: #a98960;
+      font-style: italic;
+      font-size: 1.5rem;
+    }
+
+    .fortune-text.loading::after {
+      content: '🥠';
+      margin-left: 0.5rem;
+      display: inline-block;
+      animation: spin 1.2s infinite linear;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .btn {
+      background: #dbbd94;
+      border: none;
+      border-bottom: 6px solid #a07d55;
+      color: #271a0c;
+      font-weight: 700;
+      font-size: 1.35rem;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: all 0.1s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+      font-family: inherit;
+      letter-spacing: 1px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+
+    .btn-secondary {
+      background: #cbb088;
+      border-bottom-color: #8f6e4b;
+      font-size: 1.2rem;
+      padding: 0.8rem 1.8rem;
+    }
+
+    .btn-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #8e704c;
+      opacity: 0.8;
+      border-top: 1px solid #dac29f;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* small fortune cookie decoration */
+    .cookie-deco {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.35;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .cookie-deco.left {
+      left: 2rem;
+      top: 1.5rem;
+      transform: rotate(-20deg);
+    }
+
+    .cookie-deco.right {
+      right: 2rem;
+      bottom: 1.5rem;
+      transform: rotate(15deg);
+    }
+
+    @media (max-width: 550px) {
+      .cookie-card {
+        padding: 1.5rem 1rem 2rem;
+        border-radius: 48px;
+        box-shadow: 0 20px 30px -10px black, 0 0 0 2px #d9b382, 0 0 0 5px #a57c54;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .fortune-text {
+        font-size: 1.5rem;
+      }
+
+      .btn {
+        font-size: 1.1rem;
+        padding: 0.75rem 1.2rem;
+      }
+
+      .btn-icon {
+        font-size: 1.4rem;
+      }
+
+      .cookie-deco {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cookie-card">
+    <div class="cookie-deco left" aria-hidden="true">🥠</div>
+    <div class="cookie-deco right" aria-hidden="true">✨</div>
+
+    <h1>
+      <span>🥠</span> AI Fortune <span>✨</span>
+    </h1>
+    <div class="subhead">whispers from the digital beyond</div>
+
+    <div class="fortune-display">
+      <div id="fortuneMessage" class="fortune-text">
+        Tap below to crack a fortune
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button id="generateBtn" class="btn">
+        <span class="btn-icon">🥠</span> Crack a fortune
+      </button>
+      <button id="resetBtn" class="btn btn-secondary" title="reset to default message">
+        <span class="btn-icon">↺</span> Reset
+      </button>
+    </div>
+
+    <div class="footer-note">
+      <span>⚡</span> AI‑powered wisdom · fresh every time <span>⚡</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- AI FORTUNE COOKIE GENERATOR ----------
+      // Uses a blend of curated wisdom + random generation for infinite variety.
+
+      // Core components: wise phrases, subjects, actions, and poetic imagery.
+      // Each generated fortune is a unique sentence or two.
+      const starters = [
+        "The cookie speaks:",
+        "Your fortune:",
+        "Today reveals:",
+        "Ancient wisdom:",
+        "A secret unfolds:",
+        "Listen closely:",
+        "Fortune favors you:",
+        "The oracle whispers:",
+        "From the digital crumb:",
+        "A whisper from the dough:",
+        "Heed this:",
+        "Your path glows:",
+        "The stars align:",
+        "Unexpected joy:",
+        "The universe hints:",
+        "A gentle truth:",
+      ];
+
+      const subjects = [
+        "a quiet mind",
+        "your boldest idea",
+        "an old friend",
+        "a forgotten dream",
+        "the next step",
+        "a small kindness",
+        "your inner voice",
+        "a sudden opportunity",
+        "the path ahead",
+        "a hidden talent",
+        "your morning coffee",
+        "a distant memory",
+        "a new connection",
+        "your favorite song",
+        "a second chance",
+        "the present moment",
+        "your creative spark",
+        "a simple smile",
+      ];
+
+      const actions = [
+        "will unlock a surprise",
+        "holds the key to joy",
+        "brings unexpected clarity",
+        "will guide you forward",
+        "is about to bloom",
+        "offers a fresh start",
+        "reveals a hidden truth",
+        "connects you to luck",
+        "sparks a brilliant idea",
+        "will soon bring harmony",
+        "is a gateway to peace",
+        "carries a gentle lesson",
+        "attracts good energy",
+        "will reward your patience",
+        "holds more than you think",
+        "ignites a new passion",
+      ];
+
+      const fortunes = [
+        "A smile you give today will return to you threefold.",
+        "The answer you seek is hidden in a familiar place.",
+        "Your next great adventure begins with a single 'yes'.",
+        "A tiny fortune cookie can hold infinite wisdom.",
+        "You will soon cross paths with someone who changes everything.",
+        "The best time to plant a tree was 20 years ago. The second best is now.",
+        "An unexpected message will bring a long-awaited answer.",
+        "Trust the timing of your life.",
+        "Your kindness is a lighthouse in someone's storm.",
+        "A small step today leads to a giant leap tomorrow.",
+        "What you seek is also seeking you.",
+        "The cookie crumbles, but your potential is limitless.",
+        "A surprise reunion will warm your heart.",
+        "You are more ready than you think.",
+        "Silence sometimes holds the loudest truth.",
+        "A bold move will be rewarded sooner than you expect.",
+        "Your creativity will open a door you didn't know existed.",
+        "A humble beginning leads to a magnificent journey.",
+        "The universe is rearranging itself for your benefit.",
+        "You will find joy in the most ordinary moment.",
+        "A forgotten dream is ready to be reborn.",
+        "Your patience will pay off in a delightful way.",
+        "The next chapter of your story is full of light.",
+        "An old friend will re-enter your life with a gift.",
+        "You are exactly where you need to be.",
+        "A little courage will take you a long way.",
+        "The best is yet to come — and it's coming fast.",
+        "Your fortune is wrapped in the present moment.",
+        "A gentle heart attracts extraordinary luck.",
+        "Your journey is unique, and that is your power.",
+      ];
+
+      // Additional phrases for AI-style random combinations (more generative)
+      const phrasePools = [
+        "a quiet morning", "a spontaneous detour", "an overheard song",
+        "a forgotten notebook", "a stranger's kindness", "a flickering light",
+        "a deep breath", "an old photograph", "a playful idea",
+        "a warm cup of tea", "a lucky number", "a chance meeting",
+        "a new perspective", "a generous act", "a silent wish",
+        "a starry night", "a gentle rain", "a child's laughter",
+        "an open window", "a map without a destination", "a familiar scent"
+      ];
+
+      const verbs = [
+        "will guide you to", "is a sign pointing to", "whispers of",
+        "reveals the path to", "opens the door to", "is a stepping stone to",
+        "will lead you toward", "carries the secret of", "unlocks the beauty of",
+        "holds the promise of", "heralds the arrival of", "is a bridge to"
+      ];
+
+      const nouns = [
+        "unexpected joy", "a new beginning", "a hidden talent",
+        "inner peace", "a thrilling surprise", "profound clarity",
+        "a delightful discovery", "a warm reunion", "creative flow",
+        "a gentle adventure", "luminous possibilities", "a soulful connection",
+        "deep satisfaction", "a lucky break", "a quiet victory"
+      ];
+
+      // Helper: pick random element from array
+      const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      // AI-like fortune generator: sometimes uses template, sometimes curated,
+      // sometimes mixes multiple fragments.
+      function generateFortune() {
+        const type = Math.random(); // 0..1
+
+        // 40% curated full sentence
+        if (type < 0.4) {
+          return rand(fortunes);
+        }
+        // 30% structured template: subject + action
+        else if (type < 0.7) {
+          return `${rand(subjects)} ${rand(actions)}.`;
+        }
+        // 20% two random fragments combined
+        else if (type < 0.9) {
+          const firstPart = `${rand(starters)} ${rand(phrasePools)} ${rand(verbs)} ${rand(nouns)}.`;
+          // occasionally add a second sentence
+          if (Math.random() < 0.3) {
+            return firstPart + ' ' + rand(fortunes);
+          }
+          return firstPart;
+        }
+        // 10% pure generative: poetic and unexpected
+        else {
+          const a = rand(phrasePools);
+          const b = rand(verbs);
+          const c = rand(nouns);
+          const d = rand(fortunes);
+          // Combine in a whimsical way
+          return `${a.charAt(0).toUpperCase() + a.slice(1)} ${b} ${c}. ${d}`;
+        }
+      }
+
+      // DOM elements
+      const fortuneEl = document.getElementById('fortuneMessage');
+      const generateBtn = document.getElementById('generateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const defaultMessage = 'Tap below to crack a fortune';
+
+      // Show a fortune with a subtle loading animation for realism
+      function showFortune(text) {
+        // Just set text directly — but we add a small transition class
+        fortuneEl.classList.remove('loading');
+        fortuneEl.textContent = text;
+        // Optional: add a "new" glow effect via style (no extra class needed)
+        fortuneEl.style.opacity = '0.7';
+        requestAnimationFrame(() => {
+          fortuneEl.style.transition = 'opacity 0.25s ease';
+          fortuneEl.style.opacity = '1';
+        });
+      }
+
+      // Generate and display a new fortune
+      function generateAndDisplay() {
+        // Loading state (feels like AI is thinking)
+        fortuneEl.classList.add('loading');
+        fortuneEl.textContent = 'consulting the crumbs';
+        generateBtn.disabled = true;
+
+        // Simulate AI thinking time (between 350-700ms)
+        const delay = 350 + Math.random() * 350;
+        setTimeout(() => {
+          const newFortune = generateFortune();
+          // Occasionally add an AI badge hint? no, just text
+          fortuneEl.classList.remove('loading');
+          fortuneEl.textContent = newFortune;
+          generateBtn.disabled = false;
+        }, delay);
+      }
+
+      // Reset to default message
+      function resetFortune() {
+        if (generateBtn.disabled) return; // avoid interrupting a generation
+        fortuneEl.classList.remove('loading');
+        fortuneEl.textContent = defaultMessage;
+        fortuneEl.style.opacity = '1';
+      }
+
+      // Event listeners
+      generateBtn.addEventListener('click', generateAndDisplay);
+      resetBtn.addEventListener('click', resetFortune);
+
+      // Also generate a fortune on page load? only if we want a pleasant surprise.
+      // Better: start with default message, but we can preload a random fortune?
+      // The default message is friendly; let's keep it.
+      // But we add a small easter egg: press 'F' key to generate.
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'f' || e.key === 'F') {
+          // ignore if typing in input (there are none, but be safe)
+          if (document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            if (!generateBtn.disabled) generateAndDisplay();
+          }
+        }
+      });
+
+      // ensure no conflict if reset while loading: disable reset while loading too
+      // Actually reset button could interrupt; we disable it via generateBtn state? 
+      // We want to keep reset available but ignore while loading? we check generateBtn.disabled in resetFortune.
+      // Also we need to disable reset button visual?
+      // For better UX, disable reset during loading as well.
+      // We'll manage via two separate disable states.
+      // Modify generateAndDisplay to also disable resetBtn.
+      // We can wrap the original function:
+      const originalGenerateAndDisplay = generateAndDisplay;
+      generateAndDisplay = function() {
+        fortuneEl.classList.add('loading');
+        fortuneEl.textContent = 'consulting the crumbs';
+        generateBtn.disabled = true;
+        resetBtn.disabled = true;   // disable reset too
+
+        const delay = 350 + Math.random() * 350;
+        setTimeout(() => {
+          const newFortune = generateFortune();
+          fortuneEl.classList.remove('loading');
+          fortuneEl.textContent = newFortune;
+          generateBtn.disabled = false;
+          resetBtn.disabled = false;
+        }, delay);
+      };
+
+      // Reassign listeners with the new function
+      generateBtn.removeEventListener('click', originalGenerateAndDisplay);
+      generateBtn.addEventListener('click', generateAndDisplay);
+
+      // Override reset: also check if resetBtn is disabled
+      resetBtn.addEventListener('click', function() {
+        if (resetBtn.disabled || generateBtn.disabled) return;
+        fortuneEl.classList.remove('loading');
+        fortuneEl.textContent = defaultMessage;
+        fortuneEl.style.opacity = '1';
+      });
+
+      // Initially reset button enabled.
+      resetBtn.disabled = false;
+
+      // Also, for extra delight: display a first fortune after page load? 
+      // No, keep default. But if you want a surprise: uncomment next line.
+      // setTimeout(() => { if (!generateBtn.disabled) generateAndDisplay(); }, 400);
+    })();
+  </script>
+</body>
+</html>

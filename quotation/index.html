@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editable Quotation • Singapore Company</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f4fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 16px 60px;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* Header bar with edit toggle */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 14px 24px;
+            border-radius: 60px;
+            box-shadow: 0 6px 16px rgba(0, 20, 40, 0.06);
+            border: 1px solid #d9e4f0;
+        }
+
+        .toolbar h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0b2b4f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar h2 i {
+            color: #c8102e;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.18s;
+            background: white;
+            border: 1px solid #cfddee;
+            color: #0b2b4f;
+            white-space: nowrap;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #0b2b4f;
+            border-color: #0b2b4f;
+            color: white;
+            box-shadow: 0 6px 12px -6px #0b2b4f70;
+        }
+
+        .btn-primary:hover {
+            background: #123a63;
+        }
+
+        .btn:hover {
+            background: #eef4fc;
+        }
+
+        .btn-primary:hover {
+            background: #123a63;
+        }
+
+        .btn-danger {
+            background: #c8102e;
+            border-color: #c8102e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #a00d25;
+        }
+
+        /* Status / hint bar */
+        .edit-hint {
+            background: #fef9e8;
+            border-left: 4px solid #e6b800;
+            padding: 10px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #665c2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-hint i {
+            color: #b38f00;
+        }
+
+        /* Quotation card */
+        .quotation-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.18);
+            padding: 40px 44px;
+            border: 1px solid rgba(0, 70, 150, 0.08);
+            transition: 0.2s;
+        }
+
+        /* company header */
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .brand h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b2b4f;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand h1 i {
+            color: #c8102e;
+            font-size: 2.2rem;
+        }
+
+        .brand .reg {
+            font-size: 0.85rem;
+            color: #4a5c6e;
+            background: #eef3f9;
+            padding: 5px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .brand .address {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-top: 10px;
+            max-width: 360px;
+        }
+
+        .quotation-badge {
+            background: #0b2b4f;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 18px -6px rgba(10, 40, 80, 0.3);
+        }
+
+        /* meta grid */
+        .meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: #f9fcff;
+            padding: 24px 28px;
+            border-radius: 22px;
+            border: 1px solid #dae6f2;
+        }
+
+        .client-block h4,
+        .meta-block h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #4f6f8f;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .client-block p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0b2b4f;
+            line-height: 1.5;
+            margin-bottom: 3px;
+        }
+
+        .client-block .small {
+            font-weight: 400;
+            color: #48647c;
+            font-size: 0.9rem;
+        }
+
+        .meta-block .meta-item {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .meta-block .meta-item div {
+            font-size: 0.95rem;
+            color: #0b2b4f;
+        }
+
+        .meta-block .meta-item span {
+            font-weight: 600;
+            color: #0f3b63;
+            margin-left: 4px;
+        }
+
+        /* table */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0 24px;
+            font-size: 0.95rem;
+        }
+
+        .items-table th {
+            text-align: left;
+            padding: 16px 10px 12px 10px;
+            background: #e9f0f8;
+            color: #123a5e;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid #b8d0e5;
+        }
+
+        .items-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #d9e4ef;
+            color: #1d2f40;
+            vertical-align: top;
+        }
+
+        .items-table .desc {
+            font-weight: 500;
+            max-width: 280px;
+        }
+
+        .items-table .qty,
+        .items-table .rate,
+        .items-table .amount {
+            white-space: nowrap;
+        }
+
+        .items-table .amount {
+            font-weight: 600;
+            color: #0b2b4f;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* totals */
+        .totals-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin: 8px 0 24px;
+        }
+
+        .totals-box {
+            width: 300px;
+            background: #f9fcff;
+            border-radius: 18px;
+            padding: 16px 22px;
+            border: 1px solid #dae6f2;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 0.95rem;
+            color: #203a53;
+        }
+
+        .total-row.grand {
+            border-top: 2px solid #b8d0e5;
+            margin-top: 6px;
+            padding-top: 14px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #0b2b4f;
+        }
+
+        .total-row.grand span:last-child {
+            color: #c8102e;
+        }
+
+        /* footer */
+        .footer-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 28px;
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 2px dashed #b8cfe2;
+        }
+
+        .terms {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .terms h5 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2b4e70;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .terms p {
+            font-size: 0.85rem;
+            color: #3c5670;
+            line-height: 1.6;
+        }
+
+        .signature {
+            flex: 1;
+            min-width: 180px;
+            text-align: right;
+        }
+
+        .signature .stamp {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            background: #eef3f9;
+            padding: 8px 18px;
+            border-radius: 30px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .signature .line {
+            border-top: 1.5px solid #a0b8ce;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* editable styling */
+        [contenteditable="true"] {
+            outline: 2px dashed #7aa9d9;
+            outline-offset: 4px;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: 0.15s;
+            background: #fcfdff;
+            min-width: 20px;
+        }
+
+        [contenteditable="true"]:hover {
+            background: #f0f7ff;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid #0b2b4f;
+            background: #ffffff;
+        }
+
+        /* hide outline when not editing */
+        .view-mode [contenteditable="true"] {
+            outline: none;
+            padding: 0;
+            background: transparent;
+        }
+
+        .view-mode [contenteditable="true"]:hover {
+            background: transparent;
+        }
+
+        /* print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                display: block;
+            }
+
+            .toolbar, .edit-hint, .action-bar, .note {
+                display: none !important;
+            }
+
+            .main-container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .quotation-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                padding: 24px 28px;
+                border-radius: 0;
+            }
+
+            [contenteditable="true"] {
+                outline: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+
+            .quotation-badge,
+            .meta-grid,
+            .totals-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .quotation-card {
+                padding: 22px 16px;
+            }
+
+            .company-header {
+                flex-direction: column;
+            }
+
+            .quotation-badge {
+                align-self: flex-start;
+                font-size: 1.1rem;
+                padding: 8px 20px;
+            }
+
+            .meta-grid {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .totals-box {
+                width: 100%;
+            }
+
+            .toolbar {
+                border-radius: 20px;
+                padding: 12px 16px;
+            }
+
+            .toolbar h2 {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* small helper */
+        .note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c7e90;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* editable table cells */
+        .items-table td[contenteditable="true"] {
+            min-width: 50px;
+        }
+
+        .items-table th[contenteditable="true"] {
+            min-width: 50px;
+        }
+
+        /* remove number spinners in editable */
+        input[type=number] {
+            border: none;
+            background: transparent;
+            font: inherit;
+            color: inherit;
+            width: 100%;
+            text-align: inherit;
+        }
+
+        .view-mode .editable-input {
+            display: none;
+        }
+
+        .edit-mode .editable-input {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <h2>
+            <i class="fas fa-file-invoice"></i> 
+            Editable Quotation Template
+        </h2>
+        <div class="toolbar-actions">
+            <button class="btn" id="toggleEditBtn">
+                <i class="fas fa-pen"></i> <span id="editLabel">Edit Mode</span>
+            </button>
+            <button class="btn btn-primary" id="savePdfBtn">
+                <i class="fas fa-file-pdf"></i> Save as PDF
+            </button>
+            <button class="btn" id="emailBtn">
+                <i class="fas fa-envelope"></i> Email
+            </button>
+            <button class="btn" id="resetBtn">
+                <i class="fas fa-undo-alt"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- Edit hint -->
+    <div class="edit-hint" id="editHint">
+        <i class="fas fa-lightbulb"></i>
+        <span><strong>Edit mode is ON</strong> — click any text to edit. Company name, client, items, prices, and terms are all editable.</span>
+    </div>
+
+    <!-- QUOTATION DOCUMENT -->
+    <div class="quotation-card" id="quotationDocument">
+        <!-- Company header -->
+        <div class="company-header">
+            <div class="brand">
+                <h1>
+                    <i class="fas fa-leaf"></i>
+                    <span contenteditable="true" id="companyName">LIONCITY PTE. LTD.</span>
+                </h1>
+                <div class="reg" contenteditable="true" id="companyReg">UEN 2024 12345K • GST REG NO. M2-1234567-8</div>
+                <div class="address">
+                    <i class="fas fa-map-pin" style="margin-right: 6px; color: #c8102e;"></i>
+                    <span contenteditable="true" id="companyAddress">71 Robinson Road, #12-01, Singapore 068895</span><br>
+                    <i class="fas fa-phone-alt" style="margin-right: 6px; color: #c8102e;"></i>
+                    <span contenteditable="true" id="companyPhone">+65 6123 4567</span>
+                    &nbsp;|&nbsp;
+                    <i class="fas fa-envelope" style="margin-right: 6px; color: #c8102e;"></i>
+                    <span contenteditable="true" id="companyEmail">hello@lioncity.sg</span>
+                </div>
+            </div>
+            <div class="quotation-badge">
+                QUOTATION
+            </div>
+        </div>
+
+        <!-- Client & meta -->
+        <div class="meta-grid">
+            <div class="client-block">
+                <h4><i class="fas fa-user-tie" style="margin-right: 6px;"></i> Prepared for</h4>
+                <p contenteditable="true" id="clientName">Sunrise Trading Pte Ltd</p>
+                <p class="small" contenteditable="true" id="clientDetails">
+                    Attn: Ms. Jane Tan<br>
+                    18 Cross Street, #05-12<br>
+                    Singapore 048423<br>
+                    jane.tan@sunrisetrading.sg
+                </p>
+            </div>
+            <div class="meta-block">
+                <h4><i class="fas fa-file-invoice"></i> Quotation details</h4>
+                <div class="meta-item">
+                    <div>Quote No: <span contenteditable="true" id="quoteNo">QT-2025-0284</span></div>
+                    <div>Date: <span contenteditable="true" id="quoteDate">08 Dec 2026</span></div>
+                    <div>Valid until: <span contenteditable="true" id="validUntil">07 Jan 2027</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Line items table -->
+        <table class="items-table" id="itemsTable">
+            <thead>
+                <tr>
+                    <th contenteditable="true">Description</th>
+                    <th contenteditable="true">Qty</th>
+                    <th contenteditable="true">Unit Price (SGD)</th>
+                    <th contenteditable="true">Amount (SGD)</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td class="desc" contenteditable="true">Enterprise Cloud Hosting – Annual plan (Singapore region, 8 vCPU, 32GB RAM)</td>
+                    <td class="qty" contenteditable="true">1</td>
+                    <td class="rate" contenteditable="true">2,850.00</td>
+                    <td class="amount" contenteditable="true">2,850.00</td>
+                </tr>
+                <tr>
+                    <td class="desc" contenteditable="true">Managed Security Suite – Firewall, 24/7 monitoring, SSL</td>
+                    <td class="qty" contenteditable="true">1</td>
+                    <td class="rate" contenteditable="true">1,200.00</td>
+                    <td class="amount" contenteditable="true">1,200.00</td>
+                </tr>
+                <tr>
+                    <td class="desc" contenteditable="true">Onboarding & migration support (20 hours)</td>
+                    <td class="qty" contenteditable="true">20</td>
+                    <td class="rate" contenteditable="true">95.00</td>
+                    <td class="amount" contenteditable="true">1,900.00</td>
+                </tr>
+                <tr>
+                    <td class="desc" contenteditable="true">Dedicated account manager (monthly, 6 months)</td>
+                    <td class="qty" contenteditable="true">6</td>
+                    <td class="rate" contenteditable="true">180.00</td>
+                    <td class="amount" contenteditable="true">1,080.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals-wrapper">
+            <div class="totals-box">
+                <div class="total-row">
+                    <span>Subtotal (excl. GST)</span>
+                    <span contenteditable="true" id="subtotal">SGD 7,030.00</span>
+                </div>
+                <div class="total-row">
+                    <span>GST 9%</span>
+                    <span contenteditable="true" id="gstAmount">SGD 632.70</span>
+                </div>
+                <div class="total-row grand">
+                    <span>Total (incl. GST)</span>
+                    <span contenteditable="true" id="grandTotal">SGD 7,662.70</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms & signature -->
+        <div class="footer-section">
+            <div class="terms">
+                <h5>Terms & conditions</h5>
+                <p contenteditable="true" id="termsText">
+                    • Payment due within 30 days from invoice date.<br>
+                    • Prices quoted in SGD and valid for 30 days from quotation date.<br>
+                    • GST registration No: M2-1234567-8.<br>
+                    • All services subject to Lioncity Pte Ltd standard terms.
+                </p>
+            </div>
+            <div class="signature">
+                <div class="stamp" contenteditable="true" id="stampText">LIONCITY PTE. LTD.</div>
+                <div style="font-size:0.85rem; color:#3c5670; margin-top: 6px;">Authorised signature</div>
+                <div class="line"></div>
+                <div style="font-size:0.8rem; color:#3c5670; margin-top: 6px;" contenteditable="true">Director / Sales</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action bar (duplicate, but on mobile helpful) -->
+    <div class="action-bar" style="display: none;"></div>
+
+    <div class="note">
+        <i class="fas fa-info-circle"></i> 
+        All fields are editable. Toggle between edit/view mode. Use "Save as PDF" to download.
+    </div>
+
+</div>
+
+<script>
+    (function() {
+        // ============================
+        //  EDIT MODE TOGGLE
+        // ============================
+        const quotationCard = document.getElementById('quotationDocument');
+        const toggleBtn = document.getElementById('toggleEditBtn');
+        const editLabel = document.getElementById('editLabel');
+        const editHint = document.getElementById('editHint');
+        let isEditMode = true; // default: editable
+
+        function setEditMode(editable) {
+            isEditMode = editable;
+
+            // All contenteditable elements inside quotation card
+            const editables = quotationCard.querySelectorAll('[contenteditable]');
+            editables.forEach(el => {
+                el.setAttribute('contenteditable', editable ? 'true' : 'false');
+            });
+
+            // Update button label and hint
+            if (editable) {
+                editLabel.textContent = 'View Mode';
+                editHint.innerHTML = `<i class="fas fa-lightbulb"></i>
+                    <span><strong>Edit mode is ON</strong> — click any text to edit. Company name, client, items, prices, and terms are all editable.</span>`;
+                quotationCard.classList.remove('view-mode');
+                quotationCard.classList.add('edit-mode');
+            } else {
+                editLabel.textContent = 'Edit Mode';
+                editHint.innerHTML = `<i class="fas fa-check-circle" style="color: #0b2b4f;"></i>
+                    <span><strong>View mode</strong> — quotation is locked. Click "Edit Mode" to make changes.</span>`;
+                quotationCard.classList.remove('edit-mode');
+                quotationCard.classList.add('view-mode');
+            }
+        }
+
+        // Toggle button
+        toggleBtn.addEventListener('click', function() {
+            setEditMode(!isEditMode);
+        });
+
+        // ============================
+        //  RESET TO ORIGINAL
+        // ============================
+        const originalHTML = quotationCard.innerHTML;
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('Reset all changes to the original quotation? This cannot be undone.')) {
+                quotationCard.innerHTML = originalHTML;
+                // Re-apply edit mode state
+                setEditMode(isEditMode);
+                // Re-bind table row events (if any) — not needed here
+            }
+        });
+
+        // ============================
+        //  SAVE AS PDF
+        // ============================
+        document.getElementById('savePdfBtn').addEventListener('click', function() {
+            // If in edit mode, switch to view mode for cleaner PDF output
+            const wasEdit = isEditMode;
+            if (wasEdit) {
+                setEditMode(false);
+            }
+
+            // Small delay to ensure mode change renders
+            setTimeout(() => {
+                const opt = {
+                    margin:        [0.5, 0.5, 0.5, 0.5],
+                    filename:     'Quotation_' + (document.getElementById('quoteNo')?.innerText.trim() || 'QT-2025-0284') + '.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, letterRendering: true, useCORS: true, logging: false },
+                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(quotationCard).save();
+
+                // Switch back to edit mode if it was on
+                if (wasEdit) {
+                    setTimeout(() => setEditMode(true), 400);
+                }
+            }, 100);
+        });
+
+        // ============================
+        //  EMAIL QUOTATION
+        // ============================
+        document.getElementById('emailBtn').addEventListener('click', function() {
+            // Extract data from editable fields
+            const clientName = document.getElementById('clientName')?.innerText.trim() || 'Client';
+            const clientDetails = document.getElementById('clientDetails')?.innerText.trim() || '';
+            const quoteNo = document.getElementById('quoteNo')?.innerText.trim() || 'QT-2025-0284';
+            const quoteDate = document.getElementById('quoteDate')?.innerText.trim() || '';
+            const validUntil = document.getElementById('validUntil')?.innerText.trim() || '';
+            const grandTotal = document.getElementById('grandTotal')?.innerText.trim() || '';
+            const subtotal = document.getElementById('subtotal')?.innerText.trim() || '';
+            const gstAmount = document.getElementById('gstAmount')?.innerText.trim() || '';
+            const companyName = document.getElementById('companyName')?.innerText.trim() || 'Company';
+            const companyEmail = document.getElementById('companyEmail')?.innerText.trim() || '';
+
+            // Try to extract client email from details (simple regex)
+            let clientEmail = '';
+            const emailMatch = clientDetails.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/);
+            if (emailMatch) {
+                clientEmail = emailMatch[0];
+            } else {
+                clientEmail = prompt('Enter recipient email address:', 'client@example.com') || '';
+            }
+
+            if (!clientEmail) {
+                alert('No recipient email found. Please enter one.');
+                return;
+            }
+
+            // Build email body
+            const subject = encodeURIComponent(`Quotation ${quoteNo} from ${companyName}`);
+            const bodyLines = [
+                `Dear ${clientName},`,
+                '',
+                `Please find below our quotation summary.`,
+                '',
+                `Quotation No: ${quoteNo}`,
+                `Date: ${quoteDate}`,
+                `Valid until: ${validUntil}`,
+                '',
+                `Subtotal (excl. GST): ${subtotal}`,
+                `GST: ${gstAmount}`,
+                `Total (incl. GST): ${grandTotal}`,
+                '',
+                'For full details, please refer to the attached PDF.',
+                '',
+                'Best regards,',
+                companyName,
+                companyEmail
+            ];
+
+            const body = encodeURIComponent(bodyLines.join('\n'));
+            const mailtoLink = `mailto:${clientEmail}?subject=${subject}&body=${body}`;
+
+            window.location.href = mailtoLink;
+
+            setTimeout(() => {
+                alert('📎 Your email client will open.\n\nPlease click "Save as PDF" and attach the PDF file before sending.');
+            }, 400);
+        });
+
+        // ============================
+        //  AUTO-UPDATE AMOUNTS WHEN QTY/PRICE CHANGES
+        //  (optional convenience — but we'll keep it simple, since contenteditable)
+        // ============================
+        // We'll add a simple blur handler to recalc row amount when qty or rate changes.
+        // This is a nice-to-have for accuracy.
+
+        function recalcAll() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            let subtotalNum = 0;
+
+            rows.forEach(row => {
+                const qtyEl = row.querySelector('.qty');
+                const rateEl = row.querySelector('.rate');
+                const amountEl = row.querySelector('.amount');
+
+                if (!qtyEl || !rateEl || !amountEl) return;
+
+                // Parse numbers, removing commas
+                const qty = parseFloat(qtyEl.innerText.replace(/,/g, '').trim()) || 0;
+                const rate = parseFloat(rateEl.innerText.replace(/,/g, '').trim()) || 0;
+                const amount = qty * rate;
+
+                // Format with commas and 2 decimals
+                const formatted = amount.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                amountEl.innerText = formatted;
+
+                subtotalNum += amount;
+            });
+
+            // Update subtotal
+            const subtotalEl = document.getElementById('subtotal');
+            if (subtotalEl) {
+                subtotalEl.innerText = 'SGD ' + subtotalNum.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // GST 9%
+            const gst = subtotalNum * 0.09;
+            const gstEl = document.getElementById('gstAmount');
+            if (gstEl) {
+                gstEl.innerText = 'SGD ' + gst.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // Grand total
+            const grand = subtotalNum + gst;
+            const grandEl = document.getElementById('grandTotal');
+            if (grandEl) {
+                grandEl.innerText = 'SGD ' + grand.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+        }
+
+        // Attach blur listeners to qty and rate fields (and also to amount for manual override)
+        function attachRecalcListeners() {
+            const qtyEls = document.querySelectorAll('#tableBody .qty');
+            const rateEls = document.querySelectorAll('#tableBody .rate');
+
+            qtyEls.forEach(el => {
+                el.removeEventListener('blur', recalcAll);
+                el.addEventListener('blur', recalcAll);
+            });
+
+            rateEls.forEach(el => {
+                el.removeEventListener('blur', recalcAll);
+                el.addEventListener('blur', recalcAll);
+            });
+        }
+
+        // Initial attach
+        attachRecalcListeners();
+
+        // Also recalc on input (for live updates while editing)
+        document.getElementById('tableBody').addEventListener('input', function(e) {
+            if (e.target.classList.contains('qty') || e.target.classList.contains('rate')) {
+                // Debounce slightly
+                clearTimeout(window._recalcTimer);
+                window._recalcTimer = setTimeout(recalcAll, 300);
+            }
+        });
+
+        // Re-attach after reset (since innerHTML replaced)
+        const resetBtn = document.getElementById('resetBtn');
+        const originalResetHandler = resetBtn.onclick;
+        resetBtn.onclick = function(e) {
+            if (originalResetHandler) originalResetHandler.call(this, e);
+            // Wait for DOM update
+            setTimeout(() => {
+                attachRecalcListeners();
+                // Also re-apply edit mode
+                setEditMode(isEditMode);
+            }, 50);
+        };
+
+        // Also recalc on blur of amount? Not needed.
+        // But ensure initial calculation on page load (in case)
+        setTimeout(recalcAll, 200);
+
+        // ============================
+        //  SET INITIAL MODE
+        // ============================
+        setEditMode(true);
+
+        // ============================
+        //  BONUS: Add new row button? Not required, but could be useful.
+        //  We'll skip to keep it simple.
+        // ============================
+    })();
+</script>
+</body>
+</html>
