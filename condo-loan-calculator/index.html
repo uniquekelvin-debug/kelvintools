@@ -11,11 +11,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Condo loan calculator: estimate monthly repayment, total interest and view amortisation schedule for private property loans in Singapore.">
-  <title>Condo loan calculator · monthly repayment & schedule</title>
+  <title>Condo Loan Calculator Singapore, Free | KelvinTools</title>
+  <meta name="description" content="Work out your condo loan monthly repayment, total interest and full amortisation schedule. Free, no sign-up, and your numbers stay in your browser.">
+  <link rel="canonical" href="https://kelvintools.app/condo-loan-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:title" content="Condo Loan Calculator Singapore, Free | KelvinTools">
+  <meta property="og:description" content="Work out your condo loan monthly repayment, total interest and full amortisation schedule. Free, no sign-up, and your numbers stay in your browser.">
+  <meta property="og:url" content="https://kelvintools.app/condo-loan-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Condo Loan Calculator Singapore, Free | KelvinTools">
+  <meta name="twitter:description" content="Work out your condo loan monthly repayment, total interest and full amortisation schedule. Free, no sign-up, and your numbers stay in your browser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Condo Loan Calculator",
+      "url": "https://kelvintools.app/condo-loan-calculator/",
+      "description": "Free online calculator for the monthly repayment, total interest and amortisation schedule of a Singapore condo loan, in your browser.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SGD"
+      },
+      "isPartOf": {
+        "@id": "https://kelvintools.app/#website"
+      },
+      "author": {
+        "@id": "https://kelvintools.app/#kelvin"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KelvinTools",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Condo Loan Calculator",
+          "item": "https://kelvintools.app/condo-loan-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Condo Loan Calculator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free, with no sign-up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the information I enter sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The calculation runs in your browser, and the numbers you enter stay on your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the monthly repayment worked out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It uses the standard instalment formula with the loan amount, interest rate and tenure you enter, assuming one fixed rate for the whole loan. Many bank loans have floating rates, so your real repayment can change over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can I borrow for a condo in Singapore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a first bank loan, the limit is generally up to 75% of the purchase price or valuation, whichever is lower. Lower limits apply to additional housing loans and to very long tenures, so confirm with your bank."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the result include stamp duty, TDSR or other costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only shows loan repayments. Stamp duties, legal fees, valuation fees and your TDSR check are not included."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
     * {
       margin: 0;
@@ -318,6 +416,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       flex-wrap: wrap;
       gap: 1rem;
     }
+
+    .site-bar { max-width: 1200px; width: 100%; margin: 0 auto 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: #64748b; }
+    .site-bar a { color: #0b3b5c; font-weight: 700; text-decoration: none; }
+    .site-bar a:hover { text-decoration: underline; }
+    .site-bar .page-name { font-weight: 500; }
+    .intro { margin-top: 1.5rem; font-size: 1rem; color: #334155; }
+    .content-section { margin-top: 2.2rem; }
+    .content-section h2 { font-size: 1.4rem; font-weight: 600; color: #0b3b5c; margin-bottom: 0.8rem; }
+    .content-section ol, .content-section ul { padding-left: 1.4rem; }
+    .content-section li { margin-bottom: 0.5rem; color: #334155; }
+    .faq-item h3 { font-size: 1.05rem; font-weight: 600; color: #1e3a5f; margin-top: 1rem; }
+    .faq-item p { color: #334155; margin-top: 0.2rem; }
+    .related-list { list-style: none; padding-left: 0 !important; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .related-list a { display: inline-block; padding: 0.45rem 1rem; background: #ffffff; border: 1px solid #d1d9e6; border-radius: 40px; color: #0b3b5c; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .related-list a:hover { background: #f1f6fc; }
+    .site-footer { margin-top: 1rem; font-size: 0.85rem; color: #6c7e94; text-align: center; padding-bottom: 1rem; }
+    .site-footer a { color: #0b3b5c; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -325,6 +441,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<nav class="site-bar" aria-label="Breadcrumb"><a href="/">KelvinTools</a><span aria-hidden="true">/</span><span class="page-name">Condo Loan Calculator</span></nav>
 
 <div class="container">
   <header>
@@ -344,7 +462,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="input-group">
           <label for="loanAmount">Loan amount (S$)</label>
           <input type="number" id="loanAmount" value="900000" min="0" step="10000" placeholder="e.g. 900000">
-          <div class="input-hint">Typically up to 75% of price for bank loans (LTV limits apply).</div>
+          <div class="input-hint">Up to 75% of the price for a first bank loan. Lower limits apply to additional loans and long tenures.</div>
         </div>
 
         <div class="input-group">
@@ -408,13 +526,72 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tbody>
         </table>
       </div>
-      <div class="table-note">First few months shown — scroll to see full schedule</div>
+      <div class="table-note">Full schedule shown — scroll to see every month</div>
     </div>
   </div>
+
+  <p class="intro">Condo Loan Calculator is a free tool by KelvinTools that estimates the monthly repayment, total interest and full amortisation schedule of a private property loan in Singapore, right in your browser. Nothing you enter is uploaded, so your numbers stay private.</p>
+
+  <section class="content-section">
+    <h2>How to calculate your condo loan</h2>
+    <ol>
+      <li>Enter the condo price and the loan amount you plan to borrow.</li>
+      <li>Enter the interest rate (% per year) quoted by your bank.</li>
+      <li>Enter the loan tenure in years.</li>
+      <li>Read your monthly repayment, total interest and month-by-month schedule. Results update as you type, or click Calculate repayment.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>Why use this tool</h2>
+    <ul>
+      <li><strong>Private:</strong> the calculation runs in your browser, with nothing uploaded.</li>
+      <li><strong>Free:</strong> no sign-up and no fees.</li>
+      <li><strong>Works anywhere:</strong> on phone, tablet and computer.</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <h3>Is the Condo Loan Calculator free?</h3>
+      <p>Yes. It is free, with no sign-up.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is the information I enter sent anywhere?</h3>
+      <p>No. The calculation runs in your browser, and the numbers you enter stay on your device.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How is the monthly repayment worked out?</h3>
+      <p>It uses the standard instalment formula with the loan amount, interest rate and tenure you enter, assuming one fixed rate for the whole loan. Many bank loans have floating rates, so your real repayment can change over time.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How much can I borrow for a condo in Singapore?</h3>
+      <p>For a first bank loan, the limit is generally up to 75% of the purchase price or valuation, whichever is lower. Lower limits apply to additional housing loans and to very long tenures, so confirm with your bank.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does the result include stamp duty, TDSR or other costs?</h3>
+      <p>No. It only shows loan repayments. Stamp duties, legal fees, valuation fees and your TDSR check are not included.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Related tools</h2>
+    <ul class="related-list">
+      <li><a href="/stamp-duty-calculator/">Stamp Duty Calculator</a></li>
+      <li><a href="/tdsr-calculator/">TDSR Calculator</a></li>
+      <li><a href="/hdb-loan-calculator/">HDB Loan Calculator</a></li>
+      <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+    </ul>
+  </section>
 
   <div class="footer-note">
     🔍 This calculator is for estimation only. Actual condo loan terms may vary. Always confirm with your bank or financial advisor.
   </div>
+
+  <footer class="site-footer">
+    © KelvinTools · Made by Kelvin Lim, Singapore · <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
+  </footer>
 </div>
 
 <script>
