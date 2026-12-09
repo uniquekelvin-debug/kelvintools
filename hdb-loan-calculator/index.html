@@ -11,8 +11,194 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HDB loan calculator: estimate monthly repayment, total interest and view amortisation schedule. Simple, fast and free.">
-  <title>HDB loan calculator · monthly repayment & schedule</title>
+  <meta name="description" content="Estimate your HDB loan monthly repayment, total interest and full repayment schedule. Free, no sign-up, and nothing you enter leaves your browser.">
+  <title>HDB Loan Calculator: Monthly Repayment | KelvinTools</title>
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kelvintools.app/hdb-loan-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+  <meta property="og:title" content="HDB Loan Calculator: Monthly Repayment | KelvinTools">
+  <meta property="og:description" content="Estimate your HDB loan monthly repayment, total interest and full repayment schedule. Free, no sign-up, and nothing you enter leaves your browser.">
+  <meta property="og:url" content="https://kelvintools.app/hdb-loan-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HDB Loan Calculator: Monthly Repayment | KelvinTools">
+  <meta name="twitter:description" content="Estimate your HDB loan monthly repayment, total interest and full repayment schedule. Free, no sign-up, and nothing you enter leaves your browser.">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://kelvintools.app/hdb-loan-calculator/#app",
+   "name": "HDB Loan Calculator",
+   "url": "https://kelvintools.app/hdb-loan-calculator/",
+   "description": "Free online calculator that estimates HDB loan monthly repayment, total interest and a full repayment schedule.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "isAccessibleForFree": true,
+   "inLanguage": "en-SG",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Singapore"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+   },
+   "isPartOf": {
+    "@id": "https://kelvintools.app/#website"
+   },
+   "author": {
+    "@id": "https://kelvintools.app/#kelvin"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "KelvinTools",
+     "item": "https://kelvintools.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "HDB Loan Calculator",
+     "item": "https://kelvintools.app/hdb-loan-calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to calculate your HDB loan repayment",
+   "totalTime": "PT1M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Enter the loan amount",
+     "text": "Type how much you plan to borrow."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Enter the interest rate",
+     "text": "Use 2.6% for an HDB loan, or your bank's rate."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Enter the loan tenure",
+     "text": "Type the number of years, up to 25 for an HDB loan."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Read your results",
+     "text": "See the monthly repayment, total interest, total repayment and the month-by-month schedule."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the HDB loan calculator free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is free, with no sign-up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the monthly repayment calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The calculator turns the yearly interest rate into a monthly rate, then spreads the loan over the number of months in equal instalments that cover both interest and principal. This is the standard way loans are repaid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the HDB loan interest rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The HDB concessionary rate is set at 0.1% above the CPF Ordinary Account rate, which has made it 2.6% a year. The calculator starts at 2.6%, and you can change it. Rates can be reviewed, so confirm the current rate with HDB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the maximum HDB loan tenure?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An HDB loan runs for up to 25 years. It can be shorter if you would reach age 65 first, or if the flat's remaining lease minus 20 years is shorter. The calculator does not check these limits, so confirm yours with HDB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much can I borrow for an HDB loan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The hint in the calculator assumes up to 75% of the flat price. Loan limits have changed in the past, so confirm the current limit and your eligibility with HDB. The calculator does not check income limits or eligibility."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the monthly repayment for a S$400,000 HDB loan over 25 years at 2.6%?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About S$1,814.68 a month. Over 25 years that adds up to about S$544,404 in repayments, of which about S$144,404 is interest."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the flat price change the result?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The result is based on the loan amount, interest rate and tenure. The flat price box is there for your reference."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I see a month-by-month repayment schedule?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The table lists the principal, interest and remaining balance for every month, and you can scroll through it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use it for a bank loan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Enter the bank's interest rate and your tenure, which can be longer than 25 years for a bank loan. Bank rates vary by bank and over time, so use the rate in your offer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the calculator leave out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It covers only principal and interest. It does not include fees, stamp duty, insurance or valuation costs, and it does not work out how much CPF you can use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my information saved or sent anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The calculation runs in your browser, and nothing you enter is uploaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
   <!-- Google Fonts & minimal styling -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -338,6 +524,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       flex-wrap: wrap;
       gap: 1rem;
     }
+
+    .brandbar { margin-bottom: 1rem; }
+    .brandbar a { color: #2b6c9e; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .brandbar a:hover { text-decoration: underline; }
+    .brandbar .crumb { color: #94a3b8; font-weight: 400; }
+    .seo { background: #ffffff; border-radius: 24px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02); padding: 1.6rem 1.8rem; margin-top: 1.5rem; }
+    .seo h2 { font-size: 1.25rem; font-weight: 600; color: #0b3b5c; margin-bottom: 0.6rem; }
+    .seo h3 { font-size: 1rem; font-weight: 600; color: #0b3b5c; margin-top: 1rem; }
+    .seo p, .seo li { color: #475569; font-size: 0.95rem; line-height: 1.55; }
+    .seo ol, .seo ul { padding-left: 1.25rem; display: grid; gap: 0.35rem; margin-top: 0.4rem; }
+    .seo a, .site-footer a { color: #2b6c9e; }
+    .seo .related { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .site-footer { text-align: center; font-size: 0.8rem; color: #94a3b8; padding: 1.5rem 0 1rem; line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -347,8 +546,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <div class="container">
+  <div class="brandbar"><a href="/" aria-label="KelvinTools home">&larr; KelvinTools</a> <span class="crumb">/ HDB Loan Calculator</span></div>
   <header>
-    <h1>🏠 HDB loan calculator</h1>
+    <h1>🏠 HDB Loan Calculator</h1>
     <p class="subhead">Estimate your monthly repayment, total interest, and see the full amortisation schedule.</p>
   </header>
 
@@ -437,6 +637,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="footer-note">
     🔍 This calculator is for estimation only. Actual HDB loan terms may vary. Always confirm with HDB or your bank.
   </div>
+
+  <section class="seo">
+    <h2>About HDB Loan Calculator</h2>
+    <p>HDB Loan Calculator is a free tool by KelvinTools that estimates the monthly repayment, total interest and full repayment schedule of a home loan in Singapore dollars. Everything is worked out in your browser, and nothing you enter is sent anywhere.</p>
+  </section>
+
+  <section class="seo">
+    <h2>How to calculate your HDB loan repayment</h2>
+    <ol><li>Enter the loan amount you plan to borrow.</li><li>Enter the interest rate. An HDB loan has been 2.6% a year; use your bank's rate for a bank loan.</li><li>Enter the loan tenure in years, up to 25 for an HDB loan.</li><li>Read your monthly repayment, total interest, total repayment and the month-by-month schedule.</li></ol>
+  </section>
+
+  <section class="seo">
+    <h2>Frequently asked questions</h2>
+    <h3>Is the HDB loan calculator free?</h3><p>Yes. It is free, with no sign-up.</p><h3>How is the monthly repayment calculated?</h3><p>The calculator turns the yearly interest rate into a monthly rate, then spreads the loan over the number of months in equal instalments that cover both interest and principal. This is the standard way loans are repaid.</p><h3>What is the HDB loan interest rate?</h3><p>The HDB concessionary rate is set at 0.1% above the CPF Ordinary Account rate, which has made it 2.6% a year. The calculator starts at 2.6%, and you can change it. Rates can be reviewed, so confirm the current rate with HDB.</p><h3>What is the maximum HDB loan tenure?</h3><p>An HDB loan runs for up to 25 years. It can be shorter if you would reach age 65 first, or if the flat's remaining lease minus 20 years is shorter. The calculator does not check these limits, so confirm yours with HDB.</p><h3>How much can I borrow for an HDB loan?</h3><p>The hint in the calculator assumes up to 75% of the flat price. Loan limits have changed in the past, so confirm the current limit and your eligibility with HDB. The calculator does not check income limits or eligibility.</p><h3>What is the monthly repayment for a S$400,000 HDB loan over 25 years at 2.6%?</h3><p>About S$1,814.68 a month. Over 25 years that adds up to about S$544,404 in repayments, of which about S$144,404 is interest.</p><h3>Does the flat price change the result?</h3><p>No. The result is based on the loan amount, interest rate and tenure. The flat price box is there for your reference.</p><h3>Can I see a month-by-month repayment schedule?</h3><p>Yes. The table lists the principal, interest and remaining balance for every month, and you can scroll through it.</p><h3>Can I use it for a bank loan?</h3><p>Yes. Enter the bank's interest rate and your tenure, which can be longer than 25 years for a bank loan. Bank rates vary by bank and over time, so use the rate in your offer.</p><h3>What does the calculator leave out?</h3><p>It covers only principal and interest. It does not include fees, stamp duty, insurance or valuation costs, and it does not work out how much CPF you can use.</p><h3>Is my information saved or sent anywhere?</h3><p>No. The calculation runs in your browser, and nothing you enter is uploaded.</p>
+  </section>
+
+  <section class="seo">
+    <h2>Related Singapore property calculators</h2>
+    <ul class="related"><li><a href="/stamp-duty-calculator/">Stamp Duty Calculator</a></li><li><a href="/tdsr-msr-calculator/">TDSR / MSR Calculator</a></li><li><a href="/cpf-loan-calculator/">CPF Loan Calculator</a></li><li><a href="/condo-loan-calculator/">Condo Loan Calculator</a></li><li><a href="/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li><li><a href="/rental-yield-calculator/">Rental Yield Calculator</a></li></ul>
+    <p style="margin-top:1rem"><a href="/">Browse all KelvinTools &rarr;</a></p>
+  </section>
+
+  <footer class="site-footer">
+    <div>&copy; <span id="yr"></span> KelvinTools &middot; Made by Kelvin Lim, Singapore &middot; <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></div>
+    <div><a href="/#about">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; Estimates only, not financial advice.</div>
+    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  </footer>
 </div>
 
 <script>
