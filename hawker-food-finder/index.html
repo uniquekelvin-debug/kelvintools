@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Hawker Food Finder · Michelin Edition</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fef8ed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #2d2a24;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(145deg, #b33e2c, #9e2f1f);
+            color: white;
+            padding: 2rem 1.5rem 1.8rem;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            font-size: 2.1rem;
+            color: #ffd966;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 8px;
+            opacity: 0.9;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* search & filter row */
+        .search-section {
+            background: white;
+            padding: 1.8rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #f0e2d0;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 240px;
+            display: flex;
+            align-items: center;
+            background: #f9f5ef;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+            border: 1px solid #e3d6c8;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #b33e2c;
+            box-shadow: 0 0 0 3px rgba(179, 62, 44, 0.15);
+            background: white;
+        }
+
+        .search-box i {
+            color: #b33e2c;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            color: #2d2a24;
+        }
+
+        .search-box input::placeholder {
+            color: #a39487;
+            font-weight: 400;
+        }
+
+        .filter-box {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            background: #f9f5ef;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #e3d6c8;
+        }
+
+        .filter-box i {
+            color: #b33e2c;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .filter-box select {
+            width: 100%;
+            padding: 0.9rem 0.8rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            color: #2d2a24;
+            font-weight: 500;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23b33e2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+        }
+
+        .filter-box select option {
+            background: white;
+            color: #2d2a24;
+        }
+
+        /* michelin toggle badge */
+        .michelin-filter {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff6e5;
+            border: 1.5px solid #f5c542;
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #8a6d1f;
+            user-select: none;
+        }
+
+        .michelin-filter i {
+            color: #d4a017;
+            font-size: 1.1rem;
+        }
+
+        .michelin-filter.active {
+            background: #f5c542;
+            border-color: #b38b0b;
+            color: #2d2410;
+            box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.3);
+        }
+
+        .michelin-filter input {
+            display: none;
+        }
+
+        /* result stats & clear */
+        .result-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding: 0 0.5rem;
+            font-weight: 500;
+            color: #6b5a4b;
+        }
+
+        .result-stats span i {
+            color: #b33e2c;
+            margin-right: 6px;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #d6c5b5;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #6b5a4b;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .clear-btn:hover {
+            background: #f0e6dc;
+            border-color: #b33e2c;
+            color: #b33e2c;
+        }
+
+        /* grid of cards */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem 1.5rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid #f0e2d0;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -8px rgba(179, 62, 44, 0.2);
+            border-color: #dbb9a8;
+        }
+
+        .card-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f0e2d0;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 12px 16px;
+            font-size: 1.8rem;
+        }
+
+        .card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent 40%);
+            pointer-events: none;
+        }
+
+        .card-img span {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            line-height: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* michelin star ribbon on image */
+        .michelin-ribbon {
+            position: relative;
+            z-index: 2;
+            background: #f5c542;
+            color: #2d2410;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 12px 5px 10px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border: 1px solid #d4a017;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .michelin-ribbon i {
+            color: #b38b0b;
+            font-size: 0.9rem;
+        }
+
+        .card-content {
+            padding: 1.3rem 1.3rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #3d2b1e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-content h3 i {
+            font-size: 1rem;
+            color: #b33e2c;
+            opacity: 0.7;
+        }
+
+        .hawker-center {
+            font-size: 0.9rem;
+            color: #7a6a5b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .hawker-center i {
+            color: #b33e2c;
+            width: 16px;
+            font-size: 0.9rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+
+        .tag {
+            background: #f9efe7;
+            color: #8a5a4b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+            border: 1px solid #edd9cb;
+        }
+
+        .price-range {
+            font-weight: 600;
+            color: #2f6b4b;
+            font-size: 0.95rem;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-top: 1px dashed #e3d6c8;
+            padding-top: 12px;
+        }
+
+        .price-range i {
+            color: #2f6b4b;
+            font-size: 0.9rem;
+        }
+
+        /* empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 48px;
+            border: 2px dashed #e3d6c8;
+            grid-column: 1 / -1;
+            color: #7a6a5b;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #d6c5b5;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #4b3e33;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+            background: #f2e9e0;
+            color: #6b5a4b;
+            font-size: 0.9rem;
+            border-top: 1px solid #e3d6c8;
+            margin-top: 2rem;
+        }
+
+        footer i {
+            color: #b33e2c;
+            margin: 0 4px;
+        }
+
+        footer .fa-star {
+            color: #f5c542;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .search-section {
+                padding: 1.2rem 1.2rem;
+                border-radius: 40px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box, .filter-box, .michelin-filter {
+                width: 100%;
+            }
+            .michelin-filter {
+                justify-content: center;
+            }
+            .result-stats {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>
+            <i class="fas fa-utensils"></i> 
+            Shiok! Hawker Finder 
+            <i class="fas fa-pepper-hot"></i>
+        </h1>
+        <p>Discover Singapore's best hawker delights — including Michelin stars ⭐</p>
+    </div>
+
+    <div class="container">
+        <!-- search + filter row -->
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search dish, hawker centre, or tag..." autocomplete="off">
+            </div>
+            <div class="filter-box">
+                <i class="fas fa-filter"></i>
+                <select id="cuisineFilter">
+                    <option value="all">All cuisines</option>
+                    <option value="Chinese">Chinese</option>
+                    <option value="Malay">Malay</option>
+                    <option value="Indian">Indian</option>
+                    <option value="Peranakan">Peranakan</option>
+                    <option value="Western">Western</option>
+                </select>
+            </div>
+            <!-- Michelin toggle -->
+            <label class="michelin-filter" id="michelinToggleLabel">
+                <i class="fas fa-star"></i>
+                <span>Michelin only</span>
+                <input type="checkbox" id="michelinToggle">
+            </label>
+        </div>
+
+        <!-- result stats & clear -->
+        <div class="result-stats">
+            <span id="resultCount"><i class="fas fa-bowl-food"></i> Loading...</span>
+            <button class="clear-btn" id="clearFilters"><i class="fas fa-times-circle"></i> Clear all filters</button>
+        </div>
+
+        <!-- dynamic grid -->
+        <div class="food-grid" id="foodGrid"></div>
+    </div>
+
+    <footer>
+        <i class="fas fa-heart"></i> Singapore Hawker Food Finder 
+        <i class="fas fa-star" style="color:#f5c542;"></i> Michelin edition
+        <i class="fas fa-heart"></i>
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- HAWKER DATA (now with michelin boolean) ----------
+            const hawkerData = [
+                {
+                    name: "Hainanese Chicken Rice",
+                    center: "Maxwell Food Centre",
+                    cuisine: "Chinese",
+                    tags: ["Rice", "Chicken", "Comfort"],
+                    price: "$4.50 - $6.00",
+                    emoji: "🍚",
+                    color: "#f5d6b3",
+                    image: "linear-gradient(135deg, #f5d6b3, #e6b88b)",
+                    michelin: false
+                },
+                {
+                    name: "Char Kway Teow",
+                    center: "Hill Street Tai Hwa Pork Noodle",
+                    cuisine: "Chinese",
+                    tags: ["Noodles", "Wok-fried", "Savory"],
+                    price: "$4.00 - $6.00",
+                    emoji: "🍜",
+                    color: "#cbb39b",
+                    image: "linear-gradient(135deg, #d4b594, #b38b5d)",
+                    michelin: true  // Michelin star (Hill Street Tai Hwa)
+                },
+                {
+                    name: "Laksa",
+                    center: "328 Katong Laksa",
+                    cuisine: "Peranakan",
+                    tags: ["Noodles", "Coconut", "Spicy"],
+                    price: "$5.00 - $7.00",
+                    emoji: "🍲",
+                    color: "#f7b77c",
+                    image: "linear-gradient(135deg, #f7b77c, #e08b4b)",
+                    michelin: true  // Michelin Bib Gourmand
+                },
+                {
+                    name: "Nasi Lemak",
+                    center: "Changi Village Hawker Centre",
+                    cuisine: "Malay",
+                    tags: ["Rice", "Coconut", "Sambal"],
+                    price: "$4.00 - $6.50",
+                    emoji: "🍛",
+                    color: "#b1c9a0",
+                    image: "linear-gradient(135deg, #b1c9a0, #7f9a6b)",
+                    michelin: false
+                },
+                {
+                    name: "Roti Prata",
+                    center: "Springleaf Prata Place",
+                    cuisine: "Indian",
+                    tags: ["Flatbread", "Curry", "Crispy"],
+                    price: "$2.50 - $5.00",
+                    emoji: "🥘",
+                    color: "#f3d9a4",
+                    image: "linear-gradient(135deg, #f3d9a4, #dbb46b)",
+                    michelin: false
+                },
+                {
+                    name: "Satay",
+                    center: "Lau Pa Sat",
+                    cuisine: "Malay",
+                    tags: ["Grilled", "Skewers", "Peanut"],
+                    price: "$0.70 - $1.20/stick",
+                    emoji: "🍢",
+                    color: "#e6b88b",
+                    image: "linear-gradient(135deg, #e6b88b, #b8864b)",
+                    michelin: false
+                },
+                {
+                    name: "Fish Head Curry",
+                    center: "Muthu's Curry",
+                    cuisine: "Indian",
+                    tags: ["Curry", "Spicy", "Fish"],
+                    price: "$22.00 - $35.00",
+                    emoji: "🐟",
+                    color: "#e6a57e",
+                    image: "linear-gradient(135deg, #e6a57e, #c07a4b)",
+                    michelin: true  // Michelin Bib Gourmand (Muthu's)
+                },
+                {
+                    name: "Bak Kut Teh",
+                    center: "Song Fa Bak Kut Teh",
+                    cuisine: "Chinese",
+                    tags: ["Soup", "Pork", "Peppery"],
+                    price: "$7.00 - $12.00",
+                    emoji: "🥣",
+                    color: "#d4b8a0",
+                    image: "linear-gradient(135deg, #d4b8a0, #a8866b)",
+                    michelin: true  // Michelin Bib Gourmand
+                },
+                {
+                    name: "Mee Goreng",
+                    center: "Tekka Centre",
+                    cuisine: "Indian",
+                    tags: ["Noodles", "Spicy", "Egg"],
+                    price: "$4.50 - $6.00",
+                    emoji: "🍝",
+                    color: "#f0c45a",
+                    image: "linear-gradient(135deg, #f0c45a, #d49b2b)",
+                    michelin: false
+                },
+                {
+                    name: "Popiah",
+                    center: "Tiong Bahru Market",
+                    cuisine: "Chinese",
+                    tags: ["Roll", "Fresh", "Vegetable"],
+                    price: "$2.50 - $4.00",
+                    emoji: "🌯",
+                    color: "#c9e0b5",
+                    image: "linear-gradient(135deg, #c9e0b5, #a1c48b)",
+                    michelin: false
+                },
+                {
+                    name: "Beef Hor Fun",
+                    center: "Geylang Serai Market",
+                    cuisine: "Chinese",
+                    tags: ["Noodles", "Beef", "Gravy"],
+                    price: "$5.00 - $7.50",
+                    emoji: "🥩",
+                    color: "#b8a28b",
+                    image: "linear-gradient(135deg, #b8a28b, #8a6f55)",
+                    michelin: false
+                },
+                {
+                    name: "Chwee Kueh",
+                    center: "Tiong Bahru Market",
+                    cuisine: "Chinese",
+                    tags: ["Breakfast", "Steamed", "Preserved"],
+                    price: "$2.00 - $3.50",
+                    emoji: "🍚",
+                    color: "#f0e6d2",
+                    image: "linear-gradient(135deg, #f0e6d2, #d6c5a8)",
+                    michelin: false
+                },
+                {
+                    name: "Murtabak",
+                    center: "Zam Zam Restaurant",
+                    cuisine: "Indian",
+                    tags: ["Stuffed", "Pan-fried", "Meat"],
+                    price: "$6.00 - $10.00",
+                    emoji: "🥙",
+                    color: "#e0b07b",
+                    image: "linear-gradient(135deg, #e0b07b, #be8a4b)",
+                    michelin: false
+                },
+                {
+                    name: "Kaya Toast",
+                    center: "Ya Kun Kaya Toast",
+                    cuisine: "Chinese",
+                    tags: ["Breakfast", "Toast", "Coconut"],
+                    price: "$2.50 - $4.50",
+                    emoji: "🍞",
+                    color: "#f3d9a4",
+                    image: "linear-gradient(135deg, #f3d9a4, #d4ac6b)",
+                    michelin: false
+                },
+                {
+                    name: "Prawn Noodles",
+                    center: "Newton Food Centre",
+                    cuisine: "Chinese",
+                    tags: ["Soup", "Prawn", "Noodles"],
+                    price: "$5.00 - $8.00",
+                    emoji: "🍤",
+                    color: "#e6b8a0",
+                    image: "linear-gradient(135deg, #e6b8a0, #c48a6b)",
+                    michelin: false
+                },
+                {
+                    name: "Otah",
+                    center: "East Coast Lagoon Food Village",
+                    cuisine: "Malay",
+                    tags: ["Grilled", "Fish", "Spicy"],
+                    price: "$1.50 - $2.50",
+                    emoji: "🐟",
+                    color: "#e6a57e",
+                    image: "linear-gradient(135deg, #e6a57e, #be7a4b)",
+                    michelin: false
+                },
+                {
+                    name: "Wonton Mee",
+                    center: "Hong Lim Market & Food Centre",
+                    cuisine: "Chinese",
+                    tags: ["Noodles", "Dumpling", "Soy"],
+                    price: "$4.00 - $6.00",
+                    emoji: "🥟",
+                    color: "#f0dbb5",
+                    image: "linear-gradient(135deg, #f0dbb5, #d4b47b)",
+                    michelin: true  // Michelin Bib Gourmand (Hong Lim)
+                },
+                {
+                    name: "Nasi Padang",
+                    center: "Geylang Serai Market",
+                    cuisine: "Malay",
+                    tags: ["Rice", "Curry", "Variety"],
+                    price: "$6.00 - $10.00",
+                    emoji: "🍛",
+                    color: "#dbb07b",
+                    image: "linear-gradient(135deg, #dbb07b, #b8864b)",
+                    michelin: false
+                },
+                {
+                    name: "Carrot Cake",
+                    center: "Maxwell Food Centre",
+                    cuisine: "Chinese",
+                    tags: ["Fried", "Radish", "Egg"],
+                    price: "$3.50 - $5.50",
+                    emoji: "🥕",
+                    color: "#f0c45a",
+                    image: "linear-gradient(135deg, #f0c45a, #d49b2b)",
+                    michelin: false
+                },
+                {
+                    name: "Hokkien Mee",
+                    center: "Newton Food Centre",
+                    cuisine: "Chinese",
+                    tags: ["Noodles", "Prawn", "Wok"],
+                    price: "$4.50 - $7.00",
+                    emoji: "🍜",
+                    color: "#dbb88b",
+                    image: "linear-gradient(135deg, #dbb88b, #b88a5b)",
+                    michelin: false
+                },
+                // extra Michelin examples to enrich the list
+                {
+                    name: "Soya Sauce Chicken Rice",
+                    center: "Chinatown Complex",
+                    cuisine: "Chinese",
+                    tags: ["Rice", "Chicken", "Soy"],
+                    price: "$3.50 - $5.00",
+                    emoji: "🍗",
+                    color: "#e0c9a5",
+                    image: "linear-gradient(135deg, #e0c9a5, #c4a87b)",
+                    michelin: true  // famous Michelin star (Hawker Chan)
+                },
+                {
+                    name: "Tai Hwa Pork Noodle",
+                    center: "Crawford Lane",
+                    cuisine: "Chinese",
+                    tags: ["Noodles", "Pork", "Vinegar"],
+                    price: "$6.00 - $8.00",
+                    emoji: "🍜",
+                    color: "#d4b594",
+                    image: "linear-gradient(135deg, #d4b594, #b38b5d)",
+                    michelin: true
+                },
+                {
+                    name: "Janggut Laksa",
+                    center: "Queensway Shopping Centre",
+                    cuisine: "Peranakan",
+                    tags: ["Noodles", "Coconut", "Spicy"],
+                    price: "$5.50 - $7.50",
+                    emoji: "🍲",
+                    color: "#f7b77c",
+                    image: "linear-gradient(135deg, #f7b77c, #e08b4b)",
+                    michelin: false
+                }
+            ];
+
+            // DOM elements
+            const searchInput = document.getElementById('searchInput');
+            const cuisineFilter = document.getElementById('cuisineFilter');
+            const michelinToggle = document.getElementById('michelinToggle');
+            const michelinLabel = document.getElementById('michelinToggleLabel');
+            const foodGrid = document.getElementById('foodGrid');
+            const resultCountSpan = document.getElementById('resultCount');
+            const clearBtn = document.getElementById('clearFilters');
+
+            // Micherin toggle visual state
+            function updateMichelinToggleStyle() {
+                if (michelinToggle.checked) {
+                    michelinLabel.classList.add('active');
+                } else {
+                    michelinLabel.classList.remove('active');
+                }
+            }
+
+            // Render function
+            function renderCards() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const selectedCuisine = cuisineFilter.value;
+                const michelinOnly = michelinToggle.checked;
+
+                const filtered = hawkerData.filter(item => {
+                    // Cuisine filter
+                    if (selectedCuisine !== 'all' && item.cuisine !== selectedCuisine) return false;
+
+                    // Michelin filter
+                    if (michelinOnly && !item.michelin) return false;
+
+                    // Search
+                    if (searchTerm === '') return true;
+                    const nameMatch = item.name.toLowerCase().includes(searchTerm);
+                    const centerMatch = item.center.toLowerCase().includes(searchTerm);
+                    const cuisineMatch = item.cuisine.toLowerCase().includes(searchTerm);
+                    const tagsMatch = item.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                    return nameMatch || centerMatch || cuisineMatch || tagsMatch;
+                });
+
+                // Update count
+                resultCountSpan.innerHTML = `<i class="fas fa-bowl-food"></i> ${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'} found`;
+
+                // Render grid
+                if (filtered.length === 0) {
+                    foodGrid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-face-sad-tear"></i>
+                            <h3>No hawker dishes found</h3>
+                            <p>Try a different search, cuisine, or turn off the Michelin filter.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                filtered.forEach(item => {
+                    const bgStyle = item.image ? `background-image: ${item.image};` : `background: ${item.color};`;
+                    
+                    // Build michelin ribbon if item.michelin
+                    const michelinRibbon = item.michelin ? `
+                        <div class="michelin-ribbon">
+                            <i class="fas fa-star"></i> Michelin
+                        </div>
+                    ` : '';
+
+                    html += `
+                        <div class="food-card">
+                            <div class="card-img" style="${bgStyle}">
+                                <span>${item.emoji}</span>
+                                ${michelinRibbon}
+                            </div>
+                            <div class="card-content">
+                                <h3>
+                                    ${item.name}
+                                    ${item.michelin ? '<i class="fas fa-star" style="color:#f5c542;"></i>' : '<i class="fas fa-utensils"></i>'}
+                                </h3>
+                                <div class="hawker-center">
+                                    <i class="fas fa-location-dot"></i> ${item.center}
+                                </div>
+                                <div class="tags">
+                                    ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                                <div class="price-range">
+                                    <i class="fas fa-tag"></i> ${item.price}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                foodGrid.innerHTML = html;
+            }
+
+            // Initialize & event listeners
+            updateMichelinToggleStyle();
+            renderCards();
+
+            searchInput.addEventListener('input', renderCards);
+            cuisineFilter.addEventListener('change', renderCards);
+            michelinToggle.addEventListener('change', () => {
+                updateMichelinToggleStyle();
+                renderCards();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                cuisineFilter.value = 'all';
+                michelinToggle.checked = false;
+                updateMichelinToggleStyle();
+                renderCards();
+            });
+
+            // escape key clears search
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    renderCards();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

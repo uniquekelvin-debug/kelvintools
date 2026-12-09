@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown · AI follow‑up tool (Excel/PDF → CSV/MD)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f7f9fc;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-container { max-width: 1400px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon { font-size: 2rem; line-height: 1; }
+    h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.01em; background: linear-gradient(135deg, #0f172a, #3b82f6); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { background: #e6f0ff; color: #1e4f8a; font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1; white-space: nowrap; }
+
+    .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; flex: 1; min-height: 500px; }
+    @media (max-width: 800px) { .editor-grid { grid-template-columns: 1fr; gap: 1rem; } }
+
+    .panel { display: flex; flex-direction: column; background: #ffffff; border-radius: 1rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05); border: 1px solid #e9eef3; overflow: hidden; transition: box-shadow 0.2s; }
+    .panel-header { padding: 0.9rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .panel-header h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; display: flex; align-items: center; gap: 0.5rem; }
+    .panel-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .btn { background: white; border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.4rem 0.9rem; font-size: 0.8rem; font-weight: 500; color: #1e293b; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.15s; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02); white-space: nowrap; }
+    .btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn:active { background: #e2e8f0; transform: translateY(1px); }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: white; }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .btn-upload { background: #ffffff; border: 1px dashed #94a3b8; color: #2563eb; }
+    .btn-upload:hover { background: #eff6ff; border: 1px solid #2563eb; }
+    .btn-small { padding: 0.25rem 0.6rem; font-size: 0.75rem; }
+
+    textarea { flex: 1; width: 100%; padding: 1.25rem; font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; border: none; resize: none; outline: none; background: #ffffff; color: #0f172a; tab-size: 2; min-height: 300px; transition: background 0.2s; }
+    textarea::placeholder { color: #94a3b8; font-style: italic; }
+
+    .preview-content { flex: 1; padding: 1.25rem; overflow-y: auto; background: #ffffff; font-size: 0.95rem; line-height: 1.6; color: #1e293b; min-height: 300px; }
+    .preview-content h1, .preview-content h2, .preview-content h3, .preview-content h4 { margin-top: 1.25em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.3; }
+    .preview-content h1 { font-size: 1.8rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+    .preview-content h2 { font-size: 1.4rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.2rem; }
+    .preview-content h3 { font-size: 1.2rem; }
+    .preview-content h4 { font-size: 1rem; }
+    .preview-content p { margin: 0.75em 0; }
+    .preview-content a { color: #2563eb; text-decoration: none; }
+    .preview-content a:hover { text-decoration: underline; }
+    .preview-content code { background: #f1f5f9; padding: 0.2em 0.4em; border-radius: 0.3em; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.85em; color: #0f172a; }
+    .preview-content pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; margin: 1em 0; font-size: 0.85rem; }
+    .preview-content pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .preview-content blockquote { border-left: 4px solid #3b82f6; padding-left: 1rem; margin: 1em 0; color: #475569; background: #f8fafc; padding: 0.5rem 1rem; border-radius: 0 0.5rem 0.5rem 0; }
+    .preview-content ul, .preview-content ol { padding-left: 1.5rem; margin: 0.75em 0; }
+    .preview-content li { margin: 0.25em 0; }
+    .preview-content hr { border: 0; border-top: 2px solid #e2e8f0; margin: 1.5em 0; }
+    .preview-content table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9rem; }
+    .preview-content th, .preview-content td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; text-align: left; }
+    .preview-content th { background: #f1f5f9; font-weight: 600; }
+    .preview-content img { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
+
+    .status-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: #ffffff; border: 1px solid #e9eef3; border-radius: 0.75rem; padding: 0.6rem 1.25rem; font-size: 0.85rem; color: #475569; }
+    .file-info { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .file-name { font-weight: 500; color: #0f172a; background: #f1f5f9; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; }
+    .tag { background: #e6f0ff; color: #1e4f8a; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
+    .flex-spacer { flex: 1; }
+    .hidden-input { display: none; }
+    .text-muted { color: #64748b; font-size: 0.8rem; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 0.6rem 1.2rem; border-radius: 999px; font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 999; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo-area">
+        <span class="logo-icon">📄</span>
+        <h1>Markdown · AI follow‑up</h1>
+      </div>
+      <div class="badge">⚡ Upload Excel / PDF / MD → Preview → Export CSV or MD</div>
+    </header>
+
+    <div class="editor-grid">
+      <!-- LEFT: Editor panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2><span>✏️</span> Markdown editor</h2>
+          <div class="panel-actions">
+            <input type="file" id="fileInput" class="hidden-input"
+                   accept=".md,.markdown,.txt,text/markdown,text/plain,.pdf,application/pdf,.xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,text/csv">
+            <button class="btn btn-upload" id="uploadBtn" title="Upload Markdown, Excel, CSV or PDF">⬆️ Upload</button>
+            <button class="btn" id="clearBtn" title="Clear editor">🗑️ Clear</button>
+            <button class="btn btn-primary" id="copyMdBtn" title="Copy Markdown to clipboard">📋 Copy</button>
+          </div>
+        </div>
+        <textarea id="markdownInput" placeholder="Write or paste Markdown here...
+You can upload .md, .txt, .csv, .xls/.xlsx or .pdf files.
+
+Extracted content will appear here — ready for AI follow‑up."></textarea>
+      </div>
+
+      <!-- RIGHT: Preview panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2><span>👁️</span> Live preview</h2>
+          <div class="panel-actions">
+            <button class="btn" id="downloadCsvBtn" title="Download preview table as CSV">⬇️ CSV</button>
+            <button class="btn" id="downloadHtmlBtn" title="Download preview as HTML">⬇️ HTML</button>
+            <button class="btn" id="downloadMdBtn" title="Download Markdown file">⬇️ .md</button>
+          </div>
+        </div>
+        <div class="preview-content" id="previewArea">
+          <p class="text-muted" style="font-style: italic;">Your rendered Markdown will appear here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="file-info">
+        <span>📎</span>
+        <span id="fileNameDisplay" class="file-name">untitled.md</span>
+        <span id="fileSizeDisplay" class="tag">0 chars</span>
+      </div>
+      <div class="flex-spacer"></div>
+      <div class="text-muted">
+        <span id="wordCount">0 words</span> · <span id="lineCount">0 lines</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- External libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.mjs" type="module"></script>
+
+  <script type="module">
+    // Import pdfjs from CDN as module
+    import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.mjs';
+
+    // ----- DOM references -----
+    const markdownInput = document.getElementById('markdownInput');
+    const previewArea = document.getElementById('previewArea');
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const copyMdBtn = document.getElementById('copyMdBtn');
+    const downloadCsvBtn = document.getElementById('downloadCsvBtn');
+    const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+    const downloadMdBtn = document.getElementById('downloadMdBtn');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const fileSizeDisplay = document.getElementById('fileSizeDisplay');
+    const wordCountSpan = document.getElementById('wordCount');
+    const lineCountSpan = document.getElementById('lineCount');
+    const toast = document.getElementById('toast');
+
+    let currentFileName = 'untitled.md';
+    let currentFileType = 'md'; // 'md' or 'table' or 'pdf-text'
+    let lastParsedTable = null; // { headers: [], rows: [] } used for CSV export
+
+    // ----- marked config -----
+    marked.setOptions({ breaks: true, gfm: true, headerIds: true, mangle: false, sanitize: false });
+
+    // ----- Toast helper -----
+    function showToast(msg, duration = 2200) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    // ----- Render Markdown -----
+    function renderPreview() {
+      const raw = markdownInput.value;
+      if (!raw.trim()) {
+        previewArea.innerHTML = '<p class="text-muted" style="font-style: italic;">Your rendered Markdown will appear here.</p>';
+        updateStats();
+        return;
+      }
+      try {
+        const html = marked.parse(raw);
+        previewArea.innerHTML = html;
+      } catch (e) {
+        previewArea.innerHTML = `<p style="color: #b91c1c;">⚠️ Error rendering Markdown: ${e.message}</p>`;
+      }
+      updateStats();
+    }
+
+    // ----- Update counters -----
+    function updateStats() {
+      const text = markdownInput.value;
+      fileSizeDisplay.textContent = `${text.length} chars`;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      wordCountSpan.textContent = `${words} word${words !== 1 ? 's' : ''}`;
+      const lines = text ? text.split(/\n/).length : 0;
+      lineCountSpan.textContent = `${lines} line${lines !== 1 ? 's' : ''}`;
+      fileNameDisplay.textContent = currentFileName || 'untitled.md';
+    }
+
+    // ----- Set content & reset state -----
+    function setContent(text, filename, type = 'md') {
+      markdownInput.value = text;
+      currentFileName = filename || 'untitled.md';
+      currentFileType = type;
+      if (type !== 'table') lastParsedTable = null;
+      fileNameDisplay.textContent = currentFileName;
+      renderPreview();
+    }
+
+    // ----- Convert array-of-arrays table to Markdown -----
+    function tableToMarkdown(headers, rows) {
+      const escapeCell = (v) => {
+        if (v === null || v === undefined) return '';
+        const s = String(v);
+        return s.replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
+      };
+      const lines = [];
+      if (headers && headers.length) {
+        lines.push('| ' + headers.map(escapeCell).join(' | ') + ' |');
+        lines.push('| ' + headers.map(() => '---').join(' | ') + ' |');
+      }
+      if (rows && rows.length) {
+        for (const row of rows) {
+          lines.push('| ' + row.map(escapeCell).join(' | ') + ' |');
+        }
+      }
+      return lines.join('\n');
+    }
+
+    // ----- Parse Excel / CSV -----
+    async function parseSpreadsheet(file) {
+      const data = await file.arrayBuffer();
+      const workbook = XLSX.read(data, { type: 'array' });
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+
+      // convert to array of arrays, keeping header row separate
+      const json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', blankrows: false });
+      if (!json.length) {
+        throw new Error('The spreadsheet appears to be empty.');
+      }
+
+      const headers = json[0].map(h => String(h));
+      const rows = json.slice(1).map(r => r.map(c => c === null || c === undefined ? '' : String(c)));
+
+      lastParsedTable = { headers, rows };
+      const md = tableToMarkdown(headers, rows);
+      return { md, table: lastParsedTable };
+    }
+
+    // ----- Parse PDF -----
+    async function parsePdf(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdf.numPages;
+      let fullText = '';
+
+      for (let i = 1; i <= totalPages; i++) {
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items.map(item => item.str).join(' ');
+        fullText += `\n## Page ${i}\n\n${pageText}\n`;
+      }
+
+      const md = `# ${file.name.replace(/\.pdf$/i, '')}\n\n*Extracted text from ${totalPages} page(s)*\n\n${fullText}`;
+      lastParsedTable = null;
+      return md;
+    }
+
+    // ----- Unified file handler -----
+    async function handleFileUpload(file) {
+      if (!file) return;
+      const ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+
+      try {
+        // Markdown / plain text
+        if (['.md', '.markdown', '.txt'].includes(ext) || file.type.includes('text/markdown') || (file.type.includes('text/plain') && ext !== '.csv')) {
+          const text = await file.text();
+          setContent(text, file.name, 'md');
+          showToast(`Loaded ${file.name}`);
+          return;
+        }
+
+        // CSV (treat as spreadsheet)
+        if (ext === '.csv' || file.type === 'text/csv') {
+          const text = await file.text();
+          // Use XLSX to parse CSV robustly
+          const workbook = XLSX.read(text, { type: 'string' });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', blankrows: false });
+          if (!json.length) throw new Error('CSV file appears to be empty.');
+          const headers = json[0].map(h => String(h));
+          const rows = json.slice(1).map(r => r.map(c => c === null || c === undefined ? '' : String(c)));
+          lastParsedTable = { headers, rows };
+          const md = tableToMarkdown(headers, rows);
+          setContent(md, file.name, 'table');
+          showToast(`Loaded CSV: ${file.name}`);
+          return;
+        }
+
+        // Excel
+        if (['.xls', '.xlsx'].includes(ext) || file.type.includes('spreadsheet') || file.type.includes('excel')) {
+          const { md } = await parseSpreadsheet(file);
+          setContent(md, file.name, 'table');
+          showToast(`Loaded spreadsheet: ${file.name}`);
+          return;
+        }
+
+        // PDF
+        if (ext === '.pdf' || file.type === 'application/pdf') {
+          showToast('Extracting PDF text…');
+          const md = await parsePdf(file);
+          setContent(md, file.name, 'pdf-text');
+          showToast(`Extracted text from PDF: ${file.name}`);
+          return;
+        }
+
+        // Fallback: try reading as text
+        const text = await file.text();
+        setContent(text, file.name, 'md');
+        showToast(`Loaded ${file.name} as text`);
+      } catch (err) {
+        console.error(err);
+        showToast(`⚠️ Error: ${err.message}`, 4000);
+      }
+    }
+
+    // ----- Upload button -----
+    uploadBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (file) await handleFileUpload(file);
+      fileInput.value = '';
+    });
+
+    // ----- Drag & drop on textarea -----
+    markdownInput.addEventListener('dragover', (e) => { e.preventDefault(); markdownInput.style.background = '#f0f9ff'; });
+    markdownInput.addEventListener('dragleave', () => { markdownInput.style.background = '#ffffff'; });
+    markdownInput.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      markdownInput.style.background = '#ffffff';
+      const file = e.dataTransfer.files[0];
+      if (file) await handleFileUpload(file);
+    });
+
+    // ----- Clear -----
+    clearBtn.addEventListener('click', () => {
+      if (markdownInput.value.trim() && !confirm('Clear the editor? Unsaved changes will be lost.')) return;
+      setContent('', 'untitled.md', 'md');
+      lastParsedTable = null;
+    });
+
+    // ----- Copy Markdown -----
+    copyMdBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(markdownInput.value);
+        showToast('✅ Markdown copied to clipboard');
+      } catch (err) {
+        showToast('❌ Failed to copy: ' + err.message);
+      }
+    });
+
+    // ----- Download helpers -----
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function baseNameFromFile(name) {
+      return (name || 'untitled').replace(/\.[^.]*$/, '') || 'untitled';
+    }
+
+    // ----- Download .md -----
+    downloadMdBtn.addEventListener('click', () => {
+      const content = markdownInput.value;
+      if (!content.trim()) { showToast('Nothing to download — editor is empty.'); return; }
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const name = currentFileName.endsWith('.md') ? currentFileName : baseNameFromFile(currentFileName) + '.md';
+      triggerDownload(blob, name);
+      showToast(`Downloaded ${name}`);
+    });
+
+    // ----- Download CSV (only if current content is a table) -----
+    downloadCsvBtn.addEventListener('click', () => {
+      // If we have a parsed table from upload, use that
+      if (lastParsedTable && lastParsedTable.headers && lastParsedTable.rows) {
+        const { headers, rows } = lastParsedTable;
+        const escapeCsv = (v) => {
+          const s = v === null || v === undefined ? '' : String(v);
+          if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+            return '"' + s.replace(/"/g, '""') + '"';
+          }
+          return s;
+        };
+        const csvLines = [];
+        if (headers.length) csvLines.push(headers.map(escapeCsv).join(','));
+        for (const row of rows) csvLines.push(row.map(escapeCsv).join(','));
+        const csv = csvLines.join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const name = baseNameFromFile(currentFileName) + '.csv';
+        triggerDownload(blob, name);
+        showToast(`Downloaded ${name}`);
+        return;
+      }
+
+      // Otherwise, try to detect a Markdown table in the current content
+      const md = markdownInput.value;
+      const tableMatch = md.match(/^\|(.+)\|\s*\n\|[\s\-:|]+\|\s*\n((?:\|.*\|\s*\n?)*)/m);
+      if (tableMatch) {
+        // parse manually
+        const headerLine = tableMatch[1].trim();
+        const bodyLines = tableMatch[2].trim().split('\n').filter(l => l.trim());
+        const parseRow = (line) => {
+          return line.replace(/^\||\|$/g, '').split('|').map(c => c.trim().replace(/\\\|/g, '|'));
+        };
+        const headers = parseRow('|' + headerLine + '|');
+        const rows = bodyLines.map(l => parseRow(l));
+        lastParsedTable = { headers, rows };
+        const escapeCsv = (v) => {
+          const s = v === null || v === undefined ? '' : String(v);
+          if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+            return '"' + s.replace(/"/g, '""') + '"';
+          }
+          return s;
+        };
+        const csvLines = [];
+        if (headers.length) csvLines.push(headers.map(escapeCsv).join(','));
+        for (const row of rows) csvLines.push(row.map(escapeCsv).join(','));
+        const csv = csvLines.join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const name = baseNameFromFile(currentFileName) + '.csv';
+        triggerDownload(blob, name);
+        showToast(`Downloaded ${name} (parsed from Markdown table)`);
+        return;
+      }
+
+      showToast('⚠️ No table data found. Upload an Excel/CSV file first, or ensure the Markdown contains a table.');
+    });
+
+    // ----- Download HTML -----
+    downloadHtmlBtn.addEventListener('click', () => {
+      const mdContent = markdownInput.value;
+      if (!mdContent.trim()) { showToast('Nothing to export — editor is empty.'); return; }
+      let htmlBody;
+      try { htmlBody = marked.parse(mdContent); }
+      catch (e) { showToast('Error rendering markdown: ' + e.message); return; }
+
+      const baseName = baseNameFromFile(currentFileName);
+      const fullHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(baseName)} · Preview</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1e293b; background: #fff; }
+    h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; margin-top: 1.5em; }
+    h1 { font-size: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+    h2 { font-size: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.2rem; }
+    h3 { font-size: 1.25rem; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #f1f5f9; padding: 0.2em 0.4em; border-radius: 0.3em; font-family: 'SF Mono', monospace; font-size: 0.9em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    blockquote { border-left: 4px solid #3b82f6; padding-left: 1rem; margin: 1em 0; color: #475569; background: #f8fafc; padding: 0.5rem 1rem; border-radius: 0 0.5rem 0.5rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f1f5f9; }
+    img { max-width: 100%; border-radius: 0.5rem; }
+    hr { border: 0; border-top: 2px solid #e2e8f0; margin: 1.5em 0; }
+  </style>
+</head>
+<body>
+  ${htmlBody}
+</body>
+</html>`;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, `${baseName}.html`);
+      showToast(`Downloaded ${baseName}.html`);
+    });
+
+    function escapeHtml(unsafe) {
+      return unsafe.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    // ----- Live input -----
+    markdownInput.addEventListener('input', () => {
+      renderPreview();
+      if (markdownInput.value === '') {
+        currentFileName = 'untitled.md';
+        currentFileType = 'md';
+        lastParsedTable = null;
+      }
+      updateStats();
+    });
+
+    // ----- Initialize with sample -----
+    function initializeWithSample() {
+      const sample = `# Welcome to the Markdown + Data Extraction tool
+
+This page lets you **upload Excel, CSV, PDF, or Markdown files**, then preview and export as **Markdown** or **CSV**.
+
+## What you can do
+- 📤 Upload \`.xlsx\`, \`.xls\`, \`.csv\` → becomes a Markdown table → download as CSV
+- 📄 Upload \`.pdf\` → extracts text → download as Markdown
+- ✍️ Write or paste Markdown → live preview → export HTML / MD
+- 📋 Copy Markdown to clipboard
+
+> Perfect for preparing data for AI follow‑up.
+
+\`\`\`python
+# Sample code block
+def extract_data(file):
+    return "ready for AI"
+\`\`\`
+
+| Feature | Status |
+|---------|--------|
+| Excel / CSV → Markdown table | ✅ |
+| PDF → Markdown text | ✅ |
+| CSV export from table | ✅ |
+| HTML preview export | ✅ |
+
+---
+
+*Upload a file or start typing.*`;
+
+      setContent(sample, 'welcome.md', 'md');
+    }
+
+    initializeWithSample();
+    window.addEventListener('load', renderPreview);
+  </script>
+</body>
+</html>

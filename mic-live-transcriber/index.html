@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mic → Live Transcript (Cloudflare Pages)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f7f9fc; color: #1e293b; line-height: 1.5;
+      padding: 1.5rem 1rem; min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    .app-container { max-width: 1100px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon { font-size: 2rem; line-height: 1; }
+    h1 { font-size: 1.8rem; font-weight: 600; background: linear-gradient(135deg, #0f172a, #3b82f6); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { background: #e6f0ff; color: #1e4f8a; font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1; white-space: nowrap; }
+
+    .panel { background: #ffffff; border-radius: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05); border: 1px solid #e9eef3; overflow: hidden; }
+    .panel-header { padding: 0.9rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .panel-header h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; display: flex; align-items: center; gap: 0.5rem; }
+    .panel-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .btn { background: white; border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 500; color: #1e293b; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.15s; white-space: nowrap; }
+    .btn:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+    .btn:active:not(:disabled) { background: #e2e8f0; transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-record { background: #dc2626; border-color: #dc2626; color: white; font-size: 1rem; padding: 0.7rem 1.6rem; }
+    .btn-record:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
+    .btn-stop { background: #1e293b; border-color: #1e293b; color: white; font-size: 1rem; padding: 0.7rem 1.6rem; }
+    .btn-stop:hover:not(:disabled) { background: #0f172a; border-color: #0f172a; }
+    .btn-success { background: #16a34a; border-color: #16a34a; color: white; }
+    .btn-success:hover:not(:disabled) { background: #15803d; border-color: #15803d; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: white; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; }
+
+    .record-controls { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding: 1.5rem 1.25rem; background: #fcfdff; }
+
+    .status-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; }
+    .status-idle { background: #f1f5f9; color: #475569; }
+    .status-recording { background: #fee2e2; color: #991b1b; }
+    .status-recording .dot { background: #dc2626; animation: pulse 1.2s infinite; }
+    .status-done { background: #dcfce7; color: #166534; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .notice { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.85rem; margin: 0 1.25rem 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+    .notice.error { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .notice.info { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+    .notice.success { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+    .transcript-area { padding: 1.25rem; min-height: 320px; max-height: 520px; overflow-y: auto; font-size: 1rem; line-height: 1.75; color: #1e293b; white-space: pre-wrap; word-wrap: break-word; background: #ffffff; }
+    .transcript-area .empty { color: #94a3b8; font-style: italic; }
+    .transcript-area .interim { color: #94a3b8; font-style: italic; }
+
+    .controls-row { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.75rem 1.25rem; border-top: 1px solid #e2e8f0; background: #f8fafc; align-items: center; }
+    .flex-spacer { flex: 1; }
+    .text-muted { color: #64748b; font-size: 0.8rem; }
+
+    .stats-bar { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0.6rem 1.25rem; border-top: 1px solid #e2e8f0; background: #fafbfc; font-size: 0.85rem; color: #475569; }
+    .tag { background: #e6f0ff; color: #1e4f8a; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 0.6rem 1.2rem; border-radius: 999px; font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 999; opacity: 0; transition: opacity 0.2s; pointer-events: none; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.4rem; }
+      .btn-record, .btn-stop { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo-area">
+        <span class="logo-icon">🎤</span>
+        <h1>Mic → Live Transcript</h1>
+      </div>
+      <div class="badge">Click Start · Speak · Download TXT or PDF</div>
+    </header>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2><span>🎙️</span> Recording</h2>
+        <div class="panel-actions">
+          <span id="statusPill" class="status-pill status-idle"><span class="dot"></span> Idle</span>
+        </div>
+      </div>
+
+      <div class="record-controls">
+        <button class="btn btn-record" id="startBtn">● Start recording</button>
+        <button class="btn btn-stop" id="stopBtn" disabled>■ Stop</button>
+        <span class="flex-spacer"></span>
+        <span class="text-muted" id="timerDisplay">00:00</span>
+      </div>
+
+      <div class="notice info" id="notice" style="display: none;">
+        <span id="noticeIcon">ℹ️</span>
+        <span id="noticeMessage"></span>
+      </div>
+
+      <div class="panel-header" style="border-top: 1px solid #e2e8f0;">
+        <h2><span>📝</span> Live transcript</h2>
+        <div class="panel-actions">
+          <span class="tag" id="wordCountTag">0 words</span>
+          <span class="tag" id="charCountTag">0 chars</span>
+        </div>
+      </div>
+      <div class="transcript-area" id="transcriptArea">
+        <span class="empty">Press “Start recording” and begin speaking. Your words will appear here in real time.</span>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-success" id="downloadTxtBtn" disabled>⬇️ Download TXT</button>
+        <button class="btn btn-primary" id="downloadPdfBtn" disabled>⬇️ Download PDF</button>
+        <button class="btn" id="copyBtn" disabled>📋 Copy text</button>
+        <button class="btn" id="clearBtn" disabled>🗑️ Clear</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2><span>ℹ️</span> Notes & compatibility</h2>
+      </div>
+      <div style="padding: 1rem 1.25rem; font-size: 0.9rem; color: #475569; line-height: 1.7;">
+        <p><strong>Browser support:</strong> Chrome, Edge, and Safari (desktop &amp; mobile) support the Web Speech API. Firefox does not.</p>
+        <p><strong>Microphone permission:</strong> Your browser will ask for mic access the first time you click <em>Start recording</em>.</p>
+        <p><strong>Privacy:</strong> Audio is sent to the browser vendor's speech service (e.g. Google for Chrome, Apple for Safari). It is <em>not</em> stored on this page or any server. The transcript stays entirely in your browser until you download it.</p>
+        <p><strong>Accuracy:</strong> Recognition is continuous and improves with clear speech and a quiet room. Punctuation is added by some browsers automatically; you can edit the transcript box directly before downloading.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- DOM refs -----
+      const startBtn = document.getElementById('startBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const statusPill = document.getElementById('statusPill');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const transcriptArea = document.getElementById('transcriptArea');
+      const wordCountTag = document.getElementById('wordCountTag');
+      const charCountTag = document.getElementById('charCountTag');
+      const downloadTxtBtn = document.getElementById('downloadTxtBtn');
+      const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const notice = document.getElementById('notice');
+      const noticeIcon = document.getElementById('noticeIcon');
+      const noticeMessage = document.getElementById('noticeMessage');
+      const toast = document.getElementById('toast');
+
+      // ----- state -----
+      let recognition = null;
+      let isRecording = false;
+      let finalText = '';
+      let interimText = '';
+      let startTime = null;
+      let timerInterval = null;
+      let shouldKeepListening = false;
+      let editableText = ''; // what the user sees / edits
+
+      // ----- helpers -----
+      function showToast(msg, duration) {
+        duration = duration || 2800;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function(){ toast.classList.remove('show'); }, duration);
+      }
+      function setStatus(state, label) {
+        statusPill.className = 'status-pill status-' + state;
+        statusPill.innerHTML = '<span class="dot"></span> ' + label;
+      }
+      function showNotice(message, type) {
+        notice.style.display = 'flex';
+        notice.className = 'notice' + (type === 'error' ? ' error' : type === 'info' ? ' info' : type === 'success' ? ' success' : '');
+        noticeIcon.textContent = type === 'error' ? '❌' : type === 'info' ? 'ℹ️' : type === 'success' ? '✅' : '⚠️';
+        noticeMessage.textContent = message;
+      }
+      function hideNotice() { notice.style.display = 'none'; }
+      function updateCounts() {
+        const text = editableText;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        wordCountTag.textContent = words + ' word' + (words !== 1 ? 's' : '');
+        charCountTag.textContent = text.length + ' chars';
+        const hasText = text.trim().length > 0;
+        downloadTxtBtn.disabled = !hasText;
+        downloadPdfBtn.disabled = !hasText;
+        copyBtn.disabled = !hasText;
+        clearBtn.disabled = !hasText && !isRecording;
+      }
+      function renderTranscript() {
+        // Combine committed final text with live interim
+        const combined = (finalText + (interimText ? (finalText ? ' ' : '') + interimText : '')).trim();
+        editableText = combined;
+
+        if (!combined) {
+          transcriptArea.innerHTML = '<span class="empty">Press “Start recording” and begin speaking. Your words will appear here in real time.</span>';
+          updateCounts();
+          return;
+        }
+        // Render final + interim (interim in lighter style)
+        transcriptArea.textContent = finalText;
+        if (interimText) {
+          const span = document.createElement('span');
+          span.className = 'interim';
+          span.textContent = (finalText ? ' ' : '') + interimText;
+          transcriptArea.appendChild(span);
+        }
+        updateCounts();
+      }
+      function startTimer() {
+        startTime = Date.now();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(function() {
+          const elapsed = Math.floor((Date.now() - startTime) / 1000);
+          const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+          const s = String(elapsed % 60).padStart(2, '0');
+          timerDisplay.textContent = m + ':' + s;
+        }, 500);
+      }
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      function resetTimerDisplay() {
+        stopTimer();
+        timerDisplay.textContent = '00:00';
+      }
+
+      // ----- build recognizer -----
+      function buildRecognition() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) return null;
+
+        const rec = new SpeechRecognition();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = navigator.language || 'en-US';
+
+        rec.onresult = function(event) {
+          interimText = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) {
+              finalText += res[0].transcript + ' ';
+            } else {
+              interimText += res[0].transcript;
+            }
+          }
+          finalText = finalText.replace(/\s+/g, ' ').trimStart();
+          renderTranscript();
+        };
+
+        rec.onerror = function(event) {
+          // 'no-speech', 'aborted', 'audio-capture', 'network', 'not-allowed', 'service-not-allowed'
+          if (event.error === 'no-speech') {
+            // benign — Chrome fires this when silence exceeds a threshold; keep going
+            return;
+          }
+          if (event.error === 'aborted') {
+            // user or code stopped it; ignore
+            return;
+          }
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            shouldKeepListening = false;
+            showNotice('Microphone access was denied. Please allow mic access in your browser settings and try again.', 'error');
+            showToast('❌ Microphone permission denied');
+            stopRecordingUI();
+            return;
+          }
+          console.warn('Speech recognition error:', event.error);
+          showNotice('Recognition error: ' + event.error + '. You can click Stop then Start to resume.', 'error');
+        };
+
+        rec.onend = function() {
+          // Chrome ends the session periodically or on silence; restart if user hasn't pressed Stop
+          if (shouldKeepListening && isRecording) {
+            try { rec.start(); } catch (e) { /* already started */ }
+          } else {
+            stopRecordingUI();
+          }
+        };
+
+        return rec;
+      }
+
+      // ----- start / stop -----
+      function startRecording() {
+        if (isRecording) return;
+
+        if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+          showNotice('Your browser does not support the Web Speech API. Please use Chrome, Edge, or Safari.', 'error');
+          showToast('⚠️ Browser not supported');
+          return;
+        }
+
+        // Request mic permission explicitly (helps surface the prompt and gives better errors)
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+            // Immediately stop the tracks — we only needed permission
+            stream.getTracks().forEach(function(t) { t.stop(); });
+            reallyStart();
+          }).catch(function(err) {
+            showNotice('Could not access the microphone: ' + err.message + '. Please allow mic access and try again.', 'error');
+            showToast('❌ Microphone permission required');
+          });
+        } else {
+          reallyStart();
+        }
+
+        function reallyStart() {
+          hideNotice();
+          recognition = buildRecognition();
+          if (!recognition) {
+            showNotice('Speech recognition is not available in this browser.', 'error');
+            return;
+          }
+
+          // Keep existing transcript unless it's empty
+          if (!finalText && !interimText) {
+            // fresh start
+            finalText = '';
+            interimText = '';
+          }
+
+          isRecording = true;
+          shouldKeepListening = true;
+          startBtn.disabled = true;
+          stopBtn.disabled = false;
+          setStatus('recording', 'Recording…');
+          startTimer();
+
+          try {
+            recognition.start();
+            showToast('🎙️ Recording started');
+          } catch (e) {
+            console.warn('recognition.start failed:', e);
+            // Chrome sometimes throws "already started" — try a restart
+            try { recognition.stop(); } catch(e2){}
+            setTimeout(function() {
+              try { recognition.start(); } catch(e3) {
+                showNotice('Could not start recognition: ' + e3.message, 'error');
+                stopRecordingUI();
+              }
+            }, 250);
+          }
+        }
+      }
+
+      function stopRecording() {
+        shouldKeepListening = false;
+        isRecording = false;
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        stopRecordingUI();
+        showToast('⏹️ Recording stopped');
+      }
+
+      function stopRecordingUI() {
+        isRecording = false;
+        shouldKeepListening = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        stopTimer();
+        if (finalText.trim() || interimText.trim()) {
+          setStatus('done', 'Stopped');
+          // commit any interim into final so it's saved
+          if (interimText) {
+            finalText = (finalText + ' ' + interimText).replace(/\s+/g, ' ').trim();
+            interimText = '';
+            renderTranscript();
+          }
+        } else {
+          setStatus('idle', 'Idle');
+        }
+      }
+
+      // ----- downloads -----
+      function downloadTxt() {
+        const text = editableText.trim();
+        if (!text) { showToast('Nothing to download yet.'); return; }
+        const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+        const name = 'transcript-' + stamp;
+        const blob = new Blob([editableText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name + '.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded ' + name + '.txt');
+      }
+
+      function downloadPdf() {
+        const text = editableText.trim();
+        if (!text) { showToast('Nothing to download yet.'); return; }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('⚠️ PDF library not loaded. Check your connection.');
+          return;
+        }
+        try {
+          const jsPDF = window.jspdf.jsPDF;
+          const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+          const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+          const name = 'transcript-' + stamp;
+
+          const marginLeft = 50, marginTop = 60;
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
+          const maxLineWidth = pageWidth - marginLeft * 2;
+          let y = marginTop;
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(16);
+          doc.text('Transcript', marginLeft, y);
+          y += 24;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(100);
+          doc.text('Generated: ' + new Date().toLocaleString(), marginLeft, y);
+          y += 14;
+          doc.text('Duration: ' + timerDisplay.textContent, marginLeft, y);
+          y += 20;
+
+          doc.setDrawColor(200);
+          doc.line(marginLeft, y, pageWidth - marginLeft, y);
+          y += 20;
+
+          doc.setFontSize(11);
+          doc.setTextColor(30);
+
+          const paragraphs = editableText.split('\n');
+          paragraphs.forEach(function(para) {
+            if (y > pageHeight - 60) { doc.addPage(); y = marginTop; }
+            if (para.trim() === '') { y += 12; return; }
+            const lines = doc.splitTextToSize(para, maxLineWidth);
+            lines.forEach(function(line) {
+              if (y > pageHeight - 60) { doc.addPage(); y = marginTop; }
+              doc.text(line, marginLeft, y);
+              y += 16;
+            });
+          });
+
+          doc.save(name + '.pdf');
+          showToast('Downloaded ' + name + '.pdf');
+        } catch (err) {
+          console.error(err);
+          showToast('⚠️ PDF generation failed: ' + err.message);
+        }
+      }
+
+      // ----- event wiring -----
+      startBtn.addEventListener('click', startRecording);
+      stopBtn.addEventListener('click', stopRecording);
+      downloadTxtBtn.addEventListener('click', downloadTxt);
+      downloadPdfBtn.addEventListener('click', downloadPdf);
+
+      copyBtn.addEventListener('click', function() {
+        const text = editableText.trim();
+        if (!text) { showToast('Nothing to copy yet.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(editableText).then(function() {
+            showToast('✅ Transcript copied to clipboard');
+          }, function(err) {
+            showToast('❌ Copy failed: ' + err.message);
+          });
+        } else {
+          showToast('Clipboard API not available in this browser.');
+        }
+      });
+
+      clearBtn.addEventListener('click', function() {
+        if (isRecording) {
+          if (!confirm('Stop recording and clear the transcript?')) return;
+          stopRecording();
+        }
+        finalText = '';
+        interimText = '';
+        editableText = '';
+        resetTimerDisplay();
+        setStatus('idle', 'Idle');
+        hideNotice();
+        renderTranscript();
+        showToast('Cleared');
+      });
+
+      // Allow the user to edit the transcript directly before download
+      transcriptArea.addEventListener('input', function() {
+        // Not currently contenteditable — kept read-only. If you'd like inline editing,
+        // we can add contenteditable and sync edits back to editableText.
+      });
+
+      // Warn before leaving if recording
+      window.addEventListener('beforeunload', function(e) {
+        if (isRecording) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Init
+      updateCounts();
+    })();
+  </script>
+</body>
+</html>

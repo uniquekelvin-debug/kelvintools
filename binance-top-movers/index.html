@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Top Movers · 24h</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #0b0e11;
+            color: #eaecef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #f0b90b;
+        }
+        .meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #848e9c;
+        }
+        .refresh-btn {
+            background: #2b3139;
+            border: none;
+            color: #eaecef;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .refresh-btn:hover {
+            background: #3a4149;
+        }
+        .refresh-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+        .card {
+            background: #1e2329;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            border: 1px solid #2b3139;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .card h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #2b3139;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .gainer h2 {
+            color: #0ecb81;
+        }
+        .loser h2 {
+            color: #f6465d;
+        }
+        .coin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0.25rem;
+            border-bottom: 1px solid #2b3139;
+        }
+        .coin-row:last-child {
+            border-bottom: none;
+        }
+        .coin-symbol {
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .coin-name {
+            font-size: 0.75rem;
+            color: #848e9c;
+            margin-left: 0.4rem;
+            font-weight: 400;
+        }
+        .coin-price {
+            font-size: 0.9rem;
+            font-variant-numeric: tabular-nums;
+            color: #b7bdc6;
+        }
+        .coin-change {
+            font-weight: 600;
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
+            min-width: 70px;
+            text-align: right;
+        }
+        .gainer .coin-change {
+            color: #0ecb81;
+        }
+        .loser .coin-change {
+            color: #f6465d;
+        }
+        .loading, .error {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #848e9c;
+            font-size: 0.95rem;
+        }
+        .error {
+            color: #f6465d;
+        }
+        .timestamp {
+            font-size: 0.75rem;
+            color: #5e6673;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid #2b3139;
+            border-top-color: #f0b90b;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.4rem;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .footer {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #5e6673;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>⚡ Binance Top Movers</h1>
+        <div class="meta">
+            <span id="lastUpdated">—</span>
+            <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+        </div>
+    </header>
+
+    <div class="grid" id="dashboard">
+        <div class="card gainer">
+            <h2>🚀 Top 5 Gainers (24h)</h2>
+            <div id="gainersList">
+                <div class="loading"><span class="spinner"></span> Loading…</div>
+            </div>
+        </div>
+        <div class="card loser">
+            <h2>📉 Top 5 Losers (24h)</h2>
+            <div id="losersList">
+                <div class="loading"><span class="spinner"></span> Loading…</div>
+            </div>
+        </div>
+    </div>
+    <div class="timestamp" id="timestamp"></div>
+    <div class="footer">Data from Binance public API · USDT pairs · Not financial advice</div>
+</div>
+
+<script>
+    (function() {
+        const BINANCE_API = 'https://api.binance.com/api/v3/ticker/24hr';
+        const REFRESH_INTERVAL_MS = 60000; // 60 seconds auto-refresh
+
+        const gainersContainer = document.getElementById('gainersList');
+        const losersContainer = document.getElementById('losersList');
+        const lastUpdatedEl = document.getElementById('lastUpdated');
+        const timestampEl = document.getElementById('timestamp');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        let refreshTimer = null;
+        let isFetching = false;
+
+        // ---------- helpers ----------
+        function formatPrice(priceStr) {
+            const num = parseFloat(priceStr);
+            if (isNaN(num)) return '—';
+            if (num >= 1000) return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (num >= 1) return num.toFixed(4);
+            if (num >= 0.01) return num.toFixed(6);
+            if (num >= 0.0001) return num.toFixed(8);
+            return num.toFixed(10);
+        }
+
+        function formatPercent(percentStr) {
+            const num = parseFloat(percentStr);
+            if (isNaN(num)) return '—';
+            const sign = num >= 0 ? '+' : '';
+            return `${sign}${num.toFixed(2)}%`;
+        }
+
+        // Extract base asset from symbol (e.g., BTCUSDT -> BTC)
+        function getBaseAsset(symbol) {
+            if (symbol.endsWith('USDT')) return symbol.slice(0, -4);
+            if (symbol.endsWith('BUSD')) return symbol.slice(0, -4);
+            if (symbol.endsWith('USDC')) return symbol.slice(0, -4);
+            if (symbol.endsWith('BTC')) return symbol.slice(0, -3);
+            if (symbol.endsWith('ETH')) return symbol.slice(0, -3);
+            if (symbol.endsWith('BNB')) return symbol.slice(0, -3);
+            return symbol;
+        }
+
+        // Filter valid USDT pairs: exclude leveraged tokens and stablecoin pairs
+        function isValidUsdtPair(ticker) {
+            const symbol = ticker.symbol;
+            if (!symbol.endsWith('USDT')) return false;
+
+            const base = getBaseAsset(symbol);
+
+            // Exclude leveraged tokens (UP/DOWN/BULL/BEAR) and common stablecoins
+            const excludePatterns = [
+                /UP$/, /DOWN$/, /BULL$/, /BEAR$/,
+                /^USDC$/, /^BUSD$/, /^TUSD$/, /^USDP$/, /^FDUSD$/, /^DAI$/
+            ];
+
+            for (const pattern of excludePatterns) {
+                if (pattern.test(base)) return false;
+            }
+
+            // Also exclude if volume is extremely low (avoid illiquid noise)
+            const quoteVolume = parseFloat(ticker.quoteVolume);
+            if (isNaN(quoteVolume) || quoteVolume < 50000) return false; // min 50k USDT volume
+
+            return true;
+        }
+
+        // ---------- render ----------
+        function renderList(container, items, type) {
+            if (!items || items.length === 0) {
+                container.innerHTML = '<div class="loading">No data available</div>';
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const base = getBaseAsset(item.symbol);
+                const price = formatPrice(item.lastPrice);
+                const change = formatPercent(item.priceChangePercent);
+                const changeClass = type === 'gainer' ? 'gainer' : 'loser';
+                return `
+                    <div class="coin-row ${changeClass}">
+                        <div>
+                            <span class="coin-symbol">${base}</span>
+                            <span class="coin-name">/USDT</span>
+                        </div>
+                        <div class="coin-price">$${price}</div>
+                        <div class="coin-change">${change}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------- main fetch ----------
+        async function fetchTopMovers() {
+            if (isFetching) return;
+            isFetching = true;
+            refreshBtn.disabled = true;
+
+            // Show loading state only if containers are empty or have error
+            if (gainersContainer.querySelector('.error') || gainersContainer.querySelector('.loading') || gainersContainer.children.length === 1) {
+                gainersContainer.innerHTML = '<div class="loading"><span class="spinner"></span> Loading…</div>';
+                losersContainer.innerHTML = '<div class="loading"><span class="spinner"></span> Loading…</div>';
+            }
+
+            try {
+                const response = await fetch(BINANCE_API);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error('Unexpected API response format');
+                }
+
+                // Filter valid USDT pairs with sufficient volume
+                const validTickers = data.filter(isValidUsdtPair);
+
+                // Sort by priceChangePercent (24h change)
+                const sorted = [...validTickers].sort((a, b) => {
+                    const changeA = parseFloat(a.priceChangePercent);
+                    const changeB = parseFloat(b.priceChangePercent);
+                    return changeB - changeA; // descending for gainers
+                });
+
+                // Top 5 gainers (highest positive change)
+                const topGainers = sorted.slice(0, 5);
+
+                // Top 5 losers (lowest / most negative change)
+                const topLosers = [...sorted].reverse().slice(0, 5);
+
+                renderList(gainersContainer, topGainers, 'gainer');
+                renderList(losersContainer, topLosers, 'loser');
+
+                // Update timestamps
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                lastUpdatedEl.textContent = `Updated ${timeStr}`;
+                timestampEl.textContent = `Last refresh: ${now.toLocaleString()}`;
+
+            } catch (err) {
+                console.error('Fetch error:', err);
+                const errorMsg = `<div class="error">⚠️ Failed to load data: ${err.message}<br><small>Check console or try again later.</small></div>`;
+                gainersContainer.innerHTML = errorMsg;
+                losersContainer.innerHTML = errorMsg;
+                lastUpdatedEl.textContent = 'Error';
+            } finally {
+                isFetching = false;
+                refreshBtn.disabled = false;
+            }
+        }
+
+        // ---------- init ----------
+        function startAutoRefresh() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(() => {
+                fetchTopMovers();
+            }, REFRESH_INTERVAL_MS);
+        }
+
+        // Manual refresh button
+        refreshBtn.addEventListener('click', () => {
+            fetchTopMovers();
+            // Reset timer on manual refresh to avoid double-fetch soon after
+            startAutoRefresh();
+        });
+
+        // Initial fetch and start auto-refresh
+        fetchTopMovers();
+        startAutoRefresh();
+
+        // Clean up on page unload (optional)
+        window.addEventListener('beforeunload', () => {
+            if (refreshTimer) clearInterval(refreshTimer);
+        });
+    })();
+</script>
+</body>
+</html>

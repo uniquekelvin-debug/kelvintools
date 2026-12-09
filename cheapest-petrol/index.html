@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>⛽ Cheapest Petrol Station Finder · SG</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .finder-card {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 20, 30, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      padding: 2rem 1.8rem 2rem 1.8rem;
+      transition: all 0.2s ease;
+    }
+
+    @media (max-width: 600px) {
+      .finder-card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 2rem;
+      }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #0b2b3b;
+      margin-bottom: 0.3rem;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #35637a;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #00a3b2;
+      padding-left: 1rem;
+      font-weight: 400;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subhead span {
+      background: #d9eef3;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #005b6b;
+    }
+
+    .search-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      background: #ffffffc9;
+      border-radius: 2rem;
+      padding: 1.3rem 1.3rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #ffffff;
+    }
+
+    .fuel-type {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fuel-btn {
+      background: white;
+      border: 1.5px solid #cbdae2;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e4b5e;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      flex: 1 1 auto;
+      min-width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .fuel-btn i {
+      font-size: 0.95rem;
+      color: #007f8f;
+    }
+
+    .fuel-btn.active {
+      background: #0b2b3b;
+      border-color: #0b2b3b;
+      color: white;
+      box-shadow: 0 6px 12px -4px rgba(11, 43, 59, 0.3);
+    }
+
+    .fuel-btn.active i {
+      color: #9fe0e8;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.2rem;
+    }
+
+    .brand-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .brand-chip {
+      background: white;
+      border: 1px solid #cbdae2;
+      border-radius: 30px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.1s;
+      color: #1e4b5e;
+      white-space: nowrap;
+    }
+
+    .brand-chip.active {
+      background: #00a3b2;
+      border-color: #00a3b2;
+      color: white;
+      font-weight: 600;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 50px;
+      padding: 0.1rem 0.1rem 0.1rem 1.2rem;
+      border: 1.5px solid #d9e5ec;
+      flex: 1 1 220px;
+      transition: 0.15s;
+    }
+
+    .search-box:focus-within {
+      border-color: #00a3b2;
+      box-shadow: 0 0 0 3px rgba(0, 163, 178, 0.1);
+    }
+
+    .search-box i {
+      color: #7d9faf;
+      font-size: 0.9rem;
+    }
+
+    .search-box input {
+      border: none;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.9rem;
+      width: 100%;
+      background: transparent;
+      outline: none;
+      color: #0b2b3b;
+    }
+
+    .search-box input::placeholder {
+      color: #9bb6c4;
+      font-weight: 400;
+    }
+
+    .sort-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #35637a;
+      background: #e2f0f5;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .sort-indicator i {
+      font-size: 0.75rem;
+      color: #008c9e;
+    }
+
+    .stations-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .stations-grid::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .stations-grid::-webkit-scrollbar-track {
+      background: #e2ecf2;
+      border-radius: 10px;
+    }
+
+    .stations-grid::-webkit-scrollbar-thumb {
+      background: #9ab8c9;
+      border-radius: 10px;
+    }
+
+    .station-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0, 0, 0, 0.01);
+      border: 1px solid #edf3f7;
+      transition: 0.12s ease;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0.5; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .station-card:hover {
+      border-color: #b9d4e2;
+      box-shadow: 0 12px 24px -12px rgba(0, 80, 100, 0.2);
+    }
+
+    .station-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 2 1 200px;
+    }
+
+    .station-name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #073545;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .station-name i {
+      color: #00a3b2;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #e3f0f5;
+      color: #005b6b;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+      letter-spacing: 0.02em;
+    }
+
+    .address {
+      font-size: 0.8rem;
+      color: #4b7589;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .address i {
+      font-size: 0.7rem;
+      color: #7d9faf;
+      width: 14px;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .price-section {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+    }
+
+    .effective-price {
+      text-align: right;
+    }
+
+    .effective-price .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6990a3;
+      font-weight: 600;
+    }
+
+    .effective-price .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0b2b3b;
+    }
+
+    .effective-price .value small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5b7f92;
+    }
+
+    .listed-price {
+      font-size: 0.8rem;
+      color: #7b99aa;
+      text-decoration: line-through;
+      text-decoration-color: #b1c9d6;
+    }
+
+    .perk {
+      background: #e6f4f8;
+      border-radius: 16px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #075061;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .perk i {
+      font-size: 0.7rem;
+      color: #00a3b2;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: #f0f7fa;
+      border-radius: 2rem;
+      color: #35637a;
+      font-weight: 500;
+    }
+
+    .no-results i {
+      font-size: 2.5rem;
+      color: #9bb6c4;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #6b8d9e;
+      border-top: 1px solid #d7e5ed;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note i {
+      color: #00a3b2;
+    }
+  </style>
+</head>
+<body>
+  <div class="finder-card">
+    <h1>
+      <i class="fas fa-gas-pump" style="color: #00a3b2;"></i>
+      Cheapest Petrol
+    </h1>
+    <div class="subhead">
+      Singapore · effective after discounts
+      <span><i class="fas fa-bolt"></i> Price Kaki style</span>
+    </div>
+
+    <!-- fuel selector -->
+    <div class="search-area">
+      <div class="fuel-type">
+        <button class="fuel-btn active" data-fuel="ron95"><i class="fas fa-oil-can"></i> RON 95</button>
+        <button class="fuel-btn" data-fuel="ron98"><i class="fas fa-oil-can"></i> RON 98</button>
+        <button class="fuel-btn" data-fuel="diesel"><i class="fas fa-truck"></i> Diesel</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="brand-selector" id="brandSelector">
+          <span class="brand-chip active" data-brand="all">All brands</span>
+          <span class="brand-chip" data-brand="Shell">Shell</span>
+          <span class="brand-chip" data-brand="Esso">Esso</span>
+          <span class="brand-chip" data-brand="Caltex">Caltex</span>
+          <span class="brand-chip" data-brand="Cnergy">Cnergy</span>
+          <span class="brand-chip" data-brand="Smart">Smart</span>
+        </div>
+        <div class="search-box">
+          <i class="fas fa-map-pin"></i>
+          <input type="text" id="searchInput" placeholder="Search by area / station...">
+        </div>
+      </div>
+    </div>
+
+    <!-- station list -->
+    <div id="stationsContainer" class="stations-grid">
+      <!-- dynamic via JS -->
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <span><i class="fas fa-circle-check"></i> Effective price = listed – card discounts</span>
+      <span><i class="fas fa-store"></i> Cnergy & Smart included</span>
+      <span><i class="fas fa-credit-card"></i> UOB/Shell/Esso stack</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- station dataset (representative SG prices / discounts) ----
+      // effective prices based on typical stacking (RON95 / RON98 / Diesel)
+      const stations = [
+        // Shell stations
+        { name: "Shell Upper Thomson", brand: "Shell", address: "Upper Thomson Rd", 
+          ron95: { listed: 3.56, effective: 2.89, perk: "UOB + Shell GO+" },
+          ron98: { listed: 4.08, effective: 3.32, perk: "UOB + Shell GO+" },
+          diesel: { listed: 3.20, effective: 2.62, perk: "Fleet card" } },
+        { name: "Shell Bukit Timah", brand: "Shell", address: "Bukit Timah Rd", 
+          ron95: { listed: 3.56, effective: 2.92, perk: "DBS + Shell GO+" },
+          ron98: { listed: 4.08, effective: 3.35, perk: "DBS + Shell GO+" },
+          diesel: { listed: 3.20, effective: 2.65, perk: "Fleet card" } },
+        { name: "Shell East Coast", brand: "Shell", address: "East Coast Rd", 
+          ron95: { listed: 3.56, effective: 2.86, perk: "UOB + Shell GO+" },
+          ron98: { listed: 4.08, effective: 3.30, perk: "UOB + Shell GO+" },
+          diesel: { listed: 3.20, effective: 2.60, perk: "HSBC" } },
+        // Esso
+        { name: "Esso Novena", brand: "Esso", address: "Thomson Rd", 
+          ron95: { listed: 3.54, effective: 2.95, perk: "DBS Esso card" },
+          ron98: { listed: 4.05, effective: 3.38, perk: "DBS Esso card" },
+          diesel: { listed: 3.18, effective: 2.68, perk: "OCBC + Esso" } },
+        { name: "Esso Jurong", brand: "Esso", address: "Jurong West Ave 1", 
+          ron95: { listed: 3.54, effective: 2.90, perk: "UOB Smiles" },
+          ron98: { listed: 4.05, effective: 3.34, perk: "UOB Smiles" },
+          diesel: { listed: 3.18, effective: 2.64, perk: "UOB" } },
+        // Caltex
+        { name: "Caltex Serangoon", brand: "Caltex", address: "Serangoon Garden Way", 
+          ron95: { listed: 3.52, effective: 2.98, perk: "HSBC + Caltex" },
+          ron98: { listed: 4.02, effective: 3.42, perk: "HSBC + Caltex" },
+          diesel: { listed: 3.15, effective: 2.70, perk: "Standard Chartered" } },
+        { name: "Caltex Bukit Batok", brand: "Caltex", address: "Bukit Batok West Ave 6", 
+          ron95: { listed: 3.52, effective: 2.96, perk: "Citi Cashback" },
+          ron98: { listed: 4.02, effective: 3.40, perk: "Citi Cashback" },
+          diesel: { listed: 3.15, effective: 2.68, perk: "Citi" } },
+        // Cnergy (lowest listed)
+        { name: "Cnergy Hub (West)", brand: "Cnergy", address: "51 Benoi Road", 
+          ron95: { listed: 2.81, effective: 2.81, perk: "No card needed" },
+          ron98: { listed: 3.28, effective: 3.28, perk: "Member price" },
+          diesel: { listed: 2.55, effective: 2.55, perk: "Cash only" } },
+        { name: "Cnergy East", brand: "Cnergy", address: "30 Changi South Ave", 
+          ron95: { listed: 2.83, effective: 2.83, perk: "No card needed" },
+          ron98: { listed: 3.30, effective: 3.30, perk: "Member price" },
+          diesel: { listed: 2.58, effective: 2.58, perk: "Cash only" } },
+        // Smart Energy
+        { name: "Smart Energy (Tuas)", brand: "Smart", address: "2 Tuas Ave 8", 
+          ron95: { listed: 2.40, effective: 2.40, perk: "Prepaid card" },
+          ron98: { listed: 2.92, effective: 2.92, perk: "Member" },
+          diesel: { listed: 2.25, effective: 2.25, perk: "Cash" } },
+        { name: "Smart Energy (Woodlands)", brand: "Smart", address: "11 Woodlands Cl", 
+          ron95: { listed: 2.42, effective: 2.42, perk: "Prepaid card" },
+          ron98: { listed: 2.94, effective: 2.94, perk: "Member" },
+          diesel: { listed: 2.28, effective: 2.28, perk: "Cash" } },
+        // extra Shell / Esso for variety
+        { name: "Shell Adam Road", brand: "Shell", address: "Adam Rd", 
+          ron95: { listed: 3.56, effective: 2.88, perk: "UOB + Shell GO+" },
+          ron98: { listed: 4.08, effective: 3.31, perk: "UOB + Shell GO+" },
+          diesel: { listed: 3.20, effective: 2.61, perk: "Fleet" } },
+      ];
+
+      // ---- DOM elements ----
+      const container = document.getElementById('stationsContainer');
+      const fuelBtns = document.querySelectorAll('.fuel-btn');
+      const brandChips = document.querySelectorAll('.brand-chip');
+      const searchInput = document.getElementById('searchInput');
+
+      // ---- state ----
+      let currentFuel = 'ron95';        // 'ron95', 'ron98', 'diesel'
+      let currentBrand = 'all';         // 'all', 'Shell', 'Esso', ...
+      let searchQuery = '';
+
+      // ---- helpers ----
+      function getFuelPrice(station, fuelKey) {
+        const fuelData = station[fuelKey];
+        return fuelData || { listed: 0, effective: Infinity, perk: '' };
+      }
+
+      // filter & sort by effective price (cheapest first)
+      function getFilteredStations() {
+        let filtered = stations.filter(station => {
+          // brand filter
+          if (currentBrand !== 'all' && station.brand !== currentBrand) return false;
+          // search filter
+          if (searchQuery.trim() !== '') {
+            const q = searchQuery.trim().toLowerCase();
+            const nameMatch = station.name.toLowerCase().includes(q);
+            const addrMatch = station.address.toLowerCase().includes(q);
+            const brandMatch = station.brand.toLowerCase().includes(q);
+            if (!nameMatch && !addrMatch && !brandMatch) return false;
+          }
+          return true;
+        });
+
+        // sort by effective price (ascending)
+        filtered.sort((a, b) => {
+          const priceA = getFuelPrice(a, currentFuel).effective;
+          const priceB = getFuelPrice(b, currentFuel).effective;
+          return priceA - priceB;
+        });
+
+        return filtered;
+      }
+
+      // render station cards
+      function renderStations() {
+        const filtered = getFilteredStations();
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="no-results">
+              <i class="fas fa-map-pin"></i>
+              No stations match your filter.<br>
+              <span style="font-size:0.8rem;">Try another brand or search term.</span>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(station => {
+          const fuelData = getFuelPrice(station, currentFuel);
+          const listed = fuelData.listed.toFixed(2);
+          const effective = fuelData.effective.toFixed(2);
+          const perk = fuelData.perk || '—';
+          const brandClass = station.brand.toLowerCase().replace(/\s/g, '');
+
+          html += `
+            <div class="station-card">
+              <div class="station-info">
+                <div class="station-name">
+                  <i class="fas fa-gas-pump"></i> ${station.name}
+                  <span class="brand-badge">${station.brand}</span>
+                </div>
+                <div class="address">
+                  <i class="fas fa-location-dot"></i> ${station.address}
+                </div>
+              </div>
+              <div class="price-section">
+                <div class="perk">
+                  <i class="fas fa-tag"></i> ${perk}
+                </div>
+                <div class="effective-price">
+                  <div class="label">effective</div>
+                  <div class="value">S$${effective} <small>/L</small></div>
+                  <div class="listed-price">listed S$${listed}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+      }
+
+      // ---- update active states ----
+      function setActiveFuel(fuel) {
+        currentFuel = fuel;
+        fuelBtns.forEach(btn => {
+          if (btn.dataset.fuel === fuel) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+        renderStations();
+      }
+
+      function setActiveBrand(brand) {
+        currentBrand = brand;
+        brandChips.forEach(chip => {
+          if (chip.dataset.brand === brand) {
+            chip.classList.add('active');
+          } else {
+            chip.classList.remove('active');
+          }
+        });
+        renderStations();
+      }
+
+      // ---- event listeners ----
+      fuelBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveFuel(btn.dataset.fuel);
+        });
+      });
+
+      brandChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          setActiveBrand(chip.dataset.brand);
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderStations();
+      });
+
+      // initial render
+      renderStations();
+    })();
+  </script>
+</body>
+</html>
