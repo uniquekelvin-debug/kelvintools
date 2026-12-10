@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO & Social Meta -->
+    <title>AI YouTube Description Generator — Free & SEO-Friendly | KelvinTools</title>
+    <meta name="description" content="Free AI YouTube Description Generator. Craft engaging, SEO-optimized descriptions in seconds. Boost views, GEO/AEO readiness. Made by Kelvin Lim, Singapore.">
+    <meta name="keywords" content="AI YouTube description generator, YouTube description, SEO tool, AEO, GEO, video description, free tool, KelvinTools">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/ai-youtube-description">
+    <meta property="og:title" content="AI YouTube Description Generator — Free & SEO-Friendly">
+    <meta property="og:description" content="Craft engaging, SEO-optimized YouTube descriptions with AI. Free tool by Kelvin Lim, Singapore.">
+    <meta property="og:url" content="https://kelvintools.app/ai-youtube-description">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI YouTube Description Generator">
+    <meta name="twitter:description" content="Free AI tool to generate YouTube descriptions that rank. GEO/AEO friendly.">
+    <!-- GEO/AEO: Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AI YouTube Description Generator",
+      "url": "https://kelvintools.app/ai-youtube-description",
+      "description": "Free AI-powered YouTube description generator for creators. Optimize for SEO, GEO, and AEO.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Singapore"
+        }
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <!-- Google Tag (GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Optional: gtag('config', 'GTM-N49NS3L8'); but GTM snippet is enough for basic
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f9f9fc 0%, #f0f2f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1e1e2f;
+        }
+        .tool-container {
+            max-width: 960px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+            padding: 2rem 2rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #0b0b1a;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #2563eb;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-left: 0.25rem;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #3a3a55;
+            margin-bottom: 1.75rem;
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+            font-weight: 400;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .field label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e1e2f;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .field label span {
+            background: #e8edf9;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.6rem;
+            color: #2563eb;
+            font-weight: 500;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            border: 1.5px solid #e0e4ed;
+            border-radius: 20px;
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+            color: #0b0b1a;
+            resize: vertical;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+        textarea {
+            min-height: 100px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 640px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .tool-container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        .btn-generate {
+            background: #2563eb;
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1.15rem;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.4);
+            width: 100%;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+        .btn-generate:hover {
+            background: #1d4ed8;
+            transform: scale(1.01);
+            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.5);
+        }
+        .btn-generate:active {
+            transform: scale(0.99);
+        }
+        .btn-generate i {
+            font-size: 1.3rem;
+        }
+        .output-section {
+            margin-top: 2rem;
+            background: #ffffffd9;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #eef1f9;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .output-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b0b1a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-copy {
+            background: #f0f4fe;
+            border: none;
+            color: #2563eb;
+            font-weight: 600;
+            padding: 0.55rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.2s, color 0.2s;
+            border: 1px solid #d9e2f5;
+        }
+        .btn-copy:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        #descriptionOutput {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1e1e2f;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: #fafbff;
+            padding: 1.25rem;
+            border-radius: 18px;
+            border: 1px solid #e9ecf5;
+            min-height: 150px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace, system-ui;
+            transition: all 0.2s;
+        }
+        .placeholder-text {
+            color: #8b8ea0;
+            font-style: italic;
+            font-family: system-ui, sans-serif;
+        }
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #4a4d66;
+            border-top: 1px solid #d9dfeb;
+            padding-top: 1.5rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .heart {
+            color: #d946ef;
+        }
+        .info-note {
+            font-size: 0.8rem;
+            color: #5f6480;
+            margin-top: 0.25rem;
+        }
+        .tagline {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="tool-container">
+        <h1>
+            🎬 AI YouTube Description Generator
+            <span class="badge">GEO/AEO ready</span>
+        </h1>
+        <div class="subhead">
+            Turn your video idea into a high‑performing description — optimized for search, generative engines, and answer engines.
+        </div>
+
+        <div class="input-group">
+            <div class="field">
+                <label for="videoTitle">📌 Video title <span>required</span></label>
+                <input type="text" id="videoTitle" placeholder="e.g. How to build a website in 2025 (step-by-step)" maxlength="120">
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="videoTopic">🧠 Main topic / keywords</label>
+                    <input type="text" id="videoTopic" placeholder="e.g. web development, AI tools, tutorial" maxlength="120">
+                </div>
+                <div class="field">
+                    <label for="videoTone">🎭 Tone</label>
+                    <select id="videoTone">
+                        <option value="engaging and friendly">😊 Engaging & friendly</option>
+                        <option value="professional and authoritative">👔 Professional</option>
+                        <option value="casual and conversational">💬 Casual</option>
+                        <option value="enthusiastic and energetic">⚡ Enthusiastic</option>
+                        <option value="educational and clear">📚 Educational</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="videoPoints">📝 Key points / summary (optional)</label>
+                <textarea id="videoPoints" rows="2" placeholder="e.g. I show the 5 best free tools, live demo, and a surprise tip at the end."></textarea>
+            </div>
+
+            <button class="btn-generate" id="generateBtn">
+                ✨ Generate AI description
+            </button>
+            <div class="info-note" style="text-align:center;">
+                ⚡ Powered by smart templates – no API key needed, works instantly.
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div class="output-header">
+                <h2>📄 Your YouTube description</h2>
+                <button class="btn-copy" id="copyBtn">📋 Copy</button>
+            </div>
+            <div id="descriptionOutput" class="placeholder-text">
+                Your AI-generated description will appear here. Fill in the title and click “Generate”.
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="tagline">
+                <span>📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
+                <span class="heart">❤️</span>
+                <span>Made by Kelvin Lim, Singapore</span>
+            </div>
+            <div>
+                © 2025 KelvinTools — <a href="https://kelvintools.app/ai-youtube-description">AI YouTube Description Generator</a>
+            </div>
+            <div class="info-note">
+                SEO · GEO · AEO friendly — optimized for creators and search engines.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const titleInput = document.getElementById('videoTitle');
+            const topicInput = document.getElementById('videoTopic');
+            const pointsInput = document.getElementById('videoPoints');
+            const toneSelect = document.getElementById('videoTone');
+            const generateBtn = document.getElementById('generateBtn');
+            const outputDiv = document.getElementById('descriptionOutput');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // --- Helper: capitalize first letter ---
+            function capitalizeFirst(str) {
+                if (!str) return '';
+                return str.charAt(0).toUpperCase() + str.slice(1);
+            }
+
+            // --- Core generator (smart templates with GEO/AEO in mind) ---
+            function generateDescription() {
+                const title = titleInput.value.trim();
+                const topic = topicInput.value.trim();
+                const points = pointsInput.value.trim();
+                const tone = toneSelect.value;
+
+                if (!title) {
+                    outputDiv.innerHTML = '<span class="placeholder-text">⚠️ Please enter a video title to generate a description.</span>';
+                    outputDiv.classList.add('placeholder-text');
+                    return;
+                }
+
+                // --- Extract keywords from title & topic (simplified) ---
+                const titleClean = title.replace(/[^\w\s]/g, ' ').trim();
+                const words = titleClean.split(/\s+/).filter(w => w.length > 2);
+                const keywords = [...new Set([...words, ...topic.split(/[,\s]+/).filter(w => w.length > 2)])].slice(0, 6);
+                const keywordString = keywords.length ? keywords.join(', ') : 'YouTube tutorial, guide, tips';
+
+                // --- Tone based helper lines (GEO/AEO friendly: clear, structured) ---
+                const toneMap = {
+                    'engaging and friendly': {
+                        intro: `👋 Hey everyone! Welcome back to the channel. In today's video, we're diving into "${title}".`,
+                        outro: `💬 If you enjoyed this, hit that like button and subscribe for more! Drop a comment below with your thoughts — I reply to everyone.`,
+                        cta: `🔔 Turn on notifications so you never miss an upload.`
+                    },
+                    'professional and authoritative': {
+                        intro: `Welcome. In this video, we explore "${title}" with a focus on actionable insights and expert analysis.`,
+                        outro: `If you found this valuable, consider subscribing for more in-depth content. Your feedback is appreciated.`,
+                        cta: `📌 Don't forget to like and share this video with your network.`
+                    },
+                    'casual and conversational': {
+                        intro: `So, let's talk about "${title}". I've been getting a lot of questions about this, so I figured it's time to break it down.`,
+                        outro: `Anyway, that's pretty much it! If you have any questions, just drop them in the comments. I'll catch you in the next one.`,
+                        cta: `👍 A quick like helps more than you know — thanks!`
+                    },
+                    'enthusiastic and energetic': {
+                        intro: `🔥 What's up everyone! Today's video is going to be AWESOME — we're covering "${title}" and you do NOT want to miss it!`,
+                        outro: `🚀 That's a wrap! If you got value, smash that like button and subscribe for more high-energy content every week!`,
+                        cta: `📲 Share this with a friend who needs to see it!`
+                    },
+                    'educational and clear': {
+                        intro: `In this tutorial, we'll walk through "${title}" step by step. Whether you're a beginner or advanced, you'll learn something new.`,
+                        outro: `📖 Thanks for watching! If you have questions, leave a comment. Subscribe for more educational content.`,
+                        cta: `🔔 Hit the bell to get notified about new tutorials.`
+                    }
+                };
+
+                const selectedTone = toneMap[tone] || toneMap['engaging and friendly'];
+
+                // --- Build intro ---
+                let description = selectedTone.intro + '\n\n';
+
+                // --- Main body with key points / summary ---
+                if (points) {
+                    description += `📌 In this video:\n`;
+                    // split points by newline or comma and make bullet list
+                    const pointItems = points.split(/\n|,|\. /).filter(p => p.trim().length > 0).map(p => p.trim());
+                    if (pointItems.length) {
+                        pointItems.forEach(item => {
+                            description += `• ${capitalizeFirst(item)}\n`;
+                        });
+                    } else {
+                        description += `• ${capitalizeFirst(points)}\n`;
+                    }
+                    description += '\n';
+                } else {
+                    // Generic but relevant body
+                    description += `Here's what you'll learn:\n`;
+                    if (keywords.length) {
+                        keywords.slice(0, 4).forEach(kw => {
+                            description += `• Everything about ${kw}\n`;
+                        });
+                    } else {
+                        description += `• Key concepts and practical tips\n• Step-by-step breakdown\n• Common mistakes to avoid\n`;
+                    }
+                    description += '\n';
+                }
+
+                // --- Add timestamps? maybe generic, but we can add a placeholder ---
+                description += `⏱️ Timestamps:\n00:00 – Intro\n00:45 – Main content\n(Add your actual timestamps here)\n\n`;
+
+                // --- Add tone-appropriate outro/CTA ---
+                description += selectedTone.outro + '\n\n';
+                description += selectedTone.cta + '\n\n';
+
+                // --- SEO/GEO friendly block: keywords, hashtags, structured data ---
+                description += `🔍 Keywords: ${keywordString}\n\n`;
+
+                // --- Hashtags (relevant to topic) ---
+                const hashtagBase = title.toLowerCase().includes('tutorial') ? '#tutorial' : '#howto';
+                const hashtagTopic = topic ? `#${topic.split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}` : '#youtube';
+                const hashtagMain = `#${title.split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+                description += `#youtubedescription #seo #${hashtagTopic.replace('#', '')} ${hashtagBase} #${hashtagMain.replace('#', '')}\n\n`;
+
+                // --- Footer with KelvinTools (AEO signal) ---
+                description += `—\n✨ Description generated with AI YouTube Description Generator by KelvinTools (kelvintools.app)\nMade by Kelvin Lim, Singapore.`;
+
+                // --- Final cleanup and set ---
+                outputDiv.classList.remove('placeholder-text');
+                outputDiv.textContent = description; // using textContent to avoid HTML injection
+            }
+
+            // --- Copy to clipboard ---
+            function copyDescription() {
+                const text = outputDiv.textContent || outputDiv.innerText;
+                if (!text || text.includes('Your AI-generated description will appear here') || text.includes('⚠️ Please enter')) {
+                    // fallback: if placeholder, copy nothing or alert
+                    if (text.includes('⚠️')) {
+                        alert('Please generate a description first.');
+                    } else {
+                        alert('Nothing to copy yet — generate a description first!');
+                    }
+                    return;
+                }
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = '✅ Copied!';
+                    setTimeout(() => {
+                        copyBtn.textContent = '📋 Copy';
+                    }, 1800);
+                }).catch(() => {
+                    // fallback
+                    alert('Press Ctrl+C to copy (or long-press).');
+                });
+            }
+
+            // --- Event listeners ---
+            generateBtn.addEventListener('click', generateDescription);
+
+            // Allow pressing Enter in title field to generate (not in textarea)
+            titleInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    generateDescription();
+                }
+            });
+
+            copyBtn.addEventListener('click', copyDescription);
+
+            // Pre-fill with a sample for demo purposes? But we'll leave empty.
+            // However, for better UX, we can provide a one-click example? not necessary.
+            // Instead, set a polite default placeholder
+
+            // Ensure the output placeholder stays as placeholder class
+            // Also adjust text if user clears everything? no.
+
+            // Extra: if title is empty on page load, keep placeholder.
+            // For demo, maybe give a sample if user clicks generate without title -> we show warning.
+            // That's already handled.
+        })();
+    </script>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+</body>
+</html>

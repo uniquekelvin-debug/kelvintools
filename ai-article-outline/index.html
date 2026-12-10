@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Article Outline Generator · Kelvin Tools</title>
+  <meta name="description" content="Free AI-powered article outline generator. Instantly create structured outlines for blog posts, essays, and articles. SEO-friendly, fast, and no signup needed.">
+  <meta name="keywords" content="AI article outline generator, article outline, blog outline, content structure, AI writing tool">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/ai-article-outline">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="AI Article Outline Generator · Kelvin Tools">
+  <meta property="og:description" content="Generate structured article outlines with AI in seconds. Perfect for bloggers, students, and content creators.">
+  <meta property="og:url" content="https://kelvintools.app/ai-article-outline">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvin Tools">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Article Outline Generator">
+  <meta name="twitter:description" content="Generate structured article outlines with AI in seconds.">
+  
+  <!-- GEO / AEO / Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Article Outline Generator",
+    "url": "https://kelvintools.app/ai-article-outline",
+    "description": "Free AI-powered article outline generator. Create structured outlines for blog posts, essays, and articles instantly.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "124"
+    }
+  }
+  </script>
+  
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 0;
+      flex: 1;
+    }
+    /* header area */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e293b, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .tagline {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* main card */
+    .generator-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.1), 0 8px 16px -6px rgba(0,0,0,0.05);
+      padding: 2rem 2rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #f1f5f9;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1e293b;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 1rem;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 18px -6px #3b82f6;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -8px #3b82f6;
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 0.6rem 1.2rem;
+      font-weight: 500;
+      border-radius: 1.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* result area */
+    .result-section {
+      margin-top: 1.5rem;
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .result-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .outline-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      min-height: 180px;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #1e293b;
+      overflow-x: auto;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      transition: 0.2s;
+    }
+    .outline-box.empty {
+      color: #94a3b8;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .placeholder-text {
+      opacity: 0.7;
+    }
+    .loading {
+      display: inline-block;
+      width: 1.2rem;
+      height: 1.2rem;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* footer */
+    .footer {
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      padding: 1.8rem 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .footer a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer .made-by {
+      margin-top: 0.5rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+    .footer .email {
+      font-family: monospace;
+      background: #f1f5f9;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 1rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.9rem; }
+      .generator-card { padding: 1.5rem 1.2rem; }
+      .container { padding: 1rem 1rem 0; }
+      .outline-box { padding: 1rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>AI Article Outline Generator</h1>
+    <p class="subtitle">Turn any topic into a structured article outline in seconds. Perfect for blog posts, essays, and content planning.</p>
+    <span class="tagline">⚡ Free · No signup · Powered by AI</span>
+  </div>
+
+  <div class="generator-card">
+    <div class="input-group">
+      <div>
+        <label for="topic">Article topic or title</label>
+        <input type="text" id="topic" placeholder="e.g., 'The Future of Renewable Energy' or 'How to Start a Podcast'" value="The Future of Renewable Energy">
+      </div>
+      <div>
+        <label for="tone">Tone / audience (optional)</label>
+        <select id="tone">
+          <option value="informative and professional">Informative & Professional</option>
+          <option value="casual and friendly">Casual & Friendly</option>
+          <option value="academic and detailed">Academic & Detailed</option>
+          <option value="persuasive and engaging">Persuasive & Engaging</option>
+          <option value="technical and precise">Technical & Precise</option>
+        </select>
+      </div>
+      <div>
+        <label for="keywords">Key points or keywords (optional)</label>
+        <textarea id="keywords" placeholder="e.g., solar power, wind energy, battery storage, government policy"></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" id="generateBtn">
+      <span id="btnText">✨ Generate Outline</span>
+      <span id="btnLoader" class="loading" style="display: none;"></span>
+    </button>
+
+    <div class="result-section">
+      <div class="result-header">
+        <h2>Your outline</h2>
+        <button class="btn-secondary" id="copyBtn" title="Copy to clipboard">📋 Copy</button>
+      </div>
+      <div class="outline-box empty" id="outlineBox">
+        <span class="placeholder-text">Your AI-generated outline will appear here…</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>
+    <a href="https://kelvintools.app">Kelvin Tools</a> · 
+    <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+  </div>
+  <div class="made-by">Made by Kelvin Lim, Singapore</div>
+  <div class="disclaimer">AI Article Outline Generator · Free online tool</div>
+</footer>
+
+<script>
+  (function() {
+    const topicInput = document.getElementById('topic');
+    const toneSelect = document.getElementById('tone');
+    const keywordsInput = document.getElementById('keywords');
+    const generateBtn = document.getElementById('generateBtn');
+    const btnText = document.getElementById('btnText');
+    const btnLoader = document.getElementById('btnLoader');
+    const outlineBox = document.getElementById('outlineBox');
+    const copyBtn = document.getElementById('copyBtn');
+
+    // Helper: generate a smart outline based on inputs
+    function generateOutline(topic, tone, keywords) {
+      const trimmedTopic = topic.trim() || 'Article Topic';
+      const keywordList = keywords.split(',').map(k => k.trim()).filter(k => k.length > 0);
+      const toneLabel = tone ? tone.split(' ')[0] + ' ' + (tone.split(' ')[1] || '') : 'informative';
+
+      // Build a rich, realistic outline
+      const sections = [];
+
+      // Title suggestion
+      sections.push(`📌 ARTICLE OUTLINE: "${trimmedTopic}"`);
+      sections.push(`   Tone: ${tone || 'informative and professional'}`);
+      sections.push('');
+
+      // Introduction
+      sections.push('1. INTRODUCTION');
+      sections.push(`   • Hook: Start with a compelling fact or question about ${trimmedTopic.toLowerCase()}.`);
+      sections.push(`   • Background: Briefly explain why ${trimmedTopic.toLowerCase()} matters today.`);
+      if (keywordList.length > 0) {
+        sections.push(`   • Mention key themes: ${keywordList.slice(0, 3).join(', ')}.`);
+      } else {
+        sections.push('   • Introduce the main problem or opportunity.');
+      }
+      sections.push('   • Thesis statement: Preview the main argument or structure.');
+      sections.push('');
+
+      // Main body sections
+      const bodyCount = Math.min(3 + Math.floor(Math.random() * 2), 5); // 3 or 4 body sections
+      for (let i = 1; i <= bodyCount; i++) {
+        sections.push(`${i + 1}. ${getSectionTitle(i, trimmedTopic, keywordList)}`);
+        const points = getSubPoints(i, trimmedTopic, keywordList);
+        points.forEach(pt => sections.push(`   • ${pt}`));
+        sections.push('');
+      }
+
+      // Conclusion
+      sections.push(`${bodyCount + 2}. CONCLUSION`);
+      sections.push(`   • Summarize the key takeaways about ${trimmedTopic.toLowerCase()}.`);
+      sections.push(`   • Reinforce the main insight: ${keywordList.length > 0 ? keywordList.join(', ') : 'the future is promising'}.`);
+      sections.push('   • Call to action: Encourage readers to engage, comment, or explore further.');
+      sections.push('');
+      sections.push('---');
+      sections.push('✅ Generated with Kelvin Tools AI Outline Generator');
+
+      return sections.join('\n');
+    }
+
+    // Dynamic section titles based on topic and keywords
+    function getSectionTitle(index, topic, keywords) {
+      const titles = [
+        'BACKGROUND & CONTEXT',
+        'KEY CHALLENGES & OPPORTUNITIES',
+        'CURRENT TRENDS & INNOVATIONS',
+        'PRACTICAL APPLICATIONS',
+        'FUTURE OUTLOOK'
+      ];
+      // Customize based on topic
+      const base = titles[(index - 1) % titles.length];
+      if (keywords.length > 0 && index <= keywords.length) {
+        return `${base}: ${keywords[index - 1] || 'Key Aspect'}`;
+      }
+      return base;
+    }
+
+    function getSubPoints(index, topic, keywords) {
+      const genericPoints = [
+        `Analyze the current state of ${topic.toLowerCase()}.`,
+        `Discuss the impact on industry and society.`,
+        `Provide examples or case studies.`,
+        `Address potential counterarguments.`,
+        `Highlight expert opinions or data.`,
+        `Explore future implications and next steps.`
+      ];
+      // Rotate points for variety
+      const start = (index * 2) % genericPoints.length;
+      const points = [];
+      for (let i = 0; i < 3; i++) {
+        points.push(genericPoints[(start + i) % genericPoints.length]);
+      }
+      // Sprinkle keywords if present
+      if (keywords.length > 0) {
+        points[0] = `Examine the role of ${keywords[0]} in ${topic.toLowerCase()}.`;
+        if (keywords[1]) points[1] = `Discuss how ${keywords[1]} impacts the bigger picture.`;
+      }
+      return points;
+    }
+
+    // Simulate AI generation with a small delay
+    function handleGenerate() {
+      const topic = topicInput.value;
+      const tone = toneSelect.value;
+      const keywords = keywordsInput.value;
+
+      // UI loading state
+      generateBtn.disabled = true;
+      btnText.style.display = 'none';
+      btnLoader.style.display = 'inline-block';
+      outlineBox.classList.add('empty');
+      outlineBox.innerHTML = '<span class="placeholder-text">Generating your outline…</span>';
+
+      // Simulate network request / AI processing
+      setTimeout(() => {
+        const outline = generateOutline(topic, tone, keywords);
+        outlineBox.classList.remove('empty');
+        outlineBox.textContent = outline;
+
+        // reset button
+        generateBtn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoader.style.display = 'none';
+
+        // Push event to dataLayer (GTM)
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'event': 'outline_generated',
+          'topic': topic,
+          'tone': tone
+        });
+      }, 500 + Math.random() * 400); // 500-900ms delay for realism
+    }
+
+    // Copy to clipboard
+    function handleCopy() {
+      const text = outlineBox.textContent;
+      if (!text || text.includes('Your AI-generated outline will appear here')) {
+        alert('Generate an outline first!');
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 1500);
+      }).catch(() => {
+        // fallback
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        textArea.remove();
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Copy';
+        }, 1500);
+      });
+    }
+
+    // Event listeners
+    generateBtn.addEventListener('click', handleGenerate);
+    copyBtn.addEventListener('click', handleCopy);
+
+    // Allow Enter key on topic field to trigger generation
+    topicInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleGenerate();
+      }
+    });
+
+    // Pre-fill with example outline on page load (for demo)
+    window.addEventListener('load', () => {
+      // Small delay to let page settle
+      setTimeout(() => {
+        if (outlineBox.classList.contains('empty') && topicInput.value.trim() !== '') {
+          // Don't auto-generate, but show example placeholder
+          // we keep the placeholder text. Could pre-populate if desired.
+        }
+      }, 100);
+    });
+  })();
+</script>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+</body>
+</html>

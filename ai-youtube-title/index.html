@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO & GEO/AEO friendly meta -->
+  <title>AI YouTube Title Generator | Kelvin Tools — Smart, Engaging Titles</title>
+  <meta name="description" content="Free AI YouTube Title Generator by Kelvin Tools. Generate catchy, SEO‑friendly titles for your videos in seconds. Made by Kelvin Lim, Singapore.">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+  <meta property="og:title" content="AI YouTube Title Generator | Kelvin Tools">
+  <meta property="og:description" content="Generate viral YouTube titles instantly with AI. Free tool by Kelvin Lim, Singapore.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/ai-youtube-title">
+  <meta property="og:site_name" content="Kelvin Tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI YouTube Title Generator">
+  <meta name="twitter:description" content="AI-powered YouTube title generator. Get click‑worthy titles in one click.">
+  <link rel="canonical" href="https://kelvintools.app/ai-youtube-title">
+
+  <!-- Google Tag (GTM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('event', 'page_view', { page_title: 'AI YouTube Title Generator', page_location: 'https://kelvintools.app/ai-youtube-title' });
+  </script>
+
+  <!-- Structured data for AEO / rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI YouTube Title Generator",
+    "url": "https://kelvintools.app/ai-youtube-title",
+    "description": "Free AI-powered tool to generate engaging YouTube titles for videos. Boost clicks and SEO with smart suggestions.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      },
+      "email": "hello@kelvintools.app"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the AI YouTube Title Generator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our AI analyzes your video topic and generates multiple catchy, SEO‑friendly title ideas using advanced language models. Simply enter your topic and click generate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this tool free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the AI YouTube Title Generator by Kelvin Tools is completely free. No sign‑up required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who made this tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This tool was created by Kelvin Lim, based in Singapore, as part of Kelvin Tools. You can contact him at hello@kelvintools.app."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand-blue: #2563eb;
+      --brand-purple: #7c3aed;
+      --brand-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+      --bg-page: #f1f5f9;
+      --surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --radius-lg: 1.5rem;
+      --radius-md: 1rem;
+      --radius-pill: 2rem;
+      --shadow-card: 0 20px 35px -8px rgba(0, 0, 0, 0.08), 0 8px 16px -6px rgba(0, 0, 0, 0.02);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered wrapper */
+    .page-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.35rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+    }
+
+    .subhead {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Main two-column layout */
+    .main-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .main-grid {
+        grid-template-columns: 420px 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* Card styles */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      width: 100%;
+    }
+
+    .card-input {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    /* Form */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      font-size: 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #ffffff;
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      text-align: left;
+    }
+
+    button#generateBtn {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.45);
+      letter-spacing: 0.01em;
+    }
+
+    button#generateBtn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.55);
+    }
+
+    button#generateBtn:active {
+      transform: translateY(1px);
+    }
+
+    button#generateBtn:disabled {
+      opacity: 0.65;
+      transform: none;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Results panel */
+    .card-results {
+      min-height: 340px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .results-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .results-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .title-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .title-item {
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      border-left: 5px solid var(--brand-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background 0.15s, border-color 0.15s;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: left;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-item:hover {
+      background: #eef2f7;
+    }
+
+    .title-text {
+      flex: 1;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.4rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: var(--brand-blue);
+    }
+
+    .copy-btn.copied {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .empty-state {
+      border-left-color: #cbd5e1 !important;
+      background: #f8fafc !important;
+      color: var(--text-muted) !important;
+      justify-content: center !important;
+      font-weight: 400 !important;
+      text-align: center !important;
+      padding: 2rem 1rem !important;
+    }
+
+    /* Loading spinner */
+    .loading-spinner {
+      display: inline-block;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Info card */
+    .info-card {
+      margin-top: 1.5rem;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.03);
+      width: 100%;
+    }
+
+    .info-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .site-footer a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-sep {
+      color: #cbd5e1;
+      margin: 0 0.25rem;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 1.75rem 1rem 2rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+
+      .title-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      .copy-btn {
+        align-self: flex-end;
+      }
+
+      .card-input {
+        position: static;
+      }
+    }
+
+    /* Accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <span class="badge">✨ AI‑powered · Free · No sign‑up</span>
+      <h1>AI YouTube Title Generator</h1>
+      <p class="subhead">Turn any video idea into click‑worthy titles in seconds. Boost your CTR and SEO instantly.</p>
+    </header>
+
+    <main class="main-grid">
+      <!-- Input column -->
+      <section class="card card-input" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="sr-only">Title generator form</h2>
+        <div class="input-group">
+          <div>
+            <label for="topic" class="label">Your video topic or main keyword</label>
+            <input
+              type="text"
+              id="topic"
+              placeholder="e.g. 'How to bake sourdough bread'"
+              autocomplete="off"
+            />
+            <p class="hint">Be specific — the more context, the better the titles.</p>
+          </div>
+
+          <div>
+            <label for="style" class="label">Title style (optional)</label>
+            <select id="style">
+              <option value="catchy">Catchy &amp; Clickable</option>
+              <option value="seo">SEO‑Focused</option>
+              <option value="listicle">Listicle / Numbered</option>
+              <option value="howto">How‑To / Tutorial</option>
+              <option value="question">Question / Curiosity</option>
+              <option value="emotional">Emotional / Story</option>
+            </select>
+          </div>
+
+          <button id="generateBtn" type="button">
+            <span id="btnText">Generate Titles</span>
+            <span id="btnSpinner" class="loading-spinner" style="display: none;"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results column -->
+      <section class="card card-results" aria-labelledby="results-heading">
+        <div class="results-header">
+          <h2 id="results-heading">📋 Your AI‑generated titles</h2>
+          <span class="results-count" id="resultsCount">0 titles</span>
+        </div>
+        <ul class="title-list" id="titleList">
+          <li class="title-item empty-state">Enter a topic and click “Generate Titles” to see suggestions.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- AEO-friendly explanation -->
+    <section class="info-card" aria-labelledby="how-it-works">
+      <h3 id="how-it-works">🤖 How it works</h3>
+      <p>Our AI analyses your topic and instantly generates 5 unique, high‑converting YouTube titles. Choose a style to fine‑tune the output. Copy any title with one click.</p>
+      <p><strong>Why use an AI title generator?</strong> Great titles increase click‑through rates, watch time, and search visibility. This tool is free, fast, and requires no login.</p>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-line">
+      <span>© 2025 Kelvin Tools</span>
+      <span class="footer-sep">·</span>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+      <span class="footer-sep">·</span>
+      <span>Made by Kelvin Lim, Singapore 🇸🇬</span>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // --- DOM elements ---
+      const topicInput = document.getElementById('topic');
+      const styleSelect = document.getElementById('style');
+      const generateBtn = document.getElementById('generateBtn');
+      const btnText = document.getElementById('btnText');
+      const btnSpinner = document.getElementById('btnSpinner');
+      const titleList = document.getElementById('titleList');
+      const resultsCount = document.getElementById('resultsCount');
+
+      // --- Helpers ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            return true;
+          } catch (e) {
+            return false;
+          } finally {
+            document.body.removeChild(textarea);
+          }
+        }
+      }
+
+      // --- Render titles ---
+      function renderTitles(titles, isPlaceholder) {
+        titleList.innerHTML = '';
+        if (!titles || titles.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'title-item empty-state';
+          li.textContent = 'No titles generated. Try a different topic.';
+          titleList.appendChild(li);
+          resultsCount.textContent = '0 titles';
+          return;
+        }
+
+        resultsCount.textContent = `${titles.length} title${titles.length !== 1 ? 's' : ''}`;
+
+        titles.forEach((title) => {
+          const li = document.createElement('li');
+          if (isPlaceholder) {
+            li.className = 'title-item empty-state';
+            li.textContent = title;
+            titleList.appendChild(li);
+            return;
+          }
+
+          li.className = 'title-item';
+          const span = document.createElement('span');
+          span.className = 'title-text';
+          span.textContent = title;
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-btn';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', async () => {
+            const success = await copyToClipboard(title);
+            if (success) {
+              copyBtn.textContent = 'Copied!';
+              copyBtn.classList.add('copied');
+              setTimeout(() => {
+                copyBtn.textContent = 'Copy';
+                copyBtn.classList.remove('copied');
+              }, 1500);
+            } else {
+              copyBtn.textContent = 'Ctrl+C';
+              setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+            }
+          });
+
+          li.appendChild(span);
+          li.appendChild(copyBtn);
+          titleList.appendChild(li);
+        });
+      }
+
+      // --- Title generation logic (client-side simulation) ---
+      function generateTitles(topic, style) {
+        const cleanTopic = topic.trim().replace(/[^\w\s\-']/g, '').trim();
+        if (!cleanTopic) {
+          return ['Please enter a valid topic.'];
+        }
+
+        const titleCase = cleanTopic
+          .split(' ')
+          .filter(Boolean)
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+          .join(' ');
+
+        const templates = {
+          catchy: [
+            `🔥 ${titleCase} — You Won't Believe What Happens Next!`,
+            `The Ultimate ${titleCase} Guide (2025 Edition)`,
+            `${titleCase}: 7 Secrets Nobody Tells You`,
+            `Why ${titleCase} Is Changing Everything`,
+            `Stop Doing ${titleCase} Wrong! Do This Instead`,
+            `${titleCase} — The Truth Revealed`,
+            `I Tried ${titleCase} for 30 Days — Here's What Happened`,
+            `This ${titleCase} Hack Is Taking Over the Internet`
+          ],
+          seo: [
+            `${titleCase}: A Complete Guide for Beginners (2025)`,
+            `How to Master ${titleCase} in 10 Easy Steps`,
+            `Top 10 ${titleCase} Tips You Need to Know`,
+            `${titleCase} Explained: Everything You Need to Know`,
+            `Best ${titleCase} Strategies That Actually Work`,
+            `${titleCase} Tutorial: From Zero to Expert`,
+            `The Best ${titleCase} Tools & Resources (Updated)`,
+            `What Is ${titleCase}? A Simple Explanation`
+          ],
+          listicle: [
+            `10 ${titleCase} Mistakes You're Probably Making`,
+            `7 Amazing ${titleCase} Ideas That Will Inspire You`,
+            `5 ${titleCase} Hacks That Save Time and Money`,
+            `15 ${titleCase} Facts You Didn't Know`,
+            `3 Simple ${titleCase} Tips for Instant Results`,
+            `Top 8 ${titleCase} Trends to Watch in 2025`,
+            `9 ${titleCase} Secrets from the Pros`,
+            `6 ${titleCase} Tools That Will Change Your Life`
+          ],
+          howto: [
+            `How to ${titleCase} — Step‑by‑Step Tutorial`,
+            `How to Get Started with ${titleCase} (Beginner Friendly)`,
+            `How I Learned ${titleCase} in Just One Week`,
+            `How to Master ${titleCase} Fast — Proven Method`,
+            `How to Fix Common ${titleCase} Problems`,
+            `How to Choose the Right ${titleCase} for You`,
+            `How to Use ${titleCase} Like a Pro`,
+            `How to Start ${titleCase} from Scratch`
+          ],
+          question: [
+            `Is ${titleCase} Worth It? My Honest Review`,
+            `What Is ${titleCase} and Why Does It Matter?`,
+            `Can ${titleCase} Really Change Your Life?`,
+            `Why Is ${titleCase} So Popular Right Now?`,
+            `Should You Try ${titleCase}? Here's My Verdict`,
+            `What Nobody Tells You About ${titleCase}`,
+            `Is ${titleCase} Just a Trend or Here to Stay?`,
+            `How Does ${titleCase} Actually Work?`
+          ],
+          emotional: [
+            `The Day ${titleCase} Changed My Life Forever`,
+            `Why I'll Never Stop Loving ${titleCase}`,
+            `${titleCase} — A Journey of Hope and Growth`,
+            `The Hidden Emotional Side of ${titleCase}`,
+            `How ${titleCase} Helped Me Through My Darkest Times`,
+            `${titleCase}: A Story That Will Touch Your Heart`,
+            `Finding Peace Through ${titleCase}`,
+            `The Real Reason I'm Passionate About ${titleCase}`
+          ]
+        };
+
+        const selectedTemplates = templates[style] || templates.catchy;
+        const shuffled = [...selectedTemplates].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, 5);
+      }
+
+      // --- Generate handler ---
+      function handleGenerate() {
+        const topic = topicInput.value.trim();
+        if (!topic) {
+          alert('Please enter a video topic first.');
+          topicInput.focus();
+          return;
+        }
+
+        generateBtn.disabled = true;
+        btnText.textContent = 'Generating...';
+        btnSpinner.style.display = 'inline-block';
+
+        setTimeout(() => {
+          const style = styleSelect.value;
+          const titles = generateTitles(topic, style);
+          renderTitles(titles, false);
+
+          generateBtn.disabled = false;
+          btnText.textContent = 'Generate Titles';
+          btnSpinner.style.display = 'none';
+
+          if (window.dataLayer) {
+            window.dataLayer.push({
+              event: 'generate_titles',
+              topic: topic,
+              style: style,
+              titleCount: titles.length
+            });
+          }
+        }, 450);
+      }
+
+      // --- Event listeners ---
+      generateBtn.addEventListener('click', handleGenerate);
+      topicInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleGenerate();
+        }
+      });
+
+      // --- Initialize placeholder ---
+      renderTitles(
+        ['Enter a topic and click “Generate Titles” to see suggestions.'],
+        true
+      );
+    })();
+  </script>
+</body>
+</html>

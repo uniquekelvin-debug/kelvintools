@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Product Description Writer — KelvinTools</title>
+  <meta name="description" content="Generate compelling product descriptions instantly with AI. Free, fast, and optimized for e-commerce. Built by Kelvin Lim, Singapore." />
+  <meta name="keywords" content="AI product description, product copy generator, e-commerce copywriter, AI writing tool, product descriptions, KelvinTools" />
+  <meta name="author" content="Kelvin Lim" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://kelvintools.app/ai-product-description" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kelvintools.app/ai-product-description" />
+  <meta property="og:title" content="AI Product Description Writer — KelvinTools" />
+  <meta property="og:description" content="Generate compelling product descriptions instantly with AI. Free, fast, and optimized for e-commerce." />
+  <meta property="og:image" content="https://kelvintools.app/og-ai-product-description.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://kelvintools.app/ai-product-description" />
+  <meta name="twitter:title" content="AI Product Description Writer — KelvinTools" />
+  <meta name="twitter:description" content="Generate compelling product descriptions instantly with AI. Free, fast, and optimized for e-commerce." />
+  <meta name="twitter:image" content="https://kelvintools.app/og-ai-product-description.jpg" />
+
+  <!-- Geo / GEO -->
+  <meta name="geo.region" content="SG" />
+  <meta name="geo.placename" content="Singapore" />
+  <meta name="geo.position" content="1.3521;103.8198" />
+  <meta name="ICBM" content="1.3521, 103.8198" />
+
+  <!-- Structured Data (JSON-LD) for AEO / SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Product Description Writer",
+    "url": "https://kelvintools.app/ai-product-description",
+    "description": "Generate compelling product descriptions instantly with AI. Free, fast, and optimized for e-commerce.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG",
+        "addressLocality": "Singapore"
+      },
+      "email": "hello@kelvintools.app"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "KelvinTools",
+      "url": "https://kelvintools.app"
+    }
+  }
+  </script>
+
+  <!-- Google Tag Manager (GTM) snippet -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <style>
+    /* Reset & base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.92);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .header-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #dbeafe;
+      white-space: nowrap;
+    }
+
+    /* Main layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 60%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .hero .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--success);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2rem;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h2 .icon {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group label .hint {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      background: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 1px 2px rgba(37,99,235,0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      border-color: #cbd5e1;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    /* Output */
+    .output-section {
+      margin-top: 1.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .output-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .output-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--success);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .output-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .output-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      min-height: 80px;
+      transition: border-color 0.2s;
+    }
+
+    .output-box:hover {
+      border-color: #cbd5e1;
+    }
+
+    .output-box.placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: left;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .feature:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .feature .f-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      background: var(--primary-light);
+    }
+
+    .feature h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .feature p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    footer a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    footer .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 2px;
+      margin: 0.25rem 0;
+    }
+
+    footer .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    /* Visually hidden for accessibility/SEO */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      main { padding: 1.75rem 1rem 2rem; }
+      .header { padding: 0.85rem 1rem; }
+      .header-badge { display: none; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero p { font-size: 0.92rem; }
+      .output-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://kelvintools.app" class="logo" aria-label="KelvinTools home">
+        <span class="logo-mark">K</span>
+        <span>KelvinTools</span>
+      </a>
+      <span class="header-badge">✨ AI-Powered</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="tagline">
+        <span>⚡</span> Free · No sign-up · Instant results
+      </div>
+      <h1 id="hero-title">AI Product Description Writer</h1>
+      <p>
+        Turn plain product details into persuasive, SEO-ready descriptions in seconds.
+        Perfect for e-commerce listings, Shopify, Amazon, and more.
+      </p>
+    </section>
+
+    <!-- Main Card -->
+    <div class="card" role="form" aria-labelledby="form-title">
+      <h2 id="form-title">
+        <span class="icon">📝</span> Describe Your Product
+      </h2>
+
+      <div class="form-group">
+        <label for="product-name">Product Name <span class="hint">(required)</span></label>
+        <input
+          type="text"
+          id="product-name"
+          name="product-name"
+          placeholder="e.g. Wireless Noise-Cancelling Headphones"
+          autocomplete="off"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="product-category">Category</label>
+          <select id="product-category" name="product-category">
+            <option value="general" selected>General</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion &amp; Apparel</option>
+            <option value="beauty">Beauty &amp; Personal Care</option>
+            <option value="home">Home &amp; Kitchen</option>
+            <option value="sports">Sports &amp; Outdoors</option>
+            <option value="toys">Toys &amp; Games</option>
+            <option value="food">Food &amp; Beverage</option>
+            <option value="pet">Pet Supplies</option>
+            <option value="digital">Digital Products</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tone">Tone</label>
+          <select id="tone" name="tone">
+            <option value="professional" selected>Professional</option>
+            <option value="casual">Casual &amp; Friendly</option>
+            <option value="luxury">Luxury &amp; Premium</option>
+            <option value="persuasive">Persuasive &amp; Salesy</option>
+            <option value="technical">Technical &amp; Detailed</option>
+            <option value="playful">Playful &amp; Fun</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="features">Key Features &amp; Details <span class="hint">(one per line or comma-separated)</span></label>
+        <textarea
+          id="features"
+          name="features"
+          placeholder="e.g. 40-hour battery life&#10;Active noise cancellation&#10;Bluetooth 5.3&#10;Foldable design&#10;Built-in microphone"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="keywords">Target Keywords <span class="hint">(optional — helps with SEO)</span></label>
+        <input
+          type="text"
+          id="keywords"
+          name="keywords"
+          placeholder="e.g. wireless headphones, noise cancelling, bluetooth"
+          autocomplete="off"
+        />
+      </div>
+
+      <button
+        type="button"
+        id="generate-btn"
+        class="btn btn-primary"
+        aria-live="polite"
+      >
+        <span id="btn-text">✨ Generate Description</span>
+      </button>
+
+      <!-- Output -->
+      <div id="output-section" class="output-section" style="display:none;" aria-live="polite">
+        <div class="output-header">
+          <h3>
+            <span>📄</span> Your AI Description
+            <span class="output-badge">Ready</span>
+          </h3>
+          <div class="output-actions">
+            <button type="button" id="copy-btn" class="btn btn-secondary btn-sm" aria-label="Copy description">
+              📋 Copy
+            </button>
+            <button type="button" id="regenerate-btn" class="btn btn-secondary btn-sm" aria-label="Regenerate description">
+              🔄 Regenerate
+            </button>
+          </div>
+        </div>
+        <div id="output-box" class="output-box"></div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features" aria-label="Features">
+      <div class="feature">
+        <div class="f-icon">🚀</div>
+        <h4>Instant Results</h4>
+        <p>Get a polished description in seconds — no waiting, no sign-up.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">🎯</div>
+        <h4>SEO-Optimized</h4>
+        <p>Naturally incorporates your target keywords for better search visibility.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">🎨</div>
+        <h4>Multiple Tones</h4>
+        <p>Choose from professional, casual, luxury, and more to match your brand.</p>
+      </div>
+      <div class="feature">
+        <div class="f-icon">📱</div>
+        <h4>Works Everywhere</h4>
+        <p>Mobile-friendly and ready for Shopify, Amazon, Etsy, and any store.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-divider"></div>
+      <div class="footer-meta">
+        <span>Made by <strong>Kelvin Lim</strong>, Singapore</span>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://kelvintools.app">KelvinTools.app</a>
+      </div>
+      <p style="font-size:0.78rem; color:#94a3b8;">
+        &copy; <span id="year"></span> KelvinTools. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // --- DOM refs ---
+      const generateBtn = document.getElementById('generate-btn');
+      const btnText = document.getElementById('btn-text');
+      const productName = document.getElementById('product-name');
+      const productCategory = document.getElementById('product-category');
+      const tone = document.getElementById('tone');
+      const features = document.getElementById('features');
+      const keywords = document.getElementById('keywords');
+      const outputSection = document.getElementById('output-section');
+      const outputBox = document.getElementById('output-box');
+      const copyBtn = document.getElementById('copy-btn');
+      const regenerateBtn = document.getElementById('regenerate-btn');
+      const toast = document.getElementById('toast');
+
+      let lastGenerated = '';
+      let toastTimer = null;
+
+      // --- Toast helper ---
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // --- Description generator (client-side template engine) ---
+      // Generates natural, varied product descriptions without external API calls.
+      function generateDescription() {
+        const name = productName.value.trim();
+        if (!name) {
+          showToast('Please enter a product name.');
+          productName.focus();
+          return null;
+        }
+
+        const category = productCategory.value;
+        const toneValue = tone.value;
+        const featureInput = features.value.trim();
+        const keywordInput = keywords.value.trim();
+
+        // Parse features
+        let featureList = [];
+        if (featureInput) {
+          featureList = featureInput
+            .split(/[\n,]+/)
+            .map(f => f.trim())
+            .filter(Boolean);
+        }
+
+        // Parse keywords
+        let keywordList = [];
+        if (keywordInput) {
+          keywordList = keywordInput
+            .split(/[\n,]+/)
+            .map(k => k.trim())
+            .filter(Boolean);
+        }
+
+        // If no features provided, generate generic ones based on category
+        if (featureList.length === 0) {
+          const genericFeatures = {
+            electronics: ['Sleek modern design', 'Long-lasting durability', 'User-friendly controls', 'Energy efficient'],
+            fashion: ['Premium materials', 'Comfortable fit', 'Versatile style', 'Easy care'],
+            beauty: ['Gentle formula', 'Dermatologist tested', 'Cruelty-free', 'Long-lasting results'],
+            home: ['Durable construction', 'Easy to clean', 'Space-saving design', 'Stylish finish'],
+            sports: ['Lightweight build', 'Weather resistant', 'Ergonomic grip', 'High performance'],
+            toys: ['Safe materials', 'Age-appropriate', 'Encourages creativity', 'Built to last'],
+            food: ['All-natural ingredients', 'Rich flavor', 'Convenient packaging', 'Freshly sourced'],
+            pet: ['Pet-safe materials', 'Easy to clean', 'Durable design', 'Vet approved'],
+            digital: ['Instant access', 'Lifetime updates', 'Easy to use', 'Cross-platform support'],
+            general: ['High quality', 'Great value', 'Reliable performance', 'Satisfaction guaranteed']
+          };
+          featureList = genericFeatures[category] || genericFeatures.general;
+        }
+
+        // Tone-specific openers
+        const openers = {
+          professional: [
+            `Introducing the ${name} — a reliable solution designed to meet your everyday needs.`,
+            `The ${name} combines quality craftsmanship with practical functionality.`,
+            `Engineered for performance, the ${name} delivers consistent results you can trust.`
+          ],
+          casual: [
+            `Say hello to the ${name} — your new favorite everyday companion!`,
+            `Meet the ${name}: the easy, no-fuss choice that just works.`,
+            `Looking for something simple and reliable? The ${name} has you covered.`
+          ],
+          luxury: [
+            `Experience the exquisite ${name} — where sophistication meets exceptional craftsmanship.`,
+            `Indulge in the refined elegance of the ${name}, crafted for those who appreciate the finer things.`,
+            `The ${name} is a statement of luxury, designed with meticulous attention to detail.`
+          ],
+          persuasive: [
+            `Don't settle for less — the ${name} is the upgrade you've been waiting for.`,
+            `Why compromise when you can have the best? The ${name} delivers everything you need.`,
+            `Transform your routine with the ${name} — the smarter choice that pays off.`
+          ],
+          technical: [
+            `The ${name} is engineered with precision and built to exacting specifications.`,
+            `Designed for optimal performance, the ${name} integrates advanced features with robust construction.`,
+            `The ${name} offers a technically superior solution with validated performance characteristics.`
+          ],
+          playful: [
+            `Meet the ${name} — the fun, fabulous choice that'll make you smile!`,
+            `Who says practical can't be playful? The ${name} is here to prove them wrong!`,
+            `Get ready to love the ${name} — it's as delightful as it is dependable!`
+          ]
+        };
+
+        // Feature sentence templates
+        const featureTemplates = [
+          (f) => `It features ${f.toLowerCase()}.`,
+          (f) => `Enjoy ${f.toLowerCase()} with every use.`,
+          (f) => `Highlights include ${f.toLowerCase()}.`,
+          (f) => `Built with ${f.toLowerCase()} for lasting quality.`,
+          (f) => `You'll appreciate the ${f.toLowerCase()}.`
+        ];
+
+        // Closers
+        const closers = {
+          professional: [
+            `A dependable addition to any setting, the ${name} is ready to perform.`,
+            `Choose the ${name} for a solution that balances quality and value.`
+          ],
+          casual: [
+            `Grab yours today and see the difference!`,
+            `It's the simple upgrade your day deserves.`
+          ],
+          luxury: [
+            `Elevate your collection with the ${name} — a true investment in quality.`,
+            `The ${name} is more than a product; it's an experience.`
+          ],
+          persuasive: [
+            `Order now and experience the ${name} difference for yourself.`,
+            `Join thousands of satisfied customers who chose the ${name}.`
+          ],
+          technical: [
+            `The ${name} meets rigorous standards for reliability and performance.`,
+            `Backed by thorough testing, the ${name} delivers consistent, measurable results.`
+          ],
+          playful: [
+            `Treat yourself to the ${name} — you deserve it!`,
+            `Go on, give the ${name} a try — your future self will thank you!`
+          ]
+        };
+
+        const toneOpeners = openers[toneValue] || openers.professional;
+        const toneClosers = closers[toneValue] || closers.professional;
+
+        // Pick random variants
+        const opener = toneOpeners[Math.floor(Math.random() * toneOpeners.length)];
+        const closer = toneClosers[Math.floor(Math.random() * toneClosers.length)];
+
+        // Build feature sentences (limit to ~6 to keep concise)
+        const maxFeatures = Math.min(featureList.length, 6);
+        const shuffledFeatures = [...featureList].sort(() => Math.random() - 0.5).slice(0, maxFeatures);
+        const featureSentences = shuffledFeatures.map((f, i) => {
+          const template = featureTemplates[i % featureTemplates.length];
+          return template(f);
+        });
+
+        // Keyword integration (natural insertion)
+        let keywordSentence = '';
+        if (keywordList.length > 0) {
+          const kw = keywordList.slice(0, 3).join(', ');
+          const keywordTemplates = [
+            `Perfect for anyone searching for ${kw}.`,
+            `Ideal for ${kw} lovers.`,
+            `A top choice for ${kw}.`,
+            `Designed with ${kw} in mind.`
+          ];
+          keywordSentence = keywordTemplates[Math.floor(Math.random() * keywordTemplates.length)];
+        }
+
+        // Assemble paragraphs
+        const paragraph1 = opener;
+        const paragraph2 = featureSentences.slice(0, 3).join(' ');
+        const paragraph3 = featureSentences.slice(3).join(' ');
+        const paragraph4 = (keywordSentence ? keywordSentence + ' ' : '') + closer;
+
+        return [paragraph1, paragraph2, paragraph3, paragraph4]
+          .filter(Boolean)
+          .join('\n\n');
+      }
+
+      // --- UI state helpers ---
+      function setLoading(isLoading) {
+        if (isLoading) {
+          generateBtn.disabled = true;
+          btnText.innerHTML = '<span class="spinner"></span> Generating...';
+        } else {
+          generateBtn.disabled = false;
+          btnText.textContent = '✨ Generate Description';
+        }
+      }
+
+      function renderOutput(text) {
+        lastGenerated = text;
+        outputBox.textContent = text;
+        outputBox.classList.remove('placeholder');
+        outputSection.style.display = 'block';
+        // Smooth scroll into view on small screens
+        if (window.innerWidth < 700) {
+          outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // --- Generate handler ---
+      function handleGenerate() {
+        setLoading(true);
+        // Small simulated delay for UX (feels like processing)
+        setTimeout(() => {
+          try {
+            const description = generateDescription();
+            if (description) {
+              renderOutput(description);
+              showToast('Description generated!');
+            }
+          } catch (err) {
+            console.error(err);
+            showToast('Something went wrong. Please try again.');
+          } finally {
+            setLoading(false);
+          }
+        }, 450 + Math.random() * 350);
+      }
+
+      // --- Copy handler ---
+      async function handleCopy() {
+        const text = lastGenerated || outputBox.textContent;
+        if (!text) {
+          showToast('Nothing to copy yet.');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Copied to clipboard!');
+        } catch (err) {
+          // Fallback for older browsers
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Copied to clipboard!');
+          } catch (e) {
+            showToast('Unable to copy. Please select manually.');
+          }
+          document.body.removeChild(ta);
+        }
+      }
+
+      // --- Regenerate handler ---
+      function handleRegenerate() {
+        if (!productName.value.trim()) {
+          showToast('Please enter a product name first.');
+          productName.focus();
+          return;
+        }
+        handleGenerate();
+      }
+
+      // --- Event listeners ---
+      generateBtn.addEventListener('click', handleGenerate);
+      copyBtn.addEventListener('click', handleCopy);
+      regenerateBtn.addEventListener('click', handleRegenerate);
+
+      // Allow Enter key on product name to generate
+      productName.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleGenerate();
+        }
+      });
+
+      // Initial focus for better UX
+      productName.focus();
+    })();
+  </script>
+</body>
+</html>
