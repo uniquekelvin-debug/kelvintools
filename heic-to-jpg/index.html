@@ -3,7 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HEIC to JPG Converter</title>
+  <title>HEIC to JPG Converter – Free, Private, No Upload | Kelvintools</title>
+  <meta name="description" content="Convert iPhone HEIC and HEIF photos to JPG for free. Batch convert and download as ZIP. Runs 100% in your browser – your photos are never uploaded.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <link rel="canonical" href="https://kelvintools.app/heic-to-jpg/">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="HEIC to JPG Converter – Free, Private, No Upload">
+  <meta property="og:description" content="Convert iPhone HEIC/HEIF photos to JPG in your browser. Batch convert, download as ZIP. No uploads.">
+  <meta property="og:url" content="https://kelvintools.app/heic-to-jpg/">
+  <meta property="og:locale" content="en_SG">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HEIC to JPG Converter – Free, Private, No Upload">
+  <meta name="twitter:description" content="Convert iPhone HEIC/HEIF photos to JPG in your browser. Batch convert, download as ZIP. No uploads.">
+
+  <!-- Google Tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured data: WebApplication, FAQ, Breadcrumb, Publisher -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kelvintools.app/heic-to-jpg/#app",
+        "name": "HEIC to JPG Converter",
+        "url": "https://kelvintools.app/heic-to-jpg/",
+        "description": "Free online tool that converts iPhone HEIC and HEIF photos to JPG in the browser. Supports batch conversion and ZIP download. Files are processed locally and never uploaded.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (web browser)",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+        "featureList": [
+          "Convert HEIC and HEIF to JPG",
+          "Batch convert multiple photos",
+          "Download all JPG files as a ZIP",
+          "Private: processed in your browser, no upload"
+        ],
+        "publisher": { "@id": "https://kelvintools.app/#publisher" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kelvintools.app/#publisher",
+        "name": "Kelvin Lim",
+        "url": "https://kelvintools.app/",
+        "email": "hello@kelvintools.app",
+        "address": { "@type": "PostalAddress", "addressCountry": "SG" },
+        "owns": { "@type": "WebSite", "name": "Kelvintools", "url": "https://kelvintools.app/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kelvintools", "item": "https://kelvintools.app/" },
+          { "@type": "ListItem", "position": 2, "name": "HEIC to JPG Converter", "item": "https://kelvintools.app/heic-to-jpg/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to convert HEIC to JPG",
+        "step": [
+          { "@type": "HowToStep", "name": "Select your photos", "text": "Click the upload area and choose one or more HEIC or HEIF photos." },
+          { "@type": "HowToStep", "name": "Convert", "text": "Press Convert to JPG. Conversion runs in your browser." },
+          { "@type": "HowToStep", "name": "Download", "text": "Download each JPG, or press Download all JPG as ZIP." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a HEIC file?",
+            "acceptedAnswer": { "@type": "Answer", "text": "HEIC is the High Efficiency Image Container format that iPhones use by default. It gives smaller files than JPG at similar quality, but many apps, websites and older devices cannot open it." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert HEIC to JPG?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Select your HEIC or HEIF photos, press Convert to JPG, then download each file or all files as a ZIP. It works on iPhone, Android, Windows and Mac browsers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this HEIC to JPG converter free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free, with no sign-up and no watermark." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Conversion happens locally in your browser, so your photos never leave your device." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert many HEIC photos at once?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select multiple files, convert them in one go, and download all JPG files as a single ZIP." }
+          },
+          {
+            "@type": "Question",
+            "name": "What JPG quality does the converter use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Photos are exported at 92% JPG quality, which keeps images sharp while keeping file sizes reasonable." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <!-- External libraries: heic-to and jszip from CDN -->
   <script src="https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -15,8 +130,23 @@
       font-family: Arial, sans-serif;
       background: #f1f5f9;
       margin: 0;
-      padding: 20px;
+      padding: 0 20px 20px;
       color: #1e293b;
+    }
+    .site-header {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 18px 0 0;
+    }
+    .brand {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .brand:hover {
+      text-decoration: underline;
     }
     .container {
       max-width: 650px;
@@ -29,6 +159,10 @@
     h1 {
       text-align: center;
       color: #2563eb;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
     }
     .subtitle {
       text-align: center;
@@ -105,34 +239,179 @@
       font-size: 12px;
       margin-top: 20px;
     }
+
+    /* Content sections */
+    .content p, .content li {
+      line-height: 1.65;
+    }
+    .content ol {
+      padding-left: 20px;
+      margin: 0;
+    }
+    details {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    details:last-child {
+      border-bottom: 1px solid #e2e8f0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    details p {
+      margin: 8px 0 0;
+    }
+    .tools {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .tools a {
+      display: block;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      color: #2563eb;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .tools a:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 10px 0 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .site-footer nav a {
+      color: #2563eb;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+    .site-footer a {
+      color: #2563eb;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>📸 HEIC to JPG</h1>
-    <p class="subtitle">Convert iPhone HEIC photos into JPG images</p>
+  <header class="site-header">
+    <a class="brand" href="https://kelvintools.app/" aria-label="Kelvintools home">Kelvintools</a>
+  </header>
 
-    <label class="upload" for="files">
-      <div style="font-size:45px">📁</div>
-      <strong>Select HEIC / HEIF Photos</strong>
-      <p>Click here to select multiple photos</p>
-      <small>HEIC and HEIF files supported</small>
-    </label>
+  <main>
+    <div class="container">
+      <h1>📸 HEIC to JPG Converter</h1>
+      <p class="subtitle">Convert iPhone HEIC photos into JPG images</p>
 
-    <input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple>
+      <label class="upload" for="files">
+        <div style="font-size:45px">📁</div>
+        <strong>Select HEIC / HEIF Photos</strong>
+        <p>Click here to select multiple photos</p>
+        <small>HEIC and HEIF files supported</small>
+      </label>
 
-    <p id="fileInfo" style="text-align:center">No files selected</p>
+      <input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple>
 
-    <button id="convert">CONVERT TO JPG</button>
-    <button id="downloadZip" class="zip" disabled>⬇ DOWNLOAD ALL JPG AS ZIP</button>
+      <p id="fileInfo" style="text-align:center">No files selected</p>
 
-    <div id="status">Ready to convert.</div>
-    <div id="results"></div>
+      <button id="convert">CONVERT TO JPG</button>
+      <button id="downloadZip" class="zip" disabled>⬇ DOWNLOAD ALL JPG AS ZIP</button>
 
-    <button id="clear" class="clear">CLEAR ALL</button>
+      <div id="status">Ready to convert.</div>
+      <div id="results"></div>
 
-    <p class="note">Your photos are processed locally in your browser. They are not uploaded to any server.</p>
-  </div>
+      <button id="clear" class="clear">CLEAR ALL</button>
+
+      <p class="note">Your photos are processed locally in your browser. They are not uploaded to any server.</p>
+    </div>
+
+    <section class="container content" aria-labelledby="about-heading">
+      <h2 id="about-heading">What is HEIC to JPG conversion?</h2>
+      <p>HEIC is the photo format iPhones use by default. It saves space, but many websites, apps and older devices can’t open it. This free tool turns HEIC and HEIF photos into widely supported JPG files, right in your browser, with no sign-up and no watermark. Your photos never leave your device.</p>
+    </section>
+
+    <section class="container content" aria-labelledby="how-heading">
+      <h2 id="how-heading">How to convert HEIC to JPG</h2>
+      <ol>
+        <li>Click the upload area and select one or more HEIC or HEIF photos.</li>
+        <li>Press <strong>Convert to JPG</strong>.</li>
+        <li>Download each JPG, or press <strong>Download all JPG as ZIP</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="container content" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <details>
+        <summary>What is a HEIC file?</summary>
+        <p>HEIC is the High Efficiency Image Container format that iPhones use by default. It gives smaller files than JPG at similar quality, but many apps, websites and older devices cannot open it.</p>
+      </details>
+      <details>
+        <summary>How do I convert HEIC to JPG?</summary>
+        <p>Select your HEIC or HEIF photos, press Convert to JPG, then download each file or all files as a ZIP. It works on iPhone, Android, Windows and Mac browsers.</p>
+      </details>
+      <details>
+        <summary>Is this HEIC to JPG converter free?</summary>
+        <p>Yes. It is free, with no sign-up and no watermark.</p>
+      </details>
+      <details>
+        <summary>Are my photos uploaded to a server?</summary>
+        <p>No. Conversion happens locally in your browser, so your photos never leave your device.</p>
+      </details>
+      <details>
+        <summary>Can I convert many HEIC photos at once?</summary>
+        <p>Yes. Select multiple files, convert them in one go, and download all JPG files as a single ZIP.</p>
+      </details>
+      <details>
+        <summary>What JPG quality does the converter use?</summary>
+        <p>Photos are exported at 92% JPG quality, which keeps images sharp while keeping file sizes reasonable.</p>
+      </details>
+    </section>
+
+    <nav class="container content" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools</h2>
+      <ul class="tools">
+        <li><a href="https://kelvintools.app/jpg-to-pdf/">JPG to PDF Converter</a></li>
+        <li><a href="https://kelvintools.app/image-compressor/">Image Compressor</a></li>
+        <li><a href="https://kelvintools.app/image-resize/">Image Resizer</a></li>
+        <li><a href="https://kelvintools.app/png-jpg-webp-converter/">PNG / JPG / WebP Converter</a></li>
+        <li><a href="https://kelvintools.app/image-crop-rotate-flip/">Image Crop, Rotate &amp; Flip</a></li>
+        <li><a href="https://kelvintools.app/background-remover/">Background Remover</a></li>
+        <li><a href="https://kelvintools.app/passport-photo-maker/">Passport Photo Maker</a></li>
+        <li><a href="https://kelvintools.app/add-a-watermark-photo/">Watermark Photo</a></li>
+        <li><a href="https://kelvintools.app/pdf-to-jpg/">PDF to JPG Converter</a></li>
+        <li><a href="https://kelvintools.app/privacy-cleaner/">Privacy Cleaner</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+    <div><a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></div>
+    <div>Made by Kelvin Lim, Singapore</div>
+  </footer>
 
   <script>
     (function() {
