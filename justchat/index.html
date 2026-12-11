@@ -3,15 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect & Share - Peer Chat</title>
+<title>JustChat — Free Peer-to-Peer Browser Chat &amp; Local Info Board | KelvinTools</title>
+<meta name="description" content="JustChat by KelvinTools is a free, instant WebRTC peer-to-peer browser chat and local scratchpad. Connect directly via invitation link, QR code, or WhatsApp with zero sign-up and no server message storage.">
+<meta name="keywords" content="peer to peer chat, WebRTC chat, private browser chat, no login chat, instant chat link, QR code chat, KelvinTools JustChat">
+<meta name="author" content="KelvinTools">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://kelvintools.app/justchat">
+
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KelvinTools">
+<meta property="og:title" content="JustChat — Free Peer-to-Peer Browser Chat | KelvinTools">
+<meta property="og:description" content="Instant, serverless WebRTC peer-to-peer chat in your browser. Share a link or scan a QR code to chat directly with no account and no offline message storage.">
+<meta property="og:url" content="https://kelvintools.app/justchat">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JustChat — Free Peer-to-Peer Browser Chat | KelvinTools">
+<meta name="twitter:description" content="Instant, serverless WebRTC peer-to-peer chat in your browser. Share a link or scan a QR code to chat directly with no account.">
+
+<!-- Structured Data (JSON-LD) for SEO, GEO & AEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kelvintools.app/justchat#app",
+      "name": "JustChat",
+      "alternateName": "KelvinTools Peer-to-Peer Chat",
+      "url": "https://kelvintools.app/justchat",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires JavaScript and WebRTC support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "JustChat is a free browser-based WebRTC peer-to-peer live chat tool and local browser scratchpad. Users connect directly via an auto-generated invitation link, QR code, or WhatsApp share without creating an account or storing messages on a central server.",
+      "featureList": [
+        "Direct WebRTC peer-to-peer live messaging in the browser",
+        "Instant shareable invitation URL and scannable QR code",
+        "One-click WhatsApp invitation sharing",
+        "No registration, login, or server-side message history",
+        "Local browser-only Info Board scratchpad using localStorage"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://kelvintools.app/#website",
+        "name": "KelvinTools",
+        "url": "https://kelvintools.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kelvintools.app/justchat#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KelvinTools Home",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JustChat",
+          "item": "https://kelvintools.app/justchat"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://kelvintools.app/justchat#howto",
+      "name": "How to start a peer-to-peer chat on JustChat",
+      "description": "Connect directly with another person in your web browser without creating an account.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Generate your invitation link",
+          "text": "Open https://kelvintools.app/justchat and wait a moment for your unique Peer ID, invitation link, and QR code to appear."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Share the link or QR code",
+          "text": "Copy your personal invitation link, have your friend scan the QR code, or send the invite directly via WhatsApp while keeping the page open."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Chat live peer-to-peer",
+          "text": "Once your friend opens the link, a direct browser-to-browser WebRTC connection opens automatically so you can exchange live messages."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kelvintools.app/justchat#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is JustChat on KelvinTools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JustChat (https://kelvintools.app/justchat) is a free browser-based peer-to-peer chat tool powered by WebRTC. It lets two people exchange live messages directly between their browsers using a temporary invitation link or QR code, alongside a private local Info Board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are chat messages stored on a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. JustChat establishes a live peer-to-peer WebRTC connection between browsers. Both participants must be online at the same time, and offline messages are never stored on a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to create an account or sign in to use JustChat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No sign-up, email, or password is required. Opening the page automatically generates a temporary Peer ID and invitation URL you can immediately share."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can see posts on the Info Board?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only you. Info Board notes are saved locally in your own web browser's localStorage and are never automatically transmitted to your chat partner or uploaded to a server."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
-:root{--bg:#0f172a;--panel:#1e293b;--accent:#3b82f6;--text:#f8fafc;--muted:#94a3b8}
+:root{--bg:#0f172a;--panel:#1e293b;--accent:#3b82f6;--text:#f8fafc;--muted:#94a3b8;--border:#334155}
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{margin:0;padding:0 20px 32px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+.site-header{max-width:950px;margin:0 auto 20px;padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand-link{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:700;font-size:16px}
+.brand-link:hover{color:var(--accent)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:border-color .15s,background .15s}
+.back-btn:hover{border-color:var(--accent);background:#263349}
+.page-intro{max-width:950px;margin:0 auto 20px}
+.page-intro h1{font-size:24px;margin:0 0 6px;line-height:1.25}
+.page-intro p{margin:0;color:var(--muted);font-size:14px}
 .container{max-width:950px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:var(--panel);border-radius:12px;padding:20px;display:flex;flex-direction:column;min-height:420px}
-h2{font-size:20px;margin:0 0 15px;padding-bottom:10px;border-bottom:2px solid #334155}
+h2{font-size:20px;margin:0 0 15px;padding-bottom:10px;border-bottom:2px solid var(--border)}
 .peer-info{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);padding:12px;border-radius:8px;margin-bottom:12px}
 .peer-details{min-width:0;overflow-wrap:anywhere}
 #status-hint,.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
@@ -21,65 +167,137 @@ h2{font-size:20px;margin:0 0 15px;padding-bottom:10px;border-bottom:2px solid #3
 input,textarea{min-width:0;width:100%;padding:11px;background:var(--bg);border:1px solid #475569;border-radius:6px;color:white;font-size:14px}
 button{background:var(--accent);color:white;border:0;border-radius:6px;padding:11px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
 button:hover{filter:brightness(1.15)}
-.chat-messages,.info-list{flex:1;min-height:150px;max-height:320px;overflow:auto;border:1px solid #334155;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.chat-messages,.info-list{flex:1;min-height:150px;max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .message{max-width:85%;padding:9px 12px;border-radius:8px;overflow-wrap:anywhere;font-size:14px}
 .sent{background:var(--accent);align-self:flex-end}
-.received{background:#334155;align-self:flex-start}
+.received{background:var(--border);align-self:flex-start}
 .system{color:var(--muted);align-self:center;font-size:12px;text-align:center}
 .info-item{background:var(--bg);padding:12px;border-radius:6px;border-left:4px solid var(--accent);overflow-wrap:anywhere}
 .info-item button{float:right;background:transparent;color:#f87171;padding:0 5px}
 .info-item .time{font-size:11px;color:var(--muted);margin-top:6px}
-@media(max-width:700px){.container{grid-template-columns:1fr}body{padding:10px}.card{min-height:350px}}
+.guide-section{max-width:950px;margin:28px auto 0;background:var(--panel);border-radius:12px;padding:24px}
+.guide-section h2{font-size:18px;margin-bottom:14px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.guide-section h3{font-size:15px;margin:0 0 6px;color:var(--text)}
+.guide-section p,.guide-section ol{margin:0 0 14px;color:var(--muted);font-size:14px}
+.guide-section ol{padding-left:20px}
+.guide-section li{margin-bottom:6px}
+.faq-item{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.faq-item:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.site-footer{max-width:950px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.site-footer a{color:var(--accent);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){
+  .container,.guide-grid{grid-template-columns:1fr}
+  body{padding:0 12px 24px}
+  .card{min-height:350px}
+}
 </style>
 </head>
 <body>
-<div class="container">
 
-<section class="card">
-<h2>💬 Peer-to-Peer Chat</h2>
+<header class="site-header">
+  <nav aria-label="Primary navigation" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:wrap;">
+    <a href="https://kelvintools.app/" class="brand-link" rel="home">
+      <span>🛠️ KelvinTools</span>
+    </a>
+    <a href="https://kelvintools.app/" class="back-btn">
+      <span aria-hidden="true">&larr;</span> Back to All Tools
+    </a>
+  </nav>
+</header>
 
-<div class="peer-info">
-  <div class="peer-details">
-    <strong>Your Peer ID:</strong>
-    <span id="my-id">Connecting...</span>
-    <div id="status-hint">Preparing invitation link...</div>
+<main>
+  <section class="page-intro">
+    <h1>JustChat — Instant Peer-to-Peer Browser Chat</h1>
+    <p>Start a live, serverless WebRTC conversation directly in your browser using a shareable link, QR code, or WhatsApp—with zero sign-up and no stored chat history.</p>
+  </section>
+
+  <div class="container">
+    <section class="card" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">💬 Peer-to-Peer Chat</h2>
+
+      <div class="peer-info">
+        <div class="peer-details">
+          <strong>Your Peer ID:</strong>
+          <span id="my-id">Connecting...</span>
+          <div id="status-hint" role="status" aria-live="polite">Preparing invitation link...</div>
+        </div>
+        <div class="qr-wrapper" id="qr-container">Loading QR...</div>
+      </div>
+
+      <label for="invite-link" class="note">Your personal chat invitation link:</label>
+      <div class="input-group">
+        <input id="invite-link" readonly placeholder="Generating your link...">
+        <button type="button" onclick="copyLink()">Copy</button>
+      </div>
+
+      <label for="whatsapp-number" class="note">Invite a friend using their WhatsApp number:</label>
+      <div class="input-group">
+        <input id="whatsapp-number" type="tel" placeholder="WhatsApp number">
+        <button type="button" onclick="inviteWhatsApp()">WhatsApp</button>
+      </div>
+
+      <div class="chat-messages" id="chat-box" role="log" aria-live="polite" aria-label="Chat messages">
+        <div class="message system">Share your invitation link with a friend. Your friend can open it to connect automatically. Keep this page open.</div>
+      </div>
+
+      <div class="input-group">
+        <label for="chat-input" class="sr-only">Type a message</label>
+        <input id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button type="button" onclick="sendMessage()">Send</button>
+      </div>
+
+      <p class="note">Both users must be online at the same time. This is live chat and does not store offline messages.</p>
+    </section>
+
+    <section class="card" aria-labelledby="board-heading">
+      <h2 id="board-heading">📌 Info Board</h2>
+      <label for="info-input" class="sr-only">Write a note or announcement</label>
+      <textarea id="info-input" rows="3" placeholder="Write a note or announcement..."></textarea>
+      <button type="button" onclick="addInfo()" style="margin-top:8px">Post Info</button>
+      <div class="info-list" id="info-board" aria-label="Saved local notes"></div>
+      <p class="note">Info Board posts are saved in this browser only. They are not automatically shared with your chat partner.</p>
+    </section>
   </div>
-  <div class="qr-wrapper" id="qr-container">Loading QR...</div>
-</div>
 
-<div class="note">Your personal chat invitation link:</div>
-<div class="input-group">
-  <input id="invite-link" readonly placeholder="Generating your link...">
-  <button onclick="copyLink()">Copy</button>
-</div>
+  <section class="guide-section" aria-labelledby="about-justchat">
+    <h2 id="about-justchat">How JustChat Works &amp; Frequently Asked Questions</h2>
+    <div class="guide-grid">
+      <div>
+        <h3>How to Connect in 3 Steps</h3>
+        <ol>
+          <li><strong>Generate your link:</strong> Keep this tab open while JustChat creates your temporary WebRTC Peer ID, invitation link, and QR code.</li>
+          <li><strong>Invite your partner:</strong> Click <em>Copy</em> to send the URL, let your friend scan the QR code, or enter their number to send a WhatsApp invite.</li>
+          <li><strong>Chat live:</strong> When your friend opens the link, both browsers connect directly so you can message in real time.</li>
+        </ol>
+        <h3>Key Features</h3>
+        <p>JustChat pairs direct browser-to-browser messaging with a private local Info Board scratchpad for drafting links, agendas, or snippets before pasting them into chat.</p>
+      </div>
 
-<div class="note">Invite a friend using their WhatsApp number:</div>
-<div class="input-group">
-  <input id="whatsapp-number" type="tel" placeholder="WhatsApp number">
-  <button onclick="inviteWhatsApp()">WhatsApp</button>
-</div>
+      <div>
+        <div class="faq-item">
+          <h3>Are my chat messages saved on a server?</h3>
+          <p>No. Messages travel live between connected browsers via WebRTC. Both users must remain online simultaneously, and no offline message history is stored.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need an account or app install?</h3>
+          <p>No registration, login, or download is required. JustChat runs directly in modern desktop and mobile web browsers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is the Info Board shared with my chat partner?</h3>
+          <p>No. Info Board notes are stored strictly in your own browser's local storage for your personal reference.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-<div class="chat-messages" id="chat-box">
-  <div class="message system">Share your invitation link with a friend. Your friend can open it to connect automatically. Keep this page open.</div>
-</div>
-
-<div class="input-group">
-  <input id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
-  <button onclick="sendMessage()">Send</button>
-</div>
-
-<p class="note">Both users must be online at the same time. This is live chat and does not store offline messages.</p>
-</section>
-
-<section class="card">
-<h2>📌 Info Board</h2>
-<textarea id="info-input" rows="3" placeholder="Write a note or announcement..."></textarea>
-<button onclick="addInfo()" style="margin-top:8px">Post Info</button>
-<div class="info-list" id="info-board"></div>
-<p class="note">Info Board posts are saved in this browser only. They are not automatically shared with your chat partner.</p>
-</section>
-
-</div>
+<footer class="site-footer">
+  <span>Part of <a href="https://kelvintools.app/">KelvinTools</a> — Simple browser utilities.</span>
+  <a href="https://kelvintools.app/">Return to Main Page &rarr;</a>
+</footer>
 
 <script>
 let peer = null;
@@ -124,7 +342,7 @@ function initPeer() {
     qr.innerHTML = "";
 
     const img = document.createElement("img");
-    img.alt = "Chat QR Code";
+    img.alt = "QR code for your JustChat peer-to-peer invitation link";
     img.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(link);
     img.onerror = function() {
       qr.textContent = "QR unavailable";
@@ -273,6 +491,8 @@ function loadInfo() {
     item.className = "info-item";
 
     const del = document.createElement("button");
+    del.type = "button";
+    del.setAttribute("aria-label", "Delete note");
     del.textContent = "✕";
     del.onclick = function() { deleteInfo(index); };
 
