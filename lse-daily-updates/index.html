@@ -3,7 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LSE Daily Updates | Top Movers</title>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Primary Meta Tags -->
+    <title>LSE Daily Updates | Top Movers & Market Insights — Kelvintools</title>
+    <meta name="title" content="LSE Daily Updates | Top Movers & Market Insights — Kelvintools">
+    <meta name="description" content="Get the latest LSE daily top movers, gainers and losers. Track London Stock Exchange market trends with clear, data-driven insights. Updated daily after market close.">
+    <meta name="keywords" content="LSE daily updates, London Stock Exchange, top movers, top gainers, top losers, LSE market data, stock market insights, Kelvintools">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://kelvintools.app/lse-daily-updates/">
+
+    <!-- GEO / AEO Friendly Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "LSE Daily Updates | Top Movers & Market Insights",
+      "url": "https://kelvintools.app/lse-daily-updates/",
+      "description": "Get the latest LSE daily top movers, gainers and losers. Track London Stock Exchange market trends with clear, data-driven insights.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "url": "https://kelvintools.app/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/",
+        "email": "hello@kelvintools.app"
+      },
+      "datePublished": "2025-01-01",
+      "dateModified": "2025-01-01",
+      "about": {
+        "@type": "Thing",
+        "name": "London Stock Exchange (LSE) Daily Market Updates"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "investors, traders, finance enthusiasts"
+      }
+    }
+    </script>
+
+    <!-- FAQ Structured Data for AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are LSE top movers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LSE top movers are the London Stock Exchange-listed stocks with the largest percentage price changes during a trading session. They typically include top gainers and top losers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often are LSE daily updates refreshed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The LSE daily updates on this page are refreshed daily after market close in GMT/BST time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the LSE daily updates data real-time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, the data shown is for informational and demonstration purposes and may use placeholder values. Always verify with official LSE sources before making financial decisions."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kelvintools.app/lse-daily-updates/">
+    <meta property="og:title" content="LSE Daily Updates | Top Movers & Market Insights — Kelvintools">
+    <meta property="og:description" content="Track the London Stock Exchange daily top gainers and losers with clear, data-driven insights. Updated daily after market close.">
+    <meta property="og:site_name" content="Kelvintools">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LSE Daily Updates | Top Movers & Market Insights — Kelvintools">
+    <meta name="twitter:description" content="Track the London Stock Exchange daily top gainers and losers with clear, data-driven insights.">
+
     <style>
         :root {
             --bg: #0b0e14;
@@ -20,15 +122,51 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 2rem 1rem;
+            padding: 1.5rem 1rem 2rem;
             display: flex;
             justify-content: center;
             min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
         }
         .container { max-width: 900px; width: 100%; }
-        header {
+
+        /* Header / Navigation */
+        .site-header {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .logo a span { color: var(--accent); }
+        .site-header nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 1.25rem;
+            transition: color 0.2s;
+        }
+        .site-header nav a:hover { color: var(--accent); }
+        @media (max-width: 500px) {
+            .site-header { flex-direction: column; gap: 0.5rem; }
+            .site-header nav a { margin: 0 0.6rem; }
+        }
+
+        /* Page Title Area */
+        header.page-header {
             text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             border-bottom: 1px solid var(--border);
             padding-bottom: 1.5rem;
         }
@@ -85,14 +223,6 @@
         .neg { color: var(--loss); }
         .neutral { color: var(--text-muted); }
 
-        footer {
-            margin-top: 2rem;
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-        .disclaimer { font-style: italic; margin-top: 0.5rem; }
         .badge {
             display: inline-block;
             background: rgba(88, 166, 255, 0.1);
@@ -103,99 +233,240 @@
             margin-bottom: 1rem;
             border: 1px solid rgba(88, 166, 255, 0.2);
         }
+
+        /* Related Tools Section */
+        .related-tools {
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+        .related-tools h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+        .tool-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .tool-link:hover {
+            border-color: var(--accent);
+            background: rgba(88, 166, 255, 0.07);
+        }
+        .tool-link .tool-icon {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+        .tool-link .tool-name {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            width: 100%;
+        }
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 0.4rem;
+            transition: color 0.2s;
+        }
+        footer a:hover { color: var(--accent); }
+        footer .footer-links {
+            margin: 0.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1rem;
+        }
+        footer .footer-links a {
+            margin: 0;
+        }
+        .disclaimer { font-style: italic; margin-top: 0.5rem; font-size: 0.75rem; }
+        .made-by { margin-top: 0.4rem; font-size: 0.8rem; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="badge">LSE • London Stock Exchange</div>
-            <h1>Daily <span>Top Movers</span></h1>
-            <div class="date" id="currentDate">Loading date...</div>
-        </header>
 
-        <div class="grid">
-            <!-- TOP GAINERS -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="gain-title">🚀 Top 5 Gainers</h2>
-                    <span class="pos" style="font-size: 0.8rem;">% Change</span>
-                </div>
-                <div id="gainersList">
-                    <!-- Data populated by JS -->
-                </div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Header: Kelvintools link back to homepage -->
+<div class="site-header">
+    <div class="logo">
+        <a href="https://kelvintools.app/">Kelvin<span>tools</span></a>
+    </div>
+    <nav aria-label="Main navigation">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+</div>
+
+<div class="container">
+    <header class="page-header">
+        <div class="badge">LSE • London Stock Exchange</div>
+        <h1>Daily <span>Top Movers</span></h1>
+        <div class="date" id="currentDate">Loading date...</div>
+    </header>
+
+    <div class="grid">
+        <!-- TOP GAINERS -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="gain-title">🚀 Top 5 Gainers</h2>
+                <span class="pos" style="font-size: 0.8rem;">% Change</span>
             </div>
-
-            <!-- TOP LOSERS -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="loss-title">📉 Top 5 Losers</h2>
-                    <span class="neg" style="font-size: 0.8rem;">% Change</span>
-                </div>
-                <div id="losersList">
-                    <!-- Data populated by JS -->
-                </div>
+            <div id="gainersList">
+                <!-- Data populated by JS -->
             </div>
         </div>
 
-        <footer>
-            <p>Data refreshed daily after market close (GMT/BST).</p>
-            <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration.</p>
-        </footer>
+        <!-- TOP LOSERS -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="loss-title">📉 Top 5 Losers</h2>
+                <span class="neg" style="font-size: 0.8rem;">% Change</span>
+            </div>
+            <div id="losersList">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
     </div>
 
-    <script>
-        // 1. Set the current date
-        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', dateOptions);
+    <!-- Related Tools Section -->
+    <section class="related-tools" aria-label="Related tools">
+        <h2>🔗 Explore More Kelvintools</h2>
+        <div class="tools-grid">
+            <a class="tool-link" href="https://kelvintools.app/income-tax-calculator/">
+                <span class="tool-icon">🧾</span>
+                <span class="tool-name">Income Tax Calculator</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/compound-interest-and-savings-calculator/">
+                <span class="tool-icon">📈</span>
+                <span class="tool-name">Compound Savings Calculator</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/currency-converter/">
+                <span class="tool-icon">💱</span>
+                <span class="tool-name">Currency Converter</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/rental-yield-calculator/">
+                <span class="tool-icon">🏠</span>
+                <span class="tool-name">Rental Yield Calculator</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/sgx-daily-updates/">
+                <span class="tool-icon">🇸🇬</span>
+                <span class="tool-name">SGX Daily Updates</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/nyse-daily-updates/">
+                <span class="tool-icon">🇺🇸</span>
+                <span class="tool-name">NYSE Daily Updates</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/nasdaq-daily-updates/">
+                <span class="tool-icon">📊</span>
+                <span class="tool-name">Nasdaq Daily Updates</span>
+            </a>
+            <a class="tool-link" href="https://kelvintools.app/tse-daily-updates/">
+                <span class="tool-icon">🇯🇵</span>
+                <span class="tool-name">TSE Daily Updates</span>
+            </a>
+        </div>
+    </section>
 
-        // 2. Placeholder Data (Realistic LSE-listed tickers and names)
-        // In production, fetch this data from a static JSON file generated by a backend/Worker.
-        const gainers = [
-            { ticker: "RR.",  name: "Rolls-Royce Holdings",  price: "582.40", change: "+4.86%" },
-            { ticker: "BARC", name: "Barclays PLC",          price: "268.15", change: "+3.92%" },
-            { ticker: "LLOY", name: "Lloyds Banking Group",  price: "57.32",  change: "+3.41%" },
-            { ticker: "IAG",  name: "Intl Consolidated Air", price: "295.60", change: "+3.05%" },
-            { ticker: "VOD",  name: "Vodafone Group",        price: "71.84",  change: "+2.67%" }
-        ];
+    <!-- Footer -->
+    <footer>
+        <p>Data refreshed daily after market close (GMT/BST).</p>
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+            <a href="https://kelvintools.app/terms/">Terms of Service</a>
+            <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+        </div>
+        <p class="made-by">Made by Kelvin Lim, Singapore</p>
+        <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration.</p>
+    </footer>
+</div>
 
-        const losers = [
-            { ticker: "SHEL", name: "Shell PLC",             price: "2568.00", change: "-2.74%" },
-            { ticker: "AZN",  name: "AstraZeneca PLC",       price: "10482.00",change: "-2.31%" },
-            { ticker: "HSBA", name: "HSBC Holdings",         price: "712.30",  change: "-1.96%" },
-            { ticker: "BP.",  name: "BP PLC",                price: "402.85",  change: "-1.72%" },
-            { ticker: "ULVR", name: "Unilever PLC",          price: "4612.00", change: "-1.38%" }
-        ];
+<script>
+    // 1. Set the current date
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', dateOptions);
 
-        // 3. Render Functions
-        function renderList(data, elementId, isGain) {
-            const container = document.getElementById(elementId);
-            container.innerHTML = '';
+    // 2. Placeholder Data (Realistic LSE-listed tickers and names)
+    // In production, fetch this data from a static JSON file generated by a backend/Worker.
+    const gainers = [
+        { ticker: "RR.",  name: "Rolls-Royce Holdings",  price: "582.40", change: "+4.86%" },
+        { ticker: "BARC", name: "Barclays PLC",          price: "268.15", change: "+3.92%" },
+        { ticker: "LLOY", name: "Lloyds Banking Group",  price: "57.32",  change: "+3.41%" },
+        { ticker: "IAG",  name: "Intl Consolidated Air", price: "295.60", change: "+3.05%" },
+        { ticker: "VOD",  name: "Vodafone Group",        price: "71.84",  change: "+2.67%" }
+    ];
 
-            data.forEach(stock => {
-                const row = document.createElement('div');
-                row.className = 'stock-row';
+    const losers = [
+        { ticker: "SHEL", name: "Shell PLC",             price: "2568.00", change: "-2.74%" },
+        { ticker: "AZN",  name: "AstraZeneca PLC",       price: "10482.00",change: "-2.31%" },
+        { ticker: "HSBA", name: "HSBC Holdings",         price: "712.30",  change: "-1.96%" },
+        { ticker: "BP.",  name: "BP PLC",                price: "402.85",  change: "-1.72%" },
+        { ticker: "ULVR", name: "Unilever PLC",          price: "4612.00", change: "-1.38%" }
+    ];
 
-                const colorClass = isGain ? 'pos' : 'neg';
+    // 3. Render Functions
+    function renderList(data, elementId, isGain) {
+        const container = document.getElementById(elementId);
+        container.innerHTML = '';
 
-                row.innerHTML = `
-                    <div class="stock-info">
-                        <span class="stock-ticker">${stock.ticker}</span>
-                        <span class="stock-name">${stock.name}</span>
-                    </div>
-                    <div class="stock-price">
-                        <div class="price-val">GBX ${stock.price}</div>
-                        <div class="price-change ${colorClass}">${stock.change}</div>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-        }
+        data.forEach(stock => {
+            const row = document.createElement('div');
+            row.className = 'stock-row';
 
-        // 4. Initialize
-        renderList(gainers, 'gainersList', true);
-        renderList(losers, 'losersList', false);
+            const colorClass = isGain ? 'pos' : 'neg';
 
-        console.log("LSE Daily Updates loaded successfully.");
-    </script>
+            row.innerHTML = `
+                <div class="stock-info">
+                    <span class="stock-ticker">${stock.ticker}</span>
+                    <span class="stock-name">${stock.name}</span>
+                </div>
+                <div class="stock-price">
+                    <div class="price-val">GBX ${stock.price}</div>
+                    <div class="price-change ${colorClass}">${stock.change}</div>
+                </div>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    // 4. Initialize
+    renderList(gainers, 'gainersList', true);
+    renderList(losers, 'losersList', false);
+
+    console.log("LSE Daily Updates loaded successfully.");
+</script>
 </body>
 </html>

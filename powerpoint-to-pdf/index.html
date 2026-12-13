@@ -2,21 +2,151 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PPTX → PDF (client‑side) · Cloudflare Pages</title>
+<title>PPTX to PDF Converter (Client‑Side) | KelvinTools</title>
+<meta name="description" content="Convert PowerPoint .pptx files to PDF directly in your browser. 100% client-side, no uploads, no server. Fast, private, and free — by KelvinTools Singapore.">
+<meta name="keywords" content="pptx to pdf, powerpoint to pdf, convert pptx, client-side pdf converter, browser pdf converter, kelvintools">
+<meta name="author" content="Kelvin Lim, Singapore">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kelvintools.app/pptx-to-pdf/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PPTX to PDF Converter (Client-Side) | KelvinTools">
+<meta property="og:description" content="Convert PowerPoint .pptx files to PDF directly in your browser. 100% client-side, no uploads, no server. Fast, private, and free.">
+<meta property="og:url" content="https://kelvintools.app/pptx-to-pdf/">
+<meta property="og:site_name" content="KelvinTools">
+<meta property="og:locale" content="en_SG">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PPTX to PDF Converter (Client-Side) | KelvinTools">
+<meta name="twitter:description" content="Convert PowerPoint .pptx files to PDF directly in your browser. 100% client-side, no uploads, no server.">
+
+<!-- Structured Data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PPTX to PDF Converter",
+  "url": "https://kelvintools.app/pptx-to-pdf/",
+  "description": "Convert PowerPoint .pptx files to PDF directly in your browser. 100% client-side, no uploads, no server. Fast, private, and free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Kelvin Lim",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Singapore"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "KelvinTools",
+    "url": "https://kelvintools.app/"
+  }
+}
+</script>
+
+<!-- Structured Data: FAQPage (AEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert a PPTX file to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your .pptx file using the upload area, then click 'Convert to PDF'. The conversion happens entirely in your browser — no files are sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this PPTX to PDF converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is completely free. There are no limits, watermarks, or sign-ups required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool runs entirely in your browser (client-side). Your .pptx files never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work on mobile phones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the tool is responsive and works on modern mobile browsers, though a desktop browser is recommended for large presentations."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Structured Data: HowTo (AEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Convert PPTX to PDF",
+  "description": "Convert a PowerPoint .pptx file to PDF in your browser without uploading to a server.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Upload your PPTX file",
+      "text": "Click the upload area or drag and drop a .pptx file."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Convert to PDF",
+      "text": "Click the 'Convert to PDF' button. The tool extracts slide text and builds a PDF client-side."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Download",
+      "text": "The PDF is automatically downloaded to your device. A preview is also shown."
+    }
+  ]
+}
+</script>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(145deg,#f6f9fc,#e9f2f8);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(145deg,#f6f9fc,#e9f2f8);min-height:100vh;display:flex;flex-direction:column;padding:0}
+
+  /* Header */
+  .site-header{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #dae8f5;padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .site-header a{text-decoration:none;color:#0b2b4a;font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;transition:.2s}
+  .site-header a:hover{color:#1e6df2}
+  .site-header .logo-icon{color:#1e6df2;font-size:1.3rem}
+  .site-header .tagline{font-size:.75rem;color:#7196b3;font-weight:400}
+
+  /* Main content */
+  .main-wrapper{flex:1;display:flex;align-items:center;justify-content:center;padding:1.5rem;width:100%}
   .card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:2rem;padding:2rem;width:100%;max-width:760px;box-shadow:0 30px 50px -20px rgba(0,20,40,.25),0 0 0 1px rgba(255,255,255,.6) inset;border:1px solid rgba(255,255,255,.7)}
   h1{font-size:1.9rem;font-weight:600;color:#0b2b4a;display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
   h1 i{color:#1e6df2}
@@ -49,54 +179,143 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-note{text-align:center;margin-top:1.2rem;font-size:.8rem;color:#7d9bb8}
   .footer-note i{color:#1e6df2;opacity:.7;margin-right:.3rem}
   input[type=file]{display:none}
+
+  /* Related tools */
+  .related-tools{margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,.7);border-radius:1.5rem;border:1px solid #dae8f5;max-width:760px;width:100%}
+  .related-tools h2{font-size:1.1rem;color:#0b2b4a;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+  .related-tools h2 i{color:#1e6df2}
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+  .tool-link{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;background:#fff;border-radius:1rem;border:1px solid #e2ecf5;text-decoration:none;color:#1f3a57;font-size:.88rem;font-weight:500;transition:.2s}
+  .tool-link:hover{border-color:#1e6df2;background:#f0f7ff;transform:translateY(-1px)}
+  .tool-link i{color:#1e6df2;font-size:.95rem;width:20px;text-align:center}
+
+  /* Footer */
+  .site-footer{background:#0b2b4a;color:#c9d9e8;padding:2rem 1.5rem;margin-top:2rem}
+  .footer-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:1.2rem;align-items:center;text-align:center}
+  .footer-inner .footer-brand{font-weight:600;color:#fff;font-size:1rem}
+  .footer-inner .footer-email a{color:#8ab8f0;text-decoration:none;font-size:.9rem}
+  .footer-inner .footer-email a:hover{text-decoration:underline}
+  .footer-inner .footer-made{font-size:.82rem;color:#8aa9c4}
+  .footer-links{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center}
+  .footer-links a{color:#a8c8e8;text-decoration:none;font-size:.85rem;transition:.2s}
+  .footer-links a:hover{color:#fff}
+  .footer-copy{font-size:.75rem;color:#5a7a9a;border-top:1px solid #1e3a5a;padding-top:1rem;width:100%;text-align:center}
+
+  @media(max-width:600px){
+    .card{padding:1.5rem 1rem;border-radius:1.5rem}
+    h1{font-size:1.5rem}
+    .site-header{padding:.7rem 1rem}
+    .related-tools{padding:1rem}
+    .tool-grid{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="card">
-  <h1><i class="fas fa-file-powerpoint"></i> PPTX → PDF</h1>
-  <div class="subhead">Convert PowerPoint presentations to PDF in your browser. Files never leave your device.</div>
+<!-- Header -->
+<header class="site-header">
+  <a href="https://kelvintools.app/" aria-label="KelvinTools Home">
+    <i class="fas fa-tools logo-icon"></i>
+    <span>KelvinTools</span>
+    <span class="tagline">· Free Online Tools</span>
+  </a>
+</header>
 
-  <div class="upload-area" id="uploadArea">
-    <i class="fas fa-cloud-upload-alt"></i>
-    <p>Click or drag &amp; drop a .pptx file</p>
-    <span class="hint">Only .pptx files (PowerPoint 2007+) are supported</span>
-  </div>
-  <input type="file" id="fileInput" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+<!-- Main content -->
+<div class="main-wrapper">
+  <div class="card">
+    <h1><i class="fas fa-file-powerpoint"></i> PPTX → PDF</h1>
+    <div class="subhead">Convert PowerPoint presentations to PDF in your browser. Files never leave your device.</div>
 
-  <div class="file-info" id="fileInfo">
-    <div style="display:flex;align-items:center;overflow:hidden">
-      <i class="fas fa-file-powerpoint"></i>
-      <span class="file-name" id="fileName">presentation.pptx</span>
+    <div class="upload-area" id="uploadArea">
+      <i class="fas fa-cloud-upload-alt"></i>
+      <p>Click or drag &amp; drop a .pptx file</p>
+      <span class="hint">Only .pptx files (PowerPoint 2007+) are supported</span>
     </div>
-    <button class="remove-file" id="removeFile" title="Remove"><i class="fas fa-times-circle"></i></button>
-  </div>
+    <input type="file" id="fileInput" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
 
-  <button class="convert-btn" id="convertBtn" disabled>
-    <i class="fas fa-file-pdf"></i> Convert to PDF
-  </button>
-
-  <div class="preview-area">
-    <div class="preview-header">
-      <span><i class="fas fa-eye"></i> PDF preview (page 1)</span>
-      <span class="page-count" id="pageCount">—</span>
-    </div>
-    <div class="preview-canvas-container">
-      <div class="placeholder-preview" id="placeholderPreview">
-        <i class="fas fa-file-pdf"></i><span>PDF preview will appear here</span>
+    <div class="file-info" id="fileInfo">
+      <div style="display:flex;align-items:center;overflow:hidden">
+        <i class="fas fa-file-powerpoint"></i>
+        <span class="file-name" id="fileName">presentation.pptx</span>
       </div>
-      <canvas id="pdfCanvas"></canvas>
+      <button class="remove-file" id="removeFile" title="Remove"><i class="fas fa-times-circle"></i></button>
     </div>
-    <div class="status-message" id="statusMessage"><i class="fas fa-info-circle"></i> Ready</div>
-    <div class="debug-box" id="debugBox"></div>
-  </div>
 
-  <div class="footer-note"><i class="fas fa-shield-alt"></i> 100% client‑side · Cloudflare Pages ready</div>
+    <button class="convert-btn" id="convertBtn" disabled>
+      <i class="fas fa-file-pdf"></i> Convert to PDF
+    </button>
+
+    <div class="preview-area">
+      <div class="preview-header">
+        <span><i class="fas fa-eye"></i> PDF preview (page 1)</span>
+        <span class="page-count" id="pageCount">—</span>
+      </div>
+      <div class="preview-canvas-container">
+        <div class="placeholder-preview" id="placeholderPreview">
+          <i class="fas fa-file-pdf"></i><span>PDF preview will appear here</span>
+        </div>
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+      <div class="status-message" id="statusMessage"><i class="fas fa-info-circle"></i> Ready</div>
+      <div class="debug-box" id="debugBox"></div>
+    </div>
+
+    <div class="footer-note"><i class="fas fa-shield-alt"></i> 100% client‑side · Cloudflare Pages ready</div>
+  </div>
 </div>
+
+<!-- Related Tools -->
+<section class="related-tools" aria-label="Related Tools">
+  <h2><i class="fas fa-link"></i> Related Tools You Might Need</h2>
+  <div class="tool-grid">
+    <a class="tool-link" href="https://kelvintools.app/pdf-to-jpg/" target="_blank" rel="noopener">
+      <i class="fas fa-file-image"></i> PDF to JPG Converter
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/jpg-to-pdf/" target="_blank" rel="noopener">
+      <i class="fas fa-file-pdf"></i> JPG to PDF Converter
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/pdf-merge/" target="_blank" rel="noopener">
+      <i class="fas fa-object-group"></i> PDF Merger
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/pdf-split/" target="_blank" rel="noopener">
+      <i class="fas fa-cut"></i> PDF Split Tool
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/pdf-compress/" target="_blank" rel="noopener">
+      <i class="fas fa-compress-alt"></i> PDF Compressor
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/pdf-to-word-converter/" target="_blank" rel="noopener">
+      <i class="fas fa-file-word"></i> PDF to Word Converter
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/word-to-pdf/" target="_blank" rel="noopener">
+      <i class="fas fa-file-pdf"></i> Word to PDF Converter
+    </a>
+    <a class="tool-link" href="https://kelvintools.app/qr-code-generator/" target="_blank" rel="noopener">
+      <i class="fas fa-qrcode"></i> QR Code Generator
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><i class="fas fa-tools" style="color:#1e6df2;margin-right:.4rem"></i>KelvinTools</div>
+    <div class="footer-email">
+      <a href="mailto:hello@kelvintools.app"><i class="fas fa-envelope"></i> hello@kelvintools.app</a>
+    </div>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </nav>
+    <div class="footer-made"><i class="fas fa-code"></i> Made by Kelvin Lim, Singapore</div>
+    <div class="footer-copy">&copy; <span id="footerYear"></span> KelvinTools. All rights reserved.</div>
+  </div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -116,6 +335,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         pdfCanvas=document.getElementById('pdfCanvas'),
         pageCountSpan=document.getElementById('pageCount'),
         debugBox=document.getElementById('debugBox');
+
+  /* ---------- Footer year ---------- */
+  var fy=document.getElementById('footerYear');
+  if(fy) fy.textContent=new Date().getFullYear();
 
   /* ---------- State ---------- */
   let currentFile=null, currentPdfBytes=null, currentPdfDoc=null;
@@ -166,21 +389,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* ============================================================
      ROBUST PPTX TEXT EXTRACTION
-     - Parses ppt/slides/slideN.xml
-     - Walks real shape tree: p:sp, p:graphicFrame (tables), p:grpSp
-     - Pulls every <a:t> inside <a:p> inside <a:txBody>
-     - Fallback: any <a:t> anywhere in the slide
      ============================================================ */
   async function extractTextFromPPTX(file){
     const zip = await JSZip.loadAsync(file);
 
-    // Collect slide entries (ppt/slides/slide1.xml ...)
     const slideEntries=[];
     zip.folder('ppt/slides').forEach((path,entry)=>{
       const m = path.match(/^slide(\d+)\.xml$/);
       if(m) slideEntries.push({num:parseInt(m[1],10), entry});
     });
-    // Fallback: scan all files if folder API missed anything
     if(slideEntries.length===0){
       zip.forEach((path,entry)=>{
         const m=path.match(/ppt\/slides\/slide(\d+)\.xml$/);
@@ -198,32 +415,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         log(`[slide ${num}] XML parse error — skipping structure, using regex fallback`);
       }
 
-      const paragraphs=[]; // array of strings, one per paragraph
+      const paragraphs=[];
 
-      // 1) Preferred path: walk <p:sp>/<p:graphicFrame>/<p:grpSp>
-      const bodySelector = 'p\\:sp, p\\:graphicFrame, p\\:grpSp, p\\:pic';
-      // DOMParser with XML keeps namespaces; use localName matching instead
-      const allShapes = Array.from(doc.getElementsByTagName('*'))
-        .filter(el => {
-          const ln = el.localName;
-          return ln==='sp' || ln==='graphicFrame' || ln==='grpSp' || ln==='pic' || ln==='txBody';
-        });
-
-      // Simpler & reliable: find every <a:p> (paragraph) in the whole slide
-      // and read its <a:t> runs. This catches placeholder text, table cells, groups,
-      // smart art (which nests txBody), wordart, etc.
       const allParas = Array.from(doc.getElementsByTagName('*'))
         .filter(el => el.localName === 'p' && el.namespaceURI &&
                       el.namespaceURI.indexOf('drawingml') !== -1);
 
-      // If namespace filter caught nothing (some files use different ns), fall back to localName only
       let paraNodes = allParas;
       if(paraNodes.length === 0){
         paraNodes = Array.from(doc.getElementsByTagName('*')).filter(el => el.localName==='p');
       }
 
       for(const p of paraNodes){
-        // only keep paragraphs that actually have runs
         const runs = Array.from(p.getElementsByTagName('*')).filter(el => el.localName==='t');
         if(runs.length===0) continue;
         let line='';
@@ -234,7 +437,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(line) paragraphs.push(line);
       }
 
-      // 2) Last-resort: any <a:t> anywhere
       let finalText = paragraphs.join('\n');
       if(!finalText){
         const anyT = Array.from(doc.getElementsByTagName('*')).filter(el=>el.localName==='t');
@@ -256,8 +458,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* ============================================================
      BUILD PDF
-     - One logical "slide block" per PDF page; if a slide's text
-       exceeds the page, it continues on extra pages.
      ============================================================ */
   async function buildPdf(slides){
     const {PDFDocument,StandardFonts,rgb} = PDFLib;
@@ -265,18 +465,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const font = await pdf.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
-    const PAGE_W = 720, PAGE_H = 540;    // 10" x 7.5" (4:3-ish, typical slide aspect)
+    const PAGE_W = 720, PAGE_H = 540;
     const MARGIN = 40;
     const TITLE_SIZE = 20;
     const BODY_SIZE = 11;
     const LINE_H = 15;
 
     for(const slide of slides){
-      // Split into wrapped lines across pages
       const bodyLines = wrapText(slide.text, font, BODY_SIZE, PAGE_W - 2*MARGIN);
       let cursor = 0;
-
-      // First page for the slide carries the slide title
       let firstPage = true;
 
       while(cursor < bodyLines.length || firstPage){
@@ -285,16 +482,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         let y = height - MARGIN;
 
-        // Header
         const header = firstPage ? `Slide ${slide.number}` : `Slide ${slide.number} (cont.)`;
         page.drawText(header, {x:MARGIN, y:y-TITLE_SIZE, size:TITLE_SIZE, font:fontBold, color:rgb(0.1,0.2,0.5)});
         y -= TITLE_SIZE + 12;
 
-        // Divider
         page.drawLine({start:{x:MARGIN,y}, end:{x:width-MARGIN,y}, thickness:1, color:rgb(0.75,0.82,0.9)});
         y -= 12;
 
-        // Body
         const maxLinesPerPage = Math.floor((y - MARGIN) / LINE_H);
         const chunk = bodyLines.slice(cursor, cursor + maxLinesPerPage);
         for(const line of chunk){
@@ -303,7 +497,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         cursor += chunk.length;
 
-        // Footer
         page.drawText(`${slides.length} slides · generated client-side`, {
           x:MARGIN, y:MARGIN-10, size:8, font:font, color:rgb(0.55,0.62,0.72)
         });
@@ -322,7 +515,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function wrapText(text, font, size, maxWidth){
     const out=[];
-    // preserve explicit newlines from paragraph joining
     const paragraphs = text.split('\n');
     for(const para of paragraphs){
       if(!para.trim()){ out.push(''); continue; }
@@ -389,7 +581,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const pdfBytes = await buildPdf(slides);
       currentPdfBytes = pdfBytes;
 
-      // Auto-download
       const blob = new Blob([pdfBytes], {type:'application/pdf'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

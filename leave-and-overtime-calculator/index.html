@@ -6,7 +6,7 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
@@ -425,9 +425,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
 
         .page { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 1.5rem; }
-        .brandbar a { color: #1e3a8a; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-        .brandbar a:hover { text-decoration: underline; }
-        .brandbar .crumb { color: #64748b; font-weight: 400; }
+        .brandbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .brandbar a.brand { color: #1e3a8a; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.2px; }
+        .brandbar a.brand:hover { text-decoration: underline; }
+        .brandbar .crumb { color: #64748b; font-weight: 400; font-size: 0.9rem; }
         .seo { background: white; border-radius: 24px; box-shadow: 0 10px 20px -8px rgba(0,0,0,0.12); padding: 1.6rem 1.8rem; }
         .seo h2 { display: block; font-size: 1.25rem; font-weight: 600; color: #0f172a; margin-bottom: 0.6rem; }
         .seo h3 { font-size: 1rem; font-weight: 600; color: #0f172a; margin-top: 1rem; }
@@ -440,12 +441,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
     <div class="page">
-    <div class="brandbar"><a href="/" aria-label="KelvinTools home">&larr; KelvinTools</a> <span class="crumb">/ Leave &amp; Overtime Calculator</span></div>
+    <div class="brandbar">
+        <a class="brand" href="https://kelvintools.app/" aria-label="KelvinTools home">KelvinTools</a>
+        <span class="crumb">Leave &amp; Overtime Calculator</span>
+    </div>
     <div class="container">
         <h1>
             🇸🇬 Leave &amp; Overtime Calculator
@@ -544,13 +548,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="seo">
         <h2>Related pay and work tools</h2>
-        <ul class="related"><li><a href="/salary-bonus-calculator/">Salary &amp; Bonus Calculator</a></li><li><a href="/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li><li><a href="/public-holidays-planner/">Public Holidays Planner</a></li><li><a href="/working-days-calculator/">Working Days Calculator</a></li><li><a href="/income-tax-calculator/">Income Tax Calculator</a></li></ul>
-        <p style="margin-top:1rem"><a href="/">Browse all KelvinTools &rarr;</a></p>
+        <ul class="related">
+            <li><a href="https://kelvintools.app/salary-raise/">Salary &amp; Bonus Calculator</a></li>
+            <li><a href="https://kelvintools.app/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li>
+            <li><a href="https://kelvintools.app/public-holidays-planner/">Public Holidays Planner</a></li>
+            <li><a href="https://kelvintools.app/working-days-calculator/">Working Days Calculator</a></li>
+            <li><a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator</a></li>
+        </ul>
+        <p style="margin-top:1rem"><a href="https://kelvintools.app/">Browse all KelvinTools &rarr;</a></p>
     </section>
 
     <footer class="site-footer">
         <div>&copy; <span id="yr"></span> KelvinTools &middot; Made by Kelvin Lim, Singapore &middot; <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></div>
-        <div><a href="/#about">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; Estimates only, not legal or payroll advice.</div>
+        <div><a href="https://kelvintools.app/#about">About</a> &middot; <a href="https://kelvintools.app/privacy/">Privacy</a> &middot; <a href="https://kelvintools.app/terms/">Terms</a> &middot; Estimates only, not legal or payroll advice.</div>
         <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
     </footer>
     </div>

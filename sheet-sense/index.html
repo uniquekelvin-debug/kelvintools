@@ -1,17 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- Google Tag Manager (new container) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SheetSense — Instant Excel Insights</title>
+
+<!-- SEO Meta Tags -->
+<title>SheetSense — Instant Excel Insights | Kelvin Tools</title>
+<meta name="description" content="Upload Excel, CSV or XLSX files and get instant insights, summary statistics and interactive charts — free, private, and browser-based. By Kelvin Tools, Singapore." />
+<meta name="keywords" content="excel insights, spreadsheet analyzer, csv analyzer, xlsx charts, data visualization, free spreadsheet tool, kelvin tools, sheetsense" />
+<meta name="author" content="Kelvin Lim" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://kelvintools.app/sheet-sense/" />
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SheetSense — Instant Excel Insights | Kelvin Tools" />
+<meta property="og:description" content="Drop a spreadsheet — get instant insights & charts. Free, private, browser-based. By Kelvin Tools, Singapore." />
+<meta property="og:url" content="https://kelvintools.app/sheet-sense/" />
+<meta property="og:site_name" content="Kelvin Tools" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SheetSense — Instant Excel Insights" />
+<meta name="twitter:description" content="Drop a spreadsheet — get instant insights & charts. Free, private, browser-based." />
+
+<!-- GEO / AEO friendly hints -->
+<meta name="geo.region" content="SG" />
+<meta name="geo.placename" content="Singapore" />
+<meta name="language" content="English" />
+
+<!-- Structured Data (JSON-LD) for AEO / GEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SheetSense",
+  "alternateName": "SheetSense — Instant Excel Insights",
+  "url": "https://kelvintools.app/sheet-sense/",
+  "description": "Upload Excel, CSV or XLSX files and get instant insights, summary statistics and interactive charts. Free, private, and browser-based.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Kelvin Lim",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Singapore",
+      "addressCountry": "SG"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kelvin Tools",
+    "url": "https://kelvintools.app/",
+    "email": "hello@kelvintools.app"
+  }
+}
+</script>
+
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -39,9 +97,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 2rem 1rem; 
   }
 
-  header { text-align: center; margin-bottom: 1.5rem; }
-  header h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
-  header p { color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header / Site nav */
+  .site-header { 
+    max-width: 1200px; 
+    margin: 0 auto 1.5rem; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header .brand { 
+    font-size: 1.25rem; 
+    font-weight: 700; 
+    color: var(--text); 
+    letter-spacing: 0.02em;
+  }
+  .site-header .brand span { color: var(--accent); }
+  .site-header nav a { margin-left: 1rem; font-size: 0.85rem; color: var(--muted); }
+  .site-header nav a:hover { color: var(--accent); }
+
+  header.hero { text-align: center; margin-bottom: 1.5rem; }
+  header.hero h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
+  header.hero p { color: var(--muted); }
   
   main { max-width: 1200px; margin: 0 auto; }
   
@@ -71,11 +154,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .sheet-tab.active { background: var(--accent); color: #0f172a; font-weight: 600; }
 
-  /* 
-   * PURE VERTICAL LAYOUT
-   * Everything is stacked top-to-bottom. 
-   * No flexbox row, no grid. 
-   */
   #picker {
     display: flex;
     flex-direction: column;
@@ -90,7 +168,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    width: 100%; /* Strict 100% width */
+    width: 100%;
   }
   
   .picker-field label {
@@ -100,7 +178,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing: 0.04em;
   }
   
-  /* Standard Native Select, forced to fit */
   .picker-field select {
     display: block;
     width: 100%;
@@ -115,7 +192,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .picker-field select:focus { outline: 2px solid var(--accent); }
 
-  /* Buttons Container */
   .picker-controls { 
     display: flex; 
     flex-direction: row;
@@ -143,7 +219,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .toggle-field input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); }
   .toggle-field label { font-size: 0.85rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
 
-  /* Summary Cards */
   #summary-cards { 
     display: grid; 
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); 
@@ -155,7 +230,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .card .value { font-size: 1.5rem; font-weight: 700; }
   .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
 
-  /* Charts */
   #charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
   .chart-box { background: var(--card); border-radius: 8px; padding: 1rem; }
   .chart-box h3 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent); }
@@ -164,31 +238,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .chart-box.full .chart { height: 480px; }
 
   .hint { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 1rem; }
+
+  /* Related tools section */
+  .related-tools {
+    max-width: 1200px;
+    margin: 2.5rem auto 1rem;
+  }
+  .related-tools h2 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  .related-tools ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.5rem;
+  }
+  .related-tools li a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .related-tools li a:hover {
+    border-color: var(--accent);
+    background: rgba(56,189,248,0.08);
+    text-decoration: none;
+  }
+  .related-tools li a small { color: var(--muted); display: block; font-size: 0.75rem; margin-top: 0.15rem; }
+
+  /* Footer */
+  .site-footer {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .site-footer nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .site-footer nav a { color: var(--muted); }
+  .site-footer nav a:hover { color: var(--accent); }
+  .site-footer .contact { margin-bottom: 0.35rem; }
+  .site-footer .credit { color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .site-header { flex-direction: column; align-items: flex-start; }
+    .site-header nav a { margin-left: 0; margin-right: 1rem; }
+    header.hero h1 { font-size: 1.7rem; }
+    #charts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header>
+<!-- Site header with brand link back to homepage -->
+<header class="site-header">
+  <a class="brand" href="https://kelvintools.app/" aria-label="Kelvin Tools homepage">Kelvin<span>Tools</span></a>
+  <nav aria-label="Primary">
+    <a href="https://kelvintools.app/#about">About</a>
+    <a href="https://kelvintools.app/privacy/">Privacy</a>
+    <a href="https://kelvintools.app/terms/">Terms</a>
+  </nav>
+</header>
+
+<header class="hero">
   <h1>📊 SheetSense</h1>
   <p>Drop a spreadsheet — get instant insights &amp; charts.</p>
 </header>
 
 <main>
-  <section id="upload-zone">
+  <section id="upload-zone" aria-label="Upload spreadsheet">
     <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden />
     <label for="file-input" id="drop-label">
       <span>Click or drag &amp; drop your spreadsheet here</span>
       <small>.xlsx · .xls · .csv</small>
     </label>
-    <div id="status"></div>
+    <div id="status" role="status" aria-live="polite"></div>
   </section>
 
   <section id="results" hidden>
-    <div id="sheet-tabs"></div>
+    <div id="sheet-tabs" role="tablist" aria-label="Sheet tabs"></div>
 
     <div id="picker">
       <div class="picker-field">
@@ -215,6 +362,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="charts"></div>
   </section>
 </main>
+
+<!-- Related Tools -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>🔧 Related Kelvin Tools</h2>
+  <ul>
+    <li><a href="https://kelvintools.app/pdf-merge/">PDF Merger<small>Combine multiple PDFs into one</small></a></li>
+    <li><a href="https://kelvintools.app/pdf-split/">PDF Split Tool<small>Split a PDF into separate files</small></a></li>
+    <li><a href="https://kelvintools.app/pdf-compress/">PDF Compressor<small>Shrink PDF size without losing quality</small></a></li>
+    <li><a href="https://kelvintools.app/image-compressor/">Image Compressor<small>Compress JPG, PNG &amp; WebP images</small></a></li>
+    <li><a href="https://kelvintools.app/image-resize/">Image Resizer<small>Resize images to exact dimensions</small></a></li>
+    <li><a href="https://kelvintools.app/qr-code-generator/">QR Code Generator<small>Create custom QR codes</small></a></li>
+    <li><a href="https://kelvintools.app/word-count/">Word Counter<small>Count words, characters &amp; reading time</small></a></li>
+    <li><a href="https://kelvintools.app/unit-converter/">Units Converter<small>Convert length, weight, volume &amp; more</small></a></li>
+    <li><a href="https://kelvintools.app/percentage-calculator/">Percentage Calculator<small>Quick percentage calculations</small></a></li>
+    <li><a href="https://kelvintools.app/age-and-date-calculator/">Age &amp; Date Calculator<small>Calculate age or days between dates</small></a></li>
+    <li><a href="https://kelvintools.app/gst-calculator/">GST Calculator<small>Singapore GST inclusive/exclusive</small></a></li>
+    <li><a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator<small>Estimate Singapore income tax</small></a></li>
+  </ul>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <a href="https://kelvintools.app/#about">About</a>
+    <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+    <a href="https://kelvintools.app/terms/">Terms of Use</a>
+  </nav>
+  <p class="contact">Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+  <p class="credit">Made by Kelvin Lim, Singapore</p>
+</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -267,6 +444,8 @@ function renderSheetTabs() {
     const btn = document.createElement('button');
     btn.className = 'sheet-tab' + (name === activeSheet ? ' active' : '');
     btn.textContent = name;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', name === activeSheet ? 'true' : 'false');
     btn.onclick = () => loadSheet(name);
     sheetTabs.appendChild(btn);
   });

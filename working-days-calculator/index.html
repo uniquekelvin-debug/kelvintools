@@ -6,12 +6,103 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🇸🇬 Singapore Working Days Calculator</title>
+
+    <!-- SEO / GEO / AEO Meta -->
+    <title>Singapore Working Days Calculator | Add Working Days & Skip PH (2025–2027)</title>
+    <meta name="description" content="Free Singapore working days calculator. Add working days to any start date and get the deadline — weekends and MOM gazetted public holidays (2025, 2026, 2027) are automatically skipped.">
+    <meta name="keywords" content="Singapore working days calculator, add working days Singapore, business days calculator Singapore, MOM public holidays, deadline calculator, working day counter, Singapore public holidays 2025 2026 2027">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://kelvintools.app/working-days-calculator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kelvintools">
+    <meta property="og:title" content="Singapore Working Days Calculator | Add Working Days & Skip PH (2025–2027)">
+    <meta property="og:description" content="Add working days to any date and get the deadline instantly. Weekends and Singapore MOM public holidays (2025–2027) are automatically excluded.">
+    <meta property="og:url" content="https://kelvintools.app/working-days-calculator/">
+    <meta property="og:locale" content="en_SG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Singapore Working Days Calculator">
+    <meta name="twitter:description" content="Add working days to any date and get the deadline. Weekends and Singapore public holidays (2025–2027) are automatically skipped.">
+
+    <!-- JSON-LD Structured Data: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Singapore Working Days Calculator",
+      "url": "https://kelvintools.app/working-days-calculator/",
+      "description": "Add working days to any start date and get the deadline — weekends and Singapore MOM gazetted public holidays (2025, 2026, 2027) are automatically skipped.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SGD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "SG",
+          "addressLocality": "Singapore"
+        }
+      }
+    }
+    </script>
+
+    <!-- JSON-LD Structured Data: FAQPage (AEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate working days in Singapore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter a start date and the number of working days to add. The calculator advances day by day, skipping Saturdays, Sundays, and MOM gazetted Singapore public holidays, then returns the resulting deadline date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which public holidays are excluded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator uses MOM gazetted Singapore public holidays for 2025, 2026, and 2027, including observed/substitute holidays. Weekends (Saturday and Sunday) are also excluded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the start date counted as a working day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The start date is not counted. The calculator moves forward from the next day and counts only valid working days (excluding weekends and public holidays). If you enter 0 days, the deadline is the start date itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this Singapore working days calculator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The calculator is completely free to use and runs entirely in your browser. No data is sent to a server."
+          }
+        }
+      ]
+    }
+    </script>
+
     <style>
         * {
             box-sizing: border-box;
@@ -24,10 +115,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background: #f5f7fb;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            padding: 1rem;
+            padding: 0;
             margin: 0;
+        }
+
+        /* Header */
+        .site-header {
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #e6ecf4;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 20, 40, 0.04);
+        }
+
+        .site-header a.brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b1e33;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .site-header a.brand:hover {
+            color: #e03a3a;
+        }
+
+        .site-header .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e03a3a;
+            display: inline-block;
+        }
+
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+            width: 100%;
         }
 
         .card {
@@ -263,62 +398,189 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             margin-left: 8px;
         }
 
+        /* Related tools section */
+        .related-tools {
+            max-width: 700px;
+            width: 100%;
+            margin: 2.2rem auto 1rem;
+            padding: 0 0.5rem;
+        }
+
+        .related-tools h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b1e33;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .related-tools li a {
+            display: inline-block;
+            background: #ffffff;
+            border: 1px solid #e0e8f2;
+            color: #1a3049;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 20, 40, 0.03);
+        }
+
+        .related-tools li a:hover {
+            background: #e03a3a;
+            color: #ffffff;
+            border-color: #e03a3a;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .site-footer {
+            width: 100%;
+            background: #0b1e33;
+            color: #c7d4e3;
+            margin-top: auto;
+            padding: 2.2rem 1.5rem 1.8rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .site-footer a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            transition: 0.15s;
+        }
+
+        .site-footer a:hover {
+            color: #ffb3b3;
+            border-color: #ffb3b3;
+        }
+
+        .site-footer .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .site-footer .footer-meta {
+            font-size: 0.82rem;
+            color: #8fa4bb;
+            line-height: 1.7;
+        }
+
+        .site-footer .footer-meta a {
+            color: #b8c9dc;
+        }
+
         @media (max-width: 480px) {
             .card { padding: 1.5rem 1.2rem; }
             h1 { font-size: 1.5rem; }
             .result-date { font-size: 1.6rem; }
             button { padding: 0.85rem 1.5rem; font-size: 1rem; }
             .actions { flex-direction: column; }
+            .site-header { padding: 0.8rem 1rem; }
         }
     </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    <div class="card">
-        <h1>
-            <span>🇸🇬</span> Working Days
-        </h1>
-        <div class="subhead">
-            Enter a start date and a number of days to find the deadline — weekends and Singapore public holidays are skipped.
-        </div>
+    <!-- Header -->
+    <header class="site-header">
+        <a class="brand" href="https://kelvintools.app/">
+            <span class="brand-dot"></span> Kelvintools
+        </a>
+    </header>
 
-        <div class="row">
-            <div class="input-group">
-                <label><i>📅</i> Start date</label>
-                <input type="date" id="startDate" value="2026-01-01">
+    <!-- Main content -->
+    <main class="main-wrapper">
+        <div class="card">
+            <h1>
+                <span>🇸🇬</span> Working Days
+            </h1>
+            <div class="subhead">
+                Enter a start date and a number of days to find the deadline — weekends and Singapore public holidays are skipped.
             </div>
-            <div class="input-group">
-                <label><i>🔢</i> Working days to add</label>
-                <input type="number" id="daysToAdd" value="5" min="0" step="1" placeholder="e.g. 10">
+
+            <div class="row">
+                <div class="input-group">
+                    <label><i>📅</i> Start date</label>
+                    <input type="date" id="startDate" value="2026-01-01">
+                </div>
+                <div class="input-group">
+                    <label><i>🔢</i> Working days to add</label>
+                    <input type="number" id="daysToAdd" value="5" min="0" step="1" placeholder="e.g. 10">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="calcBtn">
+                    <span>⏱️</span> Calculate deadline
+                </button>
+                <button class="secondary" id="resetBtn">
+                    <span>↻</span> Reset
+                </button>
+            </div>
+
+            <div id="resultContainer" class="result-card" style="display: none;">
+                <div class="result-label">📌 Deadline (working days only)</div>
+                <div class="result-date" id="resultDate">—</div>
+                <div class="result-detail" id="resultDetail"></div>
+            </div>
+
+            <div id="errorContainer" class="error-msg" style="display: none;"></div>
+
+            <div class="holiday-note">
+                <i>🗓️</i> Holidays included: MOM gazetted public holidays for 2025, 2026 & 2027.<br>
+                <span style="font-size:0.78rem; margin-top:4px;">Weekends (Sat & Sun) are automatically excluded. Substitute holidays (observed) are included as public holidays.</span>
             </div>
         </div>
+    </main>
 
-        <div class="actions">
-            <button id="calcBtn">
-                <span>⏱️</span> Calculate deadline
-            </button>
-            <button class="secondary" id="resetBtn">
-                <span>↻</span> Reset
-            </button>
+    <!-- Related tools -->
+    <section class="related-tools" aria-labelledby="related-tools-heading">
+        <h2 id="related-tools-heading">🔗 Related tools you may find useful</h2>
+        <ul>
+            <li><a href="https://kelvintools.app/public-holidays-planner/">Public Holidays Planner</a></li>
+            <li><a href="https://kelvintools.app/leave-and-overtime-calculator/">Leave and Overtime Calculator</a></li>
+            <li><a href="https://kelvintools.app/age-and-date-calculator/">Age &amp; Date Calculator</a></li>
+            <li><a href="https://kelvintools.app/timezone-converter/">Time Zone Converter</a></li>
+            <li><a href="https://kelvintools.app/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li>
+            <li><a href="https://kelvintools.app/gst-calculator/">GST Calculator</a></li>
+            <li><a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator</a></li>
+            <li><a href="https://kelvintools.app/percentage-calculator/">Percentage Calculator</a></li>
+            <li><a href="https://kelvintools.app/word-count/">Word Counter</a></li>
+            <li><a href="https://kelvintools.app/pomodoro-study-timer/">Pomodoro Study Timer</a></li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy</a>
+            <a href="https://kelvintools.app/terms/">Terms</a>
+            <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
         </div>
-
-        <div id="resultContainer" class="result-card" style="display: none;">
-            <div class="result-label">📌 Deadline (working days only)</div>
-            <div class="result-date" id="resultDate">—</div>
-            <div class="result-detail" id="resultDetail"></div>
+        <div class="footer-meta">
+            Made by Kelvin Lim, Singapore<br>
+            &copy; <span id="footerYear">2026</span> Kelvintools. All rights reserved.
         </div>
-
-        <div id="errorContainer" class="error-msg" style="display: none;"></div>
-
-        <div class="holiday-note">
-            <i>🗓️</i> Holidays included: MOM gazetted public holidays for 2025, 2026 & 2027.<br>
-            <span style="font-size:0.78rem; margin-top:4px;">Weekends (Sat & Sun) are automatically excluded. Substitute holidays (observed) are included as public holidays.</span>
-        </div>
-    </div>
+    </footer>
 
     <script>
         (function() {
@@ -366,7 +628,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 '2027-05-17', // Hari Raya Haji
                 '2027-05-20', // Vesak Day
                 '2027-08-09', // National Day
-                '2027-10-28', // Deepavali (from MOM 2027 list, KKday reference)
+                '2027-10-28', // Deepavali (from MOM 2027 list)
                 '2027-12-25'  // Christmas Day
             ]);
 
@@ -395,9 +657,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             function addWorkingDays(startDate, daysToAdd) {
                 if (daysToAdd < 0) throw new Error('Number of days must be zero or positive.');
                 if (daysToAdd === 0) {
-                    // If zero days, return the next working day (if start is working day, return same? typically deadline = start itself.
-                    // For simplicity, if 0 days, return start date (no advance). But we'll show start date.
-                    // However the request says "Enter a start date and a number of days to find the deadline" — 0 days means deadline = start.
                     return new Date(startDate);
                 }
 
@@ -437,7 +696,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const resultDetailEl = document.getElementById('resultDetail');
             const errorContainer = document.getElementById('errorContainer');
 
-            // Set default start date to today (or a fixed date for demo)
+            // Set default start date to today
             const today = new Date();
             const defaultDate = formatYMD(today);
             startDateInput.value = defaultDate;
@@ -523,12 +782,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 }
             });
 
-            // Optional: clear result when inputs change (avoid stale result)
+            // Clear result when inputs change (avoid stale result)
             startDateInput.addEventListener('change', clearResult);
             daysToAddInput.addEventListener('input', clearResult);
 
-            // Initial calculation on page load (optional)
-            // calculate();
+            // Update footer year
+            const footerYear = document.getElementById('footerYear');
+            if (footerYear) {
+                footerYear.textContent = new Date().getFullYear();
+            }
         })();
     </script>
 </body>

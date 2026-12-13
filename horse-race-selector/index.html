@@ -1,17 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager (new tag GTM-N49NS3L8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Horse Race Selector</title>
+
+  <!-- SEO -->
+  <title>Horse Race Selector — Random Team Picker & Ranking Tool | KelvinTools</title>
+  <meta name="description" content="Free Horse Race Selector — pick the number of teams and let the horses race to generate a random full ranking. Fun random team picker for classrooms, games, and group activities. Made by Kelvin Lim, Singapore." />
+  <meta name="keywords" content="horse race selector, random team picker, random ranking generator, team selector, classroom random picker, random name picker, KelvinTools" />
+  <meta name="author" content="Kelvin Lim" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kelvintools.app/horse-race-selector/" />
+
+  <!-- GEO (Generative Engine Optimization) -->
+  <meta name="geo.region" content="SG" />
+  <meta name="geo.placename" content="Singapore" />
+
+  <!-- AEO (Answer Engine Optimization) -->
+  <meta name="ai-content-declaration" content="human-authored" />
+  <meta name="abstract" content="A free online Horse Race Selector tool that randomly ranks a chosen number of teams via an animated horse race. Ideal for random team picking, classroom activities, and group games." />
+  <meta name="topic" content="Random Team Picker, Horse Race Selector, Online Random Ranking Tool" />
+  <meta name="summary" content="Enter the number of teams (2–20), press Start Race, and watch animated horses race to produce a random full ranking. Simple, free, and browser-based." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Horse Race Selector — Random Team Picker & Ranking Tool" />
+  <meta property="og:description" content="Pick the number of teams and let the horses race to determine the full ranking. Free random team picker by KelvinTools." />
+  <meta property="og:url" content="https://kelvintools.app/horse-race-selector/" />
+  <meta property="og:site_name" content="KelvinTools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Horse Race Selector — Random Team Picker & Ranking Tool" />
+  <meta name="twitter:description" content="Pick the number of teams and let the horses race to determine the full ranking. Free random team picker by KelvinTools." />
+
+  <!-- Structured Data (JSON-LD) for SEO/AEO/GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Horse Race Selector",
+        "url": "https://kelvintools.app/horse-race-selector/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "A free online Horse Race Selector tool that randomly ranks a chosen number of teams via an animated horse race. Ideal for random team picking, classroom activities, and group games.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Kelvin Lim",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "SG"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Horse Race Selector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Horse Race Selector is a free online tool that randomly ranks a chosen number of teams by simulating an animated horse race. Enter the number of teams (2–20), press Start Race, and watch the horses race to produce a full random ranking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use the Horse Race Selector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set the number of teams (between 2 and 20), click Start Race, and the horses will race across the track. The finishing order is displayed as the final ranking, complete with medals for the top three."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Horse Race Selector free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the Horse Race Selector is completely free to use and runs entirely in your browser. No sign-up or download is required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -24,11 +114,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(180deg, #b8e0c8 0%, #e8f6ec 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 16px;
     }
 
+    /* ---------- Header ---------- */
+    .site-header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 8px 20px;
+    }
+
+    .site-header a.brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1f5c3a;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .site-header a.brand:hover {
+      color: #24724a;
+    }
+
+    .site-header nav a {
+      color: #2f8f5b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .site-header nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Main App ---------- */
     .app {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
@@ -287,13 +412,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-size: 0.9rem;
       padding: 20px 0;
     }
+
+    /* ---------- Recommendations ---------- */
+    .recommendations {
+      max-width: 960px;
+      width: 100%;
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(0, 70, 30, 0.12);
+    }
+
+    .recommendations h2 {
+      font-size: 1.2rem;
+      color: #1f5c3a;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .recommendations ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      padding: 0;
+    }
+
+    .recommendations li a {
+      display: block;
+      padding: 10px 14px;
+      background: #f2faf5;
+      border-radius: 12px;
+      color: #1f5c3a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .recommendations li a:hover {
+      background: #d3ecd9;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      max-width: 960px;
+      width: 100%;
+      margin-top: 28px;
+      padding: 20px 8px 32px;
+      text-align: center;
+      color: #3d7a5a;
+      font-size: 0.9rem;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    .site-footer .footer-links a {
+      color: #2f8f5b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-top: 6px;
+    }
+
+    .site-footer .footer-meta a {
+      color: #2f8f5b;
+      text-decoration: none;
+    }
+
+    .site-footer .footer-meta a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="https://kelvintools.app/">KelvinTools</a>
+    <nav>
+      <a href="https://kelvintools.app/">Home</a>
+    </nav>
+  </header>
 
   <div class="app">
     <h1>
@@ -319,6 +542,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol id="resultList"></ol>
     </div>
   </div>
+
+  <!-- Recommendations -->
+  <section class="recommendations" aria-labelledby="rec-heading">
+    <h2 id="rec-heading">Related Tools You May Like</h2>
+    <ul>
+      <li><a href="https://kelvintools.app/random-name-picker/">Random Name Picker</a></li>
+      <li><a href="https://kelvintools.app/random-team-maker/">Random Team Maker</a></li>
+      <li><a href="https://kelvintools.app/spin-the-wheel/">Spin the Wheel</a></li>
+      <li><a href="https://kelvintools.app/group-maker/">Group Maker</a></li>
+      <li><a href="https://kelvintools.app/duck-race-selector/">Duck Race Selector</a></li>
+      <li><a href="https://kelvintools.app/tortoise-race-selector/">Tortoise Race Selector</a></li>
+      <li><a href="https://kelvintools.app/rabbit-race/">Rabbit Race Selector</a></li>
+      <li><a href="https://kelvintools.app/bingo-card-generator/">Bingo Card Generator</a></li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </div>
+    <div class="footer-meta">
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+      <span>Made by Kelvin Lim, Singapore</span>
+    </div>
+  </footer>
 
   <!-- Reusable racehorse SVG facing RIGHT -->
   <svg width="0" height="0" style="position:absolute">

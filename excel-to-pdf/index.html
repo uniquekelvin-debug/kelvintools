@@ -6,12 +6,73 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Excel to PDF · Cloudflare Pages</title>
+  <title>Excel to PDF Converter — Free Online Tool | KelvinTools</title>
+  <meta name="description" content="Convert Excel (.xlsx, .xls, .csv) files to clean PDF documents instantly in your browser. Free, private, and no upload needed. Works on any device.">
+  <meta name="keywords" content="excel to pdf, xlsx to pdf, xls to pdf, csv to pdf, spreadsheet to pdf, convert excel to pdf, free pdf converter">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/excel-to-pdf/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Excel to PDF Converter — Free Online Tool | KelvinTools">
+  <meta property="og:description" content="Convert Excel (.xlsx, .xls, .csv) files to clean PDF documents instantly in your browser. Free, private, and no upload needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/excel-to-pdf/">
+  <meta property="og:site_name" content="KelvinTools">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Excel to PDF Converter — Free Online Tool | KelvinTools">
+  <meta name="twitter:description" content="Convert Excel (.xlsx, .xls, .csv) files to clean PDF documents instantly in your browser.">
+  
+  <!-- GEO / AEO structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Excel to PDF Converter",
+    "url": "https://kelvintools.app/excel-to-pdf/",
+    "description": "Convert Excel (.xlsx, .xls, .csv) files to clean PDF documents instantly in your browser. Free, private, and no upload needed.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Excel to PDF",
+          "item": "https://kelvintools.app/excel-to-pdf/"
+        }
+      ]
+    }
+  }
+  </script>
+
   <!-- PDF-lib and SheetJS from CDN -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -26,9 +87,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      padding: 0 1.5rem 1.5rem;
+    }
+    .site-header {
+      width: 100%;
+      max-width: 800px;
+      padding: 1.25rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .site-header a {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .site-header a:hover {
+      color: #2563eb;
+    }
+    .site-header .logo-icon {
+      font-size: 1.4rem;
     }
     .card {
       background: white;
@@ -157,16 +242,83 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-left-color: #3b82f6;
       color: #1e3a8a;
     }
-    .footer {
-      font-size: 0.8rem;
-      color: #64748b;
-      text-align: center;
-      margin-top: 2rem;
+
+    /* Recommendations */
+    .recommendations {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
     }
-    .footer a {
+    .recommendations h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+    .rec-grid a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: #1e293b;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .rec-grid a:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 800px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links a {
       color: #3b82f6;
       text-decoration: none;
     }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .footer-left a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+    .footer-left a:hover {
+      text-decoration: underline;
+    }
+
     .hidden {
       display: none;
     }
@@ -180,9 +332,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-header">
+    <a href="https://kelvintools.app/">
+      <span class="logo-icon">🧰</span> KelvinTools
+    </a>
+  </header>
 
   <div class="card">
     <h1>
@@ -215,10 +373,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       Ready. Select an Excel file to begin.
     </div>
 
-    <div class="footer">
-      <span>⚡ Powered by SheetJS & PDF-Lib · runs locally</span>
+    <!-- Recommendations -->
+    <div class="recommendations">
+      <h2>🔗 Related Tools</h2>
+      <div class="rec-grid">
+        <a href="https://kelvintools.app/pdf-to-excel/">📄 → 📊 PDF to Excel</a>
+        <a href="https://kelvintools.app/word-to-pdf/">📝 → 📄 Word to PDF</a>
+        <a href="https://kelvintools.app/pdf-merge/">🔗 PDF Merger</a>
+        <a href="https://kelvintools.app/pdf-compress/">🗜️ PDF Compressor</a>
+        <a href="https://kelvintools.app/pdf-split/">✂️ PDF Split Tool</a>
+        <a href="https://kelvintools.app/image-compressor/">🖼️ Image Compressor</a>
+      </div>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>© 2025 KelvinTools · <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
+      <span>Made by Kelvin Lim, Singapore</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+  </footer>
 
   <script>
     (function() {

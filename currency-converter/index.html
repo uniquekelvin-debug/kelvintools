@@ -322,12 +322,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </header>
 
     <div class="tabs">
-      <button class="tab active" data-tab="units">Units</button>
-      <button class="tab" data-tab="currency">Currency</button>
+      <button class="tab" data-tab="units">Units</button>
+      <button class="tab active" data-tab="currency" aria-selected="true">Currency</button>
     </div>
 
     <!-- UNITS PANEL -->
-    <div id="units" class="panel active">
+    <div id="units" class="panel">
       <div class="card">
         <div class="category-pills" id="categoryPills"></div>
 
@@ -356,7 +356,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <!-- CURRENCY PANEL -->
-    <div id="currency" class="panel">
+    <div id="currency" class="panel active">
       <div class="card">
         <div class="form-group">
           <label for="currencyAmount">Amount</label>

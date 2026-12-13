@@ -6,12 +6,96 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🇸🇬 Singapore Income Tax Calculator</title>
+  <title>Singapore Income Tax Calculator (YA 2024/2025) — Free SG Tax Estimator | Kelvintools</title>
+  <meta name="description" content="Free Singapore income tax calculator for YA 2024/2025. Estimate your chargeable income, personal reliefs, and progressive resident tax rates instantly. Made by Kelvin Lim, Singapore.">
+  <meta name="keywords" content="Singapore income tax calculator, SG tax calculator, YA 2024/2025, personal reliefs, chargeable income, progressive tax rates, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/income-tax-calculator/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Singapore Income Tax Calculator (YA 2024/2025) — Free SG Tax Estimator">
+  <meta property="og:description" content="Estimate your Singapore income tax with progressive resident rates, personal reliefs, and chargeable income. Free tool by Kelvintools.">
+  <meta property="og:url" content="https://kelvintools.app/income-tax-calculator/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Singapore Income Tax Calculator (YA 2024/2025)">
+  <meta name="twitter:description" content="Free SG income tax estimator with progressive rates and personal reliefs. By Kelvintools.">
+
+  <!-- JSON-LD Structured Data (SEO / AEO / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Singapore Income Tax Calculator",
+    "url": "https://kelvintools.app/income-tax-calculator/",
+    "description": "Free Singapore income tax calculator for YA 2024/2025. Estimate chargeable income, personal reliefs, and progressive resident tax rates.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore",
+        "addressCountry": "SG"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Singapore"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Singapore income tax calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Singapore resident income tax is calculated on chargeable income (annual income minus personal reliefs) using progressive rates from 0% to 24% for YA 2024/2025. The first S$20,000 is taxed at 0%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are personal reliefs in Singapore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Personal reliefs include CPF contributions, earned income relief, NSman relief, course fees relief, parent/child relief, and more. These reduce your chargeable income and therefore your tax payable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this Singapore tax calculator accurate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator provides an estimate based on YA 2024/2025 progressive resident rates. Actual tax may vary depending on your specific reliefs, rebates, and IRAS assessment."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -23,10 +107,75 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      justify-content: flex-start;
+      padding: 0;
       margin: 0;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #d0e0ee;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header a.brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0b2e4a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-header a.brand:hover {
+      color: #1f5f8b;
+    }
+
+    .site-header .brand-mark {
+      background: #1f5f8b;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .site-header nav a {
+      color: #2b4d6a;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 1.2rem;
+    }
+
+    .site-header nav a:hover {
+      color: #0e4166;
+      text-decoration: underline;
+    }
+
+    /* Main container */
+    .page-wrap {
+      width: 100%;
+      max-width: 720px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
     }
 
     .calculator-card {
@@ -291,6 +440,116 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       transform: scale(0.98);
     }
 
+    /* Related tools section */
+    .related-tools {
+      width: 100%;
+      max-width: 600px;
+      margin: 2rem 0 1rem 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    .related-tools h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0b2e4a;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 2px solid #cfdfed;
+      padding-bottom: 0.6rem;
+    }
+
+    .related-tools ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+    }
+
+    .related-tools li a {
+      color: #1f5f8b;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      padding: 0.35rem 0;
+      transition: color 0.15s;
+    }
+
+    .related-tools li a:hover {
+      color: #0e4166;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 540px) {
+      .related-tools ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      background: #0b2e4a;
+      color: #cfe0ee;
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .site-footer .footer-links a {
+      color: #a8c8e0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-footer .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-contact {
+      color: #a8c8e0;
+    }
+
+    .site-footer .footer-contact a {
+      color: #ffdf8c;
+      text-decoration: none;
+    }
+
+    .site-footer .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-copy {
+      font-size: 0.78rem;
+      color: #7fa3c0;
+      border-top: 1px solid #1e4a6e;
+      padding-top: 1rem;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 0.5rem;
+    }
+
     @media (max-width: 480px) {
       .calculator-card {
         padding: 1.5rem;
@@ -302,82 +561,133 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .big-tax .value {
         font-size: 1.7rem;
       }
+      .site-header nav a {
+        margin-left: 0.7rem;
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="calculator-card" role="main">
-    <h1>
-      <span>🇸🇬</span> SG Tax Calculator
-    </h1>
-    <div class="subhead">
-      <span>YA 2024/2025</span> Progressive resident rates
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="brand" aria-label="Kelvintools home">
+      <span class="brand-mark">K</span> Kelvintools
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <div class="page-wrap">
+    <div class="calculator-card" role="main">
+      <h1>
+        <span>🇸🇬</span> SG Tax Calculator
+      </h1>
+      <div class="subhead">
+        <span>YA 2024/2025</span> Progressive resident rates
+      </div>
+
+      <!-- Annual income input -->
+      <div class="input-group">
+        <label for="income">
+          <i>💰</i> Annual income
+        </label>
+        <div class="input-wrapper">
+          <span class="currency-symbol">S$</span>
+          <input type="number" id="income" value="60000" min="0" step="1000" placeholder="0" aria-label="Annual income in Singapore dollars">
+        </div>
+        <span class="hint">Total employment / trade income before reliefs</span>
+      </div>
+
+      <!-- Reliefs input -->
+      <div class="input-group">
+        <label for="reliefs">
+          <i>📋</i> Personal reliefs
+        </label>
+        <div class="input-wrapper">
+          <span class="currency-symbol">S$</span>
+          <input type="number" id="reliefs" value="0" min="0" step="1000" placeholder="0" aria-label="Total personal reliefs in Singapore dollars">
+        </div>
+        <div class="relief-hint">
+          <span>CPF</span>
+          <span>Earned income</span>
+          <span>NSman</span>
+          <span>Course fees</span>
+          <span>Parent / child</span>
+        </div>
+      </div>
+
+      <!-- Result section (dynamically updated) -->
+      <div class="result-area" id="resultArea">
+        <div class="result-row">
+          <span class="label">Chargeable income</span>
+          <span class="value" id="chargeableDisplay">S$ 60,000</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Tax before rebate</span>
+          <span class="value" id="taxBeforeRebateDisplay">S$ 2,200.00</span>
+        </div>
+        <div class="big-tax">
+          <span class="label">Estimated tax payable</span>
+          <span class="value" id="finalTaxDisplay"><span>S$</span>2,200.00</span>
+        </div>
+      </div>
+
+      <button id="calculateBtn" aria-label="Calculate income tax">
+        <span>🧮</span> Calculate tax
+      </button>
+
+      <div class="disclaimer">
+        <strong>⚡ Singapore resident tax rates (YA 2024/2025)</strong><br>
+        Based on progressive rates: 0% – 24%. Reliefs reduce chargeable income.<br>
+        This calculator provides an estimate only. Actual tax may vary.
+      </div>
     </div>
 
-    <!-- Annual income input -->
-    <div class="input-group">
-      <label for="income">
-        <i>💰</i> Annual income
-      </label>
-      <div class="input-wrapper">
-        <span class="currency-symbol">S$</span>
-        <input type="number" id="income" value="60000" min="0" step="1000" placeholder="0" aria-label="Annual income in Singapore dollars">
-      </div>
-      <span class="hint">Total employment / trade income before reliefs</span>
-    </div>
-
-    <!-- Reliefs input -->
-    <div class="input-group">
-      <label for="reliefs">
-        <i>📋</i> Personal reliefs
-      </label>
-      <div class="input-wrapper">
-        <span class="currency-symbol">S$</span>
-        <input type="number" id="reliefs" value="0" min="0" step="1000" placeholder="0" aria-label="Total personal reliefs in Singapore dollars">
-      </div>
-      <div class="relief-hint">
-        <span>CPF</span>
-        <span>Earned income</span>
-        <span>NSman</span>
-        <span>Course fees</span>
-        <span>Parent / child</span>
-      </div>
-    </div>
-
-    <!-- Result section (dynamically updated) -->
-    <div class="result-area" id="resultArea">
-      <div class="result-row">
-        <span class="label">Chargeable income</span>
-        <span class="value" id="chargeableDisplay">S$ 60,000</span>
-      </div>
-      <div class="result-row">
-        <span class="label">Tax before rebate</span>
-        <span class="value" id="taxBeforeRebateDisplay">S$ 2,200.00</span>
-      </div>
-      <div class="big-tax">
-        <span class="label">Estimated tax payable</span>
-        <span class="value" id="finalTaxDisplay"><span>S$</span>2,200.00</span>
-      </div>
-    </div>
-
-    <button id="calculateBtn" aria-label="Calculate income tax">
-      <span>🧮</span> Calculate tax
-    </button>
-
-    <div class="disclaimer">
-      <strong>⚡ Singapore resident tax rates (YA 2024/2025)</strong><br>
-      Based on progressive rates: 0% – 24%. Reliefs reduce chargeable income.<br>
-      This calculator provides an estimate only. Actual tax may vary.
-    </div>
+    <!-- Related tools -->
+    <section class="related-tools" aria-label="Related tools">
+      <h2>🔗 Related Tools</h2>
+      <ul>
+        <li><a href="https://kelvintools.app/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li>
+        <li><a href="https://kelvintools.app/gst-calculator/">GST Calculator</a></li>
+        <li><a href="https://kelvintools.app/hdb-loan-calculator/">HDB Loan Calculator</a></li>
+        <li><a href="https://kelvintools.app/condo-loan-calculator/">Condo Loan Calculator</a></li>
+        <li><a href="https://kelvintools.app/stamp-duty-calculator/">Stamp Duty Calculator</a></li>
+        <li><a href="https://kelvintools.app/currency-converter/">Currency Converter</a></li>
+        <li><a href="https://kelvintools.app/salary-raise/">Salary &amp; Bonus Calculator</a></li>
+        <li><a href="https://kelvintools.app/rental-yield-calculator/">Rental Yield Calculator</a></li>
+      </ul>
+    </section>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <div class="footer-contact">
+      📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-copy">
+      Made by Kelvin Lim, Singapore · © <span id="year"></span> Kelvintools
+    </div>
+  </footer>
 
   <script>
     (function() {
+      // Set footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
       // DOM elements
       const incomeInput = document.getElementById('income');
       const reliefsInput = document.getElementById('reliefs');
@@ -387,37 +697,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const calculateBtn = document.getElementById('calculateBtn');
 
       // Singapore resident income tax brackets for YA 2024/2025
-      // Each bracket: [upper bound (inclusive), marginal rate]
-      // First S$20,000 taxed at 0%
       const TAX_BRACKETS = [
         { limit: 20000, rate: 0.0 },
-        { limit: 30000, rate: 0.02 },   // 20k - 30k
-        { limit: 40000, rate: 0.035 },  // 30k - 40k
-        { limit: 80000, rate: 0.07 },   // 40k - 80k
-        { limit: 120000, rate: 0.115 }, // 80k - 120k
-        { limit: 160000, rate: 0.15 },  // 120k - 160k
-        { limit: 200000, rate: 0.18 },  // 160k - 200k
-        { limit: 240000, rate: 0.19 },  // 200k - 240k
-        { limit: 280000, rate: 0.195 }, // 240k - 280k
-        { limit: 320000, rate: 0.20 },  // 280k - 320k
-        { limit: 500000, rate: 0.22 },  // 320k - 500k
-        { limit: 1000000, rate: 0.23 }, // 500k - 1M
-        { limit: Infinity, rate: 0.24 } // above 1M
+        { limit: 30000, rate: 0.02 },
+        { limit: 40000, rate: 0.035 },
+        { limit: 80000, rate: 0.07 },
+        { limit: 120000, rate: 0.115 },
+        { limit: 160000, rate: 0.15 },
+        { limit: 200000, rate: 0.18 },
+        { limit: 240000, rate: 0.19 },
+        { limit: 280000, rate: 0.195 },
+        { limit: 320000, rate: 0.20 },
+        { limit: 500000, rate: 0.22 },
+        { limit: 1000000, rate: 0.23 },
+        { limit: Infinity, rate: 0.24 }
       ];
 
-      // Helper: format number with commas and 2 decimals for currency
       function formatCurrency(amount) {
-        // for display with 2 decimal places and commas
         return amount.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
-      // Core tax calculation based on chargeable income (resident rates)
       function calculateTax(chargeableIncome) {
         if (chargeableIncome <= 0) return 0;
-
         let tax = 0;
         let previousLimit = 0;
-
         for (let bracket of TAX_BRACKETS) {
           if (chargeableIncome > previousLimit) {
             const incomeInBracket = Math.min(chargeableIncome, bracket.limit) - previousLimit;
@@ -432,37 +735,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         return tax;
       }
 
-      // Update UI with calculated values
       function updateCalculation() {
-        // Get raw input values, sanitize
         let annualIncome = parseFloat(incomeInput.value);
         let reliefs = parseFloat(reliefsInput.value);
-
-        // Handle empty, NaN, or negative values
         if (isNaN(annualIncome) || annualIncome < 0) annualIncome = 0;
         if (isNaN(reliefs) || reliefs < 0) reliefs = 0;
 
-        // Chargeable income = income - reliefs (cannot be negative)
         const chargeableIncome = Math.max(0, annualIncome - reliefs);
-
-        // Calculate tax before rebate
         const taxBeforeRebate = calculateTax(chargeableIncome);
-
-        // For YA 2024/2025, there is no general tax rebate for resident individuals
-        // (unless special circumstances – but we assume no rebate; standard estimate)
         const finalTax = taxBeforeRebate;
 
-        // Format displays
         chargeableDisplay.textContent = `S$ ${formatCurrency(chargeableIncome)}`;
         taxBeforeRebateDisplay.textContent = `S$ ${formatCurrency(taxBeforeRebate)}`;
-        // For big display: split currency symbol slightly for styling
         finalTaxDisplay.innerHTML = `<span>S$</span>${formatCurrency(finalTax)}`;
-
-        // Optional: also update aria-live? Not necessary but good for accessibility
-        // Since it's inside a div, we could add role="status" but fine.
       }
 
-      // Debounce to avoid jitter while typing (optional, but nicer)
       let debounceTimer;
       function handleInputWithDebounce() {
         clearTimeout(debounceTimer);
@@ -471,27 +758,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }, 150);
       }
 
-      // Event listeners: income & reliefs input
       incomeInput.addEventListener('input', handleInputWithDebounce);
       reliefsInput.addEventListener('input', handleInputWithDebounce);
 
-      // Also trigger on button click (for immediate feedback, plus manual)
       calculateBtn.addEventListener('click', function(e) {
         e.preventDefault();
         updateCalculation();
       });
 
-      // Initialize display on page load with default values (60,000 income, 0 reliefs)
-      // But check if default values exist; if user previously changed? We'll just set defaults.
-      // The defaults in HTML: income=60000, reliefs=0
-      // Ensure both inputs have valid values
       if (!incomeInput.value || parseFloat(incomeInput.value) < 0) incomeInput.value = 0;
       if (!reliefsInput.value || parseFloat(reliefsInput.value) < 0) reliefsInput.value = 0;
 
-      // Call once to set initial display (uses current input values)
       updateCalculation();
-
-      // Fix for Safari / some browsers where input might be empty on load, but we set default in HTML
     })();
   </script>
 </body>

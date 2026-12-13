@@ -6,16 +6,102 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF to Excel · Cloudflare Pages</title>
+  <title>PDF to Excel Converter — Kelvintools</title>
+  <meta name="description" content="Free online PDF to Excel converter. Extract tables from PDF and download as .xlsx instantly. Works entirely in your browser — no file uploads, privacy first.">
+  <meta name="keywords" content="PDF to Excel, PDF to XLSX, extract tables from PDF, PDF table converter, free PDF to Excel, browser PDF converter, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/pdf-to-excel/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/pdf-to-excel/">
+  <meta property="og:title" content="PDF to Excel Converter — Kelvintools">
+  <meta property="og:description" content="Free online PDF to Excel converter. Extract tables from PDF and download as .xlsx instantly. Works entirely in your browser — no file uploads.">
+  <meta property="og:image" content="https://kelvintools.app/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to Excel Converter — Kelvintools">
+  <meta name="twitter:description" content="Free online PDF to Excel converter. Extract tables from PDF and download as .xlsx instantly. Works entirely in your browser.">
+  <meta name="twitter:image" content="https://kelvintools.app/og-image.png">
+
+  <!-- Structured Data (JSON-LD) for AEO/SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF to Excel Converter",
+    "url": "https://kelvintools.app/pdf-to-excel/",
+    "description": "Free online PDF to Excel converter. Extract tables from PDF and download as .xlsx instantly. Works entirely in your browser — no file uploads.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
+  <!-- FAQ Structured Data for AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert a PDF to Excel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your PDF file into the upload area above, click 'Convert to Excel', and download the resulting .xlsx file. All processing happens locally in your browser — no files are uploaded to any server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this PDF to Excel converter free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, this tool is completely free to use. There are no hidden charges, watermarks, or file limits beyond reasonable browser memory constraints."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. All PDF processing happens 100% in your browser using JavaScript. Your files never leave your device and are never uploaded to any server."
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- PDF.js for PDF parsing -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
   <!-- SheetJS for Excel generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
   <style>
     * {
       margin: 0;
@@ -29,9 +115,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      padding: 0 1.5rem 1.5rem;
     }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      max-width: 1100px;
+      padding: 1.2rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #0b2a41;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .site-header .logo span {
+      color: #1e6f9f;
+    }
+    .site-header nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .site-header nav a {
+      text-decoration: none;
+      color: #3a5e7a;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.15s;
+    }
+    .site-header nav a:hover {
+      color: #1e6f9f;
+    }
+
+    /* Main card */
     .card {
       background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(12px);
@@ -44,6 +171,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       max-width: 760px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       transition: all 0.2s ease;
+      margin-top: 0.5rem;
     }
     h1 {
       font-size: 2.2rem;
@@ -54,6 +182,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 0.3rem;
+      flex-wrap: wrap;
     }
     h1 span {
       background: #1e6f9f;
@@ -246,14 +375,135 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hidden {
       display: none !important;
     }
+
+    /* Related tools section */
+    .related-tools {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 20px -8px rgba(0, 20, 40, 0.12);
+    }
+    .related-tools h2 {
+      font-size: 1.15rem;
+      color: #0b2a41;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.6rem;
+    }
+    .tools-grid a {
+      display: block;
+      padding: 0.6rem 0.9rem;
+      background: white;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1a3e55;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(30, 111, 159, 0.12);
+      transition: all 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tools-grid a:hover {
+      background: #e8f3fd;
+      border-color: #1e6f9f;
+      color: #0b2a41;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -4px #1e6f9f30;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 2.5rem;
+      padding: 1.8rem 0 1rem;
+      border-top: 1px solid rgba(30, 111, 159, 0.15);
+      font-size: 0.88rem;
+      color: #4b6f88;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .site-footer .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .site-footer .footer-left a {
+      color: #1e6f9f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .site-footer .footer-left a:hover {
+      text-decoration: underline;
+    }
+    .site-footer .footer-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .site-footer .footer-links a {
+      color: #3a5e7a;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .site-footer .footer-links a:hover {
+      color: #1e6f9f;
+      text-decoration: underline;
+    }
+    .site-footer .footer-right {
+      text-align: right;
+      font-size: 0.82rem;
+      color: #5b7d96;
+    }
+    .site-footer .footer-right a {
+      color: #1e6f9f;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.8rem 1.2rem; }
+      h1 { font-size: 1.7rem; }
+      .site-header { flex-direction: column; align-items: flex-start; }
+      .site-footer { flex-direction: column; }
+      .site-footer .footer-right { text-align: left; }
+    }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="logo">
+      Kelvin<span>tools</span>
+    </a>
+    <nav>
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+      <a href="mailto:hello@kelvintools.app">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main tool card -->
   <div class="card">
     <h1>
       PDF to Excel
@@ -297,6 +547,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       All processing happens locally in your browser · No file uploads
     </div>
   </div>
+
+  <!-- Related tools -->
+  <section class="related-tools">
+    <h2>🔧 Related tools you might like</h2>
+    <div class="tools-grid">
+      <a href="https://kelvintools.app/pdf-to-word-converter/">PDF to Word Converter</a>
+      <a href="https://kelvintools.app/pdf-to-powerpoint/">PDF to PowerPoint Converter</a>
+      <a href="https://kelvintools.app/excel-to-pdf/">Excel to PDF Converter</a>
+      <a href="https://kelvintools.app/word-to-pdf/">Word to PDF Converter</a>
+      <a href="https://kelvintools.app/pdf-merge/">PDF Merger</a>
+      <a href="https://kelvintools.app/pdf-split/">PDF Split Tool</a>
+      <a href="https://kelvintools.app/pdf-compress/">PDF Compressor</a>
+      <a href="https://kelvintools.app/pdf-to-jpg/">PDF to JPG Converter</a>
+      <a href="https://kelvintools.app/pdf-to-text-ocr/">PDF to Text (OCR)</a>
+      <a href="https://kelvintools.app/rotate-pdf/">Rotate PDF</a>
+      <a href="https://kelvintools.app/add-page-numbers-to-pdf/">Add Page Numbers to PDF</a>
+      <a href="https://kelvintools.app/watermark-pdf/">Watermark PDF</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>Made by <strong>Kelvin Lim, Singapore</strong></span>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <div class="footer-right">
+      &copy; <span id="footerYear"></span> <a href="https://kelvintools.app/">Kelvintools</a>. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Set footer year dynamically
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
 
   <script>
     (function() {

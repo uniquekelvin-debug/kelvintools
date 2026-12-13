@@ -3,7 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HKEX Daily Updates | Top Movers</title>
+    
+    <!-- SEO Meta Tags -->
+    <title>HKEX Daily Top Movers | HK Stock Market Gainers & Losers | KelvinTools</title>
+    <meta name="description" content="Track Hong Kong Stock Exchange (HKEX) daily top gainers and losers. Free real-time HK stock market movers tracker with percentage changes. Updated daily after market close.">
+    <meta name="keywords" content="HKEX, Hong Kong Stock Exchange, top movers, stock gainers, stock losers, HK stocks, stock market tracker, HKEX daily updates, Hong Kong stocks today">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/hkex-daily-updates/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kelvintools.app/hkex-daily-updates/">
+    <meta property="og:title" content="HKEX Daily Top Movers | HK Stock Market Gainers & Losers">
+    <meta property="og:description" content="Track Hong Kong Stock Exchange (HKEX) daily top gainers and losers. Free HK stock market movers tracker updated daily after market close.">
+    <meta property="og:site_name" content="KelvinTools">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HKEX Daily Top Movers | HK Stock Market Gainers & Losers">
+    <meta name="twitter:description" content="Track Hong Kong Stock Exchange (HKEX) daily top gainers and losers. Free HK stock market movers tracker updated daily after market close.">
+    
+    <!-- GEO / AEO Meta Tags -->
+    <meta name="geo.region" content="HK">
+    <meta name="geo.placename" content="Hong Kong">
+    <meta name="geo.position" content="22.3193;114.1694">
+    <meta name="ICBM" content="22.3193, 114.1694">
+    <meta name="language" content="English">
+    <meta name="rating" content="general">
+    <meta name="revisit-after" content="1 days">
+    <meta name="distribution" content="global">
+    
+    <!-- Structured Data (JSON-LD) for AEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "HKEX Daily Top Movers",
+        "url": "https://kelvintools.app/hkex-daily-updates/",
+        "description": "Track Hong Kong Stock Exchange (HKEX) daily top gainers and losers. Free HK stock market movers tracker with percentage changes.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "author": {
+            "@type": "Person",
+            "name": "Kelvin Lim",
+            "email": "hello@kelvintools.app",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Singapore"
+            }
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "about": {
+            "@type": "Thing",
+            "name": "Hong Kong Stock Exchange",
+            "description": "Daily top gainers and losers on the HKEX"
+        }
+    }
+    </script>
+    
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    
     <style>
         :root {
             --bg: #0b0e14;
@@ -14,19 +84,48 @@
             --loss: #f85149;
             --border: #30363d;
             --accent: #58a6ff;
+            --tool-hover: #1c2333;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 2rem 1rem;
+            padding: 1rem;
             display: flex;
             justify-content: center;
             min-height: 100vh;
         }
         .container { max-width: 900px; width: 100%; }
-        header {
+        
+        /* Site Header */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .site-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+        .site-logo span { color: var(--accent); }
+        .site-logo:hover { opacity: 0.85; }
+        .site-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 1.5rem;
+            transition: color 0.2s;
+        }
+        .site-nav a:hover { color: var(--accent); }
+        
+        header.page-header {
             text-align: center;
             margin-bottom: 2.5rem;
             border-bottom: 1px solid var(--border);
@@ -43,6 +142,8 @@
         }
         @media (max-width: 600px) {
             .grid { grid-template-columns: 1fr; }
+            .site-header { flex-direction: column; gap: 0.75rem; }
+            .site-nav a { margin-left: 0; margin-right: 1rem; }
         }
 
         .card {
@@ -85,14 +186,6 @@
         .neg { color: var(--loss); }
         .neutral { color: var(--text-muted); }
 
-        footer {
-            margin-top: 2rem;
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-        .disclaimer { font-style: italic; margin-top: 0.5rem; }
         .badge {
             display: inline-block;
             background: rgba(88, 166, 255, 0.1);
@@ -103,11 +196,91 @@
             margin-bottom: 1rem;
             border: 1px solid rgba(88, 166, 255, 0.2);
         }
+        
+        /* Related Tools Section */
+        .related-tools {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .related-tools h2 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+        .tool-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .tool-link:hover {
+            background: var(--tool-hover);
+            border-color: var(--accent);
+        }
+        .tool-link .tool-icon {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+        
+        /* Footer */
+        footer.site-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-contact { margin-bottom: 0.75rem; }
+        .footer-contact a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .footer-contact a:hover { text-decoration: underline; }
+        .disclaimer { font-style: italic; margin-top: 0.5rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
+        <!-- Site Header -->
+        <div class="site-header">
+            <a href="https://kelvintools.app/" class="site-logo">Kelvin<span>Tools</span></a>
+            <nav class="site-nav">
+                <a href="https://kelvintools.app/">Home</a>
+                <a href="https://kelvintools.app/#about">About</a>
+            </nav>
+        </div>
+
+        <!-- Page Header -->
+        <header class="page-header">
             <div class="badge">HKEX • Hong Kong Stock Exchange</div>
             <h1>Daily <span>Top Movers</span></h1>
             <div class="date" id="currentDate">Loading date...</div>
@@ -137,9 +310,62 @@
             </div>
         </div>
 
-        <footer>
-            <p>Data refreshed daily after market close (HKT).</p>
-            <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration.</p>
+        <!-- Related Tools -->
+        <section class="related-tools">
+            <h2>🔧 Related Tools from KelvinTools</h2>
+            <div class="tools-grid">
+                <a href="https://kelvintools.app/sgx-daily-updates/" class="tool-link">
+                    <span class="tool-icon">📊</span> SGX Daily Updates
+                </a>
+                <a href="https://kelvintools.app/nyse-daily-updates/" class="tool-link">
+                    <span class="tool-icon">🏛️</span> NYSE Daily Updates
+                </a>
+                <a href="https://kelvintools.app/nasdaq-daily-updates/" class="tool-link">
+                    <span class="tool-icon">💹</span> Nasdaq Daily Updates
+                </a>
+                <a href="https://kelvintools.app/tse-daily-updates/" class="tool-link">
+                    <span class="tool-icon">🇯🇵</span> TSE Daily Updates
+                </a>
+                <a href="https://kelvintools.app/lse-daily-updates/" class="tool-link">
+                    <span class="tool-icon">🇬🇧</span> LSE Daily Updates
+                </a>
+                <a href="https://kelvintools.app/binance-top-movers/" class="tool-link">
+                    <span class="tool-icon">🪙</span> Binance Top Movers
+                </a>
+                <a href="https://kelvintools.app/currency-converter/" class="tool-link">
+                    <span class="tool-icon">💱</span> Currency Converter
+                </a>
+                <a href="https://kelvintools.app/compound-interest-and-savings-calculator/" class="tool-link">
+                    <span class="tool-icon">📈</span> Compound Savings Calculator
+                </a>
+                <a href="https://kelvintools.app/retirement-savings-calculator/" class="tool-link">
+                    <span class="tool-icon">🏖️</span> Retirement Savings Calculator
+                </a>
+                <a href="https://kelvintools.app/sgd-to-myr/" class="tool-link">
+                    <span class="tool-icon">🇲🇾</span> SGD to MYR Converter
+                </a>
+                <a href="https://kelvintools.app/rental-yield-calculator/" class="tool-link">
+                    <span class="tool-icon">🏠</span> Rental Yield Calculator
+                </a>
+                <a href="https://kelvintools.app/income-tax-calculator/" class="tool-link">
+                    <span class="tool-icon">🧾</span> Income Tax Calculator
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="https://kelvintools.app/#about">About</a>
+                <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+                <a href="https://kelvintools.app/terms/">Terms of Use</a>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+            </div>
+            <p>Made by Kelvin Lim, Singapore</p>
+            <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration. Not financial advice.</p>
+            <p style="margin-top: 0.5rem;">Data refreshed daily after market close (HKT).</p>
         </footer>
     </div>
 

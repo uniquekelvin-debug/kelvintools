@@ -3,7 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGX Daily Updates | Top Movers</title>
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>SGX Daily Updates | Top Gainers & Losers — Kelvintools</title>
+    <meta name="description" content="Daily SGX top movers: top 5 gainers and top 5 losers from Singapore Exchange. Updated after market close. Free financial data tool by Kelvintools.">
+    <meta name="keywords" content="SGX daily updates, SGX top movers, Singapore Exchange gainers losers, SGX stocks, stock market Singapore, daily stock movers, SGX top gainers, SGX top losers, Kelvintools">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://kelvintools.app/sgx-daily-updates/">
+
+    <!-- GEO / AEO Meta Tags -->
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="geo.position" content="1.3521;103.8198">
+    <meta name="ICBM" content="1.3521, 103.8198">
+    <meta name="language" content="English">
+    <meta name="rating" content="general">
+    <meta name="topic" content="Finance, Stocks, SGX, Singapore Exchange">
+    <meta name="classification" content="Finance &amp; Investing">
+    <meta name="coverage" content="Singapore">
+    <meta name="target_country" content="SG">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SGX Daily Updates | Top Gainers &amp; Losers — Kelvintools">
+    <meta property="og:description" content="Daily SGX top movers: top 5 gainers and top 5 losers from Singapore Exchange. Updated after market close.">
+    <meta property="og:url" content="https://kelvintools.app/sgx-daily-updates/">
+    <meta property="og:site_name" content="Kelvintools">
+    <meta property="og:locale" content="en_SG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SGX Daily Updates | Top Gainers &amp; Losers — Kelvintools">
+    <meta name="twitter:description" content="Daily SGX top movers: top 5 gainers and top 5 losers from Singapore Exchange.">
+
+    <!-- Schema.org Structured Data (AEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SGX Daily Updates — Top Movers",
+      "url": "https://kelvintools.app/sgx-daily-updates/",
+      "description": "Daily SGX top movers: top 5 gainers and top 5 losers from Singapore Exchange. Updated after market close.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+      "author": { "@type": "Person", "name": "Kelvin Lim", "address": { "@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG" } },
+      "publisher": { "@type": "Organization", "name": "Kelvintools", "url": "https://kelvintools.app/" },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are SGX top movers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SGX top movers are the Singapore Exchange stocks with the largest percentage price gains and losses for the trading day. This page lists the top 5 gainers and top 5 losers." }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the SGX daily updates data refreshed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The data is refreshed daily after market close, Singapore Time (SGT)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this SGX top movers tool free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, this tool is completely free to use and is provided by Kelvintools." }
+        }
+      ]
+    }
+    </script>
+
     <style>
         :root {
             --bg: #0b0e14;
@@ -20,17 +102,45 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 2rem 1rem;
+            padding: 0 1rem 2rem;
             display: flex;
             justify-content: center;
             min-height: 100vh;
         }
         .container { max-width: 900px; width: 100%; }
+
+        /* Site Header */
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .site-header a.brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .site-header a.brand span { color: var(--accent); }
+        .site-header nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 1.25rem;
+        }
+        .site-header nav a:hover { color: var(--accent); }
+
         header {
             text-align: center;
             margin-bottom: 2.5rem;
-            border-bottom: 1px solid var(--border);
             padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
         }
         h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; }
         h1 span { color: var(--accent); }
@@ -43,6 +153,7 @@
         }
         @media (max-width: 600px) {
             .grid { grid-template-columns: 1fr; }
+            .site-header nav a { margin-left: 0; margin-right: 1rem; }
         }
 
         .card {
@@ -85,13 +196,52 @@
         .neg { color: var(--loss); }
         .neutral { color: var(--text-muted); }
 
+        /* Related Tools */
+        .related-tools {
+            margin-top: 2.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .related-tools h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+        .tools-grid a {
+            display: block;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.88rem;
+            padding: 0.6rem 0.85rem;
+            background: rgba(88, 166, 255, 0.06);
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .tools-grid a:hover {
+            background: rgba(88, 166, 255, 0.15);
+            text-decoration: underline;
+        }
+
         footer {
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             text-align: center;
             font-size: 0.75rem;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.7;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
         }
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
         .disclaimer { font-style: italic; margin-top: 0.5rem; }
         .badge {
             display: inline-block;
@@ -107,6 +257,16 @@
 </head>
 <body>
     <div class="container">
+        <!-- Site Header -->
+        <div class="site-header">
+            <a class="brand" href="https://kelvintools.app/">Kelvin<span>tools</span></a>
+            <nav>
+                <a href="https://kelvintools.app/#about">About</a>
+                <a href="https://kelvintools.app/privacy/">Privacy</a>
+                <a href="https://kelvintools.app/terms/">Terms</a>
+            </nav>
+        </div>
+
         <header>
             <div class="badge">SGX • Singapore Exchange</div>
             <h1>Daily <span>Top Movers</span></h1>
@@ -137,9 +297,35 @@
             </div>
         </div>
 
+        <!-- Related Tools -->
+        <div class="related-tools">
+            <h2>🔧 Related Tools</h2>
+            <div class="tools-grid">
+                <a href="https://kelvintools.app/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a>
+                <a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator</a>
+                <a href="https://kelvintools.app/gst-calculator/">GST Calculator</a>
+                <a href="https://kelvintools.app/hdb-loan-calculator/">HDB Loan Calculator</a>
+                <a href="https://kelvintools.app/condo-loan-calculator/">Condo Loan Calculator</a>
+                <a href="https://kelvintools.app/stamp-duty-calculator/">Stamp Duty Calculator</a>
+                <a href="https://kelvintools.app/tdsr-msr-calculator/">TDSR / MSR Calculator</a>
+                <a href="https://kelvintools.app/rental-yield-calculator/">Rental Yield Calculator</a>
+                <a href="https://kelvintools.app/car-loan-coe-cost/">Car Loan &amp; COE Cost Calculator</a>
+                <a href="https://kelvintools.app/compound-interest-and-savings-calculator/">Compound Savings Calculator</a>
+            </div>
+        </div>
+
         <footer>
             <p>Data refreshed daily after market close (SGT).</p>
             <p class="disclaimer">This page is for informational purposes only. Placeholder data used for demonstration.</p>
+            <p style="margin-top: 1rem;">
+                <a href="https://kelvintools.app/#about">About</a> &nbsp;·&nbsp;
+                <a href="https://kelvintools.app/privacy/">Privacy Policy</a> &nbsp;·&nbsp;
+                <a href="https://kelvintools.app/terms/">Terms of Use</a>
+            </p>
+            <p style="margin-top: 0.75rem;">
+                Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+            </p>
+            <p style="margin-top: 0.5rem;">Made by Kelvin Lim, Singapore</p>
         </footer>
     </div>
 

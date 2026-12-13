@@ -6,31 +6,194 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF to PowerPoint · Cloudflare Pages</title>
+
+  <!-- SEO / AEO / GEO Meta Tags -->
+  <title>PDF to PowerPoint Converter (Free, Private, No Upload) | Kelvintools</title>
+  <meta name="description" content="Convert PDF pages into PowerPoint (PPTX) slides instantly in your browser. 100% private, no uploads, free forever. Built by Kelvin Lim, Singapore.">
+  <meta name="keywords" content="PDF to PowerPoint, PDF to PPTX, convert PDF to slides, free PDF to PPT converter, browser PDF to PowerPoint, no upload PDF converter, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kelvintools.app/pdf-to-powerpoint/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="PDF to PowerPoint Converter (Free, Private, No Upload) | Kelvintools">
+  <meta property="og:description" content="Convert each PDF page into a PowerPoint slide instantly in your browser. No uploads, 100% private, free.">
+  <meta property="og:url" content="https://kelvintools.app/pdf-to-powerpoint/">
+  <meta property="og:image" content="https://kelvintools.app/og-pdf-to-powerpoint.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to PowerPoint Converter (Free, Private, No Upload) | Kelvintools">
+  <meta name="twitter:description" content="Convert PDF pages to PPTX slides in your browser. No uploads, free, private.">
+  <meta name="twitter:image" content="https://kelvintools.app/og-pdf-to-powerpoint.png">
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF to PowerPoint Converter",
+    "url": "https://kelvintools.app/pdf-to-powerpoint/",
+    "description": "Convert PDF pages into PowerPoint (PPTX) slides instantly in your browser. No uploads, 100% private.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any (browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQ (AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this PDF to PowerPoint converter free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, this PDF to PowerPoint converter is completely free to use with no sign-up required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my PDF files uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The conversion happens entirely in your browser using PDF.js and PptxGenJS. Your file never leaves your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the PDF to PowerPoint conversion work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each PDF page is rendered as a high-quality image and placed onto a corresponding PowerPoint slide, preserving the visual layout."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: BreadcrumbList (GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kelvintools.app/" },
+      { "@type": "ListItem", "position": 2, "name": "PDF to PowerPoint", "item": "https://kelvintools.app/pdf-to-powerpoint/" }
+    ]
+  }
+  </script>
+
   <!-- pdf.js for rendering PDF pages as images -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- PptxGenJS for creating PowerPoint files -->
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+    html { scroll-behavior: smooth; }
     body {
       background: linear-gradient(145deg, #f6f9fc 0%, #eef2f7 100%);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 1.5rem;
+      padding: 0;
+      color: #0f172a;
     }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: #0b1c2f;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .header-nav a {
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-left: 1.25rem;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: #0f172a; }
+    @media (max-width: 640px) {
+      .header-nav { display: none; }
+    }
+
+    /* ---------- Main ---------- */
+    main {
+      width: 100%;
+      max-width: 1100px;
+      padding: 2rem 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
     .card {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(10px);
@@ -52,6 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       align-items: center;
       gap: 0.65rem;
       margin-bottom: 0.35rem;
+      flex-wrap: wrap;
     }
     .subhead {
       color: #475569;
@@ -97,9 +261,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       color: #64748b;
       font-size: 0.85rem;
     }
-    #fileInput {
-      display: none;
-    }
+    #fileInput { display: none; }
     .file-info {
       background: #f1f5f9;
       padding: 0.75rem 1rem;
@@ -198,9 +360,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-top-color: #3b82f6;
       animation: spin 0.8s linear infinite;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .footer-note {
       text-align: center;
       margin-top: 2rem;
@@ -222,61 +382,244 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-radius: 999px;
       transition: width 0.2s;
     }
-    .hidden {
-      display: none !important;
+    .hidden { display: none !important; }
+
+    /* ---------- Related Tools ---------- */
+    .related {
+      width: 100%;
+      max-width: 780px;
+      margin-top: 2.5rem;
     }
+    .related h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0b1c2f;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .tool-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: #0f172a;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .tool-card:hover {
+      border-color: #3b82f6;
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(59, 130, 246, 0.35);
+    }
+    .tool-card strong { font-size: 0.92rem; font-weight: 600; }
+    .tool-card span { font-size: 0.78rem; color: #64748b; }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      width: 100%;
+      margin-top: 3rem;
+      background: #0b1c2f;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .footer-brand { max-width: 320px; }
+    .footer-brand .brand { color: #fff; }
+    .footer-brand p {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+    .footer-col h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f1f5f9;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+    .footer-col a {
+      display: block;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .footer-bottom a { color: #94a3b8; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="card">
-    <h1>📄 → 📊 PDF to PowerPoint</h1>
-    <div class="subhead">
-      Convert each PDF page into a slide. Works entirely in your browser — no uploads.
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://kelvintools.app/" class="brand" aria-label="Kelvintools homepage">
+        <span class="brand-badge">🧰</span>
+        <span>Kelvintools</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Drop zone -->
-    <div id="dropZone" class="dropzone" tabindex="0" role="button">
-      <span class="file-icon">📄</span>
-      <p>Click or drag & drop a PDF file</p>
-      <small>Only .pdf files are supported</small>
-      <input type="file" id="fileInput" accept=".pdf,application/pdf" />
-    </div>
+  <!-- ================= MAIN ================= -->
+  <main>
+    <div class="card">
+      <h1>📄 → 📊 PDF to PowerPoint</h1>
+      <div class="subhead">
+        Convert each PDF page into a slide. Works entirely in your browser — no uploads, 100% private.
+      </div>
 
-    <!-- File info + progress -->
-    <div id="fileInfo" class="file-info hidden">
-      <span id="fileName">—</span>
-      <span id="fileSize"></span>
-    </div>
-    <div id="progressContainer" class="hidden">
-      <div class="progress-bar">
-        <div id="progressFill" class="progress-fill" style="width:0%"></div>
+      <!-- Drop zone -->
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Click or drag and drop a PDF file">
+        <span class="file-icon">📄</span>
+        <p>Click or drag &amp; drop a PDF file</p>
+        <small>Only .pdf files are supported</small>
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" />
+      </div>
+
+      <!-- File info + progress -->
+      <div id="fileInfo" class="file-info hidden">
+        <span id="fileName">—</span>
+        <span id="fileSize"></span>
+      </div>
+      <div id="progressContainer" class="hidden">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="btn-group">
+        <button id="convertBtn" class="btn btn-primary" disabled>
+          ⚡ Convert to PowerPoint
+        </button>
+        <button id="resetBtn" class="btn btn-secondary" disabled>
+          ↻ Reset
+        </button>
+      </div>
+
+      <!-- Status / error messages -->
+      <div id="status" class="status" role="status" aria-live="polite">
+        <span>✨ Ready. Select a PDF to begin.</span>
+      </div>
+
+      <div class="footer-note">
+        PDF.js &amp; PptxGenJS · runs locally · Cloudflare Pages ready
       </div>
     </div>
 
-    <!-- Action buttons -->
-    <div class="btn-group">
-      <button id="convertBtn" class="btn btn-primary" disabled>
-        ⚡ Convert to PowerPoint
-      </button>
-      <button id="resetBtn" class="btn btn-secondary" disabled>
-        ↻ Reset
-      </button>
-    </div>
+    <!-- ================= RELATED TOOLS ================= -->
+    <section class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related tools you may like</h2>
+      <div class="tool-grid">
+        <a class="tool-card" href="https://kelvintools.app/pdf-to-jpg/">
+          <strong>PDF to JPG Converter</strong>
+          <span>Turn PDF pages into JPG images</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/jpg-to-pdf/">
+          <strong>JPG to PDF Converter</strong>
+          <span>Combine images into a single PDF</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/pdf-to-word-converter/">
+          <strong>PDF to Word Converter</strong>
+          <span>Extract editable Word documents</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/word-to-pdf/">
+          <strong>Word to PDF Converter</strong>
+          <span>Convert DOCX files to PDF</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/powerpoint-to-pdf/">
+          <strong>PowerPoint to PDF Converter</strong>
+          <span>Turn PPTX slides into PDF</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/pdf-merge/">
+          <strong>PDF Merger</strong>
+          <span>Combine multiple PDFs into one</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/pdf-split/">
+          <strong>PDF Split Tool</strong>
+          <span>Split PDFs into separate files</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/pdf-compress/">
+          <strong>PDF Compressor</strong>
+          <span>Reduce PDF file size</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <!-- Status / error messages -->
-    <div id="status" class="status">
-      <span>✨ Ready. Select a PDF to begin.</span>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="https://kelvintools.app/" class="brand" aria-label="Kelvintools homepage">
+          <span class="brand-badge">🧰</span>
+          <span>Kelvintools</span>
+        </a>
+        <p>
+          Free, private, browser-based tools for PDFs, images, finance, education and more.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Company</h3>
+          <a href="https://kelvintools.app/#about">About</a>
+          <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+          <a href="https://kelvintools.app/terms/">Terms of Use</a>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+        </div>
+      </div>
     </div>
-
-    <div class="footer-note">
-      PDF.js & PptxGenJS · runs locally · Cloudflare Pages ready
+    <div class="footer-bottom">
+      Made by Kelvin Lim, Singapore · © <span id="year"></span> Kelvintools ·
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
     </div>
-  </div>
+  </footer>
 
   <script>
     (function() {
@@ -291,6 +634,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const statusDiv = document.getElementById('status');
       const progressContainer = document.getElementById('progressContainer');
       const progressFill = document.getElementById('progressFill');
+
+      // ---------- Footer year ----------
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       // ---------- State ----------
       let selectedFile = null;          // { name, size, arrayBuffer? }
@@ -557,9 +904,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // ---------- Attach convert handler ----------
       convertBtn.addEventListener('click', convertToPptx);
-
-      // ---------- Allow re-convert after reset / new file ----------
-      // (resetUI already handles it)
 
       // ---------- Prevent accidental drag-drop on page ----------
       window.addEventListener('dragover', (e) => e.preventDefault());

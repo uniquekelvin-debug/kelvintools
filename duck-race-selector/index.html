@@ -6,12 +6,96 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duck Race Selector</title>
+
+  <!-- SEO, GEO, AEO friendly meta -->
+  <title>Duck Race Selector — Random Team Picker &amp; Ranking Tool | Kelvintools</title>
+  <meta name="description" content="Free Duck Race Selector — pick teams and let cute racing ducks determine a random ranking. Great for classrooms, team building, and fair random selection. Works offline, no signup." />
+  <meta name="keywords" content="duck race selector, random team picker, random name picker, race selector, team ranking tool, random picker, classroom tool, icebreaker, Kelvintools" />
+  <meta name="author" content="Kelvin Lim" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://kelvintools.app/duck-race-selector/" />
+
+  <!-- Geo / regional -->
+  <meta name="geo.region" content="SG" />
+  <meta name="geo.placename" content="Singapore" />
+  <meta name="geo.position" content="1.3521;103.8198" />
+  <meta name="ICBM" content="1.3521, 103.8198" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Duck Race Selector — Random Team Picker &amp; Ranking Tool" />
+  <meta property="og:description" content="Pick the number of teams and let the ducks race to determine the full ranking. Fun random selection for classrooms, team building, and giveaways." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kelvintools.app/duck-race-selector/" />
+  <meta property="og:site_name" content="Kelvintools" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Duck Race Selector — Random Team Picker" />
+  <meta name="twitter:description" content="Pick the number of teams and let the ducks race to determine the full ranking. Fun and fair random selection." />
+
+  <!-- AEO / structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Duck Race Selector",
+    "url": "https://kelvintools.app/duck-race-selector/",
+    "description": "A fun random team picker and ranking tool. Choose the number of teams and let animated ducks race to determine the finishing order.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": { "@type": "PostalAddress", "addressLocality": "Singapore" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    },
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Duck Race Selector?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Duck Race Selector is a free online tool that randomly ranks a set of teams using animated duck racing. You choose the number of teams (2–20) and the ducks race to determine the final order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Duck Race Selector random and fair?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each duck receives a random speed and wobble factor, so the finishing order is unpredictable and fair every time you start a new race."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the Duck Race Selector offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once the page is loaded, the duck race runs entirely in your browser with no network connection required."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -24,11 +108,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(180deg, #a8e6ff 0%, #d4f4ff 100%);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       padding: 16px;
     }
 
+    /* ---------- HEADER ---------- */
+    .site-header {
+      width: 100%;
+      max-width: 960px;
+      margin-bottom: 16px;
+    }
+
+    .site-header a {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #045a7a;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 12px rgba(0, 80, 120, 0.12);
+      transition: background 0.2s;
+    }
+
+    .site-header a:hover {
+      background: #ffffff;
+    }
+
+    /* ---------- APP ---------- */
     .app {
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
@@ -50,7 +159,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       gap: 8px;
     }
 
-    /* Yellow duck in the title, same SVG as the racers */
     .title-duck {
       width: 1.7em;
       height: 1.7em;
@@ -270,13 +378,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-size: 0.9rem;
       padding: 20px 0;
     }
+
+    /* ---------- RELATED TOOLS ---------- */
+    .related-tools {
+      max-width: 960px;
+      width: 100%;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px rgba(0, 80, 120, 0.12);
+    }
+
+    .related-tools h2 {
+      font-size: 1.05rem;
+      color: #045a7a;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .related-grid a {
+      display: block;
+      padding: 10px 12px;
+      background: #f0faff;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #045a7a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .related-grid a:hover {
+      background: #d8f0fa;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      max-width: 960px;
+      width: 100%;
+      margin: 20px 0 8px;
+      text-align: center;
+      color: #045a7a;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .site-footer a {
+      color: #045a7a;
+      text-decoration: underline;
+      margin: 0 6px;
+    }
+
+    .site-footer a:hover {
+      color: #0a95c4;
+    }
+
+    .footer-links {
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">Kelvintools</a>
+  </header>
 
   <div class="app">
     <h1>
@@ -302,6 +481,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ol id="resultList"></ol>
     </div>
   </div>
+
+  <!-- RELATED TOOLS -->
+  <section class="related-tools" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related tools from Kelvintools</h2>
+    <div class="related-grid">
+      <a href="https://kelvintools.app/random-name-picker/">Random Name Picker</a>
+      <a href="https://kelvintools.app/spin-the-wheel/">Spin the Wheel</a>
+      <a href="https://kelvintools.app/random-team-maker/">Random Team Maker</a>
+      <a href="https://kelvintools.app/group-maker/">Group Maker</a>
+      <a href="https://kelvintools.app/word-search/">Word Search</a>
+      <a href="https://kelvintools.app/classroom-timer/">Classroom Timer</a>
+      <a href="https://kelvintools.app/would-you-rather/">Would You Rather</a>
+      <a href="https://kelvintools.app/two-truths-and-a-lie/">Two Truths and a Lie</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a> |
+      <a href="https://kelvintools.app/privacy/">Privacy</a> |
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </div>
+    <div>
+      Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div>Made by Kelvin Lim, Singapore</div>
+  </footer>
 
   <!-- Reusable cute yellow duck facing RIGHT (used by title AND racers) -->
   <svg width="0" height="0" style="position:absolute">

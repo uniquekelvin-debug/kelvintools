@@ -1,18 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<!-- Google Tag Manager (new GTM-N49NS3L8) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // optional: gtag('config', 'GTM-N49NS3L8'); // GTM handles config
+</script>
 <!-- End Google Tag Manager -->
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Password Generator</title>
-<meta name="description" content="Generate strong random passwords in your browser. Nothing is sent or stored.">
+<title>Password Generator — Strong Random Passwords | Kelvintools</title>
+<meta name="description" content="Generate strong random passwords in your browser with Kelvintools. Nothing is sent or stored. Free, fast, and secure password generator.">
+<meta name="keywords" content="password generator, random password, secure password, strong password generator, free password tool">
+<meta name="author" content="Kelvin Lim">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+<!-- Geo / GEO hints -->
+<meta name="geo.region" content="SG">
+<meta name="geo.placename" content="Singapore">
+<meta name="geo.position" content="1.3521;103.8198">
+<meta name="ICBM" content="1.3521, 103.8198">
+
+<!-- AEO / structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Password Generator",
+  "url": "https://kelvintools.app/password-generator/",
+  "description": "Generate strong random passwords in your browser. Nothing is sent or stored.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Kelvin Lim",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Singapore"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kelvintools",
+    "url": "https://kelvintools.app/"
+  },
+  "mainEntity": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this password generator safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The password is generated entirely in your browser using the Web Crypto API. Nothing is sent to a server or stored."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How strong should my password be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aim for 16+ characters with a mix of uppercase, lowercase, numbers, and symbols for strong security."
+        }
+      }
+    ]
+  }
+}
+</script>
+
 <style>
 :root{
   --bg:#eef2f4; --card:#ffffff; --ink:#14232b; --muted:#5d7079; --line:#d5dee3;
@@ -25,11 +89,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --weak:#ff7b6b; --fair:#f2b84b; --good:#5fd08f; --strong:#3ec5bd;}
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;padding:0;
   background:var(--bg);color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-main{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:28px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header a{color:var(--accent);text-decoration:none;font-weight:700;font-size:1.25rem}
+header a:hover{text-decoration:underline}
+main{width:100%;max-width:520px;margin:20px auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:28px;flex:0 0 auto}
+footer{background:var(--card);border-top:1px solid var(--line);padding:20px;
+  text-align:center;font-size:.9rem;color:var(--muted);margin-top:auto}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:8px}
+.footer-links a{color:var(--muted);font-size:.85rem}
+.recs{margin:20px auto;max-width:520px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px 22px}
+.recs h2{font-size:1.1rem;margin:0 0 10px;color:var(--ink)}
+.recs ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.recs li a{color:var(--accent);text-decoration:none;font-size:.95rem}
+.recs li a:hover{text-decoration:underline}
 h1{font-size:1.5rem;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
 .out{display:flex;gap:8px;margin-bottom:10px}
@@ -58,10 +138,15 @@ label.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<!-- Google Tag Manager (noscript, new GTM-N49NS3L8) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<header>
+  <a href="https://kelvintools.app/" target="_blank" rel="noopener">Kelvintools</a>
+  <span style="font-size:.85rem;color:var(--muted);">Free online tools</span>
+</header>
 
 <main>
   <h1>Password generator</h1>
@@ -94,6 +179,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button id="gen" class="primary" type="button">Generate new password</button>
   <p id="msg" role="status" aria-live="polite"></p>
 </main>
+
+<!-- Related tools recommendations -->
+<section class="recs" aria-labelledby="recs-heading">
+  <h2 id="recs-heading">Related tools you might like</h2>
+  <ul>
+    <li><a href="https://kelvintools.app/image-compressor/" target="_blank" rel="noopener">Image Compressor</a></li>
+    <li><a href="https://kelvintools.app/qr-code-generator/" target="_blank" rel="noopener">QR Code Generator</a></li>
+    <li><a href="https://kelvintools.app/word-count/" target="_blank" rel="noopener">Word Counter</a></li>
+    <li><a href="https://kelvintools.app/unit-converter/" target="_blank" rel="noopener">Units Converter</a></li>
+    <li><a href="https://kelvintools.app/gst-calculator/" target="_blank" rel="noopener">GST Calculator</a></li>
+    <li><a href="https://kelvintools.app/pdf-merge/" target="_blank" rel="noopener">PDF Merger</a></li>
+  </ul>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://kelvintools.app/#about" target="_blank" rel="noopener">About</a>
+    <a href="https://kelvintools.app/privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="https://kelvintools.app/terms/" target="_blank" rel="noopener">Terms of Use</a>
+  </div>
+  <div>
+    <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    &nbsp;·&nbsp; Made by Kelvin Lim, Singapore
+  </div>
+</footer>
 
 <script>
 (function(){
