@@ -1,17 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Additional gtag bootstrap as requested -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retirement Savings Calculator | Cloudflare Ready</title>
+  <title>Retirement Savings Calculator – Free Online Tool | KelvinTools</title>
+  <meta name="description" content="Free Retirement Savings Calculator. Estimate your future nest egg based on current savings, monthly contributions, expected returns and retirement age. Plan smarter for retirement in Singapore and worldwide.">
+  <meta name="keywords" content="retirement savings calculator, retirement planner, compound interest calculator, nest egg calculator, retirement balance, Singapore retirement, CPF, financial planning tool">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+  <link rel="canonical" href="https://kelvintools.app/retirement-savings-calculator/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/retirement-savings-calculator/">
+  <meta property="og:title" content="Retirement Savings Calculator – Free Online Tool | KelvinTools">
+  <meta property="og:description" content="Estimate how much you will have at retirement. Adjust age, savings, monthly contributions and expected return rate. Instant, private, free.">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Retirement Savings Calculator | KelvinTools">
+  <meta name="twitter:description" content="Free tool to project your retirement balance from current savings, monthly contributions and expected annual return.">
+
+  <!-- Structured Data for AEO / rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Retirement Savings Calculator",
+    "url": "https://kelvintools.app/retirement-savings-calculator/",
+    "description": "Free online calculator that projects retirement savings based on current age, retirement age, existing savings, monthly contributions and expected annual return rate. Interest is compounded monthly.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "url": "https://kelvintools.app/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "KelvinTools",
+      "url": "https://kelvintools.app/",
+      "email": "hello@kelvintools.app",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore",
+        "addressCountry": "SG"
+      }
+    },
+    "inLanguage": "en",
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Retirement Savings Calculator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator projects your future retirement balance by growing your current savings and monthly contributions at the expected annual return rate, compounded monthly until your chosen retirement age."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the calculator free and private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All calculations run entirely in your browser. No data is sent to any server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What assumptions does the tool use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Contributions are assumed to be made at the end of each month and interest is compounded monthly. The tool does not account for inflation, taxes, fees or changes in contribution amounts over time."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -23,9 +123,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 1.5rem;
+      padding: 0 1.5rem 2rem;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      max-width: 1000px;
+      padding: 1.1rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0b2b4a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-logo:hover {
+      color: #1f6ed4;
+    }
+
+    .site-logo span {
+      background: #0b2b4a;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
     }
 
     .calculator-card {
@@ -49,9 +184,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
-    h1 span {
+    h1 span.badge {
       background: #0b2b4a;
       color: white;
       font-size: 1.1rem;
@@ -327,26 +463,108 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       transform: scale(0.98);
     }
 
-    .footer-meta {
-      font-size: 0.75rem;
-      color: #7b97b0;
+    /* Related tools */
+    .related-section {
+      max-width: 1000px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .related-section h2 {
+      font-size: 1.25rem;
+      color: #0b2b4a;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .related-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #d0e0f0;
+      border-radius: 1rem;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: #1a3a5c;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.15s;
+      display: block;
+    }
+
+    .related-card:hover {
+      background: #fff;
+      border-color: #2b6ed7;
+      box-shadow: 0 4px 12px rgba(30,100,200,0.1);
+      color: #0b2b4a;
+    }
+
+    .related-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: #5b7b99;
+      font-weight: 400;
+      margin-top: 0.25rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1000px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 1.5rem 0.5rem 0.5rem;
+      border-top: 1px solid #c5d8eb;
       text-align: center;
-      margin-top: 1rem;
+      color: #5b7b99;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .site-footer a {
+      color: #1f4a72;
+      text-decoration: none;
+      margin: 0 0.45rem;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+      color: #0b2b4a;
+    }
+
+    .footer-links {
+      margin: 0.6rem 0;
+    }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      color: #7b97b0;
+      margin-top: 0.4rem;
     }
   </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
-  <div class="calculator-card">
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="site-logo" title="KelvinTools Homepage">
+      KelvinTools <span>tools</span>
+    </a>
+  </header>
+
+  <main class="calculator-card">
     <h1>
       🏖️ Retirement Savings
-      <span>calculator</span>
+      <span class="badge">calculator</span>
     </h1>
-    <div class="subhead">Plan your future — see how much you'll have at retirement.</div>
+    <p class="subhead">Plan your future — see how much you’ll have at retirement. Free, private, runs entirely in your browser.</p>
 
     <div class="grid-2col">
       <!-- LEFT: Inputs -->
@@ -355,11 +573,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="input-group">
           <label>Current age <span id="currentAgeDisplay">30</span></label>
           <div class="input-wrapper">
-            <input type="number" id="currentAge" value="30" min="18" max="80" step="1">
+            <input type="number" id="currentAge" value="30" min="18" max="80" step="1" aria-label="Current age in years">
             <span class="suffix">years</span>
           </div>
           <div class="slider-container">
-            <input type="range" id="currentAgeSlider" min="18" max="80" value="30" step="1">
+            <input type="range" id="currentAgeSlider" min="18" max="80" value="30" step="1" aria-label="Current age slider">
             <span class="slider-value" id="currentAgeSliderVal">30</span>
           </div>
         </div>
@@ -368,11 +586,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="input-group">
           <label>Retirement age <span id="retirementAgeDisplay">65</span></label>
           <div class="input-wrapper">
-            <input type="number" id="retirementAge" value="65" min="40" max="85" step="1">
+            <input type="number" id="retirementAge" value="65" min="40" max="85" step="1" aria-label="Retirement age in years">
             <span class="suffix">years</span>
           </div>
           <div class="slider-container">
-            <input type="range" id="retirementAgeSlider" min="40" max="85" value="65" step="1">
+            <input type="range" id="retirementAgeSlider" min="40" max="85" value="65" step="1" aria-label="Retirement age slider">
             <span class="slider-value" id="retirementAgeSliderVal">65</span>
           </div>
         </div>
@@ -382,10 +600,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label>Current savings <span id="currentSavingsDisplay">$50,000</span></label>
           <div class="input-wrapper">
             <span class="currency-sign">$</span>
-            <input type="number" id="currentSavings" value="50000" min="0" max="2000000" step="1000">
+            <input type="number" id="currentSavings" value="50000" min="0" max="2000000" step="1000" aria-label="Current savings amount">
           </div>
           <div class="slider-container">
-            <input type="range" id="currentSavingsSlider" min="0" max="1000000" value="50000" step="5000">
+            <input type="range" id="currentSavingsSlider" min="0" max="1000000" value="50000" step="5000" aria-label="Current savings slider">
             <span class="slider-value" id="currentSavingsSliderVal">$50k</span>
           </div>
         </div>
@@ -395,11 +613,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label>Monthly contribution <span id="monthlyContributionDisplay">$500</span></label>
           <div class="input-wrapper">
             <span class="currency-sign">$</span>
-            <input type="number" id="monthlyContribution" value="500" min="0" max="10000" step="50">
+            <input type="number" id="monthlyContribution" value="500" min="0" max="10000" step="50" aria-label="Monthly contribution amount">
             <span class="suffix">/mo</span>
           </div>
           <div class="slider-container">
-            <input type="range" id="monthlyContributionSlider" min="0" max="5000" value="500" step="50">
+            <input type="range" id="monthlyContributionSlider" min="0" max="5000" value="500" step="50" aria-label="Monthly contribution slider">
             <span class="slider-value" id="monthlyContributionSliderVal">$500</span>
           </div>
         </div>
@@ -408,22 +626,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="input-group">
           <label>Expected annual return <span id="returnRateDisplay">7.0%</span></label>
           <div class="input-wrapper">
-            <input type="number" id="returnRate" value="7.0" min="0.0" max="20.0" step="0.1">
+            <input type="number" id="returnRate" value="7.0" min="0.0" max="20.0" step="0.1" aria-label="Expected annual return percentage">
             <span class="suffix">%</span>
           </div>
           <div class="slider-container">
-            <input type="range" id="returnRateSlider" min="0" max="15" value="7" step="0.1">
+            <input type="range" id="returnRateSlider" min="0" max="15" value="7" step="0.1" aria-label="Expected annual return slider">
             <span class="slider-value" id="returnRateSliderVal">7.0%</span>
           </div>
         </div>
 
-        <button class="button-reset" id="resetDefaults">
+        <button class="button-reset" id="resetDefaults" type="button">
           ⟲ Reset to defaults
         </button>
       </div>
 
       <!-- RIGHT: Results -->
-      <div class="results-panel">
+      <div class="results-panel" aria-live="polite">
         <div class="result-item">
           <div class="result-label"><span class="emoji-badge">📅</span> Years until retirement</div>
           <div class="result-value" id="yearsToRetirement">35</div>
@@ -443,15 +661,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <div class="note">
-          <strong>Assumptions:</strong> Contributions are made monthly, interest compounded monthly.
+          <strong>Assumptions:</strong> Contributions are made monthly, interest compounded monthly. Does not include inflation, fees or taxes.
         </div>
         <div class="footer-meta">Adjust any field to update in real time.</div>
       </div>
     </div>
-  </div>
+  </main>
+
+  <!-- Related tools -->
+  <section class="related-section" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related finance tools</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://kelvintools.app/compound-interest-and-savings-calculator/">
+        Compound Savings Calculator
+        <span>Project growth of regular savings</span>
+      </a>
+      <a class="related-card" href="https://kelvintools.app/cpf-take-home-pay-calculator/">
+        CPF Take-Home Pay Calculator
+        <span>Singapore CPF & net salary</span>
+      </a>
+      <a class="related-card" href="https://kelvintools.app/income-tax-calculator/">
+        Income Tax Calculator
+        <span>Estimate personal income tax</span>
+      </a>
+      <a class="related-card" href="https://kelvintools.app/hdb-loan-calculator/">
+        HDB Loan Calculator
+        <span>Singapore HDB loan affordability</span>
+      </a>
+      <a class="related-card" href="https://kelvintools.app/rental-yield-calculator/">
+        Rental Yield Calculator
+        <span>Gross & net rental yield</span>
+      </a>
+      <a class="related-card" href="https://kelvintools.app/percentage-calculator/">
+        Percentage Calculator
+        <span>Quick percentage maths</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </div>
+    <div class="footer-meta">
+      Made by Kelvin Lim, Singapore · © <span id="year"></span> KelvinTools
+    </div>
+  </footer>
 
   <script>
     (function() {
+      // Year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
       // ----- Get DOM elements -----
       const currentAgeInput = document.getElementById('currentAge');
       const currentAgeSlider = document.getElementById('currentAgeSlider');
@@ -719,7 +985,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Initial calculation on page load
       window.addEventListener('load', () => {
-        // Ensure values are consistent
         calculateRetirement();
       });
 

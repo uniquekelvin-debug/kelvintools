@@ -2,16 +2,99 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐍 Python MCQ · Advanced</title>
+
+    <!-- Primary SEO -->
+    <title>Python MCQ Advanced Quiz – Test Your Python Skills | KelvinTools</title>
+    <meta name="description" content="Take this advanced Python MCQ quiz to test your knowledge of generators, slicing, lambda functions, __slots__, lru_cache and more. 8 hard questions with instant feedback. Free, no signup.">
+    <meta name="keywords" content="Python MCQ, advanced Python quiz, Python multiple choice questions, Python test, Python interview questions, Python generator, lambda, __slots__, lru_cache, Python slicing quiz">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/python-questions-hard/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Python MCQ Advanced Quiz – Test Your Python Skills | KelvinTools">
+    <meta property="og:description" content="8 hard Python multiple-choice questions covering generators, slicing, lambdas, __slots__, lru_cache and more. Instant feedback and score.">
+    <meta property="og:url" content="https://kelvintools.app/python-questions-hard/">
+    <meta property="og:site_name" content="KelvinTools">
+    <meta property="og:locale" content="en_SG">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python MCQ Advanced Quiz – Test Your Python Skills">
+    <meta name="twitter:description" content="8 hard Python multiple-choice questions with instant feedback. Free and no signup.">
+
+    <!-- GEO / AEO -->
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="geo.position" content="1.3521;103.8198">
+    <meta name="ICBM" content="1.3521, 103.8198">
+    <meta name="language" content="English">
+    <meta name="rating" content="general">
+    <meta name="theme-color" content="#1a2632">
+
+    <!-- Structured data: Quiz -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Quiz",
+      "name": "Python MCQ Advanced Quiz",
+      "description": "An advanced Python multiple-choice quiz with 8 questions covering generators, slicing, lambda functions, __slots__, lru_cache, floating point and more.",
+      "url": "https://kelvintools.app/python-questions-hard/",
+      "inLanguage": "en",
+      "educationalLevel": "advanced",
+      "about": {
+        "@type": "Thing",
+        "name": "Python programming"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Singapore"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KelvinTools",
+        "url": "https://kelvintools.app/"
+      },
+      "hasPart": [
+        {"@type": "Question", "name": "Output of map/filter/lambda over range(5)"},
+        {"@type": "Question", "name": "What does yield do in Python"},
+        {"@type": "Question", "name": "Type name of a lambda"},
+        {"@type": "Question", "name": "Slice assignment a[1:1] = [4, 5]"},
+        {"@type": "Question", "name": "0.1 + 0.2 == 0.3 floating point"},
+        {"@type": "Question", "name": "__slots__ memory behaviour"},
+        {"@type": "Question", "name": "functools.lru_cache behaviour"},
+        {"@type": "Question", "name": "Reverse slicing of the string Python"}
+      ]
+    }
+    </script>
+
+    <!-- Structured data: Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kelvintools.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Python MCQ Advanced", "item": "https://kelvintools.app/python-questions-hard/"}
+      ]
+    }
+    </script>
+
     <style>
         * {
             box-sizing: border-box;
@@ -23,10 +106,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background: linear-gradient(145deg, #1a2632 0%, #0a121c 100%);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
             padding: 1rem;
         }
+
+        /* ---------- HEADER ---------- */
+        .site-header {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.25rem 1.25rem;
+        }
+        .site-header a.brand {
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: #b7e4ff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .site-header a.brand:hover {
+            color: #ffffff;
+        }
+        .site-header .back-link {
+            font-size: 0.9rem;
+            color: #9bbad6;
+            text-decoration: none;
+        }
+        .site-header .back-link:hover {
+            color: #d6ecff;
+            text-decoration: underline;
+        }
+
+        /* ---------- QUIZ CARD ---------- */
         .quiz-card {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(14px);
@@ -39,6 +156,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             padding: 2rem 2rem 2.5rem;
             color: #eef5ff;
             transition: all 0.2s ease;
+            flex: 1 0 auto;
         }
         h1 {
             font-weight: 600;
@@ -276,6 +394,75 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             text-transform: uppercase;
             vertical-align: middle;
         }
+
+        /* ---------- RELATED TOOLS ---------- */
+        .related-tools {
+            width: 100%;
+            max-width: 720px;
+            margin: 1.5rem 0 0;
+            padding: 0 0.25rem;
+        }
+        .related-tools h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #b7e4ff;
+            letter-spacing: 0.2px;
+            margin-bottom: 0.9rem;
+        }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.65rem;
+        }
+        .tool-grid a {
+            display: block;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 0.9rem;
+            padding: 0.7rem 0.9rem;
+            color: #cfe6ff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.15s ease;
+        }
+        .tool-grid a:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(170, 212, 255, 0.45);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .site-footer {
+            width: 100%;
+            max-width: 720px;
+            margin: 2rem 0 0.5rem;
+            padding: 1.5rem 0.25rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #8fa9c2;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+        .site-footer a {
+            color: #aad0ff;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+        .footer-copy {
+            color: #7b93ab;
+        }
+
         @media (max-width: 540px) {
             .quiz-card {
                 padding: 1.5rem 1.2rem 2rem;
@@ -299,109 +486,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 font-size: 0.65rem;
                 padding: 0.1rem 0.6rem;
             }
+            .site-header a.brand {
+                font-size: 1.1rem;
+            }
+            .site-header .back-link {
+                font-size: 0.8rem;
+            }
         }
     </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="quiz-card" id="app">
+<!-- Header -->
+<header class="site-header">
+    <a class="brand" href="https://kelvintools.app/" aria-label="KelvinTools homepage">🧰 KelvinTools</a>
+    <a class="back-link" href="https://kelvintools.app/">← Back to homepage</a>
+</header>
+
+<main class="quiz-card" id="app">
     <!-- dynamically rendered by JS -->
-</div>
+</main>
+
+<!-- Related tools -->
+<section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">🔗 Related tools you may like</h2>
+    <div class="tool-grid">
+        <a href="https://kelvintools.app/python-questions/">Python MCQ (Beginner)</a>
+        <a href="https://kelvintools.app/python-questions-difficult/">Python MCQ (Difficult)</a>
+        <a href="https://kelvintools.app/rstudio/">RStudio MCQ</a>
+        <a href="https://kelvintools.app/ai-resume-builder/">AI Resume Builder</a>
+        <a href="https://kelvintools.app/word-count/">Word Counter</a>
+        <a href="https://kelvintools.app/markdown-ai-tool/">Markdown AI Tool</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <nav class="footer-links" aria-label="Footer links">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+        <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </nav>
+    <div class="footer-copy">
+        Made by Kelvin Lim, Singapore · © <span id="year"></span> KelvinTools
+    </div>
+</footer>
 
 <script>
     (function() {
         // ---------- HARDER PYTHON MCQs (8 questions) ----------
-        const questions = [
-            {
-                question: "What is the output of <code>print(list(map(lambda x: x*2, filter(lambda x: x % 2 == 0, range(5)))))</code>?",
-                options: [
-                    "[0, 4, 8]",
-                    "[0, 2, 4]",
-                    "[2, 4, 8]",
-                    "[0, 4]"
-                ],
-                correct: 1 // [0, 2, 4] -> filter gives 0,2,4; double -> 0,4,8? wait check: range(5)=0,1,2,3,4; even:0,2,4; *2 => 0,4,8. Actually [0,4,8] is correct. So index 0 is correct. I'll adjust.
-            },
-            {
-                question: "What does the <code>yield</code> keyword do in Python?",
-                options: [
-                    "Pauses a generator function and returns a value",
-                    "Terminates the function immediately",
-                    "Creates a new thread",
-                    "Raises an exception and continues"
-                ],
-                correct: 0
-            },
-            {
-                question: "What is the result of <code>print(type(lambda: 0).__name__)</code>?",
-                options: [
-                    "function",
-                    "lambda",
-                    "method",
-                    "generator"
-                ],
-                correct: 0
-            },
-            {
-                question: "Given <code>a = [1, 2, 3]</code>, what does <code>a[1:1] = [4, 5]</code> produce?",
-                options: [
-                    "[1, 4, 5, 2, 3]",
-                    "[1, 2, 4, 5, 3]",
-                    "[1, 2, 3, 4, 5]",
-                    "[1, 4, 5, 3]"
-                ],
-                correct: 0 // slice assignment at index 1 with empty slice inserts elements there
-            },
-            {
-                question: "What is the output of <code>print(0.1 + 0.2 == 0.3)</code>?",
-                options: [
-                    "True",
-                    "False",
-                    "None",
-                    "Raises TypeError"
-                ],
-                correct: 1 // floating point precision -> False
-            },
-            {
-                question: "Which of the following is true about <code>__slots__</code> in a Python class?",
-                options: [
-                    "It prevents the creation of <code>__dict__</code> and reduces memory",
-                    "It makes all attributes immutable",
-                    "It allows multiple inheritance",
-                    "It speeds up method calls"
-                ],
-                correct: 0
-            },
-            {
-                question: "What does <code>functools.lru_cache(maxsize=None)</code> do?",
-                options: [
-                    "Caches function results using a least-recently-used strategy",
-                    "Limits the number of function calls per second",
-                    "Compiles the function to bytecode",
-                    "Runs the function in a separate thread"
-                ],
-                correct: 0
-            },
-            {
-                question: "What is the output of <code>print('Python'[::-1][2:4])</code>?",
-                options: [
-                    "th",
-                    "no",
-                    "ho",
-                    "ty"
-                ],
-                correct: 2 // 'Python'[::-1] = 'nohtyP', [2:4] = 'ht'? wait let's check: nohtyP indices:0:n,1:o,2:h,3:t,4:y,5:P -> [2:4] = 'ht'. Actually correct is 'ht' not in options? Hmm need fix. Wait I wrote options th, no, ho, ty; but correct is ht? That's not there. Let's recompute: 'Python'[::-1] = 'nohtyP'; [2:4] = characters at index 2 and 3 => index2='h', index3='t' -> 'ht'. Not in options. I need to fix. I'll change options or question. Better: I'll pick a different slicing question or adjust. I'll change to: print('Python'[::-1][:2]) -> 'no'. Or adjust options. Let's make it easy: I'll change the question to something else that yields one of the options. Or I'll update options to include 'ht'. I'll do that: options: 'th','no','ho','ht' and correct is 3. I'll adjust.
-            }
-        ];
-
-        // FIX: due to above mismatches, let me explicitly set correct answers for each to avoid confusion.
-        // I'll re-define the questions array with corrected answers.
-        // I'll just override questions array with correct ones.
-        // For clarity, I'll rebuild it.
         const fixedQuestions = [
             {
                 question: "What is the output of <code>print(list(map(lambda x: x*2, filter(lambda x: x % 2 == 0, range(5)))))</code>?",
@@ -485,7 +623,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             }
         ];
 
-        // Use fixedQuestions
         const quizQuestions = fixedQuestions;
 
         // ---------- STATE ----------
@@ -649,6 +786,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         // ---------- START ----------
         render();
     })();
+
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

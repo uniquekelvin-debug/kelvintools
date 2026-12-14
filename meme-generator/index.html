@@ -3,8 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>meme generator · cloudflare pages</title>
-  <!-- simple, clean, playful style -->
+
+  <!-- SEO -->
+  <title>Free Meme Generator - Create Memes Online | Kelvintools</title>
+  <meta name="description" content="Free online meme generator. Add top and bottom text to any image and download your meme instantly. No sign-up, no watermark, and all processing happens in your browser.">
+  <meta name="keywords" content="meme generator, free meme maker, create memes online, image to meme, meme creator, add text to image">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Kelvin Lim">
+  <link rel="canonical" href="https://kelvintools.app/meme-generator/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Meme Generator - Create Memes Online | Kelvintools">
+  <meta property="og:description" content="Add top and bottom text to any image and download your meme instantly. Free, private, and runs entirely in your browser.">
+  <meta property="og:url" content="https://kelvintools.app/meme-generator/">
+  <meta property="og:site_name" content="Kelvintools">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Meme Generator - Create Memes Online | Kelvintools">
+  <meta name="twitter:description" content="Add top and bottom text to any image and download your meme instantly. Free, private, and runs entirely in your browser.">
+
+  <!-- Geo / AEO -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data (AEO / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Meme Generator",
+    "url": "https://kelvintools.app/meme-generator/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "description": "Free online meme generator that adds top and bottom text to any image and downloads the result instantly, entirely in the browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim"
+    }
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -19,8 +77,50 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       padding: 1.5rem;
+    }
+
+    /* header */
+    .site-header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .site-logo {
+      color: white;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .site-logo span {
+      background: #ffd966;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 100px;
+      letter-spacing: 0.4px;
+    }
+
+    .site-logo:hover {
+      opacity: 0.85;
+    }
+
+    .main-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
     }
 
     .meme-card {
@@ -277,6 +377,106 @@
       text-decoration: underline;
     }
 
+    /* info + related tools */
+    .info-section {
+      max-width: 900px;
+      width: 100%;
+      margin-top: 2rem;
+      color: #b9c7da;
+    }
+
+    .info-section h2 {
+      color: white;
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    .info-section p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .related-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .related-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ffd96680;
+      transform: translateY(-2px);
+    }
+
+    .related-card strong {
+      color: #ffd966;
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .related-card span {
+      color: #8a9bb0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    /* footer */
+    .site-footer {
+      width: 100%;
+      max-width: 900px;
+      margin-top: 2.5rem;
+      padding: 1.8rem 0 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: #8a9bb0;
+      font-size: 0.85rem;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .site-footer .footer-links a {
+      color: #d1dbe9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-footer .footer-links a:hover {
+      color: #ffd966;
+    }
+
+    .site-footer p {
+      margin: 0.3rem 0;
+    }
+
+    .site-footer a.email {
+      color: #ffd966;
+      text-decoration: none;
+    }
+
+    .site-footer a.email:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 550px) {
       .meme-card {
         padding: 1.3rem;
@@ -295,54 +495,119 @@
   </style>
 </head>
 <body>
-  <div class="meme-card">
-    <h1>
-      meme generator
-      <span>⚡</span>
-    </h1>
+  <!-- header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="site-logo">Kelvintools <span>free tools</span></a>
+  </header>
 
-    <!-- canvas area -->
-    <div class="canvas-container">
-      <canvas id="memeCanvas" width="600" height="450"></canvas>
-    </div>
+  <div class="main-wrap">
+    <div class="meme-card">
+      <h1>
+        meme generator
+        <span>⚡</span>
+      </h1>
 
-    <!-- controls -->
-    <div class="controls">
-      <div class="text-inputs">
-        <div class="input-group">
-          <label for="topText">TOP TEXT</label>
-          <input type="text" id="topText" placeholder="WHEN THE CODE..." value="WHEN THE CODE" maxlength="40" autocomplete="off">
+      <p style="text-align:center;color:#b9c7da;font-size:0.9rem;margin-bottom:1.5rem;">
+        Add top and bottom text to any image and download your meme instantly. Free and private.
+      </p>
+
+      <!-- canvas area -->
+      <div class="canvas-container">
+        <canvas id="memeCanvas" width="600" height="450"></canvas>
+      </div>
+
+      <!-- controls -->
+      <div class="controls">
+        <div class="text-inputs">
+          <div class="input-group">
+            <label for="topText">TOP TEXT</label>
+            <input type="text" id="topText" placeholder="WHEN THE CODE..." value="WHEN THE CODE" maxlength="40" autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="bottomText">BOTTOM TEXT</label>
+            <input type="text" id="bottomText" placeholder="...JUST WORKS" value="JUST WORKS" maxlength="40" autocomplete="off">
+          </div>
         </div>
-        <div class="input-group">
-          <label for="bottomText">BOTTOM TEXT</label>
-          <input type="text" id="bottomText" placeholder="...JUST WORKS" value="JUST WORKS" maxlength="40" autocomplete="off">
+
+        <div class="file-row">
+          <div class="file-upload">
+            <label for="imageInput">
+              📸 <span>choose image</span>
+            </label>
+            <input type="file" id="imageInput" accept="image/*">
+            <button class="file-btn" id="uploadTriggerBtn" type="button">browse</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="downloadBtn">
+            ⬇ download meme
+          </button>
+          <button class="btn btn-secondary" id="resetBtn">
+            ↻ reset
+          </button>
         </div>
       </div>
 
-      <div class="file-row">
-        <div class="file-upload">
-          <label for="imageInput">
-            📸 <span>choose image</span>
-          </label>
-          <input type="file" id="imageInput" accept="image/*">
-          <button class="file-btn" id="uploadTriggerBtn" type="button">browse</button>
-        </div>
-      </div>
-
-      <div class="action-buttons">
-        <button class="btn btn-primary" id="downloadBtn">
-          ⬇ download meme
-        </button>
-        <button class="btn btn-secondary" id="resetBtn">
-          ↻ reset
-        </button>
+      <div class="footer-note">
+        built for <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">cloudflare pages</a> · no data leaves your browser
       </div>
     </div>
 
-    <div class="footer-note">
-      built for <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">cloudflare pages</a> · no data leaves your browser
-    </div>
+    <!-- info + related tools -->
+    <section class="info-section">
+      <h2>About this meme generator</h2>
+      <p>This free meme generator lets you turn any photo into a shareable meme in seconds. Upload an image, type your top and bottom captions, and download a high-quality PNG. Everything runs directly in your browser, so your images never leave your device and you never need to create an account.</p>
+
+      <h2>Related tools</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://kelvintools.app/image-compressor/">
+          <strong>Image Compressor</strong>
+          <span>Shrink image file sizes without losing quality.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/image-resize/">
+          <strong>Image Resizer</strong>
+          <span>Resize images to any dimension in seconds.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/background-remover/">
+          <strong>Background Remover</strong>
+          <span>Remove image backgrounds automatically.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/heic-to-jpg/">
+          <strong>HEIC to JPG Converter</strong>
+          <span>Convert iPhone HEIC photos to JPG.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/png-jpg-webp-converter/">
+          <strong>PNG / JPG / WebP Converter</strong>
+          <span>Switch between popular image formats.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/add-a-watermark-photo/">
+          <strong>Watermark Photo</strong>
+          <span>Add a watermark to your images.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/thumbnail-generator/">
+          <strong>Thumbnail Generator</strong>
+          <span>Create eye-catching thumbnails for videos.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/poster-maker/">
+          <strong>Poster Maker</strong>
+          <span>Design posters for any occasion.</span>
+        </a>
+      </div>
+    </section>
   </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </div>
+    <p>Contact: <a class="email" href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+    <p>Made by Kelvin Lim, Singapore</p>
+    <p style="margin-top:0.6rem;">&copy; 2026 Kelvintools. All rights reserved.</p>
+  </footer>
 
   <script>
     (function() {
@@ -358,12 +623,9 @@
 
       // ---------- state ----------
       let currentImage = null;          // holds the loaded Image object
-      const DEFAULT_WIDTH = 600;
-      const DEFAULT_HEIGHT = 450;
 
       // ---------- helper: draw placeholder gradient with hint ----------
       function drawPlaceholder() {
-        // gradient background
         const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
         gradient.addColorStop(0, '#2d3b4f');
         gradient.addColorStop(0.6, '#1f2a38');
@@ -372,7 +634,6 @@
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // subtle dotted grid
         ctx.fillStyle = '#ffffff08';
         const step = 30;
         for (let i = 0; i < canvas.width; i += step) {
@@ -383,7 +644,6 @@
           }
         }
 
-        // hint text
         ctx.font = 'bold 20px "Inter", system-ui, sans-serif';
         ctx.fillStyle = '#ffffff60';
         ctx.textAlign = 'center';
@@ -394,34 +654,28 @@
         ctx.fillText('or start typing above', canvas.width / 2, canvas.height / 2 + 25);
       }
 
-      // ---------- core: render meme (image or placeholder + texts) ----------
+      // ---------- core: render meme ----------
       function renderMeme() {
-        // Clear canvas & set base
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // 1) draw image or placeholder
         if (currentImage && currentImage.complete && currentImage.naturalWidth > 0) {
-          // Draw image with cover-like scaling (maintain aspect ratio, fill canvas)
           const imgAspect = currentImage.naturalWidth / currentImage.naturalHeight;
           const canvasAspect = canvas.width / canvas.height;
 
           let drawWidth, drawHeight, offsetX, offsetY;
 
           if (imgAspect > canvasAspect) {
-            // image wider than canvas -> crop sides
             drawHeight = canvas.height;
             drawWidth = currentImage.naturalWidth * (canvas.height / currentImage.naturalHeight);
             offsetX = (canvas.width - drawWidth) / 2;
             offsetY = 0;
           } else {
-            // image taller than canvas -> crop top/bottom
             drawWidth = canvas.width;
             drawHeight = currentImage.naturalHeight * (canvas.width / currentImage.naturalWidth);
             offsetX = 0;
             offsetY = (canvas.height - drawHeight) / 2;
           }
 
-          // fill canvas with black first to avoid transparency artifacts (optional)
           ctx.fillStyle = '#0a0f18';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(currentImage, offsetX, offsetY, drawWidth, drawHeight);
@@ -429,12 +683,10 @@
           drawPlaceholder();
         }
 
-        // 2) draw top & bottom text with classic meme style
         const topText = topInput.value.trim() || '';
         const bottomText = bottomInput.value.trim() || '';
 
-        // Text styling (white with black stroke / border)
-        const fontSize = Math.floor(canvas.width / 12); // approx 50px for 600px width
+        const fontSize = Math.floor(canvas.width / 12);
         ctx.font = `900 ${fontSize}px "Inter", "Impact", "Arial Black", system-ui, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -446,7 +698,7 @@
         ctx.shadowOffsetX = 2;
         ctx.shadowOffsetY = 2;
 
-        // --- TOP TEXT (with auto wrap) ---
+        // --- TOP TEXT ---
         if (topText) {
           const maxWidth = canvas.width * 0.9;
           const words = topText.split(' ');
@@ -466,17 +718,16 @@
           lines.push(currentLine);
 
           const lineHeight = fontSize * 1.15;
-          const startY = 20; // padding from top
+          const startY = 20;
 
           lines.forEach((line, index) => {
             const y = startY + index * lineHeight;
-            // stroke (outline) then fill
             ctx.strokeText(line, canvas.width / 2, y);
             ctx.fillText(line, canvas.width / 2, y);
           });
         }
 
-        // --- BOTTOM TEXT (with auto wrap) ---
+        // --- BOTTOM TEXT ---
         if (bottomText) {
           const maxWidth = canvas.width * 0.9;
           const words = bottomText.split(' ');
@@ -496,10 +747,8 @@
           lines.push(currentLine);
 
           const lineHeight = fontSize * 1.15;
-
-          // compute total block height to position from bottom
           const totalHeight = lines.length * lineHeight;
-          const startY = canvas.height - totalHeight - 20; // 20px from bottom
+          const startY = canvas.height - totalHeight - 20;
 
           lines.forEach((line, index) => {
             const y = startY + index * lineHeight;
@@ -508,7 +757,6 @@
           });
         }
 
-        // reset shadow to avoid affecting other drawings
         ctx.shadowColor = 'transparent';
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
@@ -523,9 +771,6 @@
           const img = new Image();
           img.onload = () => {
             currentImage = img;
-            // optional: adjust canvas to image aspect? we keep fixed canvas 600x450
-            // but we could set canvas dimensions to match image? 
-            // for meme generator, fixed aspect is fine (4:3). Keep it.
             renderMeme();
           };
           img.onerror = () => {
@@ -538,57 +783,41 @@
         reader.readAsDataURL(file);
       }
 
-      // ---------- reset to initial state ----------
+      // ---------- reset ----------
       function resetAll() {
         currentImage = null;
         topInput.value = 'WHEN THE CODE';
         bottomInput.value = 'JUST WORKS';
-        // clear file input
         imageInput.value = '';
         renderMeme();
       }
 
-      // ---------- download canvas as PNG ----------
+      // ---------- download ----------
       function downloadMeme() {
-        // Temporarily remove shadow for cleaner download? keep as is.
-        // Create download link
         const link = document.createElement('a');
         link.download = `meme-${Date.now()}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }
 
-      // ---------- event listeners ----------
-      // live update on text input
+      // ---------- events ----------
       topInput.addEventListener('input', renderMeme);
       bottomInput.addEventListener('input', renderMeme);
 
-      // image upload: click on button triggers file input
       uploadTriggerBtn.addEventListener('click', () => {
         imageInput.click();
       });
-
-      // also allow clicking the label area (handled by label's for attribute, but we have a button)
-      // but we need to ensure that label click also opens file dialog
-      // we already have label with for="imageInput", but it's wrapped inside .file-upload
-      // it works. also the browse button triggers click.
 
       imageInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
           loadImageFile(file);
-        } else {
-          // if user cancels, do nothing
         }
       });
 
-      // download button
       downloadBtn.addEventListener('click', downloadMeme);
-
-      // reset button
       resetBtn.addEventListener('click', resetAll);
 
-      // handle drag & drop on canvas (bonus)
       canvas.addEventListener('dragover', (e) => {
         e.preventDefault();
         canvas.style.boxShadow = '0 0 0 3px #ffd966';
@@ -602,17 +831,14 @@
         const file = e.dataTransfer.files[0];
         if (file && file.type.startsWith('image/')) {
           loadImageFile(file);
-          // also set the file input? not necessary
         } else {
           alert('Please drop an image file.');
         }
       });
 
-      // also prevent default on dragover for the whole window? not necessary but avoids opening file
       window.addEventListener('dragover', (e) => e.preventDefault());
       window.addEventListener('drop', (e) => e.preventDefault());
 
-      // initialize with default render
       renderMeme();
     })();
   </script>

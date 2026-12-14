@@ -1,17 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) / GTM -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compound Interest & Savings Calculator</title>
+    <title>Compound Interest &amp; Savings Calculator | Free Wealth Growth Tool — Kelvintools</title>
+    <meta name="description" content="Calculate how your savings and investments grow over time with compound interest. Free, instant compound interest and monthly contribution calculator with year-by-year breakdown.">
+    <meta name="keywords" content="compound interest calculator, savings calculator, investment growth calculator, monthly compounding calculator, wealth projection, financial planning, kelvintools">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://kelvintools.app/compound-interest-and-savings-calculator/">
+
+    <!-- Geographic / Local SEO (GEO) -->
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="geo.position" content="1.3521;103.8198">
+    <meta name="ICBM" content="1.3521, 103.8198">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kelvintools">
+    <meta property="og:title" content="Compound Interest &amp; Savings Calculator — Kelvintools">
+    <meta property="og:description" content="See how your savings grow with monthly compound interest and regular contributions. Instant projection summary and yearly breakdown.">
+    <meta property="og:url" content="https://kelvintools.app/compound-interest-and-savings-calculator/">
+    <meta property="og:locale" content="en_SG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compound Interest &amp; Savings Calculator — Kelvintools">
+    <meta name="twitter:description" content="Free online compound interest and savings growth calculator with interactive yearly breakdown.">
+
+    <!-- Structured Data (JSON-LD for SEO, AEO & GEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Compound Interest & Savings Calculator",
+          "url": "https://kelvintools.app/compound-interest-and-savings-calculator/",
+          "description": "Free online compound interest and savings calculator that projects future balance, total contributions, and interest earned with monthly compounding.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "SGD"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Kelvin Lim",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Singapore",
+              "addressCountry": "SG"
+            }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Kelvintools",
+            "url": "https://kelvintools.app/",
+            "email": "hello@kelvintools.app"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Kelvintools",
+              "item": "https://kelvintools.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Compound Interest & Savings Calculator",
+              "item": "https://kelvintools.app/compound-interest-and-savings-calculator/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is compound interest calculated in this savings calculator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Interest is compounded monthly by dividing the annual interest rate by 12 and applying it to your running balance each month. Regular monthly contributions are added at the end of each month."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the formula for compound interest with monthly contributions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The future value combines compound growth on your initial principal P × (1 + r/12)^(12t) plus the future value of monthly deposits PMT × [((1 + r/12)^(12t) - 1) / (r/12)], where r is the annual interest rate and t is the number of years."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does compounding frequency matter for long-term savings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "More frequent compounding—such as monthly rather than annually—allows earned interest to begin generating its own interest sooner, accelerating exponential wealth growth over multi-year horizons."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Fonts for a clean, modern look -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,14 +139,85 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background: linear-gradient(145deg, #f0f5fe 0%, #e9f0fa 100%);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem 2rem;
+            margin: 0;
+            color: #0a2540;
+        }
+
+        /* Site Header */
+        .site-header {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 16px rgba(10, 37, 64, 0.06);
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0a2540;
+            letter-spacing: -0.02em;
+            transition: color 0.2s ease;
+        }
+
+        .brand-link:hover {
+            color: #2e7d5e;
+        }
+
+        .brand-badge {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
-            margin: 0;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.7rem;
+            background: #2e7d5e;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .header-nav a {
+            color: #4b5b6b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .header-nav a:hover {
+            color: #2e7d5e;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
         .calculator-card {
-            max-width: 1100px;
             width: 100%;
             background: #ffffff;
             border-radius: 2.5rem;
@@ -403,8 +583,167 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             padding-top: 1rem;
         }
 
+        /* AEO / Educational Guide & Related Tools Sections */
+        .info-card {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2.2rem 2.5rem;
+            box-shadow: 0 12px 30px -10px rgba(0, 20, 60, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .info-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0a2540;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .info-card h2 i {
+            color: #2e7d5e;
+        }
+
+        .info-card p {
+            color: #4b5b6b;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .faq-item {
+            background: #f8fbff;
+            border: 1px solid #e2edf9;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0a2540;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            font-size: 0.88rem;
+            margin-bottom: 0;
+            color: #4a5c6e;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .tool-link-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1.1rem 1.25rem;
+            background: #f8fbff;
+            border: 1px solid #e2edf9;
+            border-radius: 1.25rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .tool-link-card:hover {
+            background: #f0f9f5;
+            border-color: #2e7d5e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -6px rgba(46, 125, 94, 0.18);
+        }
+
+        .tool-link-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0a2540;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tool-link-card:hover .tool-link-title {
+            color: #2e7d5e;
+        }
+
+        .tool-link-desc {
+            font-size: 0.82rem;
+            color: #5c6f82;
+            line-height: 1.45;
+        }
+
+        /* Site Footer */
+        .site-footer {
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 2rem;
+            padding: 1.75rem 2rem;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.88rem;
+            color: #4b5b6b;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .footer-links a {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #2e7d5e;
+            text-decoration: underline;
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-meta a {
+            color: #2e7d5e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-meta a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 700px) {
-            .calculator-card {
+            .calculator-card, .info-card {
                 padding: 1.8rem;
                 border-radius: 1.8rem;
             }
@@ -438,10 +777,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .btn {
                 width: 100%;
             }
+
+            .site-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links, .footer-meta {
+                justify-content: center;
+            }
         }
 
         @media (max-width: 450px) {
-            .calculator-card {
+            .calculator-card, .info-card {
                 padding: 1.5rem 1.2rem;
             }
 
@@ -460,108 +808,186 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    <!-- Header -->
+    <header class="site-header">
+        <a href="https://kelvintools.app/" class="brand-link" aria-label="Kelvintools Homepage">
+            <span class="brand-badge"><i class="fas fa-toolbox"></i></span>
+            <span>Kelvintools</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary Navigation">
+            <a href="https://kelvintools.app/">All Tools</a>
+            <a href="#faq">How It Works</a>
+            <a href="#related-tools">Related Tools</a>
+        </nav>
+    </header>
 
-    <div class="calculator-card">
-        <h1>
-            <i class="fas fa-chart-line"></i> Compound & Savings
-        </h1>
-        <div class="subhead">
-            See how your savings grow with compound interest.
-        </div>
+    <main>
+        <section class="calculator-card" aria-labelledby="calculator-heading">
+            <h1 id="calculator-heading">
+                <i class="fas fa-chart-line"></i> Compound &amp; Savings Calculator
+            </h1>
+            <div class="subhead">
+                See how your savings grow with monthly compound interest and consistent contributions.
+            </div>
 
-        <!-- Inputs -->
-        <div class="input-grid">
-            <!-- Initial Deposit -->
-            <div class="input-group">
-                <label><i class="fas fa-coins"></i> Initial Deposit</label>
-                <div class="input-wrapper">
-                    <span class="currency-symbol">$</span>
-                    <input type="number" id="initialDeposit" value="10000" min="0" step="100">
+            <!-- Inputs -->
+            <div class="input-grid">
+                <!-- Initial Deposit -->
+                <div class="input-group">
+                    <label for="initialDeposit"><i class="fas fa-coins"></i> Initial Deposit</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="initialDeposit" value="10000" min="0" step="100">
+                    </div>
+                </div>
+
+                <!-- Monthly Contribution -->
+                <div class="input-group">
+                    <label for="monthlyContribution"><i class="fas fa-calendar-plus"></i> Monthly Contribution</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="monthlyContribution" value="500" min="0" step="50">
+                    </div>
                 </div>
             </div>
 
-            <!-- Monthly Contribution -->
-            <div class="input-group">
-                <label><i class="fas fa-calendar-plus"></i> Monthly Contribution</label>
-                <div class="input-wrapper">
-                    <span class="currency-symbol">$</span>
-                    <input type="number" id="monthlyContribution" value="500" min="0" step="50">
+            <div class="input-row">
+                <!-- Annual Interest Rate -->
+                <div class="input-group">
+                    <label for="annualRate"><i class="fas fa-percent"></i> Annual Interest Rate</label>
+                    <div class="input-wrapper percent">
+                        <input type="number" id="annualRate" value="5.0" min="0" max="100" step="0.1">
+                        <span class="suffix">%</span>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="input-row">
-            <!-- Annual Interest Rate -->
-            <div class="input-group">
-                <label><i class="fas fa-percent"></i> Annual Interest Rate</label>
-                <div class="input-wrapper percent">
-                    <input type="number" id="annualRate" value="5.0" min="0" max="100" step="0.1">
-                    <span class="suffix">%</span>
-                </div>
-            </div>
-
-            <!-- Years to Grow -->
-            <div class="input-group">
-                <label><i class="fas fa-hourglass-half"></i> Years to Grow</label>
-                <div class="input-wrapper">
-                    <input type="number" id="years" value="10" min="1" max="70" step="1">
-                </div>
-            </div>
-        </div>
-
-        <!-- Buttons -->
-        <div class="action-buttons">
-            <button class="btn btn-primary" id="calculateBtn"><i class="fas fa-calculator"></i> Calculate Growth</button>
-            <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset Defaults</button>
-        </div>
-
-        <!-- Results -->
-        <div class="result-section" id="resultSection">
-            <div class="result-header">
-                <i class="fas fa-chart-pie"></i> Projection Summary
-            </div>
-            <div class="result-grid">
-                <div class="result-item">
-                    <div class="result-label"><i class="fas fa-piggy-bank"></i> Future Balance</div>
-                    <div class="result-value" id="futureBalance">$0</div>
-                    <div class="result-sub" id="futureBalanceSub">after 10 years</div>
-                </div>
-                <div class="result-item">
-                    <div class="result-label"><i class="fas fa-hand-holding-dollar"></i> Total Contributions</div>
-                    <div class="result-value" id="totalContributions">$0</div>
-                    <div class="result-sub" id="totalContributionsSub">initial + monthly</div>
-                </div>
-                <div class="result-item">
-                    <div class="result-label"><i class="fas fa-arrow-trend-up"></i> Interest Earned</div>
-                    <div class="result-value" id="interestEarned">$0</div>
-                    <div class="result-sub">compound growth</div>
+                <!-- Years to Grow -->
+                <div class="input-group">
+                    <label for="years"><i class="fas fa-hourglass-half"></i> Years to Grow</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="years" value="10" min="1" max="70" step="1">
+                    </div>
                 </div>
             </div>
 
-            <!-- Yearly breakdown (collapsible) -->
-            <details class="breakdown">
-                <summary><i class="fas fa-chevron-right"></i> Yearly breakdown</summary>
-                <div class="table-wrapper">
-                    <table id="breakdownTable">
-                        <thead>
-                            <tr><th>Year</th><th>Starting Balance</th><th>Contributions</th><th>Interest</th><th>Ending Balance</th></tr>
-                        </thead>
-                        <tbody id="breakdownBody">
-                            <!-- filled dynamically -->
-                        </tbody>
-                    </table>
-                </div>
-            </details>
-        </div>
+            <!-- Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="calculateBtn"><i class="fas fa-calculator"></i> Calculate Growth</button>
+                <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset Defaults</button>
+            </div>
 
-        <div class="footnote">
-            <i class="fas fa-circle-info"></i> Interest compounded monthly. Contributions made at the end of each month.
+            <!-- Results -->
+            <div class="result-section" id="resultSection" aria-live="polite">
+                <div class="result-header">
+                    <i class="fas fa-chart-pie"></i> Projection Summary
+                </div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <div class="result-label"><i class="fas fa-piggy-bank"></i> Future Balance</div>
+                        <div class="result-value" id="futureBalance">$0</div>
+                        <div class="result-sub" id="futureBalanceSub">after 10 years</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label"><i class="fas fa-hand-holding-dollar"></i> Total Contributions</div>
+                        <div class="result-value" id="totalContributions">$0</div>
+                        <div class="result-sub" id="totalContributionsSub">initial + monthly</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label"><i class="fas fa-arrow-trend-up"></i> Interest Earned</div>
+                        <div class="result-value" id="interestEarned">$0</div>
+                        <div class="result-sub">compound growth</div>
+                    </div>
+                </div>
+
+                <!-- Yearly breakdown (collapsible) -->
+                <details class="breakdown">
+                    <summary><i class="fas fa-chevron-right"></i> Yearly breakdown</summary>
+                    <div class="table-wrapper">
+                        <table id="breakdownTable">
+                            <thead>
+                                <tr><th>Year</th><th>Starting Balance</th><th>Contributions</th><th>Interest</th><th>Ending Balance</th></tr>
+                            </thead>
+                            <tbody id="breakdownBody">
+                                <!-- filled dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+
+            <div class="footnote">
+                <i class="fas fa-circle-info"></i> Interest compounded monthly. Contributions made at the end of each month.
+            </div>
+        </section>
+
+        <!-- AEO / FAQ Knowledge Section -->
+        <section class="info-card" id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading"><i class="fas fa-lightbulb"></i> Understanding Compound Interest &amp; Savings Growth</h2>
+            <p>
+                Compound interest is the process where you earn returns not only on your original principal, but also on the accumulated interest from previous periods. Combined with consistent monthly deposits, compounding creates exponential growth over long investment horizons.
+            </p>
+            <div class="faq-grid">
+                <article class="faq-item">
+                    <h3>How is compound interest calculated here?</h3>
+                    <p>Your annual interest rate is divided by 12 to determine the monthly rate. Each month, interest is calculated on the current balance, followed by adding your monthly contribution at month-end.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>What is the compound interest formula?</h3>
+                    <p>Future Value = <strong>P(1 + r/12)<sup>12t</sup> + PMT &times; [((1 + r/12)<sup>12t</sup> &minus; 1) / (r/12)]</strong>, where <em>P</em> is initial deposit, <em>PMT</em> is monthly contribution, <em>r</em> is annual rate, and <em>t</em> is years.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>How can I maximize my savings returns?</h3>
+                    <p>Starting early gives compounding more years to snowball. Even modest monthly additions significantly boost your ending balance compared to relying solely on a one-time lump sum.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Related Finance & Planning Tools -->
+        <section class="info-card" id="related-tools" aria-labelledby="related-heading">
+            <h2 id="related-heading"><i class="fas fa-compass"></i> Recommended Finance &amp; Planning Tools</h2>
+            <p>Explore more free calculators on Kelvintools to plan your savings, retirement, taxes, and property finances:</p>
+            <div class="tools-grid">
+                <a href="https://kelvintools.app/retirement-savings-calculator/" class="tool-link-card">
+                    <span class="tool-link-title">Retirement Savings Calculator <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Project your long-term retirement nest egg and estimate monthly retirement income.</span>
+                </a>
+                <a href="https://kelvintools.app/cpf-take-home-pay-calculator/" class="tool-link-card">
+                    <span class="tool-link-title">CPF Take-Home Pay Calculator <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Calculate net monthly take-home salary and CPF contributions in Singapore.</span>
+                </a>
+                <a href="https://kelvintools.app/currency-converter/" class="tool-link-card">
+                    <span class="tool-link-title">Currency Converter <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Convert between major global currencies with live exchange rates.</span>
+                </a>
+                <a href="https://kelvintools.app/income-tax-calculator/" class="tool-link-card">
+                    <span class="tool-link-title">Income Tax Calculator <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Estimate your annual personal income tax and effective tax rate quickly.</span>
+                </a>
+                <a href="https://kelvintools.app/hdb-loan-calculator/" class="tool-link-card">
+                    <span class="tool-link-title">HDB Loan Calculator <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Estimate monthly mortgage repayments for HDB flats in Singapore.</span>
+                </a>
+                <a href="https://kelvintools.app/rental-yield-calculator/" class="tool-link-card">
+                    <span class="tool-link-title">Rental Yield Calculator <i class="fas fa-arrow-right"></i></span>
+                    <span class="tool-link-desc">Evaluate gross and net rental yields on residential or commercial properties.</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-meta">
+            <span>Made by Kelvin Lim, Singapore</span>
+            <span>&bull;</span>
+            <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
         </div>
-    </div>
+        <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy</a>
+            <a href="https://kelvintools.app/terms/">Terms</a>
+        </nav>
+    </footer>
 
     <script>
         (function() {
@@ -591,9 +1017,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 }).format(amount);
             }
 
-            // Format currency without cents for large display (optional, but we keep full precision inside)
             function formatCurrencyCompact(amount) {
-                // For main results, show full cents for clarity
                 return formatCurrency(amount);
             }
 
@@ -603,10 +1027,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 const monthly = parseFloat(monthlyContributionInput.value) || 0;
                 const rate = parseFloat(annualRateInput.value) || 0;
                 let years = parseInt(yearsInput.value) || 1;
-                // clamp years between 1 and 70
                 if (years < 1) years = 1;
                 if (years > 70) years = 70;
-                yearsInput.value = years; // update display if clamped
+                yearsInput.value = years;
 
                 return { initial, monthly, rate, years };
             }
@@ -615,7 +1038,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             function calculateProjection(initial, monthly, annualRate, years) {
                 const monthlyRate = (annualRate / 100) / 12;
                 let balance = initial;
-                let totalContributions = initial; // initial deposit counts as contribution
+                let totalContributions = initial;
 
                 const yearlyData = [];
 
@@ -624,14 +1047,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     let yearlyInterest = 0;
                     let yearlyContributions = 0;
 
-                    // For each month in the year
                     for (let month = 0; month < 12; month++) {
-                        // Interest for the month (on starting balance + any previous month's contributions/interest)
                         const interest = balance * monthlyRate;
                         balance += interest;
                         yearlyInterest += interest;
 
-                        // Add monthly contribution at the end of the month (after interest)
                         if (monthly > 0) {
                             balance += monthly;
                             yearlyContributions += monthly;
@@ -642,11 +1062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     yearlyData.push({
                         year,
                         startingBalance,
-                        contributions: yearlyContributions + (year === 1 ? initial : 0), // first year includes initial? Actually we show initial in year1 starting? Better to reflect: contributions during the year.
-                        // Actually to be transparent: contributions during the year = monthly*12, but initial is already in starting balance.
-                        // We'll show "Contributions" as monthly contributions made during that year (not including initial), but to avoid confusion we'll label "Monthly Contributions" in table? 
-                        // Better: Show "Contributions" as total added during year (monthly *12). But user wants to see total contributions overall.
-                        // We'll adjust: in breakdown, show "Contributions" = monthly contributions during that year.
+                        contributions: yearlyContributions,
                         interest: yearlyInterest,
                         endingBalance: balance
                     });
@@ -665,20 +1081,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 const { initial, monthly, rate, years } = getInputs();
                 const result = calculateProjection(initial, monthly, rate, years);
 
-                // Update main summary cards
                 futureBalanceEl.textContent = formatCurrencyCompact(result.futureBalance);
                 totalContributionsEl.textContent = formatCurrencyCompact(result.totalContributions);
                 interestEarnedEl.textContent = formatCurrencyCompact(result.totalInterest);
 
-                // Update subtexts
                 futureBalanceSub.textContent = `after ${years} year${years > 1 ? 's' : ''}`;
                 totalContributionsSub.textContent = `initial + monthly`;
 
-                // Clear and rebuild breakdown table
                 breakdownBody.innerHTML = '';
 
                 if (result.yearlyData.length === 0) {
-                    // show no data (shouldn't happen)
                     const row = document.createElement('tr');
                     row.innerHTML = `<td colspan="5" style="text-align:center; padding:1.5rem; color:#6a7e94;">No data to display</td>`;
                     breakdownBody.appendChild(row);
@@ -688,33 +1100,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 result.yearlyData.forEach(item => {
                     const row = document.createElement('tr');
 
-                    // Year
                     const yearCell = document.createElement('td');
                     yearCell.textContent = item.year;
                     yearCell.style.fontWeight = '600';
                     yearCell.style.color = '#0a2540';
 
-                    // Starting balance
                     const startCell = document.createElement('td');
                     startCell.textContent = formatCurrency(item.startingBalance);
                     startCell.style.fontWeight = '500';
 
-                    // Contributions during year (monthly * 12)
                     const contribCell = document.createElement('td');
-                    // Calculate contributions during this year: for year 1, we don't include the initial deposit because it's already in starting balance.
-                    // For all years, the monthly contributions are what's added during the year.
                     const yearlyContrib = monthly * 12;
                     contribCell.textContent = formatCurrency(yearlyContrib);
                     contribCell.style.color = '#2e7d5e';
                     contribCell.style.fontWeight = '600';
 
-                    // Interest earned during year
                     const interestCell = document.createElement('td');
                     interestCell.textContent = formatCurrency(item.interest);
                     interestCell.style.color = '#0f6b4a';
                     interestCell.style.fontWeight = '600';
 
-                    // Ending balance
                     const endCell = document.createElement('td');
                     endCell.textContent = formatCurrency(item.endingBalance);
                     endCell.style.fontWeight = '700';
@@ -729,7 +1134,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             }
 
-            // Reset to default values
             function resetToDefaults() {
                 initialDepositInput.value = 10000;
                 monthlyContributionInput.value = 500;
@@ -738,23 +1142,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 render();
             }
 
-            // Validate inputs on the fly (min/max)
             function clampInputs() {
-                // initial deposit min 0
                 if (parseFloat(initialDepositInput.value) < 0) initialDepositInput.value = 0;
-                // monthly contribution min 0
                 if (parseFloat(monthlyContributionInput.value) < 0) monthlyContributionInput.value = 0;
-                // annual rate between 0 and 100
                 let rate = parseFloat(annualRateInput.value);
                 if (rate < 0) annualRateInput.value = 0;
                 if (rate > 100) annualRateInput.value = 100;
-                // years between 1 and 70
                 let years = parseInt(yearsInput.value);
                 if (years < 1) yearsInput.value = 1;
                 if (years > 70) yearsInput.value = 70;
             }
 
-            // Debounced render for smoother updates while typing
             let timeoutId = null;
             function scheduleRender() {
                 if (timeoutId) clearTimeout(timeoutId);
@@ -765,11 +1163,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 }, 200);
             }
 
-            // Event listeners: recalculate on input change with debounce for typing
             [initialDepositInput, monthlyContributionInput, annualRateInput, yearsInput].forEach(input => {
                 input.addEventListener('input', scheduleRender);
                 input.addEventListener('blur', () => {
-                    // immediate validate and render on blur
                     if (timeoutId) {
                         clearTimeout(timeoutId);
                         timeoutId = null;
@@ -779,7 +1175,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             });
 
-            // Button listeners
             calculateBtn.addEventListener('click', () => {
                 clampInputs();
                 render();
@@ -789,7 +1184,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 resetToDefaults();
             });
 
-            // Initial render
             render();
         })();
     </script>

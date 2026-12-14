@@ -1,21 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+    <!-- Google Tag Manager (GTM-N49NS3L8) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF to Text OCR · Cloudflare Pages</title>
+    <title>PDF to Text OCR — Free Online Scanned PDF Text Extractor | Kelvin Tools</title>
+
+    <!-- SEO Meta -->
+    <meta name="description" content="Free online PDF to Text OCR converter. Extract text from scanned PDFs directly in your browser. No uploads, no sign-up, 100% private. Works on scanned documents and images inside PDFs.">
+    <meta name="keywords" content="PDF to text, OCR PDF, scanned PDF to text, extract text from PDF, PDF OCR online, free PDF OCR, browser OCR, Tesseract.js, PDF.js">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/pdf-to-text-ocr/">
+
+    <!-- GEO / AEO Meta -->
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="language" content="English">
+    <meta name="topic" content="PDF to Text OCR, Online OCR Tool, Free PDF Converter">
+    <meta name="classification" content="Utility, Productivity, Document Conversion">
+    <meta name="audience" content="Students, Professionals, Researchers, Office Workers">
+    <meta name="rating" content="General">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="PDF to Text OCR — Free Online Scanned PDF Text Extractor">
+    <meta property="og:description" content="Extract text from scanned PDFs instantly in your browser. Free, private, no sign-up needed.">
+    <meta property="og:url" content="https://kelvintools.app/pdf-to-text-ocr/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kelvin Tools">
+    <meta property="og:locale" content="en_SG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF to Text OCR — Free Online Scanned PDF Text Extractor">
+    <meta name="twitter:description" content="Extract text from scanned PDFs instantly in your browser. Free, private, no sign-up needed.">
+
+    <!-- Structured Data (AEO) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PDF to Text OCR",
+        "url": "https://kelvintools.app/pdf-to-text-ocr/",
+        "description": "Free online OCR tool to extract text from scanned PDFs directly in your browser. No uploads, 100% private.",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Person",
+            "name": "Kelvin Lim",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Singapore"
+            }
+        },
+        "featureList": [
+            "Extract text from scanned PDFs",
+            "Browser-based OCR processing",
+            "No file uploads — 100% private",
+            "Supports multi-page PDFs",
+            "Free to use"
+        ]
+    }
+    </script>
+
     <!-- PDF.js for rendering PDF pages (with worker support) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Tesseract.js for OCR -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
     <style>
         * {
             margin: 0;
@@ -31,6 +95,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             flex-direction: column;
             align-items: center;
             padding: 1.5rem 1rem;
+        }
+
+        /* Header */
+        .site-header {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding: 0.5rem 0.25rem;
+        }
+
+        .site-header a.logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            letter-spacing: -0.02em;
+            transition: color 0.15s ease;
+        }
+
+        .site-header a.logo:hover {
+            color: #1e4a6b;
+        }
+
+        .site-header a.logo span.icon {
+            font-size: 1.5rem;
+        }
+
+        .site-header .header-tag {
+            font-size: 0.8rem;
+            color: #607d8b;
+            background: #e2edf5;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
         }
 
         .main-card {
@@ -286,18 +389,147 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             border-top-color: white;
             border-color: rgba(255,255,255,0.2);
         }
+
+        /* Related tools section */
+        .related-tools {
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 1.75rem;
+        }
+
+        .related-tools h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b2b3b;
+            margin-bottom: 0.9rem;
+            padding-left: 0.25rem;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tool-grid a {
+            display: block;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(203, 219, 232, 0.8);
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            text-decoration: none;
+            color: #13405a;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 8px rgba(0, 20, 30, 0.04);
+        }
+
+        .tool-grid a:hover {
+            background: #ffffff;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px -6px rgba(59, 130, 246, 0.25);
+        }
+
+        .tool-grid a .tool-icon {
+            margin-right: 0.4rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 2rem;
+            padding: 1.5rem 1rem 1rem;
+            border-top: 1px solid rgba(182, 208, 226, 0.5);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #4a6b80;
+        }
+
+        .site-footer .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .site-footer .footer-links a {
+            color: #2c4e62;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .site-footer .footer-links a:hover {
+            color: #1e4a6b;
+            text-decoration: underline;
+        }
+
+        .site-footer .footer-contact {
+            margin-bottom: 0.5rem;
+        }
+
+        .site-footer .footer-contact a {
+            color: #1e4a6b;
+            text-decoration: none;
+        }
+
+        .site-footer .footer-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .site-footer .footer-made {
+            font-size: 0.8rem;
+            color: #7f9aab;
+        }
+
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 1.25rem 1rem;
+                border-radius: 1.25rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .site-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+            .site-footer .footer-links {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
     </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Header -->
+    <header class="site-header">
+        <a href="https://kelvintools.app/" class="logo" title="Kelvin Tools — Home">
+            <span class="icon">🛠️</span> Kelvintools
+        </a>
+        <span class="header-tag">Free · Private · Browser-based</span>
+    </header>
 
     <div class="main-card">
         <h1>
             <span>📄</span> PDF → Text OCR
-            <span class="badge">Cloudflare Pages</span>
+            <span class="badge">100% Local</span>
         </h1>
         <div class="subhead">Extract text from scanned PDFs – entirely in your browser</div>
 
@@ -348,6 +580,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             ⚡ Uses PDF.js + Tesseract.js · All processing is local
         </div>
     </div>
+
+    <!-- Related tools -->
+    <section class="related-tools">
+        <h3>🔗 Related Tools You Might Need</h3>
+        <div class="tool-grid">
+            <a href="https://kelvintools.app/pdf-to-word-converter/"><span class="tool-icon">📄</span> PDF to Word Converter</a>
+            <a href="https://kelvintools.app/pdf-to-jpg/"><span class="tool-icon">🖼️</span> PDF to JPG Converter</a>
+            <a href="https://kelvintools.app/pdf-to-excel/"><span class="tool-icon">📊</span> PDF to Excel Converter</a>
+            <a href="https://kelvintools.app/pdf-merge/"><span class="tool-icon">🔗</span> PDF Merger</a>
+            <a href="https://kelvintools.app/pdf-split/"><span class="tool-icon">✂️</span> PDF Split Tool</a>
+            <a href="https://kelvintools.app/pdf-compress/"><span class="tool-icon">🗜️</span> PDF Compressor</a>
+            <a href="https://kelvintools.app/media-transcriber/"><span class="tool-icon">🎙️</span> Media Transcriber</a>
+            <a href="https://kelvintools.app/image-compressor/"><span class="tool-icon">📉</span> Image Compressor</a>
+            <a href="https://kelvintools.app/word-count/"><span class="tool-icon">🔤</span> Word Counter</a>
+            <a href="https://kelvintools.app/password-generator/"><span class="tool-icon">🔐</span> Password Generator</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+            <a href="https://kelvintools.app/terms/">Terms of Service</a>
+            <a href="https://kelvintools.app/pdf-to-text-ocr/">PDF to Text OCR</a>
+        </div>
+        <div class="footer-contact">
+            📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+        </div>
+        <div class="footer-made">
+            Made by Kelvin Lim, Singapore
+        </div>
+    </footer>
 
     <script>
         (function() {
@@ -453,9 +718,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 clearOutput();
                 hideProgress();
                 pageIndicator.textContent = '';
-
-                // Reset file input so same file can be re-selected (if needed)
-                // but we keep currentFile
             }
 
             // ---------- Drag & drop ----------
@@ -539,11 +801,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     // Initialize Tesseract worker once
                     setProgress(8, 'Loading OCR engine…');
                     const worker = await Tesseract.createWorker(OCR_LANG, 1, {
-                        // logger for progress (optional)
                         logger: (m) => {
-                            // m.status might be 'recognizing text' and progress 0-1
                             if (m.status === 'recognizing text' && m.progress !== undefined) {
-                                // We'll handle progress granularly inside the loop; this is a fallback
+                                // fallback
                             }
                         }
                     });
@@ -583,10 +843,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         setProgress(pageProgressStart, `Page ${pageNum}/${pagesToProcess}: OCR…`);
 
                         // Recognize text with Tesseract
-                        const { data: { text } } = await worker.recognize(imageData, {
-                            // Progress callback per page
-                        }, {
-                            // Options: preserve_interword_spaces might help formatting
+                        const { data: { text } } = await worker.recognize(imageData, {}, {
                             preserve_interword_spaces: '1',
                         });
 
@@ -659,11 +916,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             // Initial state
             setButtonsDisabledState(false);
             clearOutput();
-
-            // Add a "reset" when file input changes to same file (clear old)
-            fileInput.addEventListener('click', (e) => {
-                // Just to ensure fresh selection
-            });
 
             // Prevent default drag on window
             window.addEventListener('dragover', (e) => e.preventDefault());

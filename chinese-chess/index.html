@@ -1,33 +1,440 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Xiangqi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Chinese Chess (Xiangqi) Online Free vs AI | Kelvintools</title>
+<meta name="description" content="Play Chinese Chess (Xiangqi) online for free in your browser against an intelligent AI with Normal, Expert, and Master difficulty levels. No download or sign-up required.">
+<meta name="keywords" content="Chinese Chess, Xiangqi, play Xiangqi online, free Chinese Chess game, Xiangqi AI, Chinese Chess rules, board games, Kelvintools">
+<meta name="author" content="Kelvin Lim">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://kelvintools.app/chinese-chess/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kelvintools">
+<meta property="og:title" content="Play Chinese Chess (Xiangqi) Online Free vs AI | Kelvintools">
+<meta property="og:description" content="Challenge our AI in classic Chinese Chess (Xiangqi) right in your browser. Choose from Normal, Expert, or Master difficulty levels—100% free and private.">
+<meta property="og:url" content="https://kelvintools.app/chinese-chess/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Play Chinese Chess (Xiangqi) Online Free vs AI | Kelvintools">
+<meta name="twitter:description" content="Play classic Chinese Chess (Xiangqi) online for free against AI with Normal, Expert, and Master modes.">
+
+<!-- Google Tag Manager / Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<!-- Structured Data for SEO, GEO & AEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://kelvintools.app/chinese-chess/#app",
+      "name": "Chinese Chess (Xiangqi) Online",
+      "alternateName": ["Xiangqi", "象棋", "Chinese Chess"],
+      "url": "https://kelvintools.app/chinese-chess/",
+      "description": "Free browser-based Chinese Chess (Xiangqi) game featuring an AI opponent with Normal, Expert, and Master difficulty settings.",
+      "applicationCategory": "GameApplication",
+      "genre": "Board Game",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "SG",
+          "addressLocality": "Singapore"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kelvintools",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Chinese Chess (Xiangqi)",
+          "item": "https://kelvintools.app/chinese-chess/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you play Chinese Chess (Xiangqi) online on Kelvintools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You play as Red and move first. Click any Red piece on the 9x10 board to highlight its legal moves (green dots for empty intersections and red rings for captures), then click a destination intersection. Select Normal, Expert, or Master difficulty at the bottom to adjust the AI's search depth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the main differences between Xiangqi and International Chess?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Xiangqi is played on the intersections of a 9x10 grid divided by a central river (Chu River and Han Border). Generals and Advisors are confined to a 3x3 palace, Elephants cannot cross the river, Horses can be blocked by adjacent pieces, Cannons must jump over exactly one screen piece to capture, and the two Generals cannot face each other directly on an open file (Flying General rule)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this Chinese Chess game free and does it require installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Chinese Chess (Xiangqi) on Kelvintools is completely free to play directly in your desktop or mobile web browser with no downloads, accounts, or installations needed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <style>
-  body { background:#1a1a1a; margin:0; min-height:100vh; display:flex;
-         justify-content:center; align-items:center; font-family:sans-serif; }
-  #game { background:#c9a06b; padding:20px; border-radius:12px; }
-  canvas { display:block; background:#f5e6c8; border-radius:6px; cursor:pointer; }
-  #controls { display:flex; gap:10px; margin-top:12px; align-items:center; }
-  #status { flex:1; background:#000; color:#fff; padding:8px 14px;
-            border-radius:6px; text-align:center; font-weight:bold; min-width:200px; }
-  select, button { padding:8px 14px; border-radius:6px; border:none;
-                   font-weight:bold; cursor:pointer; font-size:14px; }
+  :root {
+    --bg-dark: #141414;
+    --surface-dark: #1f1f1f;
+    --surface-border: #333333;
+    --text-primary: #f3f4f6;
+    --text-muted: #a1a1aa;
+    --accent-gold: #e5b869;
+    --board-frame: #c9a06b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--surface-dark);
+    border-bottom: 1px solid var(--surface-border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-link {
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-link:hover { opacity: 0.9; }
+  .header-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .header-nav a:hover { color: var(--text-primary); }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .page-intro {
+    text-align: center;
+    max-width: 640px;
+    margin-bottom: 22px;
+  }
+  .page-intro h1 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    color: #ffffff;
+  }
+  .page-intro p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  #game {
+    background: var(--board-frame);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    max-width: 100%;
+  }
+  canvas {
+    display: block;
+    background: #f5e6c8;
+    border-radius: 6px;
+    cursor: pointer;
+    max-width: 100%;
+    height: auto;
+  }
+  #controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  #status {
+    flex: 1;
+    background: #000;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    min-width: 180px;
+  }
+  select, button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+  }
+  button:hover, select:hover { background: #f0f0f0; }
+
+  .content-sections {
+    width: 100%;
+    max-width: 780px;
+    margin-top: 44px;
+    display: grid;
+    gap: 28px;
+  }
+  .card-section {
+    background: var(--surface-dark);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .card-section h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+  }
+  .card-section p, .card-section li {
+    color: #d4d4d8;
+    font-size: 0.95rem;
+  }
+  .card-section ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .card-section li { margin-bottom: 6px; }
+
+  .faq-item { margin-bottom: 14px; }
+  .faq-item:last-child { margin-bottom: 0; }
+  .faq-item h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: #ffffff;
+  }
+  .faq-item p { margin: 0; }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .related-card {
+    display: block;
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: #f4f4f5;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .related-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+  }
+  .related-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+    margin-bottom: 3px;
+  }
+  .related-card span {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  footer {
+    background: var(--surface-dark);
+    border-top: 1px solid var(--surface-border);
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+  .footer-links a {
+    color: #d4d4d8;
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+  }
+  .footer-meta {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+  }
 </style>
 </head>
 <body>
-<div id="game">
-  <canvas id="canvas" width="540" height="600"></canvas>
-  <div id="controls">
-    <select id="level">
-      <option value="1">Normal</option>
-      <option value="2" selected>Expert</option>
-      <option value="3">Master</option>
-    </select>
-    <div id="status">Your turn</div>
-    <button id="newGame">New Game</button>
+
+<header>
+  <a class="brand-link" href="https://kelvintools.app/" aria-label="Kelvintools Homepage">Kelvintools</a>
+  <nav class="header-nav" aria-label="Primary Navigation">
+    <a href="https://kelvintools.app/">All Free Tools</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-intro">
+    <h1>Chinese Chess (Xiangqi)</h1>
+    <p>Play traditional Xiangqi (象棋) free in your browser against an AI opponent. You play Red and move first.</p>
   </div>
-</div>
+
+  <section id="game" aria-label="Chinese Chess Game Board">
+    <canvas id="canvas" width="540" height="600" role="img" aria-label="Interactive 9 by 10 Chinese Chess Xiangqi board"></canvas>
+    <div id="controls">
+      <label for="level" style="position:absolute;width:1px;height:1px;overflow:hidden;">AI Difficulty</label>
+      <select id="level" aria-label="AI Difficulty Level">
+        <option value="1">Normal</option>
+        <option value="2" selected>Expert</option>
+        <option value="3">Master</option>
+      </select>
+      <div id="status" role="status" aria-live="polite">Your turn</div>
+      <button id="newGame" type="button">New Game</button>
+    </div>
+  </section>
+
+  <div class="content-sections">
+    <section class="card-section" aria-labelledby="how-to-play-heading">
+      <h2 id="how-to-play-heading">How to Play Chinese Chess (Xiangqi)</h2>
+      <p>Chinese Chess (Xiangqi) is a two-player strategy board game played on the intersections of a 9×10 grid divided in the middle by the <strong>Chu River and Han Border (楚河 汉界)</strong>. Your objective is to checkmate or stalemate the opposing General.</p>
+      <ul>
+        <li><strong>General (帅 / 将):</strong> Moves 1 step orthogonally within the 3×3 Palace. Generals cannot face each other directly on the same vertical file without a piece in between (Flying General rule).</li>
+        <li><strong>Advisor (仕 / 士):</strong> Moves 1 step diagonally inside the 3×3 Palace to protect the General.</li>
+        <li><strong>Elephant (相 / 象):</strong> Moves 2 steps diagonally, cannot jump over an intervening piece, and cannot cross the river.</li>
+        <li><strong>Horse (马):</strong> Moves 1 step orthogonally followed by 1 step diagonally outward; blocked if an adjacent orthogonal intersection is occupied.</li>
+        <li><strong>Chariot (车):</strong> Moves any number of unobstructed intersections horizontally or vertically, similar to a Rook.</li>
+        <li><strong>Cannon (炮):</strong> Moves like a Chariot when not capturing, but must jump over exactly one piece (a screen) along a rank or file to capture an enemy piece.</li>
+        <li><strong>Soldier (兵 / 卒):</strong> Moves 1 step forward; after crossing the river, it can also move 1 step left or right.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do I move pieces on the board?</h3>
+        <p>Click any Red piece to select it. Valid destination intersections appear as green dots, and capturable Black pieces are outlined in red. Click a highlighted spot to complete your move.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How challenging are Normal, Expert, and Master modes?</h3>
+        <p>Each difficulty level adjusts the minimax alpha-beta search depth of the built-in AI engine, making Master mode calculate deeper tactical combinations and defensive responses.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this game work offline or without registration?</h3>
+        <p>Yes. All game logic runs locally in your web browser with zero sign-ups, downloads, or data tracking of your moves.</p>
+      </div>
+    </section>
+
+    <aside class="card-section" aria-labelledby="related-tools-heading">
+      <h2 id="related-tools-heading">Related Board Games &amp; Interactive Tools</h2>
+      <p>Enjoyed playing Xiangqi? Try more free browser games and interactive tools on Kelvintools:</p>
+      <div class="related-grid">
+        <a class="related-card" href="https://kelvintools.app/chess/">
+          <strong>Chess</strong>
+          <span>Play classic international chess online against AI.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/checkers/">
+          <strong>Checkers</strong>
+          <span>Challenge the computer in a fast-paced game of Checkers.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/duck-race-selector/">
+          <strong>Duck Race</strong>
+          <span>Fun animated duck race random name and winner picker.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/spin-the-wheel/">
+          <strong>Spin the Wheel</strong>
+          <span>Customizable spinning wheel for decisions and giveaways.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/two-truths-and-a-lie/">
+          <strong>Two Truths and a Lie</strong>
+          <span>Interactive icebreaker party game generator.</span>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/study-timer/">
+          <strong>Study Timer</strong>
+          <span>Stay focused with a clean, distraction-free session timer.</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://kelvintools.app/#about">About</a>
+    <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+    <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+  </div>
+  <p class="footer-meta">Made by Kelvin Lim, Singapore</p>
+</footer>
+
 <script>
 var W = 9, H = 10;
 var board, selected, turn, gameOver, depth;

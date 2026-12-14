@@ -3,7 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎲 Random Excuse Generator</title>
+
+  <!-- ===== SEO ===== -->
+  <title>Random Excuse Generator — Infinite Plausible Excuses | KelvinTools</title>
+  <meta name="description" content="Free Random Excuse Generator. Instantly create funny, plausible excuses for being late, missing a deadline, or getting out of plans. No sign-up, works offline, made in Singapore.">
+  <meta name="keywords" content="random excuse generator, excuse generator, funny excuses, plausible excuses, late excuse, missed deadline excuse, free excuse maker, KelvinTools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/random-excuse/">
+
+  <!-- ===== GEO ===== -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+  <meta name="language" content="English">
+  <meta name="distribution" content="global">
+
+  <!-- ===== AEO (Answer Engine Optimization) ===== -->
+  <meta name="rating" content="general">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Random Excuse Generator — Infinite Plausible Excuses">
+  <meta property="og:description" content="Instantly generate funny, plausible excuses. Free, fast, and no sign-up required. Made by Kelvin Lim, Singapore.">
+  <meta property="og:url" content="https://kelvintools.app/random-excuse/">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Excuse Generator — Infinite Plausible Excuses">
+  <meta name="twitter:description" content="Instantly generate funny, plausible excuses. Free, fast, and no sign-up required.">
+
+  <!-- ===== Google Tag Manager ===== -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- ===== Structured Data (JSON-LD) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Random Excuse Generator",
+    "url": "https://kelvintools.app/random-excuse/",
+    "description": "Free Random Excuse Generator. Instantly create funny, plausible excuses for being late, missing a deadline, or getting out of plans.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore",
+        "addressCountry": "SG"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "KelvinTools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Random Excuse Generator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Random Excuse Generator is a free online tool that instantly creates funny, plausible excuses by combining random subjects, actions, and consequences. It's perfect for getting out of awkward situations, missing deadlines, or just for laughs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Random Excuse Generator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, it is completely free with no sign-up, no ads, and no limits. You can generate unlimited excuses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the excuse generator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It uses a database of subjects, actions, and consequences. Each click randomly combines one from each category, with a 30% chance of adding a flourish, creating thousands of unique excuse combinations."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* Modern, clean reset & base */
     * {
@@ -24,16 +125,80 @@
       --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       min-height: 100vh;
       background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       padding: 1.5rem;
       line-height: 1.5;
       color: var(--text-primary);
+    }
+
+    /* ===== Header ===== */
+    .site-header {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .site-header a.brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: color 0.15s ease;
+    }
+
+    .site-header a.brand:hover {
+      color: var(--accent-glow);
+    }
+
+    .site-header a.brand .logo-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .site-header nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .site-header nav a:hover {
+      color: var(--accent-glow);
     }
 
     /* Main card – glassmorphism effect */
@@ -154,10 +319,118 @@
       transform: none;
     }
 
-    /* subtle footer */
-    .footer-note {
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
+    /* ===== Recommendations section ===== */
+    .recommendations {
+      max-width: 720px;
+      width: 100%;
+      margin-top: 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      border-radius: 2rem;
+      padding: 2rem 1.75rem;
+    }
+
+    .recommendations h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .recommendations h2::before {
+      content: "🧰";
+      font-size: 1.4rem;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .rec-grid a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #3b4a5f;
+      border-radius: 1rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .rec-grid a:hover {
+      background: rgba(249, 115, 22, 0.15);
+      border-color: var(--accent);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .rec-grid a .emoji {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      max-width: 720px;
+      width: 100%;
+      margin-top: 2rem;
+      padding: 1.75rem 1.5rem;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .site-footer .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .site-footer .footer-links a:hover {
+      color: var(--accent-glow);
+    }
+
+    .site-footer .footer-contact {
+      margin-bottom: 0.6rem;
+    }
+
+    .site-footer .footer-contact a {
+      color: var(--accent-glow);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-note {
+      font-size: 0.78rem;
       color: #64748b;
       display: flex;
       justify-content: center;
@@ -166,7 +439,7 @@
       flex-wrap: wrap;
     }
 
-    .footer-note span {
+    .site-footer .footer-note span {
       opacity: 0.8;
     }
 
@@ -195,6 +468,28 @@
         font-size: 1.1rem;
         padding: 0.9rem 1rem;
       }
+
+      .site-header {
+        justify-content: center;
+      }
+
+      .site-header nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .recommendations {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .rec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer .footer-links {
+        gap: 0.75rem;
+        font-size: 0.8rem;
+      }
     }
 
     /* for very small screens */
@@ -212,14 +507,38 @@
       outline: 3px solid #fde047;
       outline-offset: 3px;
     }
+
+    a:focus-visible {
+      outline: 2px solid #fde047;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="brand" aria-label="KelvinTools homepage">
+      <span class="logo-dot" aria-hidden="true"></span>
+      KelvinTools
+    </a>
+    <nav aria-label="Primary">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main class="container">
     <h1>
-      <span>🎲</span> Random Excuse <span>⚡</span>
+      <span aria-hidden="true">🎲</span> Random Excuse <span aria-hidden="true">⚡</span>
     </h1>
-    <div class="subhead">Need a way out? Click for a perfectly plausible excuse.</div>
+    <p class="subhead">Need a way out? Click for a perfectly plausible excuse.</p>
 
     <!-- excuse display area -->
     <div class="excuse-box" aria-live="polite" aria-atomic="true">
@@ -228,23 +547,61 @@
 
     <!-- generate button -->
     <button id="generateBtn" class="generate-btn" type="button">
-      <span>✨</span> Get Excuse <span>✨</span>
+      <span aria-hidden="true">✨</span> Get Excuse <span aria-hidden="true">✨</span>
     </button>
+  </main>
 
-    <div class="footer-note">
-      <span>🚀 Cloudflare Pages ready</span>
-      <span>•</span>
-      <span>💡 Infinite excuses</span>
+  <!-- ===== Recommendations ===== -->
+  <section class="recommendations" aria-labelledby="rec-heading">
+    <h2 id="rec-heading">Related Tools You Might Like</h2>
+    <div class="rec-grid">
+      <a href="https://kelvintools.app/would-you-rather/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">🤔</span> Would You Rather
+      </a>
+      <a href="https://kelvintools.app/two-truths-and-a-lie/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">🕵️</span> Two Truths and a Lie
+      </a>
+      <a href="https://kelvintools.app/spin-the-wheel/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">🎡</span> Spin the Wheel
+      </a>
+      <a href="https://kelvintools.app/random-name-picker/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">📛</span> Random Name Picker
+      </a>
+      <a href="https://kelvintools.app/random-team-maker/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">👥</span> Random Team Maker
+      </a>
+      <a href="https://kelvintools.app/ai-fortune-cookie/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">🥠</span> AI Fortune Cookie
+      </a>
+      <a href="https://kelvintools.app/meme-generator/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">😂</span> Meme Generator
+      </a>
+      <a href="https://justchat.unique-kelvin.workers.dev/" target="_blank" rel="noopener">
+        <span class="emoji" aria-hidden="true">💬</span> JustChat
+      </a>
     </div>
-  </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-note">
+      <span>Made by Kelvin Lim, Singapore</span>
+      <span>•</span>
+      <span>© <span id="year"></span> KelvinTools</span>
+    </div>
+  </footer>
 
   <script>
     (function() {
       // ========== EXCUSE DATABASE ==========
-      // A rich collection of parts to combine into endless excuses.
-      // Organized by categories for variety and logical mixing.
-
-      // 1. Subjects / who or what is involved
       const subjects = [
         "My dog", "My cat", "My neighbor's parrot", "My little brother", "My roommate",
         "A rogue squirrel", "The delivery guy", "My internet provider", "My landlord",
@@ -260,7 +617,6 @@
         "The microwave", "A random TikTok algorithm", "The moon phase", "A cosmic ray"
       ];
 
-      // 2. Actions / verbs / what happened (past tense)
       const actions = [
         "ate my homework", "hid my keys", "stole my lunch", "reset my router",
         "spilled coffee on my laptop", "sprinted across the street", "started a dance party",
@@ -275,7 +631,6 @@
         "hid the remote", "started a flash mob", "sang the wrong lyrics", "shuffled my playlist"
       ];
 
-      // 3. Consequences / reasons / because ... (often with 'so' or 'and')
       const consequences = [
         "so I had to walk 3 miles", "and now I'm late", "so I can't find my badge",
         "and my car won't start", "so I missed the bus", "and my phone died",
@@ -293,7 +648,6 @@
         "and my contact lens fell out", "so I'm stuck in an escape room"
       ];
 
-      // 4. Extra flourishes / random tails (optional) to add flavor
       const flourishes = [
         "— it's a whole thing.", "— you know how it is.", "— please don't ask.",
         "— long story short, no.", "— I swear it's true.", "— typical Tuesday.",
@@ -306,91 +660,53 @@
         "— but I'm fine. probably."
       ];
 
-      // ========== HELPER FUNCTIONS ==========
-      // Get a random element from an array
       const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-      // Generate a completely random excuse by combining parts
       function generateExcuse() {
-        // Pick one random item from each category
         const subject = randomFrom(subjects);
         const action = randomFrom(actions);
         const consequence = randomFrom(consequences);
-        // 30% chance to add a flourish at the end (adds variety)
         const includeFlourish = Math.random() < 0.3;
         const flourish = includeFlourish ? ' ' + randomFrom(flourishes) : '';
 
-        // Construct the excuse
-        // Pattern: [Subject] [action], [consequence][flourish]
-        // Capitalize first letter of subject (just in case, though our subjects are lowercase except some)
         const subjectCapitalized = subject.charAt(0).toUpperCase() + subject.slice(1);
-        // Make sure action starts lowercase unless it's a proper noun (all our actions are lowercase)
         let excuse = `${subjectCapitalized} ${action}, ${consequence}${flourish}`;
-        
-        // Clean up any double spaces or odd punctuation (just in case)
         excuse = excuse.replace(/\s+/g, ' ').trim();
-        
-        // Ensure it ends with a period or exclamation if missing
         if (!/[.!?]$/.test(excuse)) {
           excuse += '.';
         }
-        
         return excuse;
       }
 
-      // ========== DOM ELEMENTS ==========
       const excuseDisplay = document.getElementById('excuseDisplay');
       const generateBtn = document.getElementById('generateBtn');
 
-      // Optional: Keep track of previous excuse to avoid immediate repetition
       let lastExcuse = '';
 
-      // Update the excuse display with a new random excuse
       function displayNewExcuse() {
         let newExcuse = generateExcuse();
-        // Avoid repeating the exact same excuse consecutively (optional)
         let attempts = 0;
         while (newExcuse === lastExcuse && attempts < 10) {
           newExcuse = generateExcuse();
           attempts++;
         }
         lastExcuse = newExcuse;
-        
-        // Apply the new excuse with a small animation
         excuseDisplay.textContent = newExcuse;
-        
-        // Re-trigger animation by removing and re-adding a class
         excuseDisplay.style.animation = 'none';
-        // Force reflow
         void excuseDisplay.offsetWidth;
         excuseDisplay.style.animation = 'fadePop 0.3s ease-out';
       }
 
-      // Initialize with a random excuse on page load
       window.addEventListener('DOMContentLoaded', () => {
-        // Generate first excuse but keep initial placeholder visible for a moment
-        // Actually, better to show a real excuse immediately
         const firstExcuse = generateExcuse();
         excuseDisplay.textContent = firstExcuse;
         lastExcuse = firstExcuse;
       });
 
-      // Add click event listener to the button
       generateBtn.addEventListener('click', displayNewExcuse);
 
-      // Also allow pressing the spacebar or enter key when button focused (standard)
-      // But let's add an extra: if user presses 'g' or 'G' anywhere (optional easter egg)
-      // (Not necessary, but fun). We'll skip it to keep clean.
-      // Instead, ensure the button is accessible via keyboard (already is).
-
-      // Tiny improvement: prevent button double-click from causing rapid changes? No, it's fine.
-      // Maybe add a small haptic feedback? Not needed.
-
-      // The generator will use the comprehensive arrays above.
-      // No external dependencies, fully self-contained.
-
-      // Expose generateExcuse for console fun (optional)
-      // window.generateExcuse = generateExcuse; // uncomment if you want
+      // Set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
     })();
   </script>
 </body>

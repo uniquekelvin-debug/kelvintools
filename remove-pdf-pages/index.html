@@ -1,17 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+    <!-- Google Tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Page Remover · Cloudflare Pages</title>
+    <title>PDF Page Remover – Free Online Tool to Delete PDF Pages | KelvinTools</title>
+    <meta name="description" content="Free online PDF page remover. Select and delete unwanted pages from your PDF instantly in your browser. No upload to servers, private & secure. Made in Singapore by KelvinTools.">
+    <meta name="keywords" content="PDF page remover, delete PDF pages, remove pages from PDF, free PDF editor, online PDF tool, KelvinTools, Singapore">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="geo.position" content="1.3521;103.8198">
+    <meta name="ICBM" content="1.3521, 103.8198">
+    <link rel="canonical" href="https://kelvintools.app/remove-pdf-pages/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kelvintools.app/remove-pdf-pages/">
+    <meta property="og:title" content="PDF Page Remover – Free Online Tool to Delete PDF Pages">
+    <meta property="og:description" content="Select and remove unwanted pages from any PDF instantly. 100% browser-based, private, no file uploads. Free tool by KelvinTools, Singapore.">
+    <meta property="og:locale" content="en_SG">
+    <meta property="og:site_name" content="KelvinTools">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF Page Remover – Free Online Tool">
+    <meta name="twitter:description" content="Delete PDF pages in your browser. Private, fast, free. Made by KelvinTools Singapore.">
+
+    <!-- Structured Data (JSON-LD) for SEO + AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PDF Page Remover",
+      "url": "https://kelvintools.app/remove-pdf-pages/",
+      "description": "Free online tool to select and remove unwanted pages from PDF files. All processing happens in the browser – no files uploaded to any server.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SGD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "url": "https://kelvintools.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "KelvinTools",
+        "url": "https://kelvintools.app/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Singapore",
+          "addressCountry": "SG"
+        }
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+    </script>
+
     <!-- PDF-lib for page manipulation, pdf.js for rendering previews -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -24,10 +82,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         body {
             background: #f1f5f9;
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #0f172a;
+        }
+        /* Header */
+        .site-header {
+            background: #0f172a;
+            color: white;
+            padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .site-header a.logo {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .site-header a.logo:hover {
+            color: #fda4af;
+        }
+        .site-header a.logo span {
+            color: #e11d48;
+        }
+        .main-wrap {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
             justify-content: center;
-            min-height: 100vh;
             padding: 1.5rem;
         }
         .card {
@@ -36,7 +126,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             width: 100%;
             border-radius: 2rem;
             box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
-            padding: 2rem 2rem 2rem 2rem;
+            padding: 2rem;
             transition: all 0.2s;
         }
         h1 {
@@ -47,9 +137,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
         }
-        h1 span {
+        h1 span.badge {
             background: #e11d48;
             color: white;
             font-size: 1rem;
@@ -57,6 +148,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             border-radius: 40px;
             font-weight: 500;
             letter-spacing: 0.3px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
         }
         .upload-area {
             border: 2px dashed #cbd5e1;
@@ -134,7 +231,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gap: 1rem;
             max-height: 380px;
             overflow-y: auto;
-            padding: 0.5rem 0.25rem 0.5rem 0.25rem;
             border-radius: 1rem;
             background: #f8fafc;
             padding: 1rem;
@@ -254,68 +350,171 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             animation: spin 0.7s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .footer-note {
-            font-size: 0.75rem;
+        .privacy-note {
+            font-size: 0.8rem;
             color: #94a3b8;
             text-align: center;
             margin-top: 1.2rem;
         }
+
+        /* Related tools */
+        .related-section {
+            margin-top: 2.5rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .related-section h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+        .related-grid a {
+            display: block;
+            padding: 0.7rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.15s;
+        }
+        .related-grid a:hover {
+            background: #fff1f2;
+            border-color: #fda4af;
+            color: #be123c;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        .site-footer a {
+            color: #fda4af;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-links {
+            margin: 0.6rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .footer-credit {
+            margin-top: 0.75rem;
+            color: #64748b;
+        }
     </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    <!-- Header -->
+    <header class="site-header">
+        <a href="https://kelvintools.app/" class="logo" title="KelvinTools Home">
+            <span>Kelvin</span>tools
+        </a>
+    </header>
 
-    <div class="card">
-        <h1>
-            ✂️ PDF Page Remover
-            <span>remove pages</span>
-        </h1>
+    <div class="main-wrap">
+        <main class="card">
+            <h1>
+                ✂️ PDF Page Remover
+                <span class="badge">remove pages</span>
+            </h1>
+            <p class="subtitle">
+                Select the pages you want to delete and download a new PDF instantly. 
+                Everything runs in your browser — your files never leave your device.
+            </p>
 
-        <!-- Upload -->
-        <div class="upload-area" id="uploadArea">
-            <label for="fileInput" class="upload-label">
-                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="12" y1="18" x2="12" y2="12" />
-                    <line x1="9" y1="15" x2="15" y2="15" />
-                </svg>
-                <span style="font-size:1.1rem;">Click to select a PDF</span>
-                <span class="file-info" id="fileInfo">or drag & drop · max 50 MB</span>
-            </label>
-            <input type="file" id="fileInput" accept=".pdf,application/pdf">
-        </div>
-
-        <!-- Pages panel (hidden by default) -->
-        <div class="pages-container" id="pagesContainer">
-            <div class="pages-header">
-                <h2>📄 Select pages to <span style="color:#e11d48;">remove</span></h2>
-                <div class="select-actions">
-                    <button id="selectAllBtn" type="button">Select all</button>
-                    <button id="clearAllBtn" type="button">Clear all</button>
-                </div>
+            <!-- Upload -->
+            <div class="upload-area" id="uploadArea">
+                <label for="fileInput" class="upload-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="12" y1="18" x2="12" y2="12" />
+                        <line x1="9" y1="15" x2="15" y2="15" />
+                    </svg>
+                    <span style="font-size:1.1rem;">Click to select a PDF</span>
+                    <span class="file-info" id="fileInfo">or drag & drop · max 50 MB</span>
+                </label>
+                <input type="file" id="fileInput" accept=".pdf,application/pdf">
             </div>
-            <div class="page-grid" id="pageGrid"></div>
-        </div>
 
-        <!-- Status message -->
-        <div id="statusMessage" class="message" style="display: none;"></div>
+            <!-- Pages panel (hidden by default) -->
+            <div class="pages-container" id="pagesContainer">
+                <div class="pages-header">
+                    <h2>📄 Select pages to <span style="color:#e11d48;">remove</span></h2>
+                    <div class="select-actions">
+                        <button id="selectAllBtn" type="button">Select all</button>
+                        <button id="clearAllBtn" type="button">Clear all</button>
+                    </div>
+                </div>
+                <div class="page-grid" id="pageGrid"></div>
+            </div>
 
-        <!-- Action buttons -->
-        <div class="action-buttons">
-            <button class="btn" id="resetBtn" disabled>Reset</button>
-            <button class="btn btn-primary" id="removePagesBtn" disabled>
-                <span id="removeBtnText">Remove selected pages</span>
-                <span id="removeBtnSpinner" class="spinner" style="display: none;"></span>
-            </button>
-        </div>
-        <div class="footer-note">
-            All processing happens in your browser · no file uploaded to a server
-        </div>
+            <!-- Status message -->
+            <div id="statusMessage" class="message" style="display: none;"></div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <button class="btn" id="resetBtn" disabled>Reset</button>
+                <button class="btn btn-primary" id="removePagesBtn" disabled>
+                    <span id="removeBtnText">Remove selected pages</span>
+                    <span id="removeBtnSpinner" class="spinner" style="display: none;"></span>
+                </button>
+            </div>
+            <p class="privacy-note">
+                All processing happens in your browser · no file uploaded to a server
+            </p>
+
+            <!-- Related tools -->
+            <section class="related-section" aria-labelledby="related-heading">
+                <h2 id="related-heading">Related PDF tools</h2>
+                <div class="related-grid">
+                    <a href="https://kelvintools.app/pdf-merge/">PDF Merger</a>
+                    <a href="https://kelvintools.app/pdf-split/">PDF Split Tool</a>
+                    <a href="https://kelvintools.app/pdf-compress/">PDF Compressor</a>
+                    <a href="https://kelvintools.app/rotate-pdf/">Rotate PDF</a>
+                    <a href="https://kelvintools.app/sign-pdf/">Sign PDF</a>
+                    <a href="https://kelvintools.app/pdf-to-jpg/">PDF to JPG Converter</a>
+                    <a href="https://kelvintools.app/pdf-page-reordering/">Reorder PDF Pages</a>
+                    <a href="https://kelvintools.app/add-page-numbers-to-pdf/">Add Page Numbers to PDF</a>
+                    <a href="https://kelvintools.app/watermark-pdf/">Watermark PDF</a>
+                    <a href="https://kelvintools.app/password-protect-pdf/">Password Protect PDF</a>
+                </div>
+            </section>
+        </main>
     </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div>
+            Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+        </div>
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy</a>
+            <a href="https://kelvintools.app/terms/">Terms</a>
+        </div>
+        <div class="footer-credit">
+            Made by Kelvin Lim, Singapore
+        </div>
+    </footer>
 
     <script>
         (function() {

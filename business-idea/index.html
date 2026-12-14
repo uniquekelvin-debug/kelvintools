@@ -3,8 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💡 Random Business Idea Generator</title>
-    <meta name="description" content="Generate your next startup idea instantly. Hosted on Cloudflare Pages.">
+    <title>Random Business Idea Generator | Kelvin Tools – Startup Inspiration</title>
+    <meta name="description" content="Generate your next startup idea instantly. AI-powered random business idea generator for entrepreneurs. Part of Kelvin Tools – free online utilities.">
+    <meta name="keywords" content="business idea generator, startup ideas, random business idea, entrepreneurship tool, Kelvin Tools">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://kelvintools.app/business-idea/">
+    <meta property="og:title" content="Random Business Idea Generator | Kelvin Tools">
+    <meta property="og:description" content="Generate your next startup idea instantly. AI-powered random business idea generator for entrepreneurs.">
+    <meta property="og:url" content="https://kelvintools.app/business-idea/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kelvin Tools">
+    <meta property="og:locale" content="en_SG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Random Business Idea Generator | Kelvin Tools">
+    <meta name="twitter:description" content="Generate your next startup idea instantly. AI-powered random business idea generator.">
+    <meta name="geo.region" content="SG">
+    <meta name="geo.placename" content="Singapore">
+    <meta name="theme-color" content="#0b1120">
+
+    <!-- Google Tag Manager (async) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GTM-N49NS3L8');
+    </script>
+
     <!-- Font Awesome for icons (free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -23,8 +49,10 @@
             font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             padding: 1.5rem;
             color: #e9f1fc;
+            flex-direction: column;
         }
 
+        /* --- main card --- */
         .card {
             background: rgba(22, 30, 46, 0.8);
             backdrop-filter: blur(12px);
@@ -42,11 +70,44 @@
             transform: translateY(-4px);
         }
 
+        /* --- header with home link --- */
+        .site-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            width: 100%;
+        }
+        .site-header a {
+            color: #b8d0ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            background: #1a2740;
+            border: 1px solid #2d4060;
+            transition: all 0.2s;
+        }
+        .site-header a:hover {
+            background: #243756;
+            border-color: #5a8aff;
+            color: white;
+            transform: scale(1.02);
+        }
+        .site-header i {
+            font-size: 1.1rem;
+            color: #7aa9ff;
+        }
+
         .header {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             justify-content: center;
             text-align: center;
         }
@@ -171,31 +232,107 @@
             box-shadow: none;
         }
 
-        .footer-note {
+        /* --- related tools section --- */
+        .related-tools {
+            margin-top: 2.5rem;
+            border-top: 1px solid #23324b;
+            padding-top: 1.8rem;
+        }
+        .related-tools h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #b8d0ff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+        .related-tools h2 i {
+            color: #5f8aff;
+            font-size: 1rem;
+        }
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+            justify-content: center;
+        }
+        .tools-grid a {
+            color: #a6c1f0;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.35rem 1rem;
+            background: #182a44;
+            border-radius: 100px;
+            border: 1px solid #2e456b;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .tools-grid a:hover {
+            background: #243b60;
+            border-color: #6d8fd0;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* --- footer --- */
+        .site-footer {
             margin-top: 2rem;
+            max-width: 760px;
+            width: 100%;
             text-align: center;
             font-size: 0.85rem;
             color: #6e85ad;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
-            border-top: 1px solid #23324b;
-            padding-top: 1.5rem;
+            gap: 0.6rem;
+            padding: 1.5rem 1rem 0.5rem;
+            border-top: 1px solid #1e2d44;
         }
-
-        .footer-note i {
-            color: #4d77d4;
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 1.8rem;
         }
-
-        .badge {
-            background: #182a44;
-            padding: 0.3rem 1rem;
-            border-radius: 100px;
-            font-size: 0.75rem;
+        .footer-links a {
+            color: #a6c1f0;
+            text-decoration: none;
             font-weight: 500;
-            color: #98b4e8;
-            border: 1px solid #2e456b;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        .footer-contact {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem 1.5rem;
+            margin-top: 0.3rem;
+        }
+        .footer-contact a {
+            color: #b8d0ff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .footer-contact a:hover {
+            color: white;
+        }
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #526a8a;
+            margin-top: 0.4rem;
         }
 
         /* responsiveness */
@@ -226,6 +363,14 @@
             .button-group {
                 gap: 0.7rem;
             }
+
+            .related-tools h2 {
+                font-size: 1rem;
+            }
+            .tools-grid a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.8rem;
+            }
         }
 
         @media (max-width: 380px) {
@@ -240,6 +385,19 @@
     </style>
 </head>
 <body>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Home link header -->
+    <header class="site-header">
+        <a href="https://kelvintools.app/" aria-label="Kelvin Tools homepage">
+            <i class="fas fa-tools"></i> Kelvintools
+        </a>
+    </header>
+
     <div class="card">
         <div class="header">
             <i class="fas fa-lightbulb"></i>
@@ -267,12 +425,38 @@
             </button>
         </div>
 
-        <div class="footer-note">
-            <i class="fas fa-cloud-upload-alt"></i>
-            <span>ready for Cloudflare Pages</span>
-            <span class="badge">1 file</span>
+        <!-- Related tools recommendations -->
+        <div class="related-tools">
+            <h2><i class="fas fa-link"></i> Related Tools on Kelvin Tools</h2>
+            <div class="tools-grid">
+                <a href="https://kelvintools.app/business-idea/" target="_blank" rel="noopener">💡 Business Idea Generator</a>
+                <a href="https://kelvintools.app/ai-business-name/" target="_blank" rel="noopener">🏷️ AI Business Name</a>
+                <a href="https://kelvintools.app/roast-my-startup/" target="_blank" rel="noopener">🔥 Roast My Startup</a>
+                <a href="https://kelvintools.app/ai-cover-letter/" target="_blank" rel="noopener">📄 AI Cover Letter</a>
+                <a href="https://kelvintools.app/ai-resume-builder/" target="_blank" rel="noopener">📝 AI Resume Builder</a>
+                <a href="https://kelvintools.app/ai-email-writer/" target="_blank" rel="noopener">✉️ AI Email Writer</a>
+                <a href="https://kelvintools.app/sheet-sense/" target="_blank" rel="noopener">📊 SheetSense</a>
+                <a href="https://kelvintools.app/random-excuse/" target="_blank" rel="noopener">🎲 Random Excuse</a>
+                <a href="https://kelvintools.app/ai-fortune-cookie/" target="_blank" rel="noopener">🥠 AI Fortune Cookie</a>
+            </div>
         </div>
     </div>
+
+    <!-- Footer with required links and info -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+            <a href="https://kelvintools.app/terms/">Terms of Service</a>
+        </div>
+        <div class="footer-contact">
+            <a href="mailto:hello@kelvintools.app"><i class="fas fa-envelope"></i> hello@kelvintools.app</a>
+            <span><i class="fas fa-map-pin"></i> Made by Kelvin Lim, Singapore</span>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Kelvin Tools. All rights reserved.
+        </div>
+    </footer>
 
     <script>
         (function(){

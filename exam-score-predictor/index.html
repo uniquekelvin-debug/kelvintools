@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
+  <!-- End Google Tag Manager -->
+
+  <title>Exam Score Predictor – Estimate Your Final Exam Grade | Kelvintools</title>
+  <meta name="description" content="Free Exam Score Predictor: enter your weekly study hours and previous test score to estimate your final exam score and letter grade instantly. No sign-up, runs in your browser.">
+  <meta name="keywords" content="exam score predictor, final exam calculator, grade predictor, study hours calculator, exam grade estimator, student tools, Singapore">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#2f5bdc">
+  <link rel="canonical" href="https://kelvintools.app/exam-score-predictor/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+
+  <!-- Geo / regional signals -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="content-language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="Exam Score Predictor – Estimate Your Final Exam Grade">
+  <meta property="og:description" content="Estimate your final exam score from study hours and your previous test result. Free, instant and private.">
+  <meta property="og:url" content="https://kelvintools.app/exam-score-predictor/">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Exam Score Predictor – Estimate Your Final Exam Grade">
+  <meta name="twitter:description" content="Estimate your final exam score from study hours and your previous test result. Free, instant and private.">
+
+  <!-- Structured data: WebApplication + Breadcrumb + FAQ + Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kelvintools.app/exam-score-predictor/#app",
+        "name": "Exam Score Predictor",
+        "url": "https://kelvintools.app/exam-score-predictor/",
+        "description": "Free online tool that estimates a student's final exam score and letter grade from weekly study hours and a previous test score using a simple linear model.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+        "author": { "@id": "https://kelvintools.app/#kelvin" },
+        "publisher": { "@id": "https://kelvintools.app/#site" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kelvintools.app/#site",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kelvintools.app/#kelvin",
+        "name": "Kelvin Lim",
+        "email": "hello@kelvintools.app",
+        "url": "https://kelvintools.app/#about",
+        "address": { "@type": "PostalAddress", "addressCountry": "SG" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kelvintools", "item": "https://kelvintools.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Exam Score Predictor", "item": "https://kelvintools.app/exam-score-predictor/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Exam Score Predictor work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It uses a simple linear model: predicted score = 12.5 + (study hours per week × 0.72) + (previous test score × 0.48). The result is capped between 0 and 100 and shown with a letter grade." }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the predicted exam score?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is an estimate for guidance and entertainment only. Real results depend on exam difficulty, study quality, sleep, topic coverage and many other factors that a two-input model cannot capture." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many hours per week should I study?",
+            "acceptedAnswer": { "@type": "Answer", "text": "This tool treats about 10–25 hours per week as a typical recommended range. The right amount depends on your course load, subject difficulty and goals. Quality and consistency matter as much as total hours." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my data stored or sent anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The calculation runs entirely in your browser. The numbers you enter are not uploaded or saved." }
+          },
+          {
+            "@type": "Question",
+            "name": "What letter grades does the tool show?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Scores of 93 and above map to A, 90–92 A-, 87–89 B+, 83–86 B, 80–82 B-, 77–79 C+, 73–76 C, 70–72 C-, 67–69 D+, 63–66 D, 60–62 D-, and anything below 60 is F." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Exam Score Predictor free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to use, needs no sign-up and works on phones, tablets and desktops." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Modern, clean, cloud-friendly design */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f0f4ff 0%, #e6ecfe 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      color: #10213d;
+    }
+
+    a { color: #2f5bdc; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #3b6eff;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Site header ---------- */
+    .site-header {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(205, 221, 247, 0.9);
+    }
+    .site-header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2b4b9a, #102a5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .header-nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #2d3e5e;
+    }
+    .header-nav a:hover { color: #2f5bdc; }
+
+    /* ---------- Main layout ---------- */
+    .page {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: #5a6f94;
+      margin: 0 0.5rem 1rem;
+    }
+    .breadcrumb a { text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 20, 50, 0.25),
+                  0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1e3a;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #2b4b9a, #102a5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #2d3e5e;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b6eff;
+      padding-left: 1rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .input-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0f2649;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    label i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-size: 1.1rem;
+      background: white;
+      border: 1.5px solid #cdddf7;
+      border-radius: 1.5rem;
+      outline: none;
+      transition: 0.2s;
+      color: #10213d;
+      font-weight: 500;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    input:focus {
+      border-color: #3b6eff;
+      box-shadow: 0 0 0 4px rgba(59, 110, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder {
+      color: #a0b3d4;
+      font-weight: 400;
+    }
+
+    .range-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #5a6f94;
+      margin-top: 0.35rem;
+      padding: 0 0.3rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      background: white;
+      color: #1a2f4f;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 0 0 1px #d0def5 inset;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2f5bdc, #1c3f9e);
+      color: white;
+      box-shadow: 0 8px 18px -6px #1c3f9e80, 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1f4bc9, #11357d);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px -4px #1c3f9ecc;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f9ff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), 0 0 0 1.5px #b7ccf0 inset;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .result-card {
+      margin-top: 2rem;
+      padding: 1.5rem 1.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 28px -12px rgba(23, 45, 89, 0.2);
+      transition: all 0.2s;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      color: #4b638b;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .predicted-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #0b1e3a;
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+
+    .predicted-score small {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #4b638b;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 0.35rem 1.2rem;
+      border-radius: 3rem;
+      background: #d9e8ff;
+      color: #103a7a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .error-msg {
+      color: #b22234;
+      background: #ffe9ec;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 1.5rem;
+      border: 1px solid #ffbfc9;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .error-msg i {
+      font-style: normal;
+      font-size: 1.3rem;
+    }
+
+    .footer-note {
+      margin-top: 1.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5a6f94;
+      border-top: 1px dashed #cad9f0;
+      padding-top: 1.2rem;
+    }
+
+    /* ---------- Content sections (SEO / AEO) ---------- */
+    .content-section {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 28px -16px rgba(23, 45, 89, 0.2);
+    }
+    .content-section h2 {
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #0b1e3a;
+      margin-bottom: 0.8rem;
+    }
+    .content-section p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2d3e5e;
+      margin-bottom: 0.8rem;
+    }
+    .content-section p:last-child { margin-bottom: 0; }
+    .formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #eef3ff;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      color: #103a7a;
+      overflow-x: auto;
+      margin-bottom: 0.8rem;
+    }
+    .faq details {
+      border-top: 1px solid #dbe6fa;
+      padding: 0.8rem 0;
+    }
+    .faq details:first-of-type { border-top: none; }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #0f2649;
+    }
+    .faq details p { margin-top: 0.6rem; margin-bottom: 0; }
+
+    .related-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.8rem;
+    }
+    .related-grid a {
+      display: block;
+      padding: 0.9rem 1.1rem;
+      background: white;
+      border: 1px solid #cdddf7;
+      border-radius: 1.2rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #1a2f4f;
+      transition: all 0.2s ease;
+    }
+    .related-grid a:hover {
+      border-color: #3b6eff;
+      box-shadow: 0 6px 14px rgba(59, 110, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Site footer ---------- */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 2.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      border-top: 1px solid rgba(205, 221, 247, 0.9);
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #2d3e5e;
+    }
+    .site-footer nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .site-footer a { font-weight: 600; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .site-footer p { margin-top: 0.3rem; }
+
+    @media (max-width: 480px) {
+      .page { padding: 1rem; }
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      .content-section { padding: 1.4rem 1.2rem; }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .predicted-score {
+        font-size: 2.8rem;
+      }
+      .btn {
+        padding: 0.9rem 1rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* subtle cloud/emoji decorations */
+    .bg-icon {
+      position: fixed;
+      font-size: 8rem;
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .bg-icon-1 {
+      top: 3rem;
+      left: -1rem;
+      transform: rotate(-15deg);
+    }
+    .bg-icon-2 {
+      bottom: -1rem;
+      right: -1rem;
+      transform: rotate(10deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- decorative background icons -->
+  <div class="bg-icon bg-icon-1" aria-hidden="true">📖</div>
+  <div class="bg-icon bg-icon-2" aria-hidden="true">🧮</div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="https://kelvintools.app/" aria-label="Kelvintools home">Kelvintools</a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="https://kelvintools.app/">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://kelvintools.app/">Kelvintools</a> › Exam Score Predictor
+    </nav>
+
+    <main class="card">
+      <h1>
+        <span>📊 Exam Score Predictor</span>
+      </h1>
+      <div class="subhead">
+        Estimate your final exam score based on study hours & previous test performance.
+      </div>
+
+      <!-- Input fields -->
+      <div class="input-group">
+        <label for="studyHours">
+          <i>⏳</i> Study hours (per week)
+        </label>
+        <input type="number" id="studyHours" placeholder="e.g. 15" min="0" max="80" step="0.5" value="12">
+        <div class="range-hint">
+          <span>0h</span>
+          <span>recommended: 10–25h</span>
+          <span>80h</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="prevScore">
+          <i>📝</i> Previous test score (%)
+        </label>
+        <input type="number" id="prevScore" placeholder="e.g. 78" min="0" max="100" step="0.1" value="72">
+        <div class="range-hint">
+          <span>0%</span>
+          <span>average: 65–85%</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" id="predictBtn">
+          <span>🔮</span> Predict score
+        </button>
+        <button class="btn btn-secondary" id="resetBtn">
+          <span>↻</span> Reset
+        </button>
+      </div>
+
+      <!-- Prediction result area (dynamic) -->
+      <div id="resultContainer" class="result-card" style="display: none;" aria-live="polite">
+        <div class="result-label">
+          <span>🎯</span> PREDICTED FINAL EXAM SCORE
+        </div>
+        <div class="predicted-score" id="predictedScoreDisplay">—</div>
+        <div class="grade-badge" id="gradeBadge">—</div>
+      </div>
+
+      <!-- error message (hidden by default) -->
+      <div id="errorBox" class="error-msg" style="display: none;" role="alert">
+        <i>⚠️</i> <span id="errorText">Please enter valid numbers.</span>
+      </div>
+
+      <div class="footer-note">
+        ⚡ Based on a simple linear model · For entertainment / guidance only
+      </div>
+    </main>
+
+    <!-- About / how it works (answer-engine friendly) -->
+    <section class="content-section" aria-labelledby="how-it-works">
+      <h2 id="how-it-works">How the Exam Score Predictor works</h2>
+      <p>The Exam Score Predictor is a free online calculator that estimates a student's final exam score from two inputs: the number of hours studied per week and the score on a previous test. It then converts the result into a letter grade from A to F.</p>
+      <div class="formula">Predicted score = 12.5 + (study hours × 0.72) + (previous score × 0.48)</div>
+      <p>The result is capped between 0 and 100. For example, 12 study hours per week and a previous score of 72% gives a predicted score of 55.7 out of 100 (a D- grade).</p>
+      <p>All calculations happen in your browser, so nothing you type is uploaded or stored.</p>
+    </section>
+
+    <section class="content-section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>How accurate is the predicted exam score?</summary>
+        <p>It is an estimate for guidance and entertainment only. Real results depend on exam difficulty, study quality, sleep, topic coverage and many factors a two-input model cannot capture.</p>
+      </details>
+      <details>
+        <summary>How many hours per week should I study?</summary>
+        <p>This tool treats roughly 10–25 hours per week as a typical recommended range. The right amount depends on your course load, subject difficulty and goals. Consistency and focus matter as much as total hours.</p>
+      </details>
+      <details>
+        <summary>Is my data stored or sent anywhere?</summary>
+        <p>No. The calculation runs entirely in your browser and the numbers you enter are not saved or uploaded.</p>
+      </details>
+      <details>
+        <summary>What letter grades does the tool show?</summary>
+        <p>93+ is A, 90–92 A-, 87–89 B+, 83–86 B, 80–82 B-, 77–79 C+, 73–76 C, 70–72 C-, 67–69 D+, 63–66 D, 60–62 D-, and below 60 is F.</p>
+      </details>
+      <details>
+        <summary>Is the Exam Score Predictor free?</summary>
+        <p>Yes. It is completely free, needs no sign-up and works on phones, tablets and computers.</p>
+      </details>
+    </section>
+
+    <!-- Related tools -->
+    <section class="content-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related tools you may like</h2>
+      <ul class="related-grid">
+        <li><a href="https://kelvintools.app/grade-calculator/">Grade Calculator</a></li>
+        <li><a href="https://kelvintools.app/study-timer/">Study Timer</a></li>
+        <li><a href="https://kelvintools.app/pomodoro-study-timer/">Pomodoro Study Timer</a></li>
+        <li><a href="https://kelvintools.app/flashcard-maker/">Flashcard Maker</a></li>
+        <li><a href="https://kelvintools.app/timetable-maker/">Timetable Maker</a></li>
+        <li><a href="https://kelvintools.app/math-solver/">Math Solver</a></li>
+        <li><a href="https://kelvintools.app/percentage-calculator/">Percentage Calculator</a></li>
+        <li><a href="https://kelvintools.app/worksheet-generator/">Worksheet Generator</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+    <p>Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+    <p>Made by Kelvin Lim, Singapore</p>
+  </footer>
+
+  <script>
+    (function() {
+      // ------------------ DOM elements ------------------
+      const studyHoursInput = document.getElementById('studyHours');
+      const prevScoreInput = document.getElementById('prevScore');
+      const predictBtn = document.getElementById('predictBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const predictedScoreDisplay = document.getElementById('predictedScoreDisplay');
+      const gradeBadge = document.getElementById('gradeBadge');
+      const errorBox = document.getElementById('errorBox');
+      const errorText = document.getElementById('errorText');
+
+      // ------------------ Prediction model ------------------
+      // exam_score = base + (studyHours * 0.72) + (prevScore * 0.48), clamped 0–100
+      const BASE = 12.5;
+      const HOURS_WEIGHT = 0.72;
+      const PREV_WEIGHT = 0.48;
+
+      function getGrade(score) {
+        if (score >= 93) return 'A (Excellent)';
+        if (score >= 90) return 'A-';
+        if (score >= 87) return 'B+';
+        if (score >= 83) return 'B (Good)';
+        if (score >= 80) return 'B-';
+        if (score >= 77) return 'C+';
+        if (score >= 73) return 'C (Average)';
+        if (score >= 70) return 'C-';
+        if (score >= 67) return 'D+';
+        if (score >= 63) return 'D (Pass)';
+        if (score >= 60) return 'D-';
+        return 'F (Below 60)';
+      }
+
+      function clearError() {
+        errorBox.style.display = 'none';
+        errorText.textContent = '';
+      }
+
+      function showError(message) {
+        errorText.textContent = message;
+        errorBox.style.display = 'flex';
+        resultContainer.style.display = 'none';
+      }
+
+      function predictScore() {
+        clearError();
+
+        const hoursRaw = studyHoursInput.value.trim();
+        const prevRaw = prevScoreInput.value.trim();
+
+        if (hoursRaw === '') {
+          showError('Please enter study hours (0–80).');
+          return;
+        }
+        if (prevRaw === '') {
+          showError('Please enter previous test score (0–100).');
+          return;
+        }
+
+        const hours = Number(hoursRaw);
+        const prev = Number(prevRaw);
+
+        if (!isFinite(hours) || isNaN(hours)) {
+          showError('Study hours must be a valid number.');
+          return;
+        }
+        if (!isFinite(prev) || isNaN(prev)) {
+          showError('Previous score must be a valid number.');
+          return;
+        }
+
+        if (hours < 0) {
+          showError('Study hours cannot be negative.');
+          return;
+        }
+        if (hours > 80) {
+          showError('Study hours above 80 are unrealistic. Please cap at 80.');
+          return;
+        }
+        if (prev < 0) {
+          showError('Previous test score cannot be negative.');
+          return;
+        }
+        if (prev > 100) {
+          showError('Previous test score cannot exceed 100%.');
+          return;
+        }
+
+        let rawPrediction = BASE + (hours * HOURS_WEIGHT) + (prev * PREV_WEIGHT);
+        let finalScore = Math.min(100, Math.max(0, rawPrediction));
+        const roundedScore = Math.round(finalScore * 10) / 10;
+
+        predictedScoreDisplay.innerHTML = `${roundedScore.toFixed(1)}<small>/100</small>`;
+        gradeBadge.textContent = getGrade(roundedScore);
+
+        resultContainer.style.display = 'block';
+        errorBox.style.display = 'none';
+      }
+
+      function resetForm() {
+        studyHoursInput.value = '12';
+        prevScoreInput.value = '72';
+        resultContainer.style.display = 'none';
+        errorBox.style.display = 'none';
+        errorText.textContent = '';
+        studyHoursInput.focus();
+      }
+
+      predictBtn.addEventListener('click', predictScore);
+      resetBtn.addEventListener('click', resetForm);
+
+      [studyHoursInput, prevScoreInput].forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            predictScore();
+          }
+        });
+        input.addEventListener('input', () => {
+          if (errorBox.style.display !== 'none') {
+            clearError();
+          }
+        });
+      });
+    })();
+  </script>
+  <noscript>
+    <div style="background: #fff3cd; padding: 1rem; border-radius: 1rem; margin: 1.5rem; color: #856404; text-align: center;">
+      ⚠️ JavaScript is required for predictions. Please enable it.
+    </div>
+  </noscript>
+</body>
+</html>

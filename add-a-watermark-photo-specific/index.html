@@ -6,12 +6,58 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watermark Studio – Draggable</title>
+  <title>Watermark Studio – Free Online Watermark Maker with Draggable Position | Kelvintools</title>
+  <meta name="description" content="Add a custom watermark to any photo for free. Upload an image, type your text, drag to position, adjust opacity & size, then download. No sign-up, 100% browser-based.">
+  <meta name="keywords" content="watermark photo, add watermark online, draggable watermark, photo watermark tool, watermark generator, free watermark maker, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/watermark-studio/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="Watermark Studio – Free Draggable Watermark Maker | Kelvintools">
+  <meta property="og:description" content="Upload a photo, drag the watermark anywhere, adjust style, and download instantly. Free, private, and browser-based.">
+  <meta property="og:url" content="https://kelvintools.app/watermark-studio/">
+  <meta property="og:image" content="https://kelvintools.app/og-watermark-studio.png">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watermark Studio – Free Draggable Watermark Maker | Kelvintools">
+  <meta name="twitter:description" content="Upload a photo, drag the watermark anywhere, adjust style, and download instantly. Free, private, and browser-based.">
+  <meta name="twitter:image" content="https://kelvintools.app/og-watermark-studio.png">
+
+  <!-- Geo / Local SEO (GEO) -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+
+  <!-- Structured Data: WebApplication (AEO / rich results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Watermark Studio",
+    "url": "https://kelvintools.app/watermark-studio/",
+    "description": "Free online draggable watermark tool. Upload a photo, position your watermark anywhere, adjust opacity and size, then download. Runs entirely in your browser.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Web)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+    "author": { "@type": "Person", "name": "Kelvin Lim", "address": { "@type": "PostalAddress", "addressCountry": "SG", "addressLocality": "Singapore" } },
+    "publisher": { "@type": "Organization", "name": "Kelvintools", "url": "https://kelvintools.app/" },
+    "isAccessibleForFree": true,
+    "featureList": "Drag-and-drop watermark positioning, adjustable opacity, adjustable font size, instant PNG download, no upload to server"
+  }
+  </script>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,11 +67,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 1.5rem;
     }
 
+    /* ---------- Header ---------- */
+    .site-header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding: 0.2rem 0.4rem;
+    }
+    .site-header a.brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #1a2b3e;
+      letter-spacing: -0.01em;
+    }
+    .site-header a.brand i {
+      background: #2d5a9b;
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 0.45rem;
+      border-radius: 10px;
+    }
+    .site-header a.brand:hover { color: #2d5a9b; }
+
+    /* ---------- Main card ---------- */
     .card {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(8px);
@@ -107,9 +184,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       touch-action: none;
     }
 
-    #canvas.dragging {
-      cursor: grabbing;
-    }
+    #canvas.dragging { cursor: grabbing; }
 
     .controls-panel {
       flex: 1 1 300px;
@@ -121,9 +196,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: 1px solid rgba(255, 255, 255, 0.7);
     }
 
-    .control-group {
-      margin-bottom: 1.6rem;
-    }
+    .control-group { margin-bottom: 1.6rem; }
 
     label {
       display: flex;
@@ -137,11 +210,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin-bottom: 0.6rem;
     }
 
-    label i {
-      color: #2d5a9b;
-      font-size: 0.9rem;
-      width: 1.2rem;
-    }
+    label i { color: #2d5a9b; font-size: 0.9rem; width: 1.2rem; }
 
     input[type="text"], input[type="file"] {
       width: 100%;
@@ -181,9 +250,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: inherit;
     }
 
-    input[type="file"]::file-selector-button:hover {
-      background: #cad9ed;
-    }
+    input[type="file"]::file-selector-button:hover { background: #cad9ed; }
 
     .watermark-settings {
       background: #f2f7ff;
@@ -200,11 +267,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin-bottom: 0.8rem;
     }
 
-    .slider-group span {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #2d4b6e;
-    }
+    .slider-group span { font-size: 0.85rem; font-weight: 500; color: #2d4b6e; }
 
     input[type="range"] {
       width: 60%;
@@ -239,10 +302,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-weight: 500;
     }
 
-    .position-info i {
-      color: #2d5a9b;
-      margin-right: 0.3rem;
-    }
+    .position-info i { color: #2d5a9b; margin-right: 0.3rem; }
 
     .position-info button {
       background: transparent;
@@ -259,10 +319,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       box-shadow: none;
     }
 
-    .position-info button:hover {
-      background: #d3e0f0;
-      transform: none;
-    }
+    .position-info button:hover { background: #d3e0f0; transform: none; }
 
     .button-row {
       display: flex;
@@ -305,10 +362,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       box-shadow: 0 8px 16px -6px #2d5a9b70;
     }
 
-    button.primary:hover {
-      background: #1e4380;
-      border-color: #1e4380;
-    }
+    button.primary:hover { background: #1e4380; border-color: #1e4380; }
 
     button:active { transform: translateY(1px); }
 
@@ -322,22 +376,129 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     .hint i { margin-right: 4px; }
 
+    /* ---------- Related tools ---------- */
+    .related-tools {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 2.5rem;
+    }
+
+    .related-tools h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1a2b3e;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .related-tools h2 i { color: #2d5a9b; }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .tool-link {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.85rem 1rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #dbe6f2;
+      border-radius: 1rem;
+      text-decoration: none;
+      color: #1e3a5f;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .tool-link i {
+      color: #2d5a9b;
+      font-size: 0.95rem;
+      flex: 0 0 auto;
+    }
+
+    .tool-link:hover {
+      background: #fff;
+      border-color: #9bb7d4;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 14px -8px rgba(45, 90, 155, 0.25);
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 2.5rem;
+      padding: 1.8rem 1rem 1rem;
+      border-top: 1px solid rgba(45, 90, 155, 0.15);
+      text-align: center;
+      color: #4c5e74;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #2d5a9b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: #1e4380; text-decoration: underline; }
+
+    .footer-contact {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-contact a {
+      color: #2d5a9b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-contact a:hover { text-decoration: underline; }
+
+    .footer-made {
+      color: #667e9b;
+      font-size: 0.8rem;
+    }
+
     @media (max-width: 700px) {
       body { padding: 1rem; }
       .card { padding: 1.5rem; }
       h1 { font-size: 1.5rem; }
       .button-row { flex-direction: column; }
       .workspace { gap: 1.5rem; }
+      .site-header { padding: 0; }
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="card">
+  <header class="site-header">
+    <a class="brand" href="https://kelvintools.app/" aria-label="Kelvintools homepage">
+      <i class="fas fa-toolbox"></i> Kelvintools
+    </a>
+  </header>
+
+  <main class="card">
     <h1><i class="fas fa-droplet"></i> Watermark Studio</h1>
     <div class="subhead">
       Upload a photo, drag the watermark anywhere on the image, adjust style, and download.
@@ -347,30 +508,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Left: Canvas preview -->
       <div class="preview-panel">
         <div class="canvas-container">
-          <canvas id="canvas" width="800" height="600"></canvas>
+          <canvas id="canvas" width="800" height="600" aria-label="Watermark preview canvas"></canvas>
         </div>
       </div>
 
       <!-- Right: Controls -->
       <div class="controls-panel">
         <div class="control-group">
-          <label><i class="fas fa-image"></i> Choose photo</label>
+          <label for="imageLoader"><i class="fas fa-image"></i> Choose photo</label>
           <input type="file" id="imageLoader" accept="image/*">
         </div>
 
         <div class="control-group">
-          <label><i class="fas fa-font"></i> Watermark text</label>
+          <label for="watermarkText"><i class="fas fa-font"></i> Watermark text</label>
           <input type="text" id="watermarkText" value="© Your Name" maxlength="60" placeholder="e.g. © 2025">
         </div>
 
         <div class="watermark-settings">
           <div class="slider-group">
             <span><i class="fas fa-sun"></i> Opacity</span>
-            <input type="range" id="opacitySlider" min="0" max="100" value="35">
+            <input type="range" id="opacitySlider" min="0" max="100" value="35" aria-label="Watermark opacity">
           </div>
           <div class="slider-group">
             <span><i class="fas fa-text-height"></i> Font size</span>
-            <input type="range" id="sizeSlider" min="12" max="120" value="48">
+            <input type="range" id="sizeSlider" min="12" max="120" value="48" aria-label="Watermark font size">
           </div>
         </div>
 
@@ -392,7 +553,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
-  </div>
+  </main>
+
+  <!-- Related tools (SEO internal linking) -->
+  <section class="related-tools" aria-labelledby="related-heading">
+    <h2 id="related-heading"><i class="fas fa-link"></i> Related Tools You Might Like</h2>
+    <div class="tool-grid">
+      <a class="tool-link" href="https://kelvintools.app/add-a-watermark-photo-specific/" target="_blank" rel="noopener">
+        <i class="fas fa-stamp"></i> Watermark Photo (Choose Position)
+      </a>
+      <a class="tool-link" href="https://kelvintools.app/blur-tool/" target="_blank" rel="noopener">
+        <i class="fas fa-eye-slash"></i> Blur Tool
+      </a>
+      <a class="tool-link" href="https://kelvintools.app/image-compressor/" target="_blank" rel="noopener">
+        <i class="fas fa-file-archive"></i> Image Compressor
+      </a>
+      <a class="tool-link" href="https://kelvintools.app/image-resize/" target="_blank" rel="noopener">
+        <i class="fas fa-expand-arrows-alt"></i> Image Resizer
+      </a>
+      <a class="tool-link" href="https://kelvintools.app/background-remover/" target="_blank" rel="noopener">
+        <i class="fas fa-magic"></i> Background Remover
+      </a>
+      <a class="tool-link" href="https://kelvintools.app/watermark-pdf/" target="_blank" rel="noopener">
+        <i class="fas fa-file-pdf"></i> Watermark PDF
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-made">Made by Kelvin Lim, Singapore</div>
+  </footer>
 
   <script>
     (function() {

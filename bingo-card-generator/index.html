@@ -2,16 +2,65 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GTM-N49NS3L8');
+</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bingo card generator · any words</title>
+
+  <!-- SEO / GEO / AEO -->
+  <title>Bingo Card Generator · Any Words | Kelvin Tools</title>
+  <meta name="description" content="Free online Bingo card generator. Turn any word list into custom 3×3, 4×4, 5×5, or 6×6 bingo cards. Perfect for classrooms, parties, and brain breaks. Works offline, no sign-up.">
+  <meta name="keywords" content="bingo card generator, free bingo maker, custom bingo cards, classroom bingo, word bingo, bingo template, 5x5 bingo, printable bingo">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/bingo-card-generator/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bingo Card Generator · Any Words | Kelvin Tools">
+  <meta property="og:description" content="Turn any word list into custom bingo cards. 3×3 to 6×6 sizes. Free, fast, and works offline.">
+  <meta property="og:url" content="https://kelvintools.app/bingo-card-generator/">
+  <meta property="og:site_name" content="Kelvin Tools">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bingo Card Generator · Any Words | Kelvin Tools">
+  <meta name="twitter:description" content="Turn any word list into custom bingo cards. 3×3 to 6×6 sizes. Free, fast, and works offline.">
+
+  <!-- Structured Data (JSON-LD) for AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bingo Card Generator",
+    "url": "https://kelvintools.app/bingo-card-generator/",
+    "description": "Free online Bingo card generator. Turn any word list into custom 3×3, 4×4, 5×5, or 6×6 bingo cards.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    }
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -27,6 +76,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       flex-direction: column;
       align-items: center;
       padding: 2rem 1rem;
+    }
+
+    .site-header {
+      width: 100%;
+      max-width: 1300px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .site-header a {
+      text-decoration: none;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a2639;
+      letter-spacing: -0.5px;
+      padding: 0.5rem 1.5rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+    }
+
+    .site-header a:hover {
+      background: white;
+      box-shadow: 0 8px 20px -10px rgba(0,0,0,0.15);
     }
 
     .app {
@@ -342,6 +417,100 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       aspect-ratio: 1 / 1;
     }
 
+    /* related tools */
+    .related-tools {
+      width: 100%;
+      max-width: 1300px;
+      margin-top: 2.5rem;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,0.1);
+    }
+
+    .related-tools h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #2b3a4f;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .related-grid a {
+      display: block;
+      padding: 0.8rem 1rem;
+      background: white;
+      border-radius: 1rem;
+      text-decoration: none;
+      color: #1e2e44;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #d7e2f0;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .related-grid a:hover {
+      background: #f0f6fe;
+      border-color: #7f9fce;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -8px rgba(91,127,176,0.3);
+    }
+
+    /* site footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1300px;
+      margin-top: 2.5rem;
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5e728b;
+      border-top: 1px solid #cbdae9;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .site-footer .footer-links a {
+      color: #3a5a82;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+
+    .site-footer .footer-links a:hover {
+      color: #1a2639;
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-meta {
+      margin-top: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .site-footer .footer-meta a {
+      color: #3a5a82;
+      text-decoration: none;
+    }
+
+    .site-footer .footer-meta a:hover {
+      text-decoration: underline;
+    }
+
     /* small adjustment for very small screens */
     @media (max-width: 600px) {
       .app { padding: 1.5rem; }
@@ -349,14 +518,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .cell { font-size: 0.7rem; min-height: 60px; }
       .bingo-card { padding: 1rem; }
       .size-btn { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+      .related-tools { padding: 1.2rem; }
+      .site-header a { font-size: 1.3rem; }
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header">
+  <a href="https://kelvintools.app/" target="_blank" rel="noopener">Kelvintools</a>
+</header>
 
 <div class="app">
   <h1>
@@ -415,6 +590,36 @@ Honeydew</textarea>
     ⚡ Works offline · Hosted on Cloudflare Pages · click "Generate" for a fresh card
   </div>
 </div>
+
+<!-- Related tools recommendations -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>🔧 You might also like</h2>
+  <div class="related-grid">
+    <a href="https://kelvintools.app/word-search/" target="_blank" rel="noopener">🔍 Word Search</a>
+    <a href="https://kelvintools.app/random-name-picker/" target="_blank" rel="noopener">🎲 Random Name Picker</a>
+    <a href="https://kelvintools.app/spin-the-wheel/" target="_blank" rel="noopener">🎡 Spin the Wheel</a>
+    <a href="https://kelvintools.app/worksheet-generator/" target="_blank" rel="noopener">📄 Worksheet Generator</a>
+    <a href="https://kelvintools.app/classroom-timer/" target="_blank" rel="noopener">⏱️ Classroom Timer</a>
+    <a href="https://kelvintools.app/group-maker/" target="_blank" rel="noopener">👥 Group Maker</a>
+    <a href="https://kelvintools.app/random-team-maker/" target="_blank" rel="noopener">🏆 Random Team Maker</a>
+    <a href="https://kelvintools.app/two-truths-and-a-lie/" target="_blank" rel="noopener">🎭 Two Truths and a Lie</a>
+    <a href="https://kelvintools.app/would-you-rather/" target="_blank" rel="noopener">🤔 Would You Rather</a>
+    <a href="https://kelvintools.app/flashcard-maker/" target="_blank" rel="noopener">📇 Flashcard Maker</a>
+  </div>
+</section>
+
+<!-- Site footer -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://kelvintools.app/#about" target="_blank" rel="noopener">About</a>
+    <a href="https://kelvintools.app/privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="https://kelvintools.app/terms/" target="_blank" rel="noopener">Terms of Service</a>
+  </div>
+  <div class="footer-meta">
+    <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a><br>
+    Made by Kelvin Lim, Singapore
+  </div>
+</footer>
 
 <script>
   (function() {

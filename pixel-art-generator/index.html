@@ -3,14 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>pixel art generator · cloudflare pages</title>
+<title>Pixel Art Generator — Free Online Pixel Art Maker | Kelvintools</title>
+<meta name="description" content="Create pixel art online for free. Draw, randomize patterns, choose grid sizes from 8×8 to 32×32, and download pixel-perfect PNG images. No sign-up required.">
+<meta name="keywords" content="pixel art generator, pixel art maker, online pixel art, pixel art creator, free pixel art tool, pixel drawing, 8-bit art, sprite maker">
+<meta name="author" content="Kelvin Lim">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#1a1e2c">
+<link rel="canonical" href="https://kelvintools.app/pixel-art-generator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pixel Art Generator — Free Online Pixel Art Maker | Kelvintools">
+<meta property="og:description" content="Create pixel art online for free. Draw, randomize patterns, choose grid sizes, and download pixel-perfect PNG images. No sign-up required.">
+<meta property="og:url" content="https://kelvintools.app/pixel-art-generator/">
+<meta property="og:site_name" content="Kelvintools">
+<meta property="og:locale" content="en_SG">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixel Art Generator — Free Online Pixel Art Maker">
+<meta name="twitter:description" content="Create pixel art online for free. Draw, randomize patterns, choose grid sizes, and download pixel-perfect PNG images.">
+
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<!-- JSON-LD Structured Data (GEO/AEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pixel Art Generator",
+  "url": "https://kelvintools.app/pixel-art-generator/",
+  "description": "Free online pixel art generator. Draw, randomize patterns, choose grid sizes from 8×8 to 32×32, and download pixel-perfect PNG images.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Kelvin Lim",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "SG"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kelvintools",
+    "url": "https://kelvintools.app/"
+  }
+}
+</script>
+
+<!-- FAQ Schema for AEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a pixel art generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pixel art generator is an online tool that lets you create pixel-style graphics by painting individual cells on a grid. You can choose grid sizes, pick colors, use brush sizes, generate random patterns, and export your creation as a PNG image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this pixel art generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the Pixel Art Generator on Kelvintools is completely free to use. No sign-up, registration, or payment is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What grid sizes are available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can choose grid sizes of 8×8, 12×12, 16×16, 20×20, 24×24, 28×28, and 32×32 pixels. Smaller grids are great for icons and sprites, while larger grids allow more detailed artwork."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download my pixel art?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can download your pixel art as a high-quality 512×512 PNG image with a single click. The export preserves transparency and uses nearest-neighbour scaling for crisp, pixel-perfect results."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
         background: #1a1e2c;
         font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
         min-height: 100vh;
-        display: flex; justify-content: center; align-items: center;
+        display: flex; flex-direction: column; align-items: center;
         padding: 1.5rem;
     }
     .container {
@@ -156,16 +258,71 @@
     }
     #statusToast.show { opacity: 1; }
     #statusToast.error { background: #7a2a2a; border-color: #a04a4a; }
+    /* --- related tools section --- */
+    .related-tools {
+        max-width: 1000px; width: 100%; margin: 2.5rem auto 0;
+        background: #0f121b; border-radius: 2rem; padding: 2rem;
+        border: 1px solid #2e3549;
+        box-shadow: 0 25px 40px -12px rgba(0,0,0,0.8);
+    }
+    .related-tools h2 {
+        font-size: 1.3rem; color: #ebf0fa; margin-bottom: 1.2rem;
+        font-weight: 600; letter-spacing: -0.02em;
+    }
+    .related-tools h2 span {
+        background: linear-gradient(135deg, #b7a6ff, #7c6df2);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent;
+    }
+    .tools-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.8rem;
+    }
+    .tool-link {
+        display: flex; align-items: center; gap: 0.5rem;
+        background: #11161f; border: 1px solid #2a3144;
+        border-radius: 1rem; padding: 0.9rem 1rem;
+        color: #b3c0dd; text-decoration: none; font-size: 0.88rem;
+        transition: all 0.15s;
+    }
+    .tool-link:hover {
+        background: #1a2235; border-color: #4f5b7a; color: #ebf0fa;
+        transform: translateY(-1px);
+    }
+    /* --- site footer --- */
+    .site-footer {
+        max-width: 1000px; width: 100%; margin: 2rem auto 0;
+        padding: 1.8rem 2rem; text-align: center;
+        border-top: 1px solid #2e3549;
+        color: #8492b0; font-size: 0.85rem;
+    }
+    .footer-nav {
+        display: flex; justify-content: center; flex-wrap: wrap;
+        gap: 1.5rem; margin-bottom: 1rem;
+    }
+    .footer-nav a {
+        color: #b7a6ff; text-decoration: none; font-size: 0.9rem;
+        font-weight: 500; transition: color 0.15s;
+    }
+    .footer-nav a:hover { color: #d4ccff; text-decoration: underline; }
+    .footer-contact { margin-bottom: 0.6rem; }
+    .footer-contact a { color: #b7a6ff; text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; }
+    .footer-credit { color: #5f6b85; font-size: 0.8rem; margin-top: 0.4rem; }
+    .footer-credit strong { color: #8492b0; }
     @media (max-width: 850px) {
         .container { padding: 1.5rem; }
         canvas { width: 380px; height: 380px; }
         .controls-panel { max-width: 100%; flex-direction: row; flex-wrap: wrap; }
         .control-group { flex: 1 1 180px; }
+        .related-tools { padding: 1.5rem; margin: 1.8rem 1rem 0; }
     }
     @media (max-width: 520px) {
         canvas { width: 300px; height: 300px; }
         .container { padding: 1.2rem; }
         .title-badge h1 { font-size: 1.4rem; }
+        .related-tools { padding: 1.2rem; margin: 1.5rem 0.5rem 0; }
+        .tools-grid { grid-template-columns: 1fr; }
     }
 </style>
 </head>
@@ -180,7 +337,7 @@
 
     <div class="canvas-wrapper">
         <div class="canvas-panel">
-            <canvas id="pixelCanvas" width="16" height="16"></canvas>
+            <canvas id="pixelCanvas" width="16" height="16" role="img" aria-label="Pixel art drawing canvas"></canvas>
         </div>
 
         <div class="controls-panel">
@@ -188,7 +345,7 @@
                 <h3>🖌️ color & brush</h3>
                 <div class="color-row">
                     <div class="color-preview" id="colorPreview" style="background: #4a9e8c;"></div>
-                    <input type="color" id="colorPicker" value="#e06c6c">
+                    <input type="color" id="colorPicker" value="#e06c6c" aria-label="Pick paint color">
                 </div>
                 <div class="color-label">preview = active paint color · picker = new color</div>
                 <div class="slider-row" style="margin-top: 1rem;">
@@ -196,7 +353,7 @@
                         <label>🖍️ brush size</label>
                         <span id="brushSizeLabel">1</span>
                     </div>
-                    <input type="range" id="brushSizeSlider" min="1" max="4" value="1" step="1">
+                    <input type="range" id="brushSizeSlider" min="1" max="4" value="1" step="1" aria-label="Brush size">
                 </div>
             </div>
 
@@ -207,7 +364,7 @@
                         <label>🔲 grid size</label>
                         <span id="gridSizeLabel">16 × 16</span>
                     </div>
-                    <input type="range" id="gridSizeSlider" min="8" max="32" value="16" step="4">
+                    <input type="range" id="gridSizeSlider" min="8" max="32" value="16" step="4" aria-label="Grid size">
                 </div>
                 <div class="grid-indicator">
                     <input type="checkbox" id="showGridCheckbox" checked>
@@ -228,6 +385,40 @@
     </div>
     <div class="footer-note">click / drag on the canvas · grid updates instantly · pixel-perfect export</div>
 </div>
+
+<!-- Related Tools Section -->
+<section class="related-tools" aria-label="Related tools">
+    <h2>🔗 <span>Related Tools</span> You Might Like</h2>
+    <div class="tools-grid">
+        <a class="tool-link" href="https://kelvintools.app/image-compressor/">🖼️ Image Compressor</a>
+        <a class="tool-link" href="https://kelvintools.app/image-resize/">📐 Image Resizer</a>
+        <a class="tool-link" href="https://kelvintools.app/background-remover/">✂️ Background Remover</a>
+        <a class="tool-link" href="https://kelvintools.app/png-jpg-webp-converter/">🔄 PNG / JPG / WebP Converter</a>
+        <a class="tool-link" href="https://kelvintools.app/qr-code-generator/">📱 QR Code Generator</a>
+        <a class="tool-link" href="https://kelvintools.app/barcode-generator/">📊 Barcode Generator</a>
+        <a class="tool-link" href="https://kelvintools.app/watermark-photo/">💧 Watermark Photo</a>
+        <a class="tool-link" href="https://kelvintools.app/video-to-gif/">🎬 Video to GIF</a>
+        <a class="tool-link" href="https://kelvintools.app/avatar-generator/">👤 Avatar Generator</a>
+        <a class="tool-link" href="https://kelvintools.app/meme-generator/">😂 Meme Generator</a>
+        <a class="tool-link" href="https://kelvintools.app/poster-maker/">🖼️ Poster Maker</a>
+        <a class="tool-link" href="https://kelvintools.app/thumbnail-generator/">🎨 Thumbnail Generator</a>
+    </div>
+</section>
+
+<!-- Site Footer -->
+<footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+        <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </nav>
+    <div class="footer-contact">
+        📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-credit">
+        <strong>Made by Kelvin Lim, Singapore</strong> · © <span id="footerYear"></span> Kelvintools
+    </div>
+</footer>
 
 <div id="statusToast"></div>
 
@@ -266,7 +457,7 @@
     var gridSize = 16;
     var brushSize = 1;
     var showGrid = true;
-    var currentColor = '#4a9e8c';   // active paint color (teal) — different from picker default
+    var currentColor = '#4a9e8c';
     var pixels = [];
     var isPainting = false;
     var lastCell = { x: -1, y: -1 };
@@ -533,7 +724,6 @@
         try {
             showToast('Preparing download…');
 
-            // Build a clean grid canvas (no grid lines, transparency preserved)
             var clean = document.createElement('canvas');
             clean.width = gridSize;
             clean.height = gridSize;
@@ -546,7 +736,6 @@
                 }
             }
 
-            // Scale to 512×512 with nearest-neighbour
             var exportSize = 512;
             var out = document.createElement('canvas');
             out.width = exportSize;
@@ -556,7 +745,6 @@
             octx.clearRect(0, 0, exportSize, exportSize);
             octx.drawImage(clean, 0, 0, gridSize, gridSize, 0, 0, exportSize, exportSize);
 
-            // Convert to data URL (most compatible)
             var dataURL;
             try {
                 dataURL = out.toDataURL('image/png');
@@ -572,14 +760,12 @@
 
             var filename = 'pixel-art-' + gridSize + 'x' + gridSize + '.png';
 
-            // Try anchor download
             var a = document.createElement('a');
             a.href = dataURL;
             a.download = filename;
             a.style.display = 'none';
             document.body.appendChild(a);
             a.click();
-            // remove after a tick
             setTimeout(function() {
                 if (a.parentNode) a.parentNode.removeChild(a);
             }, 100);
@@ -642,6 +828,10 @@
     brushSizeLabel.textContent = brushSize;
     showGrid = showGridCheckbox.checked;
     renderCanvas();
+
+    // Set footer year
+    var yearEl = document.getElementById('footerYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     console.log('[pixel-forge] ready — colorPicker=' + colorPicker.value + ' activeColor=' + currentColor);
 })();

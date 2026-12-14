@@ -2,16 +2,57 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐍 Python MCQ · Expert</title>
+    <title>Python MCQ Expert Quiz · Kelvintools</title>
+    <meta name="description" content="Test your advanced Python knowledge with this expert-level MCQ quiz covering asyncio, contextvars, MRO, and more. Free, shuffled questions with instant scoring.">
+    <meta name="keywords" content="Python MCQ, expert Python quiz, advanced Python questions, Python interview prep, Python asyncio, Python contextvars, Python MRO, free Python quiz">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/python-questions-hard/">
+    <meta property="og:title" content="Python MCQ Expert Quiz · Kelvintools">
+    <meta property="og:description" content="Test your advanced Python knowledge with this expert-level MCQ quiz. Free, shuffled questions with instant scoring.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kelvintools.app/python-questions-hard/">
+    <meta property="og:site_name" content="Kelvintools">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python MCQ Expert Quiz · Kelvintools">
+    <meta name="twitter:description" content="Test your advanced Python knowledge with this expert-level MCQ quiz. Free, shuffled questions with instant scoring.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Quiz",
+      "name": "Python MCQ Expert Quiz",
+      "description": "Test your advanced Python knowledge with this expert-level MCQ quiz covering asyncio, contextvars, MRO, and more.",
+      "url": "https://kelvintools.app/python-questions-hard/",
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Singapore"
+        }
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/"
+      },
+      "educationalLevel": "Expert",
+      "about": {
+        "@type": "Thing",
+        "name": "Python Programming"
+      }
+    }
+    </script>
     <style>
         * {
             box-sizing: border-box;
@@ -23,9 +64,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background: linear-gradient(145deg, #141c26 0%, #070b10 100%);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
             padding: 1rem;
+        }
+        .site-header {
+            width: 100%;
+            max-width: 760px;
+            padding: 0.75rem 0 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .site-header a.brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b7e4ff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .site-header a.brand:hover {
+            color: #ffffff;
+        }
+        .site-header nav a {
+            color: #9bbad6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 1.25rem;
+        }
+        .site-header nav a:hover {
+            color: #ffffff;
         }
         .quiz-card {
             background: rgba(255, 255, 255, 0.05);
@@ -281,6 +349,69 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             align-items: center;
             gap: 0.3rem;
         }
+        /* Related tools */
+        .related-tools {
+            width: 100%;
+            max-width: 760px;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            padding: 1.75rem 2rem;
+            color: #eef5ff;
+        }
+        .related-tools h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #b7e4ff;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        .related-tools ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.6rem 1.5rem;
+        }
+        .related-tools li a {
+            color: #9bbad6;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.15s ease;
+        }
+        .related-tools li a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        /* Footer */
+        .site-footer {
+            width: 100%;
+            max-width: 760px;
+            margin-top: 1.5rem;
+            padding: 1.75rem 0 2.5rem;
+            color: #7e9db9;
+            font-size: 0.88rem;
+            text-align: center;
+            line-height: 1.7;
+        }
+        .site-footer a {
+            color: #9bbad6;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        .site-footer .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.25rem 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .site-footer .footer-contact {
+            margin-bottom: 0.35rem;
+        }
         @media (max-width: 540px) {
             .quiz-card {
                 padding: 1.5rem 1.2rem 2rem;
@@ -307,18 +438,64 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .shuffle-note {
                 display: none;
             }
+            .site-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            .related-tools {
+                padding: 1.25rem 1.25rem;
+                border-radius: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="quiz-card" id="app">
-    <!-- dynamically rendered by JS -->
-</div>
+<header class="site-header">
+    <a class="brand" href="https://kelvintools.app/">Kelvintools</a>
+    <nav aria-label="Site navigation">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+</header>
+
+<main>
+    <div class="quiz-card" id="app">
+        <!-- dynamically rendered by JS -->
+    </div>
+
+    <section class="related-tools" aria-labelledby="related-tools-heading">
+        <h2 id="related-tools-heading">🔧 Related Tools</h2>
+        <ul>
+            <li><a href="https://kelvintools.app/python-questions/">Python MCQ</a></li>
+            <li><a href="https://kelvintools.app/python-questions-difficult/">Python MCQ (Difficult)</a></li>
+            <li><a href="https://kelvintools.app/rstudio/">RStudio MCQ</a></li>
+            <li><a href="https://kelvintools.app/ai-resume-builder/">AI Resume Builder</a></li>
+            <li><a href="https://kelvintools.app/ai-cover-letter/">AI Cover Letter Writer</a></li>
+            <li><a href="https://kelvintools.app/word-count/">Word Counter</a></li>
+            <li><a href="https://kelvintools.app/grade-calculator/">Grade Calculator</a></li>
+            <li><a href="https://kelvintools.app/study-timer/">Study Timer</a></li>
+        </ul>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+        <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </div>
+    <div class="footer-contact">
+        <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div>Made by Kelvin Lim, Singapore</div>
+</footer>
 
 <script>
     (function() {
@@ -407,9 +584,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ];
 
         // ---------- STATE ----------
-        let shuffledQuestions = [];        // current shuffled order of question objects
+        let shuffledQuestions = [];
         let currentQIndex = 0;
-        let selectedAnswers = [];          // parallel array: selected option index per shuffled position
+        let selectedAnswers = [];
         let quizFinished = false;
         let score = 0;
 
@@ -424,11 +601,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             return arr;
         }
 
-        // Initialize / reset the quiz with a fresh shuffled order
         function initQuiz() {
-            // Create a new shallow copy of baseQuestions and shuffle
             shuffledQuestions = shuffleArray([...baseQuestions]);
-            // Reset state
             currentQIndex = 0;
             selectedAnswers = new Array(shuffledQuestions.length).fill(null);
             quizFinished = false;
@@ -446,7 +620,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const total = shuffledQuestions.length;
             const selected = selectedAnswers[currentQIndex];
 
-            // Build options HTML
             let optionsHtml = '';
             q.options.forEach((opt, idx) => {
                 const isSelected = (selected === idx);
@@ -484,7 +657,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             app.innerHTML = html;
 
-            // ----- Attach listeners -----
             document.querySelectorAll('.option').forEach(div => {
                 div.addEventListener('click', () => {
                     if (selectedAnswers[currentQIndex] !== null) return;
@@ -513,12 +685,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 }
             });
 
-            // Next / Finish button
             const nextBtn = document.getElementById('nextBtn');
             if (currentQIndex === total - 1) {
                 nextBtn.textContent = 'Finish 🏁';
                 nextBtn.disabled = false;
-                // Replace to remove old listeners
                 const newNextBtn = nextBtn.cloneNode(true);
                 nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
                 newNextBtn.addEventListener('click', () => {
@@ -530,7 +700,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         }
                         return;
                     }
-                    // Calculate score
                     score = 0;
                     shuffledQuestions.forEach((q, idx) => {
                         if (selectedAnswers[idx] === q.correct) score++;
@@ -547,7 +716,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             }
 
-            // If already answered, show feedback & disable option clicks
             if (selected !== null) {
                 document.querySelectorAll('.option').forEach(div => {
                     div.style.pointerEvents = 'none';
@@ -594,7 +762,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         }
 
-        // ---------- START ----------
         initQuiz();
         render();
     })();

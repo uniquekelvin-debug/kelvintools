@@ -3,7 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🥠 AI Fortune Cookie · infinite wisdom</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <title>AI Fortune Cookie – Infinite Wisdom & Digital Whispers | Kelvintools</title>
+  <meta name="description" content="Crack open an AI-powered fortune cookie for infinite wisdom and digital whispers. Fresh, unique fortunes every time. Free, instant, and fun — by Kelvintools.">
+  <meta name="keywords" content="AI fortune cookie, fortune generator, digital fortune, AI wisdom, daily fortune, online fortune cookie, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/ai-fortune-cookie/">
+
+  <!-- GEO (Generative Engine Optimisation) -->
+  <meta name="topic" content="AI Fortune Cookie Generator">
+  <meta name="summary" content="Free AI-powered fortune cookie generator that produces unique, wise, and whimsical fortunes on demand. No sign-up, instant results, mobile-friendly.">
+  <meta name="category" content="Fun & Entertainment Tools">
+  <meta name="audience" content="Everyone looking for fun, inspiration, or a quick daily fortune">
+
+  <!-- AEO (Answer Engine Optimisation) – Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Fortune Cookie",
+    "url": "https://kelvintools.app/ai-fortune-cookie/",
+    "description": "AI-powered fortune cookie generator that creates infinite, unique fortunes. Tap to crack a fortune and discover digital wisdom.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
+  <!-- FAQ Structured Data for AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the AI Fortune Cookie tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The AI Fortune Cookie is a free online tool that generates unique, AI-powered fortunes every time you crack a cookie. It blends curated wisdom with generative combinations for infinite variety."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the AI Fortune Cookie free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the AI Fortune Cookie is completely free. No sign-up or payment is required. Just tap 'Crack a fortune' to receive instant wisdom."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the AI Fortune Cookie generate fortunes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It uses a blend of curated fortune sentences, structured templates, and random phrase combinations to produce a unique fortune each time. The generator simulates an AI 'thinking' pause for a delightful experience."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who made the AI Fortune Cookie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The AI Fortune Cookie was made by Kelvin Lim, Singapore, and is part of the Kelvintools suite of free online tools."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="AI Fortune Cookie – Infinite Wisdom & Digital Whispers">
+  <meta property="og:description" content="Crack open an AI-powered fortune cookie for infinite wisdom. Fresh, unique fortunes every time. Free and instant by Kelvintools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/ai-fortune-cookie/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Fortune Cookie – Infinite Wisdom">
+  <meta name="twitter:description" content="Crack open an AI-powered fortune cookie for infinite wisdom. Fresh, unique fortunes every time.">
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -14,11 +119,55 @@
       background: linear-gradient(145deg, #2b1b0e 0%, #4a2e1a 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* ---- Header ---- */
+    .site-header {
+      width: 100%;
+      background: rgba(30, 18, 8, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #a57c54;
+      padding: 0.9rem 1.5rem;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
-      padding: 1.5rem;
-      margin: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #fef5e7;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      transition: opacity 0.2s ease;
+    }
+
+    .site-header a:hover {
+      opacity: 0.8;
+    }
+
+    .site-header .logo-icon {
+      font-size: 1.7rem;
+    }
+
+    /* ---- Main content wrapper ---- */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 1rem;
     }
 
     .cookie-card {
@@ -103,21 +252,6 @@
       max-width: 90%;
     }
 
-    .fortune-text .ai-badge {
-      font-size: 0.9rem;
-      background: #d4b185;
-      color: #2d1e0e;
-      padding: 0.25rem 1rem;
-      border-radius: 40px;
-      letter-spacing: 1px;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-top: 1.2rem;
-      display: inline-block;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-      border: 1px solid #b89564;
-    }
-
     .fortune-text.loading {
       color: #a98960;
       font-style: italic;
@@ -192,20 +326,6 @@
       line-height: 1;
     }
 
-    .footer-note {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: #8e704c;
-      opacity: 0.8;
-      border-top: 1px solid #dac29f;
-      padding-top: 1.2rem;
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
     /* small fortune cookie decoration */
     .cookie-deco {
       position: absolute;
@@ -225,6 +345,95 @@
       right: 2rem;
       bottom: 1.5rem;
       transform: rotate(15deg);
+    }
+
+    /* ---- Related tools ---- */
+    .related-tools {
+      max-width: 780px;
+      width: 100%;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .related-tools h2 {
+      color: #fef5e7;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .related-tools .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 0.9rem;
+    }
+
+    .related-tools a {
+      display: inline-block;
+      background: rgba(254, 245, 231, 0.12);
+      border: 1px solid rgba(217, 179, 130, 0.4);
+      color: #f0dbb8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 40px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .related-tools a:hover {
+      background: rgba(254, 245, 231, 0.25);
+      border-color: #d9b382;
+      color: #fff6e5;
+    }
+
+    /* ---- Footer ---- */
+    .site-footer {
+      width: 100%;
+      background: rgba(30, 18, 8, 0.9);
+      border-top: 1px solid #a57c54;
+      color: #d9c2a5;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .site-footer a {
+      color: #e7cfb0;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-weight: 500;
+    }
+
+    .site-footer a:hover {
+      color: #fff6e5;
+      text-decoration: underline;
+    }
+
+    .site-footer .footer-contact {
+      margin-bottom: 0.5rem;
+    }
+
+    .site-footer .footer-contact a {
+      color: #e7cfb0;
+    }
+
+    .site-footer .footer-credit {
+      font-size: 0.82rem;
+      opacity: 0.75;
     }
 
     @media (max-width: 550px) {
@@ -254,46 +463,99 @@
       .cookie-deco {
         font-size: 1.8rem;
       }
+
+      .main-wrapper {
+        padding: 1.5rem 0.8rem 0.8rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="cookie-card">
-    <div class="cookie-deco left" aria-hidden="true">🥠</div>
-    <div class="cookie-deco right" aria-hidden="true">✨</div>
 
-    <h1>
-      <span>🥠</span> AI Fortune <span>✨</span>
-    </h1>
-    <div class="subhead">whispers from the digital beyond</div>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">
+      <span class="logo-icon" aria-hidden="true">🧰</span>
+      Kelvintools
+    </a>
+  </header>
 
-    <div class="fortune-display">
-      <div id="fortuneMessage" class="fortune-text">
-        Tap below to crack a fortune
+  <!-- ===== MAIN ===== -->
+  <div class="main-wrapper">
+    <main class="cookie-card" role="main">
+      <div class="cookie-deco left" aria-hidden="true">🥠</div>
+      <div class="cookie-deco right" aria-hidden="true">✨</div>
+
+      <h1>
+        <span aria-hidden="true">🥠</span> AI Fortune <span aria-hidden="true">✨</span>
+      </h1>
+      <div class="subhead">whispers from the digital beyond</div>
+
+      <div class="fortune-display" aria-live="polite">
+        <div id="fortuneMessage" class="fortune-text">
+          Tap below to crack a fortune
+        </div>
       </div>
-    </div>
 
-    <div class="button-group">
-      <button id="generateBtn" class="btn">
-        <span class="btn-icon">🥠</span> Crack a fortune
-      </button>
-      <button id="resetBtn" class="btn btn-secondary" title="reset to default message">
-        <span class="btn-icon">↺</span> Reset
-      </button>
-    </div>
+      <div class="button-group">
+        <button id="generateBtn" class="btn" aria-label="Crack a new AI fortune">
+          <span class="btn-icon" aria-hidden="true">🥠</span> Crack a fortune
+        </button>
+        <button id="resetBtn" class="btn btn-secondary" title="Reset to default message" aria-label="Reset fortune message">
+          <span class="btn-icon" aria-hidden="true">↺</span> Reset
+        </button>
+      </div>
 
-    <div class="footer-note">
-      <span>⚡</span> AI‑powered wisdom · fresh every time <span>⚡</span>
-    </div>
+      <div class="footer-note" aria-hidden="true">
+        <span>⚡</span> AI‑powered wisdom · fresh every time <span>⚡</span>
+      </div>
+    </main>
   </div>
 
+  <!-- ===== RELATED TOOLS ===== -->
+  <section class="related-tools" aria-labelledby="related-tools-heading">
+    <h2 id="related-tools-heading">✨ You might also like</h2>
+    <div class="tools-grid">
+      <a href="https://kelvintools.app/word-count/">Word Counter</a>
+      <a href="https://kelvintools.app/fancy-text-generator-ig/">Fancy Text Generator</a>
+      <a href="https://kelvintools.app/random-name-picker/">Random Name Picker</a>
+      <a href="https://kelvintools.app/text-case-converter/">Text Case Converter</a>
+      <a href="https://kelvintools.app/random-team-maker/">Random Team Maker</a>
+      <a href="https://kelvintools.app/remove-duplicate-lines/">Remove Duplicate Lines</a>
+      <a href="https://kelvintools.app/percentage-calculator/">Percentage Calculator</a>
+      <a href="https://kelvintools.app/password-generator/">Password Generator</a>
+      <a href="https://kelvintools.app/qr-code-generator/">QR Code Generator</a>
+      <a href="https://kelvintools.app/word-search/">Word Search</a>
+      <a href="https://kelvintools.app/two-truths-and-a-lie/">Two Truths and a Lie</a>
+      <a href="https://kelvintools.app/would-you-rather/">Would You Rather</a>
+      <a href="https://kelvintools.app/spin-the-wheel/">Spin the Wheel</a>
+      <a href="https://kelvintools.app/ai-fortune-cookie/" aria-current="page">AI Fortune Cookie</a>
+      <a href="https://kelvintools.app/ai-blog-title-generator">AI Blog Title Generator</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <div class="footer-contact">
+      📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-credit">
+      Made by Kelvin Lim, Singapore · © <span id="year"></span> Kelvintools
+    </div>
+  </footer>
+
   <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     (function() {
       // ---------- AI FORTUNE COOKIE GENERATOR ----------
-      // Uses a blend of curated wisdom + random generation for infinite variety.
 
-      // Core components: wise phrases, subjects, actions, and poetic imagery.
-      // Each generated fortune is a unique sentence or two.
       const starters = [
         "The cookie speaks:",
         "Your fortune:",
@@ -386,7 +648,6 @@
         "Your journey is unique, and that is your power.",
       ];
 
-      // Additional phrases for AI-style random combinations (more generative)
       const phrasePools = [
         "a quiet morning", "a spontaneous detour", "an overheard song",
         "a forgotten notebook", "a stranger's kindness", "a flickering light",
@@ -412,149 +673,85 @@
         "deep satisfaction", "a lucky break", "a quiet victory"
       ];
 
-      // Helper: pick random element from array
       const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-      // AI-like fortune generator: sometimes uses template, sometimes curated,
-      // sometimes mixes multiple fragments.
       function generateFortune() {
-        const type = Math.random(); // 0..1
+        const type = Math.random();
 
-        // 40% curated full sentence
         if (type < 0.4) {
           return rand(fortunes);
-        }
-        // 30% structured template: subject + action
-        else if (type < 0.7) {
+        } else if (type < 0.7) {
           return `${rand(subjects)} ${rand(actions)}.`;
-        }
-        // 20% two random fragments combined
-        else if (type < 0.9) {
+        } else if (type < 0.9) {
           const firstPart = `${rand(starters)} ${rand(phrasePools)} ${rand(verbs)} ${rand(nouns)}.`;
-          // occasionally add a second sentence
           if (Math.random() < 0.3) {
             return firstPart + ' ' + rand(fortunes);
           }
           return firstPart;
-        }
-        // 10% pure generative: poetic and unexpected
-        else {
+        } else {
           const a = rand(phrasePools);
           const b = rand(verbs);
           const c = rand(nouns);
           const d = rand(fortunes);
-          // Combine in a whimsical way
           return `${a.charAt(0).toUpperCase() + a.slice(1)} ${b} ${c}. ${d}`;
         }
       }
 
-      // DOM elements
       const fortuneEl = document.getElementById('fortuneMessage');
       const generateBtn = document.getElementById('generateBtn');
       const resetBtn = document.getElementById('resetBtn');
 
       const defaultMessage = 'Tap below to crack a fortune';
 
-      // Show a fortune with a subtle loading animation for realism
-      function showFortune(text) {
-        // Just set text directly — but we add a small transition class
-        fortuneEl.classList.remove('loading');
-        fortuneEl.textContent = text;
-        // Optional: add a "new" glow effect via style (no extra class needed)
-        fortuneEl.style.opacity = '0.7';
-        requestAnimationFrame(() => {
-          fortuneEl.style.transition = 'opacity 0.25s ease';
-          fortuneEl.style.opacity = '1';
-        });
-      }
+      let isGenerating = false;
 
-      // Generate and display a new fortune
       function generateAndDisplay() {
-        // Loading state (feels like AI is thinking)
+        if (isGenerating) return;
+        isGenerating = true;
+
         fortuneEl.classList.add('loading');
         fortuneEl.textContent = 'consulting the crumbs';
         generateBtn.disabled = true;
+        resetBtn.disabled = true;
 
-        // Simulate AI thinking time (between 350-700ms)
         const delay = 350 + Math.random() * 350;
         setTimeout(() => {
           const newFortune = generateFortune();
-          // Occasionally add an AI badge hint? no, just text
           fortuneEl.classList.remove('loading');
           fortuneEl.textContent = newFortune;
+          fortuneEl.style.opacity = '0.7';
+          requestAnimationFrame(() => {
+            fortuneEl.style.transition = 'opacity 0.25s ease';
+            fortuneEl.style.opacity = '1';
+          });
           generateBtn.disabled = false;
+          resetBtn.disabled = false;
+          isGenerating = false;
         }, delay);
       }
 
-      // Reset to default message
       function resetFortune() {
-        if (generateBtn.disabled) return; // avoid interrupting a generation
+        if (isGenerating) return;
         fortuneEl.classList.remove('loading');
         fortuneEl.textContent = defaultMessage;
         fortuneEl.style.opacity = '1';
       }
 
-      // Event listeners
       generateBtn.addEventListener('click', generateAndDisplay);
       resetBtn.addEventListener('click', resetFortune);
 
-      // Also generate a fortune on page load? only if we want a pleasant surprise.
-      // Better: start with default message, but we can preload a random fortune?
-      // The default message is friendly; let's keep it.
-      // But we add a small easter egg: press 'F' key to generate.
+      // Press 'F' to generate a fortune (easter egg)
       window.addEventListener('keydown', (e) => {
         if (e.key === 'f' || e.key === 'F') {
-          // ignore if typing in input (there are none, but be safe)
-          if (document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+          const tag = document.activeElement?.tagName;
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
             e.preventDefault();
             if (!generateBtn.disabled) generateAndDisplay();
           }
         }
       });
 
-      // ensure no conflict if reset while loading: disable reset while loading too
-      // Actually reset button could interrupt; we disable it via generateBtn state? 
-      // We want to keep reset available but ignore while loading? we check generateBtn.disabled in resetFortune.
-      // Also we need to disable reset button visual?
-      // For better UX, disable reset during loading as well.
-      // We'll manage via two separate disable states.
-      // Modify generateAndDisplay to also disable resetBtn.
-      // We can wrap the original function:
-      const originalGenerateAndDisplay = generateAndDisplay;
-      generateAndDisplay = function() {
-        fortuneEl.classList.add('loading');
-        fortuneEl.textContent = 'consulting the crumbs';
-        generateBtn.disabled = true;
-        resetBtn.disabled = true;   // disable reset too
-
-        const delay = 350 + Math.random() * 350;
-        setTimeout(() => {
-          const newFortune = generateFortune();
-          fortuneEl.classList.remove('loading');
-          fortuneEl.textContent = newFortune;
-          generateBtn.disabled = false;
-          resetBtn.disabled = false;
-        }, delay);
-      };
-
-      // Reassign listeners with the new function
-      generateBtn.removeEventListener('click', originalGenerateAndDisplay);
-      generateBtn.addEventListener('click', generateAndDisplay);
-
-      // Override reset: also check if resetBtn is disabled
-      resetBtn.addEventListener('click', function() {
-        if (resetBtn.disabled || generateBtn.disabled) return;
-        fortuneEl.classList.remove('loading');
-        fortuneEl.textContent = defaultMessage;
-        fortuneEl.style.opacity = '1';
-      });
-
-      // Initially reset button enabled.
       resetBtn.disabled = false;
-
-      // Also, for extra delight: display a first fortune after page load? 
-      // No, keep default. But if you want a surprise: uncomment next line.
-      // setTimeout(() => { if (!generateBtn.disabled) generateAndDisplay(); }, 400);
     })();
   </script>
 </body>

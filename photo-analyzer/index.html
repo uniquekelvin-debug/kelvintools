@@ -3,7 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How Old Do You Look? · photo analyzer</title>
+
+  <!-- ===== SEO ===== -->
+  <title>How Old Do You Look? · Free Photo Age Analyzer | Kelvintools</title>
+  <meta name="description" content="Upload a portrait and get a fun, simulated visual age estimate. Free online photo age analyzer by Kelvintools — no image is uploaded, runs in your browser.">
+  <meta name="keywords" content="how old do you look, photo age analyzer, visual age estimator, face age guess, Kelvintools, free photo tool">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kelvintools.app/photo-analyzer/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="How Old Do You Look? · Free Photo Age Analyzer">
+  <meta property="og:description" content="Upload a portrait and get a fun, simulated visual age estimate. No image is uploaded — everything runs in your browser.">
+  <meta property="og:url" content="https://kelvintools.app/photo-analyzer/">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Old Do You Look? · Free Photo Age Analyzer">
+  <meta name="twitter:description" content="Upload a portrait and get a fun, simulated visual age estimate. Free and private — no image is uploaded.">
+
+  <!-- Geo / GEO -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+
+  <!-- ===== AEO / structured data ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "How Old Do You Look? · Photo Age Analyzer",
+    "url": "https://kelvintools.app/photo-analyzer/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Upload a portrait and get a fun, simulated visual age estimate. No image is uploaded — everything runs in your browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the photo age analyzer work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload a portrait (JPG, PNG or WEBP) and the tool generates a simulated visual age estimate with a confidence score. The result is for fun only — it is a simulation, not a real AI age-detection model."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my photo uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All processing happens locally in your browser. Your image never leaves your device and is not uploaded anywhere."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the age estimate accurate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The estimate is a simulated, deterministic result based on the image data. It is intended for entertainment purposes only and should not be treated as an accurate age measurement."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- ===== Google Tag Manager ===== -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <!-- Font Awesome for icons, plus Google Font for a clean look -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -20,8 +116,50 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      justify-content: flex-start;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    /* ===== Header ===== */
+    .site-header {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0.25rem;
+    }
+
+    .site-header .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #1a2e3f;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .site-header .brand i {
+      color: #2b7a9c;
+      font-size: 1.3rem;
+    }
+
+    .site-header .brand:hover {
+      color: #2b7a9c;
+    }
+
+    .site-header nav a {
+      color: #3a5f73;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-left: 1rem;
+    }
+
+    .site-header nav a:hover {
+      color: #2b7a9c;
     }
 
     .card {
@@ -314,6 +452,106 @@
       margin-right: 0.3rem;
     }
 
+    /* ===== Related tools ===== */
+    .related-tools {
+      max-width: 780px;
+      width: 100%;
+      margin-top: 2.5rem;
+    }
+
+    .related-tools h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a2e3f;
+      margin-bottom: 1rem;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    .related-tools h2 i {
+      color: #2b7a9c;
+      margin-right: 0.4rem;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .related-grid a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #cfe2ef;
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      color: #1a3b4e;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: 0.15s;
+      box-shadow: 0 4px 10px -8px rgba(0, 40, 60, 0.25);
+    }
+
+    .related-grid a:hover {
+      background: #eff7fc;
+      border-color: #9bc1d6;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px -10px rgba(43, 122, 156, 0.3);
+    }
+
+    .related-grid a i {
+      color: #2b7a9c;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      width: 1.4rem;
+      text-align: center;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      max-width: 780px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 1.5rem 1rem 1rem;
+      border-top: 1px solid #c9dde9;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #527a90;
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .site-footer a {
+      color: #2b6e8c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+      color: #1e5a75;
+    }
+
+    .site-footer .made-by {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: #6e8fa2;
+    }
+
+    .site-footer .made-by i {
+      margin-right: 0.3rem;
+      color: #8fb3c9;
+    }
+
     @media (max-width: 540px) {
       .card {
         padding: 1.5rem 1rem 2rem;
@@ -332,11 +570,30 @@
       .age-display {
         font-size: 2.8rem;
       }
+      .site-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 0.25rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="brand" href="https://kelvintools.app/" aria-label="Kelvintools home">
+      <i class="fas fa-toolbox"></i> Kelvintools
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <!-- ===== Main tool ===== -->
+  <main class="card">
     <h1>
       <i class="fas fa-camera-retro"></i>
       How Old Do You Look?
@@ -349,7 +606,7 @@
     <div class="upload-area">
       <div class="drop-zone" id="dropZone">
         <i class="fas fa-cloud-upload-alt"></i>
-        <p>Drag & drop a photo here</p>
+        <p>Drag &amp; drop a photo here</p>
         <span>or click to browse · JPG, PNG, WEBP</span>
       </div>
       <div class="or-divider">OR</div>
@@ -383,7 +640,51 @@
     <div class="footnote">
       <i class="fas fa-microchip"></i> Simulated analysis · for fun only · no image is uploaded
     </div>
-  </div>
+  </main>
+
+  <!-- ===== Related tools ===== -->
+  <section class="related-tools" aria-labelledby="related-heading">
+    <h2 id="related-heading"><i class="fas fa-link"></i>Related Tools You Might Like</h2>
+    <div class="related-grid">
+      <a href="https://kelvintools.app/background-remover/">
+        <i class="fas fa-user-slash"></i> Background Remover
+      </a>
+      <a href="https://kelvintools.app/image-compressor/">
+        <i class="fas fa-compress-alt"></i> Image Compressor
+      </a>
+      <a href="https://kelvintools.app/image-resize/">
+        <i class="fas fa-expand-arrows-alt"></i> Image Resizer
+      </a>
+      <a href="https://kelvintools.app/passport-photo-maker/">
+        <i class="fas fa-id-card"></i> Passport Photo Maker
+      </a>
+      <a href="https://kelvintools.app/avatar-generator/">
+        <i class="fas fa-user-astronaut"></i> Avatar Generator
+      </a>
+      <a href="https://kelvintools.app/png-jpg-webp-converter/">
+        <i class="fas fa-exchange-alt"></i> PNG / JPG / WebP Converter
+      </a>
+      <a href="https://kelvintools.app/blur-tool/">
+        <i class="fas fa-eye-slash"></i> Blur Tool
+      </a>
+      <a href="https://kelvintools.app/image-crop-rotate-flip/">
+        <i class="fas fa-crop-alt"></i> Crop, Rotate &amp; Flip
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="made-by">
+      <i class="fas fa-code"></i> Made by Kelvin Lim, Singapore
+    </div>
+  </footer>
 
   <script>
     (function() {

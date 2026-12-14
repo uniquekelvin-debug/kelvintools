@@ -1,14 +1,101 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Checkers · AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkers AI · Play Checkers Against AI · Kelvintools</title>
+<meta name="description" content="Play Checkers against an AI opponent. Choose difficulty levels (Normal, Expert, Master) and enjoy this classic board game. Free online Checkers game by Kelvintools.">
+<meta name="keywords" content="checkers, checkers AI, play checkers online, checkers game, board game, draughts, Kelvintools">
+<meta name="author" content="Kelvin Lim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kelvintools.app/checkers/">
+
+<!-- Open Graph / GEO -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Checkers AI · Play Checkers Against AI · Kelvintools">
+<meta property="og:description" content="Play Checkers against an AI opponent. Choose difficulty levels and enjoy this classic board game. Free online Checkers game by Kelvintools.">
+<meta property="og:url" content="https://kelvintools.app/checkers/">
+<meta property="og:site_name" content="Kelvintools">
+<meta property="og:locale" content="en_SG">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checkers AI · Play Checkers Against AI · Kelvintools">
+<meta name="twitter:description" content="Play Checkers against an AI opponent. Choose difficulty levels and enjoy this classic board game.">
+
+<!-- Structured Data for AEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Checkers AI",
+  "url": "https://kelvintools.app/checkers/",
+  "description": "Play Checkers against an AI opponent. Choose difficulty levels (Normal, Expert, Master) and enjoy this classic board game.",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Kelvin Lim",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Singapore"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kelvintools",
+    "url": "https://kelvintools.app/"
+  }
+}
+</script>
+
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <style>
   * { box-sizing: border-box; margin: 0; user-select: none; }
   body {
     background: #1a1a1a; min-height: 100vh; display: flex;
+    flex-direction: column;
     justify-content: center; align-items: center;
-    font-family: system-ui, 'Segoe UI', sans-serif; padding: 16px;
+    font-family: system-ui, 'Segoe UI', sans-serif; padding: 0;
+  }
+  header {
+    width: 100%;
+    background: #111;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #3a2f24;
+  }
+  header a {
+    color: #e8d9b8;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  header a:hover { color: #fff; }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    width: 100%;
   }
   #game {
     background: #3a2f24; padding: 20px 20px 16px; border-radius: 16px;
@@ -30,21 +117,127 @@
     background: #e8d9b8; color: #2b1e0c;
   }
   button:active { transform: translateY(1px); }
+
+  /* Recommendations section */
+  .recommendations {
+    width: 100%;
+    max-width: 640px;
+    margin: 28px auto 0;
+    padding: 0 16px;
+  }
+  .recommendations h2 {
+    color: #e8d9b8;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .rec-grid a {
+    display: block;
+    background: #2a2a2a;
+    color: #e8d9b8;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+    border: 1px solid #3a2f24;
+  }
+  .rec-grid a:hover {
+    background: #3a2f24;
+    color: #fff;
+    border-color: #e8d9b8;
+  }
+
+  /* Footer */
+  footer {
+    width: 100%;
+    background: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    border-top: 2px solid #3a2f24;
+  }
+  footer a {
+    color: #e8d9b8;
+    text-decoration: none;
+    margin: 0 6px;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer .footer-links { margin-bottom: 6px; }
+  footer .footer-links a { font-weight: 600; }
 </style>
 </head>
 <body>
-<div id="game">
-  <canvas id="canvas" width="560" height="560"></canvas>
-  <div id="controls">
-    <select id="level">
-      <option value="1">Normal</option>
-      <option value="2" selected>Expert</option>
-      <option value="3">Master</option>
-    </select>
-    <div id="status">Your turn (White)</div>
-    <button id="newGame">New Game</button>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+  <a href="https://kelvintools.app/">Kelvintools</a>
+</header>
+
+<main>
+  <div id="game">
+    <canvas id="canvas" width="560" height="560"></canvas>
+    <div id="controls">
+      <select id="level">
+        <option value="1">Normal</option>
+        <option value="2" selected>Expert</option>
+        <option value="3">Master</option>
+      </select>
+      <div id="status">Your turn (White)</div>
+      <button id="newGame">New Game</button>
+    </div>
   </div>
-</div>
+
+  <!-- Recommendations -->
+  <section class="recommendations" aria-label="Recommended tools">
+    <h2>You Might Also Like</h2>
+    <div class="rec-grid">
+      <a href="https://kelvintools.app/chess/">Chess</a>
+      <a href="https://kelvintools.app/chinese-chess/">Chinese Chess (Xiangqi)</a>
+      <a href="https://kelvintools.app/checkers/">Checkers</a>
+      <a href="https://kelvintools.app/spin-the-wheel/">Spin the Wheel</a>
+      <a href="https://kelvintools.app/random-name-picker/">Random Name Picker</a>
+      <a href="https://kelvintools.app/random-team-maker/">Random Team Maker</a>
+      <a href="https://kelvintools.app/two-truths-and-a-lie/">Two Truths and a Lie</a>
+      <a href="https://kelvintools.app/would-you-rather/">Would You Rather</a>
+      <a href="https://kelvintools.app/word-search/">Word Search</a>
+      <a href="https://kelvintools.app/bingo-card-generator/">Bingo Card Generator</a>
+      <a href="https://kelvintools.app/pomodoro-study-timer/">Pomodoro Study Timer</a>
+      <a href="https://kelvintools.app/study-timer/">Study Timer</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://kelvintools.app/#about">About</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://kelvintools.app/terms/">Terms of Service</a>
+  </div>
+  <div>
+    Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+  </div>
+  <div>Made by Kelvin Lim, Singapore</div>
+</footer>
+
 <script>
 /* ============================================================
    CHECKERS — play as White (moves up) against an AI

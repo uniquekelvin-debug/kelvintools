@@ -6,12 +6,97 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Car Loan & COE Cost Calculator</title>
+  <title>Car Loan & COE Cost Calculator Singapore | Monthly Instalment & Total Cost</title>
+  <meta name="description" content="Free Singapore car loan and COE calculator. Estimate monthly instalment, down payment, total interest, and total car cost including COE. Works with flat-rate car loans.">
+  <meta name="keywords" content="car loan calculator Singapore, COE cost calculator, monthly instalment calculator, car loan Singapore, COE price, car affordability, Singapore car cost, flat rate loan calculator, car financing Singapore">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/car-loan-coe-cost/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Car Loan & COE Cost Calculator Singapore | KelvinTools">
+  <meta property="og:description" content="Estimate your monthly car loan instalment and total cost including COE. Free Singapore car loan calculator with flat-rate interest.">
+  <meta property="og:url" content="https://kelvintools.app/car-loan-coe-cost/">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Car Loan & COE Cost Calculator Singapore | KelvinTools">
+  <meta name="twitter:description" content="Estimate your monthly car loan instalment and total cost including COE. Free Singapore car loan calculator.">
+
+  <!-- AEO / GEO structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Car Loan & COE Cost Calculator",
+    "url": "https://kelvintools.app/car-loan-coe-cost/",
+    "description": "Free Singapore car loan and COE calculator. Estimate monthly instalment, down payment, total interest, and total car cost including COE.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG",
+        "addressLocality": "Singapore"
+      }
+    },
+    "featureList": [
+      "Monthly instalment calculation",
+      "COE cost inclusion",
+      "Down payment percentage",
+      "Flat-rate interest calculation",
+      "Total cost breakdown"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is car loan interest calculated in Singapore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Singapore car loans use a flat rate calculation. Total interest is computed on the initial loan amount for the entire tenure, not on the reducing balance. For example, a S$100,000 loan at 2.8% p.a. over 7 years incurs S$19,600 total interest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much down payment is required for a car loan in Singapore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MAS regulations require a minimum 30% down payment for cars with an OMV up to S$20,000, and 40% for cars above that. Our calculator lets you adjust the down payment percentage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is COE and why does it affect car cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "COE (Certificate of Entitlement) is a quota licence for vehicle ownership in Singapore. It is bid through open bidding and can add S$50,000–S$120,000+ to the cost of a car depending on the vehicle category."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       margin: 0;
@@ -23,10 +108,66 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f9 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       padding: 1.5rem;
     }
+    a {
+      color: #1e4e7c;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.5rem 1.25rem;
+    }
+    .site-header .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .site-header .logo span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+    .site-header .logo a {
+      color: #0b2b4a;
+      text-decoration: none;
+    }
+    .site-header .logo a:hover {
+      text-decoration: none;
+      opacity: 0.8;
+    }
+    .site-header .home-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e4e7c;
+      background: rgba(255,255,255,0.7);
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      border: 1px solid rgba(59,130,246,0.2);
+      transition: background 0.15s;
+    }
+    .site-header .home-link:hover {
+      background: white;
+      text-decoration: none;
+    }
+
     .calculator-card {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
@@ -80,6 +221,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
       h1 {
         font-size: 1.8rem;
+      }
+      .site-header {
+        padding: 0 0 1rem;
+      }
+      .site-header .logo {
+        font-size: 1.25rem;
       }
     }
     .input-section {
@@ -230,22 +377,116 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-top: 1px solid #e5edf5;
       padding-top: 1rem;
     }
-    .footer-credit {
-      text-align: center;
-      font-size: 0.72rem;
-      color: #8da1b5;
-      margin-top: 1.5rem;
-      letter-spacing: 0.3px;
+
+    /* Related tools */
+    .related-tools {
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.75rem 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 8px 24px -10px rgba(0,30,60,0.1);
+    }
+    .related-tools h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2b4a;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .related-tools ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem 1.5rem;
+    }
+    .related-tools li {
+      font-size: 0.9rem;
+      color: #2c4b6b;
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .related-tools li::before {
+      content: "→";
+      color: #3b82f6;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .related-tools a {
+      color: #1e4e7c;
+      font-weight: 450;
+    }
+    .related-tools a:hover {
+      color: #0a3a66;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 2.5rem;
+      padding: 2rem 1rem 1.5rem;
+      border-top: 1px solid rgba(59,130,246,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #4a627a;
+    }
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+    }
+    .site-footer .footer-links a {
+      color: #1e4e7c;
+      font-weight: 500;
+    }
+    .site-footer .footer-links a:hover {
+      color: #0a3a66;
+      text-decoration: underline;
+    }
+    .site-footer .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      color: #6c839c;
+      font-size: 0.8rem;
+    }
+    .site-footer .footer-meta a {
+      color: #6c839c;
+    }
+    .site-footer .footer-meta a:hover {
+      color: #1e4e7c;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="calculator-card">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="https://kelvintools.app/">Kelvin<span></span>Tools</a>
+    </div>
+    <a class="home-link" href="https://kelvintools.app/">← Home</a>
+  </header>
+
+  <main class="calculator-card">
     <h1>
       🚗 Car Loan + COE
       <span>SG</span>
@@ -332,10 +573,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
-    <div class="footer-credit">
-      car loan · COE · Singapore | updated 2025
+  </main>
+
+  <!-- RELATED TOOLS -->
+  <section class="related-tools" aria-label="Related tools">
+    <h3>🔧 Related tools you may like</h3>
+    <ul>
+      <li><a href="https://kelvintools.app/hdb-loan-calculator/">HDB Loan Calculator</a></li>
+      <li><a href="https://kelvintools.app/condo-loan-calculator/">Condo Loan Calculator</a></li>
+      <li><a href="https://kelvintools.app/tdsr-msr-calculator/">TDSR / MSR Calculator</a></li>
+      <li><a href="https://kelvintools.app/stamp-duty-calculator/">Stamp Duty Calculator</a></li>
+      <li><a href="https://kelvintools.app/cpf-take-home-pay-calculator/">CPF Take-Home Pay Calculator</a></li>
+      <li><a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator</a></li>
+      <li><a href="https://kelvintools.app/rental-yield-calculator/">Rental Yield Calculator</a></li>
+      <li><a href="https://kelvintools.app/currency-converter/">Currency Converter</a></li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
     </div>
-  </div>
+    <div class="footer-meta">
+      <span>Made by Kelvin Lim, Singapore</span>
+      <span>·</span>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+  </footer>
 
   <script>
     (function() {
@@ -433,9 +700,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Initial calculation on page load
       calculate();
-
-      // Optional: handle blur to format? not needed. keep simple.
-      // But ensure negative prevention: use min attribute; also guard inside calculation.
     })();
   </script>
 </body>

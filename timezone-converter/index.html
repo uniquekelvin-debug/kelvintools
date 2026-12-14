@@ -1,18 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N49NS3L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GTM-N49NS3L8');
+</script>
+<!-- End Google tag -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Time zone converter · Cloudflare Pages</title>
-  <!-- Simple, modern styling, no external dependencies -->
+  <title>Time Zone Converter - Convert Times Between Cities | Kelvintools</title>
+  <meta name="description" content="Free online time zone converter. Instantly convert times between any two IANA time zones, daylight saving aware. Compare Singapore, London, New York, Tokyo and more.">
+  <meta name="keywords" content="time zone converter, timezone converter, convert time zones, world clock, DST converter, Singapore time to London time">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Kelvin Lim">
+  <link rel="canonical" href="https://kelvintools.app/timezone-converter/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Time Zone Converter - Convert Times Between Cities | Kelvintools">
+  <meta property="og:description" content="Instantly convert times between two time zones. Daylight saving aware and free to use.">
+  <meta property="og:url" content="https://kelvintools.app/timezone-converter/">
+  <meta property="og:site_name" content="Kelvintools">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Time Zone Converter | Kelvintools">
+  <meta name="twitter:description" content="Instantly convert times between two time zones. Daylight saving aware and free to use.">
+
+  <!-- Structured data: SEO / AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Time Zone Converter",
+    "url": "https://kelvintools.app/timezone-converter/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Free online time zone converter that converts times between any two IANA time zones, daylight saving aware.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Kelvin Lim" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert a time between two time zones?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter the date and time, pick the source and target time zones, and the converter instantly shows the equivalent local time in the target zone, accounting for daylight saving."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the converter handle daylight saving time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It uses IANA time zones and automatically adjusts for daylight saving time changes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the time zone converter free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the Kelvintools time zone converter is completely free and runs in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       margin: 0;
@@ -25,10 +91,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       min-height: 100vh;
       background: linear-gradient(135deg, #f9fafc 0%, #eef2f8 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      padding: 0 1.5rem 1.5rem;
     }
+
+    .site-header {
+      width: 100%;
+      max-width: 760px;
+      padding: 1.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .site-header a {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1b32;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-header a:hover { color: #3b82f6; }
 
     .card {
       max-width: 760px;
@@ -226,23 +313,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-left: 4px solid #dc2626;
     }
 
-    .footer-note {
+    .related {
       margin-top: 2rem;
-      text-align: center;
-      font-size: 0.75rem;
-      color: #64748b;
       border-top: 1px solid #e2e8f0;
       padding-top: 1.5rem;
     }
 
-    .footer-note a {
+    .related h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0b1b32;
+      margin-bottom: 0.9rem;
+    }
+
+    .related ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .related li a {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .related li a:hover { background: #dbeafe; }
+
+    .site-footer {
+      max-width: 760px;
+      width: 100%;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .site-footer a {
       color: #3b82f6;
       text-decoration: none;
     }
 
-    .footer-note a:hover {
-      text-decoration: underline;
-    }
+    .site-footer a:hover { text-decoration: underline; }
 
     /* small screens */
     @media (max-width: 520px) {
@@ -256,17 +378,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
-  <div class="card">
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">Kelvintools</a>
+  </header>
+
+  <main class="card">
     <h1>
       <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       Time zone converter
     </h1>
-    <div class="subtitle">Convert instantly between two time zones</div>
+    <div class="subtitle">Convert instantly between two time zones — daylight saving aware</div>
 
     <div class="converter-grid">
       <!-- Source timezone panel -->
@@ -276,7 +398,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           From
         </div>
         <div class="input-group">
-          <label for="sourceDate">Date & time</label>
+          <label for="sourceDate">Date &amp; time</label>
           <input type="datetime-local" id="sourceDate" step="60">
         </div>
         <div class="input-group">
@@ -315,11 +437,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Error message area -->
     <div id="errorMessage" class="error-message"></div>
 
-    <div class="footer-note">
-      ⏱️ All conversions use IANA time zones · daylight saving aware<br>
-      <span style="opacity:0.7;">Ready for Cloudflare Pages — just save as index.html</span>
-    </div>
-  </div>
+    <!-- Related tools -->
+    <section class="related" aria-labelledby="relatedHeading">
+      <h2 id="relatedHeading">Related tools you may like</h2>
+      <ul>
+        <li><a href="https://kelvintools.app/working-days-calculator/">Working Days Calculator</a></li>
+        <li><a href="https://kelvintools.app/public-holidays-planner/">Public Holidays Planner</a></li>
+        <li><a href="https://kelvintools.app/age-and-date-calculator/">Age &amp; Date Calculator</a></li>
+        <li><a href="https://kelvintools.app/pomodoro-study-timer/">Pomodoro Study Timer</a></li>
+        <li><a href="https://kelvintools.app/unit-converter/">Units Converter</a></li>
+        <li><a href="https://kelvintools.app/">Browse all tools</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Contact: <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+    <p>
+      <a href="https://kelvintools.app/#about">About</a> ·
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a> ·
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </p>
+    <p>Made by Kelvin Lim, Singapore</p>
+  </footer>
 
   <script>
     (function() {
@@ -369,7 +509,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // ---------- populate both selects ----------
       function populateSelect(selectEl, defaultValue) {
-        // clear any existing options
         selectEl.innerHTML = '';
         timeZoneList.forEach(tz => {
           const option = document.createElement('option');
@@ -377,13 +516,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           option.textContent = tz.label;
           selectEl.appendChild(option);
         });
-        // set default if provided
         if (defaultValue) {
           selectEl.value = defaultValue;
         }
       }
 
-      // set smart defaults: local timezone for source, London for target
       let localTimeZone = 'UTC';
       try {
         localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -391,13 +528,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         // fallback to UTC
       }
 
-      // ensure our localTimeZone exists in the list, else use UTC
       const availableValues = timeZoneList.map(tz => tz.value);
       if (!availableValues.includes(localTimeZone)) {
         localTimeZone = 'UTC';
       }
 
-      // default target: Europe/London (or if local is London, then New York)
       let defaultTarget = 'Europe/London';
       if (localTimeZone === 'Europe/London') {
         defaultTarget = 'America/New_York';
@@ -406,10 +541,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       populateSelect(sourceZoneSelect, localTimeZone);
       populateSelect(targetZoneSelect, defaultTarget);
 
-      // ---------- set the date/time input to current local time (rounded to minute) ----------
       function setCurrentDateTime() {
         const now = new Date();
-        // format to YYYY-MM-DDTHH:mm
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');
@@ -420,9 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       setCurrentDateTime();
 
-      // ---------- core conversion logic ----------
       function convertTime() {
-        // hide previous errors
         errorDiv.style.display = 'none';
         errorDiv.textContent = '';
 
@@ -436,46 +567,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const sourceZone = sourceZoneSelect.value;
         const targetZone = targetZoneSelect.value;
 
-        // Parse the local datetime string as if it's in the *source* timezone.
-        // Strategy: build a Date object assuming the datetime string is in the source zone.
-        // We'll use the Intl.DateTimeFormat to get the offset difference.
-
         try {
-          // Step 1: Create a Date object from the input string as if it were in the browser's local time
-          // (This is just an intermediate step; we will adjust by the difference in offsets)
           const [datePart, timePart] = dateTimeLocal.split('T');
           const [year, month, day] = datePart.split('-').map(Number);
           const [hour, minute] = timePart.split(':').map(Number);
 
-          // Step 2: create a UTC date that represents the same wall-clock time in the source timezone.
-          // We find the UTC time corresponding to that wall clock in the source zone.
-          // Approach: first create a date in UTC with same Y/M/D H:M, then compute the offset of the source zone at that moment.
-          // But offset may depend on DST; we use a robust method:
-          // Use the "proleptic" method: create a UTC date from the components,
-          // then format that UTC date in the source zone to see what wall clock it shows.
-          // Then adjust by the difference between desired wall clock and actual wall clock.
-          
-          // Create a provisional UTC date with those components (treat as UTC)
           const provisionalUtc = Date.UTC(year, month - 1, day, hour, minute, 0, 0);
           const provisionalDate = new Date(provisionalUtc);
 
-          // Get what the wall clock time is in the source zone at that UTC instant
           const sourceFormatter = new Intl.DateTimeFormat('en-US', {
             timeZone: sourceZone,
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false,
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
           });
 
           const parts = sourceFormatter.formatToParts(provisionalDate);
           const partMap = {};
           parts.forEach(p => { if (p.type !== 'literal') partMap[p.type] = p.value; });
-          
-          // Build the actual wall clock string we got back
+
           const actualYear = parseInt(partMap.year, 10);
           const actualMonth = parseInt(partMap.month, 10);
           const actualDay = parseInt(partMap.day, 10);
@@ -483,42 +592,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           const actualMinute = parseInt(partMap.minute, 10);
           const actualSecond = parseInt(partMap.second, 10);
 
-          // What we wanted (in the source zone)
-          const wantedYear = year;
-          const wantedMonth = month;
-          const wantedDay = day;
-          const wantedHour = hour;
-          const wantedMinute = minute;
-          const wantedSecond = 0;
-
-          // Calculate the difference in milliseconds between the wanted wall clock and the actual wall clock
-          // Both are in the same "wall clock" representation, so we can compute difference as if UTC.
-          const wantedUtcMs = Date.UTC(wantedYear, wantedMonth - 1, wantedDay, wantedHour, wantedMinute, wantedSecond, 0);
+          const wantedUtcMs = Date.UTC(year, month - 1, day, hour, minute, 0, 0);
           const actualUtcMs = Date.UTC(actualYear, actualMonth - 1, actualDay, actualHour, actualMinute, actualSecond, 0);
-          
           const diffMs = wantedUtcMs - actualUtcMs;
 
-          // The true UTC time of the event is provisionalUtc + diffMs
-          const trueUtcMs = provisionalUtc + diffMs;
-          const trueUtcDate = new Date(trueUtcMs);
+          const trueUtcDate = new Date(provisionalUtc + diffMs);
 
-          // Now format that true UTC instant in the target timezone
           const targetFormatter = new Intl.DateTimeFormat('en-US', {
             timeZone: targetZone,
-            year: 'numeric',
-            month: 'short',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-            timeZoneName: 'short'
+            year: 'numeric', month: 'short', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short'
           });
 
           const targetParts = targetFormatter.formatToParts(trueUtcDate);
           const targetPartMap = {};
           targetParts.forEach(p => { if (p.type !== 'literal') targetPartMap[p.type] = p.value; });
 
-          // Extract for display
           const tYear = targetPartMap.year;
           const tMonth = targetPartMap.month;
           const tDay = targetPartMap.day;
@@ -526,26 +615,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           const tMinute = targetPartMap.minute;
           const tZoneName = targetPartMap.timeZoneName || '';
 
-          // Build a nice display string: "Apr 05, 2025, 14:30"
-          const monthNames = {
-            'Jan': 'Jan', 'Feb': 'Feb', 'Mar': 'Mar', 'Apr': 'Apr', 'May': 'May', 'Jun': 'Jun',
-            'Jul': 'Jul', 'Aug': 'Aug', 'Sep': 'Sep', 'Oct': 'Oct', 'Nov': 'Nov', 'Dec': 'Dec'
-          };
-          // If the month is already short (from formatter) – good.
-          const displayMonth = monthNames[tMonth] || tMonth;
+          const formattedTime = `${tMonth} ${tDay}, ${tYear} · ${tHour}:${tMinute}`;
 
-          // Format 24h to 12h? Use 24h for clarity. Or friendly AM/PM? we'll keep 24h.
-          // But let's make it clean: "Apr 05, 2025 · 14:30"
-          const formattedTime = `${displayMonth} ${tDay}, ${tYear} · ${tHour}:${tMinute}`;
-
-          // Get a clean zone abbreviation
           let zoneAbbr = tZoneName;
-          // If zoneAbbr is like "GMT+5" or similar, keep it. If it's missing, fallback to targetZone
           if (!zoneAbbr) {
             zoneAbbr = targetZone.split('/').pop().replace(/_/g, ' ');
           }
 
-          // Update result
           resultTimeDiv.textContent = formattedTime;
           resultZoneDiv.textContent = zoneAbbr;
 
@@ -566,22 +642,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         resultZoneDiv.textContent = '—';
       }
 
-      // ---------- attach event listeners ----------
       sourceDateInput.addEventListener('input', convertTime);
+      sourceDateInput.addEventListener('change', convertTime);
       sourceZoneSelect.addEventListener('change', convertTime);
       targetZoneSelect.addEventListener('change', convertTime);
 
-      // Also run when page loads (after a tiny delay for safety)
       window.addEventListener('load', () => {
-        // If date input is empty (it shouldn't be), set to current
         if (!sourceDateInput.value) setCurrentDateTime();
         convertTime();
       });
 
-      // optional: also update on any change of the datetime-local (some browsers need this)
-      sourceDateInput.addEventListener('change', convertTime);
-
-      // initial conversion
       convertTime();
     })();
   </script>

@@ -17,6 +17,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AI YouTube Description Generator">
     <meta name="twitter:description" content="Free AI tool to generate YouTube descriptions that rank. GEO/AEO friendly.">
+
     <!-- GEO/AEO: Structured data -->
     <script type="application/ld+json">
     {
@@ -42,14 +43,38 @@
       }
     }
     </script>
+
+    <!-- GEO/AEO: Breadcrumb structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "KelvinTools",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI YouTube Description Generator",
+          "item": "https://kelvintools.app/ai-youtube-description"
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Tag (GTM) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      // Optional: gtag('config', 'GTM-N49NS3L8'); but GTM snippet is enough for basic
+      gtag('config', 'GTM-N49NS3L8');
     </script>
+
     <style>
         * {
             margin: 0;
@@ -63,10 +88,37 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             padding: 1.5rem;
             color: #1e1e2f;
         }
+
+        /* ---- Header ---- */
+        .site-header {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .site-header a.home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b0b1a;
+            text-decoration: none;
+        }
+        .site-header a.home-link:hover {
+            color: #2563eb;
+        }
+        .site-header .logo-icon {
+            font-size: 1.6rem;
+        }
+
         .tool-container {
             max-width: 960px;
             width: 100%;
@@ -269,29 +321,6 @@
             font-style: italic;
             font-family: system-ui, sans-serif;
         }
-        .footer {
-            margin-top: 2.5rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: #4a4d66;
-            border-top: 1px solid #d9dfeb;
-            padding-top: 1.5rem;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-        .footer a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .footer a:hover {
-            text-decoration: underline;
-        }
-        .heart {
-            color: #d946ef;
-        }
         .info-note {
             font-size: 0.8rem;
             color: #5f6480;
@@ -304,10 +333,95 @@
             justify-content: center;
             gap: 0.5rem;
         }
+
+        /* ---- Recommendations ---- */
+        .recommendations {
+            margin-top: 2.5rem;
+            background: #ffffffd9;
+            border-radius: 24px;
+            padding: 1.75rem 1.5rem;
+            border: 1px solid #eef1f9;
+            width: 100%;
+            max-width: 960px;
+        }
+        .recommendations h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b0b1a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.8rem;
+            list-style: none;
+        }
+        .rec-grid li a {
+            display: block;
+            background: #f6f8ff;
+            border: 1px solid #e0e6f5;
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #1e1e2f;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+        .rec-grid li a:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ---- Footer ---- */
+        .site-footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #4a4d66;
+            border-top: 1px solid #d9dfeb;
+            padding-top: 1.5rem;
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .site-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            justify-content: center;
+        }
+        .heart {
+            color: #d946ef;
+        }
     </style>
 </head>
 <body>
-    <div class="tool-container">
+
+    <!-- Header: link back to homepage -->
+    <header class="site-header">
+        <a class="home-link" href="https://kelvintools.app/" aria-label="KelvinTools homepage">
+            <span class="logo-icon">🧰</span> KelvinTools
+        </a>
+    </header>
+
+    <main class="tool-container">
         <h1>
             🎬 AI YouTube Description Generator
             <span class="badge">GEO/AEO ready</span>
@@ -361,21 +475,39 @@
                 Your AI-generated description will appear here. Fill in the title and click “Generate”.
             </div>
         </div>
+    </main>
 
-        <div class="footer">
-            <div class="tagline">
-                <span>📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
-                <span class="heart">❤️</span>
-                <span>Made by Kelvin Lim, Singapore</span>
-            </div>
-            <div>
-                © 2025 KelvinTools — <a href="https://kelvintools.app/ai-youtube-description">AI YouTube Description Generator</a>
-            </div>
-            <div class="info-note">
-                SEO · GEO · AEO friendly — optimized for creators and search engines.
-            </div>
+    <!-- Recommendations: related tools -->
+    <section class="recommendations" aria-label="Related tools">
+        <h2>🚀 You might also like these free tools</h2>
+        <ul class="rec-grid">
+            <li><a href="https://kelvintools.app/ai-youtube-title">AI YouTube Title Generator</a></li>
+            <li><a href="https://kelvintools.app/ai-blog-title-generator">AI Blog Title Generator</a></li>
+            <li><a href="https://kelvintools.app/ai-article-outline">AI Article Outline Generator</a></li>
+            <li><a href="https://kelvintools.app/ai-social-media-caption">AI Social Media Caption</a></li>
+            <li><a href="https://kelvintools.app/ai-email-writer">AI Email Writer</a></li>
+            <li><a href="https://kelvintools.app/markdown-ai-tool">Markdown AI Tool</a></li>
+            <li><a href="https://kelvintools.app/media-transcriber">Media Transcriber</a></li>
+            <li><a href="https://kelvintools.app/thumbnail-generator">Thumbnail Generator</a></li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="tagline">
+            <span>📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
+            <span class="heart">❤️</span>
+            <span>Made by Kelvin Lim, Singapore</span>
         </div>
-    </div>
+        <div class="footer-links">
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+            <a href="https://kelvintools.app/terms/">Terms of Use</a>
+        </div>
+        <div class="info-note">
+            © 2025 KelvinTools — SEO · GEO · AEO friendly — optimized for creators and search engines.
+        </div>
+    </footer>
 
     <script>
         (function() {
@@ -449,7 +581,6 @@
                 // --- Main body with key points / summary ---
                 if (points) {
                     description += `📌 In this video:\n`;
-                    // split points by newline or comma and make bullet list
                     const pointItems = points.split(/\n|,|\. /).filter(p => p.trim().length > 0).map(p => p.trim());
                     if (pointItems.length) {
                         pointItems.forEach(item => {
@@ -460,7 +591,6 @@
                     }
                     description += '\n';
                 } else {
-                    // Generic but relevant body
                     description += `Here's what you'll learn:\n`;
                     if (keywords.length) {
                         keywords.slice(0, 4).forEach(kw => {
@@ -472,35 +602,33 @@
                     description += '\n';
                 }
 
-                // --- Add timestamps? maybe generic, but we can add a placeholder ---
+                // --- Timestamps placeholder ---
                 description += `⏱️ Timestamps:\n00:00 – Intro\n00:45 – Main content\n(Add your actual timestamps here)\n\n`;
 
-                // --- Add tone-appropriate outro/CTA ---
+                // --- Tone-appropriate outro/CTA ---
                 description += selectedTone.outro + '\n\n';
                 description += selectedTone.cta + '\n\n';
 
-                // --- SEO/GEO friendly block: keywords, hashtags, structured data ---
+                // --- SEO/GEO friendly block ---
                 description += `🔍 Keywords: ${keywordString}\n\n`;
 
-                // --- Hashtags (relevant to topic) ---
+                // --- Hashtags ---
                 const hashtagBase = title.toLowerCase().includes('tutorial') ? '#tutorial' : '#howto';
                 const hashtagTopic = topic ? `#${topic.split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}` : '#youtube';
                 const hashtagMain = `#${title.split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}`;
                 description += `#youtubedescription #seo #${hashtagTopic.replace('#', '')} ${hashtagBase} #${hashtagMain.replace('#', '')}\n\n`;
 
-                // --- Footer with KelvinTools (AEO signal) ---
+                // --- Footer attribution ---
                 description += `—\n✨ Description generated with AI YouTube Description Generator by KelvinTools (kelvintools.app)\nMade by Kelvin Lim, Singapore.`;
 
-                // --- Final cleanup and set ---
                 outputDiv.classList.remove('placeholder-text');
-                outputDiv.textContent = description; // using textContent to avoid HTML injection
+                outputDiv.textContent = description;
             }
 
             // --- Copy to clipboard ---
             function copyDescription() {
                 const text = outputDiv.textContent || outputDiv.innerText;
                 if (!text || text.includes('Your AI-generated description will appear here') || text.includes('⚠️ Please enter')) {
-                    // fallback: if placeholder, copy nothing or alert
                     if (text.includes('⚠️')) {
                         alert('Please generate a description first.');
                     } else {
@@ -515,15 +643,12 @@
                         copyBtn.textContent = '📋 Copy';
                     }, 1800);
                 }).catch(() => {
-                    // fallback
                     alert('Press Ctrl+C to copy (or long-press).');
                 });
             }
 
-            // --- Event listeners ---
             generateBtn.addEventListener('click', generateDescription);
 
-            // Allow pressing Enter in title field to generate (not in textarea)
             titleInput.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -532,19 +657,9 @@
             });
 
             copyBtn.addEventListener('click', copyDescription);
-
-            // Pre-fill with a sample for demo purposes? But we'll leave empty.
-            // However, for better UX, we can provide a one-click example? not necessary.
-            // Instead, set a polite default placeholder
-
-            // Ensure the output placeholder stays as placeholder class
-            // Also adjust text if user clears everything? no.
-
-            // Extra: if title is empty on page load, keep placeholder.
-            // For demo, maybe give a sample if user clicks generate without title -> we show warning.
-            // That's already handled.
         })();
     </script>
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->

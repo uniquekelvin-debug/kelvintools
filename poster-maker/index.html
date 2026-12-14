@@ -3,7 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poster Maker + Templates · Cloudflare Pages</title>
+  <title>Poster Maker – Free Online Poster Maker with 12 Templates | KelvinTools</title>
+  <meta name="description" content="Create stunning posters in seconds with KelvinTools Poster Maker. Choose from 12 built-in templates, customize colors and text, and download as PNG. 100% browser-based, free, no sign-up.">
+  <meta name="keywords" content="poster maker, free poster maker, online poster maker, poster templates, design tool, PNG poster, KelvinTools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/poster-maker/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poster Maker – Free Online Poster Maker with 12 Templates | KelvinTools">
+  <meta property="og:description" content="Create stunning posters in seconds with KelvinTools Poster Maker. Choose from 12 built-in templates, customize colors and text, and download as PNG.">
+  <meta property="og:url" content="https://kelvintools.app/poster-maker/">
+  <meta property="og:site_name" content="KelvinTools">
+  <meta property="og:locale" content="en_SG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Poster Maker – Free Online Poster Maker with 12 Templates | KelvinTools">
+  <meta name="twitter:description" content="Create stunning posters in seconds with KelvinTools Poster Maker. 12 templates, PNG download, 100% free.">
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data: WebApplication + FAQ + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kelvintools.app/poster-maker/#webapp",
+        "name": "Poster Maker",
+        "url": "https://kelvintools.app/poster-maker/",
+        "description": "Free online poster maker with 12 built-in templates. Customize colors, text, and font size, then download as PNG. 100% browser-based.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "SGD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Kelvin Lim",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "SG"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KelvinTools",
+            "item": "https://kelvintools.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Poster Maker",
+            "item": "https://kelvintools.app/poster-maker/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this poster maker free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the KelvinTools Poster Maker is completely free. There are no hidden fees, watermarks, or sign-up requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download my poster as an image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely. You can download your poster as a high-quality PNG file (800×600 px) with a single click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my designs private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Poster Maker runs entirely in your browser. Your text and designs never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What templates are included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There are 12 built-in templates including SALE, Dark, Pastel, Event, Quote, Ocean, Neon, Fresh, Retro, Sunset, Grape, and Mint. Each template sets a background color, text color, font size, and sample text."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,8 +125,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 1.5rem;
+      color: #1f2937;
     }
 
     .app-container {
@@ -29,6 +141,42 @@
       padding: 1.75rem;
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
+
+    /* HEADER */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .site-header a.brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #1e1b4b;
+    }
+
+    .site-header a.brand svg { display: block; }
+
+    .site-header .header-nav {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .site-header .header-nav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-header .header-nav a:hover { color: #1e1b4b; text-decoration: underline; }
 
     h1 {
       font-size: 2.1rem;
@@ -198,7 +346,7 @@
 
     .btn-row .btn { flex: 1 1 120px; }
 
-    /* TEMPLATE PANEL — PROMINENT, ABOVE FOLD */
+    /* TEMPLATE PANEL */
     .template-panel {
       background: #ffffffd9;
       backdrop-filter: blur(8px);
@@ -327,12 +475,123 @@
       justify-content: center;
     }
 
+    /* SEO CONTENT SECTION */
+    .seo-content {
+      margin-top: 2rem;
+      background: #ffffffcc;
+      border-radius: 2rem;
+      padding: 1.5rem 1.75rem;
+      border: 1px solid #ffffff;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.06);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #374151;
+    }
+
+    .seo-content h2 {
+      font-size: 1.2rem;
+      color: #1e1b4b;
+      margin-bottom: 0.6rem;
+    }
+
+    .seo-content h3 {
+      font-size: 1rem;
+      color: #1e1b4b;
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .seo-content p { margin-bottom: 0.75rem; }
+
+    .seo-content ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .seo-content li { margin-bottom: 0.25rem; }
+
+    /* RELATED TOOLS */
+    .related-tools {
+      margin-top: 1.5rem;
+      background: #ffffffcc;
+      border-radius: 2rem;
+      padding: 1.25rem 1.75rem 1.5rem;
+      border: 1px solid #ffffff;
+      box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.06);
+    }
+
+    .related-tools h2 {
+      font-size: 1.1rem;
+      color: #1e1b4b;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .related-grid a {
+      display: block;
+      padding: 0.55rem 0.85rem;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      color: #1e1b4b;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.12s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .related-grid a:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      width: 100%;
+      max-width: 1400px;
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .site-footer a {
+      color: #4b5563;
+      text-decoration: none;
+      margin-right: 1rem;
+    }
+
+    .site-footer a:hover { color: #1e1b4b; text-decoration: underline; }
+
+    .footer-left, .footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+
+    .footer-right a { margin-right: 0; }
+
     @media (max-width: 900px) {
       .app-container { padding: 1rem; border-radius: 2rem; }
       .main-panel { flex-direction: column-reverse; }
       .poster-preview-area { min-height: 380px; padding: 1rem; }
       h1 { font-size: 1.6rem; }
       .template-grid { grid-template-columns: repeat(4, 1fr); }
+      .site-footer { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 520px) {
@@ -342,28 +601,39 @@
 </head>
 <body>
   <div class="app-container">
-    <header>
-      <h1>
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #1e1b4b;">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" fill="#1e1b4b" />
-          <line x1="21" y1="15" x2="15" y2="9" />
-          <line x1="15" y1="15" x2="21" y2="21" />
-        </svg>
-        Poster Maker
-      </h1>
-      <div class="subhead">
-        <span class="badge">100% browser-based</span>
-        <span class="badge" style="background:#dbeafe;color:#1e40af;border-color:#93c5fd;">✨ 12 templates inside</span>
-        <span class="badge" style="background:#dcfce7;color:#166534;border-color:#86efac;">⬇️ PNG export</span>
-      </div>
+    <!-- HEADER with brand link to homepage -->
+    <header class="site-header">
+      <a class="brand" href="https://kelvintools.app/" aria-label="KelvinTools homepage">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e1b4b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="#1e1b4b"/><line x1="21" y1="15" x2="15" y2="9"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        KelvinTools
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+      </nav>
     </header>
+
+    <h1>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: #1e1b4b;">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" fill="#1e1b4b" />
+        <line x1="21" y1="15" x2="15" y2="9" />
+        <line x1="15" y1="15" x2="21" y2="21" />
+      </svg>
+      Poster Maker
+    </h1>
+    <div class="subhead">
+      <span class="badge">100% browser-based</span>
+      <span class="badge" style="background:#dbeafe;color:#1e40af;border-color:#93c5fd;">✨ 12 templates inside</span>
+      <span class="badge" style="background:#dcfce7;color:#166534;border-color:#86efac;">⬇️ PNG export</span>
+    </div>
 
     <div class="main-panel">
       <!-- LEFT COLUMN -->
       <div class="left-column">
 
-        <!-- TEMPLATE SUGGESTIONS — RIGHT AT THE TOP -->
+        <!-- TEMPLATE SUGGESTIONS -->
         <div class="template-panel">
           <div class="template-panel-header">
             <h2>
@@ -378,7 +648,7 @@
         <!-- CONTROLS -->
         <div class="controls-panel">
           <div class="control-group">
-            <label>
+            <label for="bgColorPicker">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
               Background color
             </label>
@@ -386,7 +656,7 @@
           </div>
 
           <div class="control-group">
-            <label>
+            <label for="posterText">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
               Poster text
             </label>
@@ -395,11 +665,11 @@
 
           <div style="display:flex;gap:0.9rem;flex-wrap:wrap;">
             <div class="control-group" style="flex:1 1 110px;">
-              <label>Text color</label>
+              <label for="textColorPicker">Text color</label>
               <input type="color" id="textColorPicker" value="#1e1b4b">
             </div>
             <div class="control-group" style="flex:1 1 110px;">
-              <label>Font size <span id="sizeValue" style="font-weight:400;color:#6b7280;font-size:0.78rem;margin-left:auto;">48px</span></label>
+              <label for="fontSizeSlider">Font size <span id="sizeValue" style="font-weight:400;color:#6b7280;font-size:0.78rem;margin-left:auto;">48px</span></label>
               <input type="range" id="fontSizeSlider" min="16" max="120" value="48" step="1">
             </div>
           </div>
@@ -420,7 +690,7 @@
       <!-- RIGHT: PREVIEW -->
       <div class="poster-preview-area">
         <div class="poster-wrapper">
-          <canvas id="posterCanvas" width="800" height="600"></canvas>
+          <canvas id="posterCanvas" width="800" height="600" aria-label="Poster live preview" role="img"></canvas>
         </div>
         <div class="poster-footer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -428,34 +698,100 @@
         </div>
       </div>
     </div>
+
+    <!-- SEO CONTENT (AEO/GEO friendly, concise answers) -->
+    <section class="seo-content" aria-label="About the Poster Maker">
+      <h2>Free Online Poster Maker – Create & Download in Seconds</h2>
+      <p>KelvinTools Poster Maker is a free, browser-based tool that lets you design a poster in under a minute. Pick one of 12 ready-made templates, adjust the background color, text color, font size, and message, then download your finished poster as a crisp PNG image — no sign-up, no watermarks, and no software to install.</p>
+
+      <h3>Who is this poster maker for?</h3>
+      <p>It's ideal for small business owners, students, teachers, event organisers, and anyone who needs a quick promotional graphic. Use it for flash sales, event announcements, motivational quotes, classroom displays, social media posts, or personal projects.</p>
+
+      <h3>How to make a poster in 3 steps</h3>
+      <ul>
+        <li><strong>Choose a template</strong> – tap any of the 12 suggested templates to instantly apply its color scheme and sample text.</li>
+        <li><strong>Customise</strong> – change the background color, text color, font size (16–120 px), and type your own message.</li>
+        <li><strong>Download</strong> – click “Download PNG” to save your 800×600 poster directly to your device.</li>
+      </ul>
+
+      <h3>Frequently asked questions</h3>
+      <p><strong>Is it really free?</strong> Yes — completely free with no hidden costs.</p>
+      <p><strong>Are my designs private?</strong> Yes. Everything runs locally in your browser; your text never leaves your device.</p>
+      <p><strong>What format is the download?</strong> A high-quality PNG at 800×600 pixels.</p>
+    </section>
+
+    <!-- RELATED TOOLS (curated from the KelvinTools suite) -->
+    <section class="related-tools" aria-label="Related KelvinTools tools">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Related tools you might like
+      </h2>
+      <div class="related-grid">
+        <a href="https://kelvintools.app/thumbnail-generator/">Thumbnail Generator</a>
+        <a href="https://kelvintools.app/poster-maker/">Poster Maker</a>
+        <a href="https://kelvintools.app/meme-generator/">Meme Generator</a>
+        <a href="https://kelvintools.app/avatar-generator/">Avatar Generator</a>
+        <a href="https://kelvintools.app/pixel-art-generator/">Pixel Art Generator</a>
+        <a href="https://kelvintools.app/image-compressor/">Image Compressor</a>
+        <a href="https://kelvintools.app/image-resize/">Image Resizer</a>
+        <a href="https://kelvintools.app/background-remover/">Background Remover</a>
+        <a href="https://kelvintools.app/image-crop-rotate-flip/">Image Crop, Rotate & Flip</a>
+        <a href="https://kelvintools.app/add-a-watermark-photo/">Watermark Photo</a>
+        <a href="https://kelvintools.app/qr-code-generator/">QR Code Generator</a>
+        <a href="https://kelvintools.app/barcode-generator/">Barcode Generator</a>
+        <a href="https://kelvintools.app/fancy-text-generator-ig/">Fancy Text Generator</a>
+        <a href="https://kelvintools.app/text-case-converter/">Text Case Converter</a>
+        <a href="https://kelvintools.app/video-to-gif/">Video to GIF</a>
+        <a href="https://kelvintools.app/certificate-maker/">Certificate Maker</a>
+      </div>
+    </section>
   </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>&copy; <span id="year"></span> KelvinTools</span>
+      <span>·</span>
+      <span>Made by Kelvin Lim, Singapore</span>
+      <span>·</span>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-right">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+  </footer>
 
   <script>
     (function() {
-      const canvas = document.getElementById('posterCanvas');
-      const ctx = canvas.getContext('2d');
-      const W = 800, H = 600;
+      // Set current year in footer
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      const bgColorPicker = document.getElementById('bgColorPicker');
-      const textColorPicker = document.getElementById('textColorPicker');
-      const posterText = document.getElementById('posterText');
-      const fontSizeSlider = document.getElementById('fontSizeSlider');
-      const sizeValue = document.getElementById('sizeValue');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const resetBtn = document.getElementById('resetBtn');
-      const templateGrid = document.getElementById('templateGrid');
+      var canvas = document.getElementById('posterCanvas');
+      var ctx = canvas.getContext('2d');
+      var W = 800, H = 600;
 
-      const defaultState = {
+      var bgColorPicker = document.getElementById('bgColorPicker');
+      var textColorPicker = document.getElementById('textColorPicker');
+      var posterText = document.getElementById('posterText');
+      var fontSizeSlider = document.getElementById('fontSizeSlider');
+      var sizeValue = document.getElementById('sizeValue');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var resetBtn = document.getElementById('resetBtn');
+      var templateGrid = document.getElementById('templateGrid');
+
+      var defaultState = {
         bgColor: '#ffffff',
         textColor: '#1e1b4b',
         fontSize: 48,
         text: 'YOUR POSTER'
       };
 
-      let state = { ...defaultState };
+      var state = Object.assign({}, defaultState);
 
-      // 12 template suggestions, each with a self-contained state
-      const templates = [
+      var templates = [
         { name: 'SALE',   bg: '#dc2626', fg: '#ffffff', size: 76, text: 'SALE\n50% OFF' },
         { name: 'Dark',   bg: '#111827', fg: '#f9fafb', size: 60, text: 'MINIMAL' },
         { name: 'Pastel', bg: '#fce7f3', fg: '#831843', size: 78, text: 'hello' },
@@ -477,22 +813,22 @@
         ctx.shadowColor = 'transparent';
         ctx.shadowBlur = 0;
 
-        const fontSize = state.fontSize;
-        ctx.font = `bold ${fontSize}px 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+        var fontSize = state.fontSize;
+        ctx.font = 'bold ' + fontSize + "px 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = state.textColor;
 
-        const lines = state.text.split('\n');
-        const lineHeight = fontSize * 1.25;
-        const totalHeight = (lines.length - 1) * lineHeight;
-        const startY = (H - totalHeight) / 2;
+        var lines = state.text.split('\n');
+        var lineHeight = fontSize * 1.25;
+        var totalHeight = (lines.length - 1) * lineHeight;
+        var startY = (H - totalHeight) / 2;
 
         ctx.shadowColor = 'rgba(0,0,0,0.08)';
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 2;
 
-        lines.forEach((line, i) => {
+        lines.forEach(function(line, i) {
           ctx.fillText(line || ' ', W / 2, startY + i * lineHeight);
         });
 
@@ -538,7 +874,7 @@
       }
 
       function resetToDefaults() {
-        state = { ...defaultState };
+        state = Object.assign({}, defaultState);
         syncUIFromState();
         drawPoster();
       }
@@ -546,33 +882,32 @@
       function downloadPoster() {
         readUIState();
         drawPoster();
-        const link = document.createElement('a');
-        link.download = `poster-${Date.now()}.png`;
+        var link = document.createElement('a');
+        link.download = 'poster-' + Date.now() + '.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
       }
 
       function renderTemplates() {
         templateGrid.innerHTML = '';
-        templates.forEach((tpl) => {
-          const card = document.createElement('div');
+        templates.forEach(function(tpl) {
+          var card = document.createElement('div');
           card.className = 'template-card';
           card.title = 'Apply "' + tpl.name + '" template';
 
-          const preview = document.createElement('div');
+          var preview = document.createElement('div');
           preview.className = 'template-preview';
           preview.style.backgroundColor = tpl.bg;
           preview.style.color = tpl.fg;
-          // show first line of text so card is readable
           preview.textContent = tpl.text.split('\n')[0];
 
-          const label = document.createElement('div');
+          var label = document.createElement('div');
           label.className = 'template-name';
           label.textContent = tpl.name;
 
           card.appendChild(preview);
           card.appendChild(label);
-          card.addEventListener('click', () => applyTemplate(tpl));
+          card.addEventListener('click', function() { applyTemplate(tpl); });
           templateGrid.appendChild(card);
         });
       }
@@ -580,11 +915,10 @@
       bgColorPicker.addEventListener('input', updateFromUI);
       textColorPicker.addEventListener('input', updateFromUI);
       posterText.addEventListener('input', updateFromUI);
-      fontSizeSlider.addEventListener('input', () => { updateSizeLabel(); updateFromUI(); });
+      fontSizeSlider.addEventListener('input', function() { updateSizeLabel(); updateFromUI(); });
       downloadBtn.addEventListener('click', downloadPoster);
       resetBtn.addEventListener('click', resetToDefaults);
 
-      // Init
       renderTemplates();
       syncUIFromState();
       drawPoster();

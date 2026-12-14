@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mic → Live Transcript (Cloudflare Pages)</title>
+  <title>Mic Live Transcriber — Free Online Speech to Text (No Sign-Up)</title>
+  <meta name="description" content="Free mic live transcriber that converts speech to text in real time in your browser. Record, edit and download your transcript as TXT or PDF. No sign-up, no uploads to our servers.">
+  <meta name="keywords" content="mic live transcriber, live transcript, speech to text, voice to text, audio transcriber, free transcription tool, dictate online">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="Kelvin Lim">
+  <link rel="canonical" href="https://kelvintools.app/mic-live-transcriber/">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="Mic Live Transcriber — Free Online Speech to Text">
+  <meta property="og:description" content="Speak into your mic and watch your words appear live. Download the transcript as TXT or PDF — free, private and browser-based.">
+  <meta property="og:url" content="https://kelvintools.app/mic-live-transcriber/">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mic Live Transcriber — Free Online Speech to Text">
+  <meta name="twitter:description" content="Real-time speech to text in your browser. Edit and download as TXT or PDF. Free, no sign-up.">
+
+  <!-- Geo / locale signals -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -71,17 +102,96 @@
       h1 { font-size: 1.4rem; }
       .btn-record, .btn-stop { width: 100%; justify-content: center; }
     }
+
+    .brand { font-size: 1.35rem; font-weight: 700; color: #0f172a; text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: #2563eb; }
+    .brand:hover { color: #2563eb; }
+    .hero { padding: 0.25rem 0 0; }
+    .hero h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.6rem; }
+    .hero-sub { color: #475569; font-size: 1rem; max-width: 70ch; }
+    .content-panel-body { padding: 1rem 1.25rem; font-size: 0.95rem; color: #475569; line-height: 1.7; }
+    .content-panel-body h3 { font-size: 1.05rem; color: #1e293b; margin: 1rem 0 0.4rem; }
+    .content-panel-body p { margin-bottom: 0.7rem; }
+    .content-panel-body ul { margin: 0 0 0.8rem 1.2rem; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.85rem; padding: 1rem 1.25rem 1.25rem; }
+    .tool-card { display: block; text-decoration: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.9rem 1rem; transition: all 0.15s; }
+    .tool-card:hover { border-color: #93c5fd; background: #eff6ff; transform: translateY(-1px); }
+    .tool-card strong { display: block; color: #1e293b; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .tool-card span { color: #64748b; font-size: 0.82rem; line-height: 1.4; }
+    .faq-list { padding: 0.5rem 1.25rem 1.25rem; }
+    .faq-list details { border-bottom: 1px solid #e2e8f0; padding: 0.85rem 0; }
+    .faq-list details:last-child { border-bottom: none; }
+    .faq-list summary { cursor: pointer; font-weight: 600; color: #1e293b; font-size: 0.95rem; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::before { content: "+"; color: #2563eb; font-weight: 700; margin-right: 0.5rem; }
+    .faq-list details[open] summary::before { content: "–"; }
+    .faq-list p { margin: 0.6rem 0 0; color: #475569; font-size: 0.9rem; line-height: 1.65; }
+    .site-footer { border-top: 1px solid #e2e8f0; margin-top: 0.5rem; padding: 1.5rem 0.25rem 0.5rem; text-align: center; font-size: 0.88rem; color: #64748b; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; margin-bottom: 0.9rem; }
+    .footer-links a { color: #1e4f8a; text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { text-decoration: underline; }
+    .site-footer p { margin-bottom: 0.35rem; }
+    .site-footer a { color: #1e4f8a; }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mic Live Transcriber",
+        "url": "https://kelvintools.app/mic-live-transcriber/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free browser-based mic live transcriber that converts speech to text in real time, with TXT and PDF downloads.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+        "author": { "@type": "Person", "name": "Kelvin Lim" },
+        "publisher": { "@type": "Organization", "name": "Kelvintools", "url": "https://kelvintools.app/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this live transcriber free to use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Mic Live Transcriber is completely free, requires no sign-up, and has no usage limit." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers support live speech to text?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Chrome, Edge and Safari support the Web Speech API on desktop and mobile. Firefox does not currently support live recognition." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my audio or transcript stored on a server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Audio is processed by your browser's speech service, and the transcript stays in your browser until you download or copy it." }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the transcription?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Accuracy is high for clear speech in a quiet room with a good microphone. Background noise and fast speech can reduce accuracy." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="app-container">
     <header>
       <div class="logo-area">
-        <span class="logo-icon">🎤</span>
-        <h1>Mic → Live Transcript</h1>
+        <a class="brand" href="https://kelvintools.app/">Kelvin<span>tools</span></a>
       </div>
-      <div class="badge">Click Start · Speak · Download TXT or PDF</div>
+      <div class="badge">Free · No sign-up · Browser-based</div>
     </header>
+
+    <section class="hero">
+      <h1>Mic Live Transcriber — Free Speech to Text Online</h1>
+      <p class="hero-sub">Speak into your microphone and watch your words appear in real time. Edit the transcript, then download it as a TXT or PDF file. Works on Chrome, Edge and Safari — no account needed.</p>
+    </section>
 
     <div class="panel">
       <div class="panel-header">
@@ -124,6 +234,66 @@
 
     <div class="panel">
       <div class="panel-header">
+        <h2><span>🧰</span> Related tools you may like</h2>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-card" href="https://kelvintools.app/media-transcriber/">
+          <strong>Media Transcriber</strong>
+          <span>Upload an audio or video file and get a written transcript.</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/word-count/">
+          <strong>Word Counter</strong>
+          <span>Count words, characters and reading time in any text.</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/mp4-to-mp3/">
+          <strong>MP4 to MP3</strong>
+          <span>Extract the audio track from a video in seconds.</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/text-case-converter/">
+          <strong>Text Case Converter</strong>
+          <span>Switch transcripts between upper, lower and title case.</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/ai-email-writer/">
+          <strong>AI Email Writer</strong>
+          <span>Turn rough notes into a polished email draft.</span>
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/ai-article-outline/">
+          <strong>AI Article Outline Generator</strong>
+          <span>Build a structured outline from a topic or transcript.</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2><span>❓</span> Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Is this live transcriber free to use?</summary>
+          <p>Yes. The Mic Live Transcriber is completely free, requires no sign-up, and has no usage limit on how many transcripts you create.</p>
+        </details>
+        <details>
+          <summary>Which browsers support live speech to text?</summary>
+          <p>Chrome, Edge and Safari support the Web Speech API on desktop and mobile. Firefox does not currently support live recognition.</p>
+        </details>
+        <details>
+          <summary>Is my audio or transcript stored on a server?</summary>
+          <p>No. Audio is processed by your browser's speech service (for example Google in Chrome or Apple in Safari). The transcript stays in your browser until you download or copy it.</p>
+        </details>
+        <details>
+          <summary>Can I edit the transcript before downloading?</summary>
+          <p>You can select and copy the text, or download it as TXT and edit it in any text editor. The PDF export includes the recording duration and a generation timestamp.</p>
+        </details>
+        <details>
+          <summary>How accurate is the transcription?</summary>
+          <p>Accuracy is high for clear speech in a quiet room with a good microphone. Background noise, strong accents and fast speech can reduce accuracy.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
         <h2><span>ℹ️</span> Notes & compatibility</h2>
       </div>
       <div style="padding: 1rem 1.25rem; font-size: 0.9rem; color: #475569; line-height: 1.7;">
@@ -134,6 +304,17 @@
       </div>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+    <p>Questions or feedback? Email <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+    <p>Made by Kelvin Lim, Singapore</p>
+    <p>&copy; 2026 Kelvintools. All rights reserved.</p>
+  </footer>
 
   <div id="toast" class="toast"></div>
 

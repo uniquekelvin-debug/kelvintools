@@ -1,19 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
+  <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watermark Photo Studio</title>
-  <!-- Font Awesome for clean icons (optional but adds polish) -->
+  <title>Watermark Photo Studio — Free Online Watermark Tool | Kelvintools</title>
+  <meta name="description" content="Add a custom watermark to your photos instantly. Free online watermark photo tool — upload, adjust text, opacity & size, and download. No sign-up, no upload to servers.">
+  <meta name="keywords" content="watermark photo, add watermark, photo watermark online, free watermark tool, image watermark, kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://kelvintools.app/add-a-watermark-photo/">
+
+  <!-- Open Graph (GEO) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Watermark Photo Studio — Free Online Watermark Tool">
+  <meta property="og:description" content="Add a custom watermark to your photos instantly. Free, private, and browser-based. No upload to servers.">
+  <meta property="og:url" content="https://kelvintools.app/add-a-watermark-photo/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:image" content="https://kelvintools.app/og-watermark.jpg">
+
+  <!-- Twitter Card (GEO) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watermark Photo Studio — Free Online Watermark Tool">
+  <meta name="twitter:description" content="Add a custom watermark to your photos instantly. Free, private, and browser-based.">
+  <meta name="twitter:image" content="https://kelvintools.app/og-watermark.jpg">
+
+  <!-- JSON-LD structured data (AEO + GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Watermark Photo Studio",
+    "url": "https://kelvintools.app/add-a-watermark-photo/",
+    "description": "Add a custom watermark to your photos instantly. Free online watermark photo tool — upload, adjust text, opacity & size, and download.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
   <style>
     /* Modern, clean styling – no external dependencies */
     * {
@@ -27,9 +80,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       padding: 1.5rem;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 20px -12px rgba(0, 20, 40, 0.2);
+    }
+
+    .site-header a.home-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #1a2b3e;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .site-header a.home-link i {
+      background: #2d5a9b;
+      color: white;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px -6px rgba(45, 90, 155, 0.4);
+    }
+
+    .site-header .tagline {
+      font-size: 0.85rem;
+      color: #4c5e74;
+      font-weight: 400;
     }
 
     .card {
@@ -70,9 +166,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-size: 0.95rem;
       font-weight: 400;
       margin-bottom: 1.8rem;
-      padding-left: 0.2rem;
-      border-left: 4px solid #9bb7d4;
       padding-left: 1rem;
+      border-left: 4px solid #9bb7d4;
       background: rgba(155, 183, 212, 0.08);
       border-radius: 0 8px 8px 0;
       line-height: 1.5;
@@ -294,6 +389,109 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin-right: 4px;
     }
 
+    /* Recommendations section */
+    .recommendations {
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 2.5rem;
+    }
+
+    .recommendations h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a2b3e;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .recommendations h2 i {
+      color: #2d5a9b;
+      font-size: 1rem;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 12px -6px rgba(0, 20, 40, 0.1);
+      text-decoration: none;
+      color: #1a2b3e;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .tool-card i {
+      color: #2d5a9b;
+      font-size: 0.9rem;
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    .tool-card:hover {
+      background: white;
+      border-color: #b8cde3;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -8px rgba(45, 90, 155, 0.2);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.5rem;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 20px -12px rgba(0, 20, 40, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: #4c5e74;
+    }
+
+    .site-footer a {
+      color: #2d5a9b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .site-footer a:hover {
+      color: #1e4380;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+    }
+
+    .footer-credit {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     /* responsive */
     @media (max-width: 700px) {
       body { padding: 1rem; }
@@ -301,14 +499,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       h1 { font-size: 1.5rem; }
       .button-row { flex-direction: column; }
       .workspace { gap: 1.5rem; }
+      .site-header { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+      .site-footer { flex-direction: column; align-items: flex-start; }
+      .tool-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="home-link">
+      <i class="fas fa-tools"></i> Kelvintools
+    </a>
+    <span class="tagline">Free online tools for everyday tasks</span>
+  </header>
 
   <div class="card">
     <h1>
@@ -316,45 +525,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       Watermark Studio
     </h1>
     <div class="subhead">
-      Upload a photo, add your custom watermark, and download the protected image.
+      Upload a photo, add your custom watermark, and download the protected image — all in your browser.
     </div>
 
     <div class="workspace">
       <!-- Left: Canvas preview -->
       <div class="preview-panel">
         <div class="canvas-container">
-          <canvas id="canvas" width="800" height="600"></canvas>
+          <canvas id="canvas" width="800" height="600" aria-label="Photo watermark preview canvas"></canvas>
         </div>
       </div>
 
       <!-- Right: Controls -->
       <div class="controls-panel">
         <div class="control-group">
-          <label><i class="fas fa-image"></i> Choose photo</label>
-          <input type="file" id="imageLoader" accept="image/*">
+          <label for="imageLoader"><i class="fas fa-image"></i> Choose photo</label>
+          <input type="file" id="imageLoader" accept="image/*" aria-label="Upload photo to watermark">
         </div>
 
         <div class="control-group">
-          <label><i class="fas fa-font"></i> Watermark text</label>
-          <input type="text" id="watermarkText" value="© Your Name" maxlength="60" placeholder="e.g. © 2025">
+          <label for="watermarkText"><i class="fas fa-font"></i> Watermark text</label>
+          <input type="text" id="watermarkText" value="© Your Name" maxlength="60" placeholder="e.g. © 2025" aria-label="Watermark text">
         </div>
 
         <div class="watermark-settings">
           <div class="slider-group">
             <span><i class="fas fa-sun"></i> Opacity</span>
-            <input type="range" id="opacitySlider" min="0" max="100" value="35">
+            <input type="range" id="opacitySlider" min="0" max="100" value="35" aria-label="Watermark opacity">
           </div>
           <div class="slider-group">
             <span><i class="fas fa-text-height"></i> Font size</span>
-            <input type="range" id="sizeSlider" min="12" max="120" value="48">
+            <input type="range" id="sizeSlider" min="12" max="120" value="48" aria-label="Watermark font size">
           </div>
         </div>
 
         <div class="button-row">
-          <button id="downloadBtn" class="primary">
+          <button id="downloadBtn" class="primary" aria-label="Download watermarked image">
             <i class="fas fa-download"></i> Download
           </button>
-          <button id="resetBtn">
+          <button id="resetBtn" aria-label="Reset and choose a new image">
             <i class="fas fa-rotate-left"></i> Reset
           </button>
         </div>
@@ -364,6 +573,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+
+  <!-- Related Tools Recommendations -->
+  <section class="recommendations" aria-label="Related tools">
+    <h2><i class="fas fa-link"></i> Related Tools You Might Like</h2>
+    <div class="tool-grid">
+      <a href="https://kelvintools.app/add-a-watermark-photo-specific/" class="tool-card">
+        <i class="fas fa-location-dot"></i> Watermark Photo (Choose Position)
+      </a>
+      <a href="https://kelvintools.app/image-compressor/" class="tool-card">
+        <i class="fas fa-compress"></i> Image Compressor
+      </a>
+      <a href="https://kelvintools.app/image-resize/" class="tool-card">
+        <i class="fas fa-expand"></i> Image Resizer
+      </a>
+      <a href="https://kelvintools.app/background-remover/" class="tool-card">
+        <i class="fas fa-eraser"></i> Background Remover
+      </a>
+      <a href="https://kelvintools.app/blur-tool/" class="tool-card">
+        <i class="fas fa-eye-slash"></i> Blur Tool
+      </a>
+      <a href="https://kelvintools.app/passport-photo-maker/" class="tool-card">
+        <i class="fas fa-id-card"></i> Passport Photo Maker
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-credit">
+      Made by Kelvin Lim, Singapore
+    </div>
+  </footer>
 
   <script>
     (function() {
@@ -411,14 +658,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           return;
         }
 
-        // Set canvas dimensions to match image (preserve aspect, but cap to reasonable size for preview)
-        // Actually we use the natural dimensions, but to keep things not too huge, we scale down if image is enormous.
-        // But we store original dimensions and will draw at a scaled size if needed. 
-        // Simpler: use natural size, but if width > 1200, scale down proportionally.
-        // But we need to preserve the image dimensions for download as well (watermark at same relative size).
-        // To avoid gigantic canvases, we'll cap the canvas dimension to 1200px on the longest side.
-        // And we scale the watermark font size accordingly.
-        
         let imgWidth = currentImage.naturalWidth;
         let imgHeight = currentImage.naturalHeight;
 
@@ -438,16 +677,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         // ---- Watermark parameters ----
         const text = watermarkText.value.trim() || '© Your Name';
-        const opacity = parseInt(opacitySlider.value, 10) / 100; // 0.0 – 1.0
-        // font size slider is relative to 800px width? We'll base it on a base width of 1000 for consistency.
-        // But we want it to scale with the canvas size so that watermark looks similar on any image.
-        // Let's scale the font size relative to canvas width. Base width reference = 1000px.
-        const baseWidth = 1000;
-        const scaleFactor = Math.min(canvas.width, canvas.height) / baseWidth; 
-        // But better: scale by the smaller dimension so it fits. 
-        const size = parseInt(sizeSlider.value, 10) * Math.min(canvas.width, canvas.height) / 800;
-        // Actually let's make font size proportional to canvas width but not too large/small.
-        // Use slider value (12-120) as "pixel size at 800px width". So scale accordingly.
+        const opacity = parseInt(opacitySlider.value, 10) / 100;
         const referenceWidth = 800;
         const fontScale = canvas.width / referenceWidth;
         const fontSize = Math.round(parseInt(sizeSlider.value, 10) * fontScale);
@@ -458,7 +688,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const y = canvas.height - margin;
 
         // Set text styles
-        ctx.font = `600 ${fontSize}px "Inter", "Segoe UI", Roboto, sans-serif`; // clean bold
+        ctx.font = `600 ${fontSize}px "Inter", "Segoe UI", Roboto, sans-serif`;
         ctx.textAlign = 'right';
         ctx.textBaseline = 'bottom';
         
@@ -469,19 +699,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ctx.shadowOffsetY = Math.round(fontSize * 0.05);
 
         // Draw semi-transparent text
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;   // white with opacity
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
         ctx.fillText(text, x, y);
         
-        // Add a second darker semi-transparent layer for better contrast (optional)
-        ctx.shadowColor = 'transparent'; // reset shadow
+        // Add a second darker semi-transparent layer for better contrast
+        ctx.shadowColor = 'transparent';
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
         
-        // faint dark outline or secondary fill to ensure visibility on light backgrounds
-        // Use a second pass with low opacity black to create contrast
         ctx.fillStyle = `rgba(0, 0, 0, ${opacity * 0.25})`;
-        ctx.fillText(text, x + 1, y + 1); // slight offset to simulate outline
+        ctx.fillText(text, x + 1, y + 1);
         
         // Redraw the primary text (white) again on top for crispness
         ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
@@ -509,7 +737,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           const img = new Image();
           img.onload = function() {
             currentImage = img;
-            // adjust sliders? no need
             updateCanvas();
           };
           img.src = e.target.result;
@@ -524,7 +751,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           return;
         }
 
-        // Create a temporary link and trigger download
         const link = document.createElement('a');
         link.download = `watermarked_${Date.now()}.png`;
         link.href = canvas.toDataURL('image/png');
@@ -534,44 +760,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // ---- Reset to no image / default placeholder ----
       function resetToPlaceholder() {
         currentImage = null;
-        // Reset sliders to default? Not necessary but good UX
-        // we keep text as is, but if user resets we can set placeholder
-        // but we don't want to reset sliders; just clear image.
-        // However if we clear image, we need to show placeholder.
-        // Also reset file input?
-        imageLoader.value = '';  // clear file input
+        imageLoader.value = '';
         drawPlaceholder();
       }
 
       // ---- Event Listeners ----
       imageLoader.addEventListener('change', handleImageUpload);
-
-      // Update when text changes (debounced for performance, but fine)
       watermarkText.addEventListener('input', updateCanvas);
-
-      // Sliders
       opacitySlider.addEventListener('input', updateCanvas);
       sizeSlider.addEventListener('input', updateCanvas);
-
-      // Download
       downloadBtn.addEventListener('click', downloadImage);
-
-      // Reset
       resetBtn.addEventListener('click', resetToPlaceholder);
 
       // Initial draw (placeholder)
       drawPlaceholder();
-
-      // Also if the user changes text but no image is loaded, it won't update the canvas placeholder? 
-      // That's fine — placeholder shows regardless. When image is loaded, it uses latest text.
-      // But we can also update placeholder text? Not necessary.
-
-      // Edge case: if image is very large, drawWatermarkedImage caps size to 1400px.
-      // That's fine.
-
-      // Also handle window resize? Canvas size is fixed to image dimensions, so no need.
-
-      // Additional: preload a sample image? Not required.
     })();
   </script>
 </body>

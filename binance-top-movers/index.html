@@ -3,7 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binance Top Movers · 24h</title>
+    <title>Binance Top Movers — 24h Gainers & Losers | Kelvintools</title>
+    <meta name="description" content="Live Binance Top Movers dashboard showing the top 5 24-hour gainers and losers among USDT pairs. Auto-refreshes every 60 seconds. Fast, free, and no login required.">
+    <meta name="keywords" content="Binance top movers, crypto gainers, crypto losers, Binance 24h, USDT pairs, cryptocurrency dashboard, live crypto prices">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kelvintools.app/binance-top-movers/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Binance Top Movers — 24h Gainers & Losers | Kelvintools">
+    <meta property="og:description" content="Live Binance Top Movers dashboard showing the top 5 24-hour gainers and losers among USDT pairs. Auto-refreshes every 60 seconds.">
+    <meta property="og:url" content="https://kelvintools.app/binance-top-movers/">
+    <meta property="og:site_name" content="Kelvintools">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Binance Top Movers — 24h Gainers & Losers | Kelvintools">
+    <meta name="twitter:description" content="Live Binance Top Movers dashboard showing the top 5 24-hour gainers and losers among USDT pairs.">
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Binance Top Movers",
+        "url": "https://kelvintools.app/binance-top-movers/",
+        "description": "Live Binance Top Movers dashboard showing the top 5 24-hour gainers and losers among USDT pairs. Auto-refreshes every 60 seconds.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Kelvin Lim",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "SG"
+            }
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Kelvintools",
+            "url": "https://kelvintools.app/"
+        }
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage (AEO) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What are Binance Top Movers?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Binance Top Movers shows the cryptocurrencies with the largest 24-hour percentage price changes on Binance. This dashboard displays the top 5 gainers and top 5 losers among USDT trading pairs with sufficient volume."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How often does the Binance Top Movers dashboard update?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The dashboard auto-refreshes every 60 seconds using the Binance public API. You can also click the Refresh button to update manually at any time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this Binance Top Movers tool free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, the Binance Top Movers tool is completely free to use. No login or registration is required."
+                }
+            }
+        ]
+    }
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -16,13 +107,44 @@
             color: #eaecef;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
             padding: 1.5rem;
         }
         .container {
             max-width: 1200px;
             width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+        /* ---- Site header ---- */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2b3139;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .site-header .brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f0b90b;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .site-header .brand:hover {
+            color: #ffd54f;
+        }
+        .site-header nav a {
+            color: #848e9c;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 1rem;
+        }
+        .site-header nav a:hover {
+            color: #eaecef;
         }
         header {
             display: flex;
@@ -165,16 +287,105 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-        .footer {
-            margin-top: 1.5rem;
-            font-size: 0.7rem;
-            color: #5e6673;
+
+        /* ---- Related tools ---- */
+        .related-tools {
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            background: #1e2329;
+            border-radius: 12px;
+            border: 1px solid #2b3139;
+        }
+        .related-tools h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f0b90b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #2b3139;
+        }
+        .related-tools ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.6rem;
+        }
+        .related-tools li a {
+            display: block;
+            padding: 0.6rem 0.8rem;
+            background: #0b0e11;
+            border: 1px solid #2b3139;
+            border-radius: 8px;
+            color: #b7bdc6;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .related-tools li a:hover {
+            background: #2b3139;
+            border-color: #f0b90b;
+            color: #f0b90b;
+        }
+        .related-tools li a .tool-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #2b3139;
+            color: #848e9c;
+            border-radius: 4px;
+            padding: 0.1rem 0.35rem;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        /* ---- Site footer ---- */
+        .site-footer {
+            max-width: 1200px;
+            width: 100%;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2b3139;
+            font-size: 0.8rem;
+            color: #848e9c;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
             text-align: center;
+        }
+        .site-footer .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            justify-content: center;
+        }
+        .site-footer .footer-links a {
+            color: #b7bdc6;
+            text-decoration: none;
+        }
+        .site-footer .footer-links a:hover {
+            color: #f0b90b;
+            text-decoration: underline;
+        }
+        .site-footer .footer-note {
+            color: #5e6673;
+            font-size: 0.75rem;
         }
     </style>
 </head>
 <body>
 <div class="container">
+    <!-- Site header with link back to homepage -->
+    <header class="site-header">
+        <a class="brand" href="https://kelvintools.app/">Kelvintools</a>
+        <nav>
+            <a href="https://kelvintools.app/#about">About</a>
+            <a href="https://kelvintools.app/privacy/">Privacy</a>
+            <a href="https://kelvintools.app/terms/">Terms</a>
+        </nav>
+    </header>
+
     <header>
         <h1>⚡ Binance Top Movers</h1>
         <div class="meta">
@@ -199,7 +410,33 @@
     </div>
     <div class="timestamp" id="timestamp"></div>
     <div class="footer">Data from Binance public API · USDT pairs · Not financial advice</div>
+
+    <!-- Related tools recommendations -->
+    <section class="related-tools" aria-labelledby="relatedToolsHeading">
+        <h2 id="relatedToolsHeading">Related Tools You Might Like</h2>
+        <ul>
+            <li><a href="https://kelvintools.app/binance-top-movers/">Binance Top Movers <span class="tool-tag">Crypto</span></a></li>
+            <li><a href="https://kelvintools.app/sgx-daily-updates/">SGX Daily Updates <span class="tool-tag">Stocks</span></a></li>
+            <li><a href="https://kelvintools.app/nyse-daily-updates/">NYSE Daily Updates <span class="tool-tag">Stocks</span></a></li>
+            <li><a href="https://kelvintools.app/nasdaq-daily-updates/">Nasdaq Daily Updates <span class="tool-tag">Stocks</span></a></li>
+            <li><a href="https://kelvintools.app/currency-converter/">Currency Converter <span class="tool-tag">Finance</span></a></li>
+            <li><a href="https://kelvintools.app/compound-interest-and-savings-calculator/">Compound Savings Calculator <span class="tool-tag">Finance</span></a></li>
+            <li><a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator <span class="tool-tag">Finance</span></a></li>
+            <li><a href="https://kelvintools.app/qr-code-generator/">QR Code Generator <span class="tool-tag">Utility</span></a></li>
+        </ul>
+    </section>
 </div>
+
+<!-- Site footer -->
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+        <a href="https://kelvintools.app/terms/">Terms of Service</a>
+        <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </div>
+    <div class="footer-note">Made by Kelvin Lim, Singapore</div>
+</footer>
 
 <script>
     (function() {

@@ -3,7 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🍅 Study Timer · Cloudflare Pages</title>
+  <title>Free Online Pomodoro Study Timer – 25/5/15 Focus Timer | Kelvintools</title>
+  <meta name="description" content="Free online Pomodoro study timer with 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks. No sign-up, no downloads, works on phone and desktop.">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0c0f15">
+  <link rel="canonical" href="https://kelvintools.app/study-timer/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:title" content="Free Online Pomodoro Study Timer – 25/5/15 Focus Timer | Kelvintools">
+  <meta property="og:description" content="Free online Pomodoro study timer with 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks. No sign-up, no downloads, works on phone and desktop.">
+  <meta property="og:url" content="https://kelvintools.app/study-timer/">
+  <meta property="og:locale" content="en_SG">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Online Pomodoro Study Timer – 25/5/15 Focus Timer | Kelvintools">
+  <meta name="twitter:description" content="Free online Pomodoro study timer with 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks. No sign-up, no downloads, works on phone and desktop.">
+
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured data: WebApplication, FAQ, Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kelvintools.app/study-timer/#app",
+        "name": "Pomodoro Study Timer",
+        "url": "https://kelvintools.app/study-timer/",
+        "description": "Free online Pomodoro study timer with 25-minute focus sessions, 5-minute short breaks and 15-minute long breaks. No sign-up, no downloads, works on phone and desktop.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+        "author": { "@type": "Person", "name": "Kelvin Lim", "address": { "@type": "PostalAddress", "addressCountry": "SG" } },
+        "publisher": { "@type": "Organization", "name": "Kelvintools", "url": "https://kelvintools.app/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kelvintools", "item": "https://kelvintools.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Study Timer", "item": "https://kelvintools.app/study-timer/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Pomodoro Technique?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Pomodoro Technique is a time-management method where you work in focused 25-minute sessions separated by short 5-minute breaks, then take a longer break after several sessions. It was developed by Francesco Cirillo in the late 1980s." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long are the study and break sessions in this timer?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Study sessions are 25 minutes, short breaks are 5 minutes and long breaks are 15 minutes. You can switch between the three modes at any time." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this study timer free to use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer is completely free, needs no account or sign-up, and runs directly in your web browser on phone, tablet and desktop." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the timer play a sound when a session ends?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. A short beep plays when the countdown reaches zero, so you can look away from the screen while you study. Keep the browser tab open for the sound to play." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many Pomodoro sessions should I do before a long break?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The classic method suggests a longer break after four 25-minute sessions. The timer counts your completed sessions so you can keep track." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     /* minimalist modern reset + design system */
     * {
@@ -16,11 +102,12 @@
       background: linear-gradient(145deg, #0c0f15 0%, #1a1e27 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      padding: 1.2rem;
+      padding: 0 1.2rem;
       color: #eef2f6;
+      line-height: 1.55;
     }
 
     .timer-card {
@@ -272,14 +359,67 @@
         width: 100%;
       }
     }
+
+    /* ---------- site chrome & content ---------- */
+    a { color: #7fb0ff; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+
+    .site-header {
+      width: 100%;
+      max-width: 1000px;
+      padding: 1.1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header .brand {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #eef2f6;
+      letter-spacing: -0.01em;
+    }
+    .site-header .brand:hover { text-decoration: none; color: #7fb0ff; }
+    .site-header nav a { font-size: 0.95rem; color: #97a9c2; margin-left: 1.2rem; }
+
+    main { width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; gap: 2.2rem; padding: 1rem 0 2.5rem; }
+    .timer-card { margin: 0 auto; }
+    .intro { text-align: center; max-width: 640px; color: #9bb0c9; font-size: 0.98rem; }
+
+    .content-section { width: 100%; max-width: 760px; }
+    .content-section h2 { font-size: 1.35rem; font-weight: 600; color: #d6e3f5; margin-bottom: 0.8rem; letter-spacing: -0.01em; }
+    .content-section p, .content-section li { color: #a9bbd1; font-size: 0.98rem; }
+    .content-section ol, .content-section ul { padding-left: 1.3rem; }
+    .content-section li { margin-bottom: 0.4rem; }
+    .faq details { background: rgba(22, 26, 35, 0.8); border: 1px solid #252e3c; border-radius: 1rem; padding: 0.9rem 1.1rem; margin-bottom: 0.6rem; }
+    .faq summary { cursor: pointer; font-weight: 500; color: #d6e3f5; }
+    .faq details p { margin-top: 0.6rem; }
+
+    .related-grid { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.7rem; }
+    .related-grid li { margin: 0; }
+    .related-grid a { display: block; background: rgba(22, 26, 35, 0.8); border: 1px solid #252e3c; border-radius: 1rem; padding: 0.8rem 1rem; color: #cfe0f7; font-weight: 500; height: 100%; }
+    .related-grid a:hover { border-color: #3b6eff; text-decoration: none; }
+    .related-grid small { display: block; color: #7d93b0; font-weight: 400; margin-top: 0.15rem; }
+
+    .site-footer { width: 100%; max-width: 1000px; border-top: 1px solid #252e3c; padding: 1.6rem 0 2rem; text-align: center; font-size: 0.9rem; color: #7d93b0; }
+    .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: 0.9rem; }
+    .site-footer p { margin: 0.2rem 0; }
   </style>
 </head>
 <body>
-  <div class="timer-card" id="app">
+  <header class="site-header">
+    <a class="brand" href="https://kelvintools.app/" aria-label="Kelvintools home">Kelvintools</a>
+    <nav aria-label="Primary">
+      <a href="https://kelvintools.app/#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="intro">A free online Pomodoro timer for studying: focus for 25 minutes, rest for 5, and take a 15-minute long break after a few rounds. No sign-up needed.</p>
+
+    <section class="timer-card" id="app" aria-label="Pomodoro study timer">
     <!-- Header -->
     <h1>
-      📚 Study Timer
-      <span>CF Pages</span>
+      📚 Pomodoro Study Timer
     </h1>
 
     <!-- Mode selector: Study / Short Break / Long Break -->
@@ -311,7 +451,73 @@
       <div>✅ Completed: <span id="pomodoroCount">0</span></div>
       <div class="badge" id="statusBadge">Ready</div>
     </div>
-  </div>
+  </section>
+
+
+    <section class="content-section" aria-labelledby="what-is">
+      <h2 id="what-is">What is a Pomodoro study timer?</h2>
+      <p>A Pomodoro study timer splits your study time into short, focused intervals. This timer uses 25-minute study sessions, 5-minute short breaks and 15-minute long breaks. Working in timed blocks helps you stay focused, avoid burnout and see how much you have actually completed.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="how-to">
+      <h2 id="how-to">How to use the study timer</h2>
+      <ol>
+        <li>Choose <strong>Study</strong>, <strong>Short</strong> or <strong>Long</strong> mode.</li>
+        <li>Press <strong>Start</strong> and focus on one task until the timer ends.</li>
+        <li>When you hear the beep, switch to a short break and rest for 5 minutes.</li>
+        <li>After about four study sessions, take a 15-minute long break.</li>
+        <li>Press <strong>Reset</strong> any time to restart the current session.</li>
+      </ol>
+    </section>
+
+    <section class="content-section faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <details>
+        <summary>What is the Pomodoro Technique?</summary>
+        <p>The Pomodoro Technique is a time-management method where you work in focused 25-minute sessions separated by short 5-minute breaks, then take a longer break after several sessions. It was developed by Francesco Cirillo in the late 1980s.</p>
+      </details>
+      <details>
+        <summary>How long are the study and break sessions in this timer?</summary>
+        <p>Study sessions are 25 minutes, short breaks are 5 minutes and long breaks are 15 minutes. You can switch between the three modes at any time.</p>
+      </details>
+      <details>
+        <summary>Is this study timer free to use?</summary>
+        <p>Yes. The timer is completely free, needs no account or sign-up, and runs directly in your web browser on phone, tablet and desktop.</p>
+      </details>
+      <details>
+        <summary>Does the timer play a sound when a session ends?</summary>
+        <p>Yes. A short beep plays when the countdown reaches zero, so you can look away from the screen while you study. Keep the browser tab open for the sound to play.</p>
+      </details>
+      <details>
+        <summary>How many Pomodoro sessions should I do before a long break?</summary>
+        <p>The classic method suggests a longer break after four 25-minute sessions. The timer counts your completed sessions so you can keep track.</p>
+      </details>
+    </section>
+
+    <section class="content-section" aria-labelledby="related">
+      <h2 id="related">Related tools</h2>
+      <ul class="related-grid">
+        <li><a href="https://kelvintools.app/flashcard-maker/">Flashcard Maker<small>Make flashcards for revision</small></a></li>
+        <li><a href="https://kelvintools.app/timetable-maker/">Timetable Maker<small>Plan your study week</small></a></li>
+        <li><a href="https://kelvintools.app/classroom-timer/">Classroom Timer<small>Countdown timer for lessons</small></a></li>
+        <li><a href="https://kelvintools.app/grade-calculator/">Grade Calculator<small>Work out your weighted grade</small></a></li>
+        <li><a href="https://kelvintools.app/exam-score-predictor/">Exam Score Predictor<small>Estimate the score you need</small></a></li>
+        <li><a href="https://kelvintools.app/math-solver/">Math Solver<small>Step-by-step maths help</small></a></li>
+        <li><a href="https://kelvintools.app/worksheet-generator/">Worksheet Generator<small>Create printable worksheets</small></a></li>
+        <li><a href="https://kelvintools.app/spin-the-wheel/">Spin the Wheel<small>Pick a topic or break activity at random</small></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <ul>
+      <li><a href="https://kelvintools.app/#about">About</a></li>
+      <li><a href="https://kelvintools.app/privacy/">Privacy</a></li>
+      <li><a href="https://kelvintools.app/terms/">Terms</a></li>
+    </ul>
+    <p><a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+    <p>Made by Kelvin Lim, Singapore</p>
+  </footer>
 
   <script>
     (function() {

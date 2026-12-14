@@ -6,12 +6,104 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Percentage calculator · Cloudflare ready</title>
+
+  <!-- SEO -->
+  <title>Percentage Calculator — Quick &amp; Precise | Kelvintools</title>
+  <meta name="description" content="Free online percentage calculator. Find what is X% of Y, what percent X is of Y, and percentage increase or decrease. Fast, precise, and works offline.">
+  <meta name="keywords" content="percentage calculator, percent calculator, percentage increase, percentage decrease, what is X percent of Y, X is what percent of Y, online percentage tool">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/percentage-calculator/">
+
+  <!-- GEO -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage Calculator — Quick &amp; Precise | Kelvintools">
+  <meta property="og:description" content="Free online percentage calculator. Find what is X% of Y, what percent X is of Y, and percentage increase or decrease.">
+  <meta property="og:url" content="https://kelvintools.app/percentage-calculator/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Percentage Calculator — Quick &amp; Precise | Kelvintools">
+  <meta name="twitter:description" content="Free online percentage calculator. Find what is X% of Y, what percent X is of Y, and percentage increase or decrease.">
+
+  <!-- AEO: Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Percentage Calculator",
+    "url": "https://kelvintools.app/percentage-calculator/",
+    "description": "Free online percentage calculator. Find what is X% of Y, what percent X is of Y, and percentage increase or decrease.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate what is X% of Y?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply X by Y and divide by 100. For example, 15% of 200 = (15 / 100) × 200 = 30."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find what percent X is of Y?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide X by Y and multiply by 100. For example, 25 is (25 / 200) × 100 = 12.5% of 200."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate percentage increase or decrease?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Subtract the original value from the new value, divide by the original value, and multiply by 100. A positive result is an increase, a negative result is a decrease."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -23,11 +115,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       padding: 1.5rem;
       margin: 0;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .site-header a {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0b2a3c;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0.5rem 1.4rem;
+      border-radius: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .site-header a:hover {
+      color: #1e6f9f;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.12);
+      transform: translateY(-1px);
     }
 
     .calculator-card {
@@ -229,6 +351,114 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin: 0 0.2rem;
     }
 
+    /* SEO / AEO content */
+    .content-section {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 1.8rem;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 2rem;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 6px 18px rgba(0, 30, 50, 0.06);
+    }
+
+    .content-section h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #0f3b4f;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    .content-section p {
+      font-size: 0.95rem;
+      color: #2b5e7a;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Related tools */
+    .related-tools {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 1.8rem;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 2rem;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 6px 18px rgba(0, 30, 50, 0.06);
+    }
+
+    .related-tools h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #0f3b4f;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .tool-grid a {
+      display: block;
+      background: #e3f0f8;
+      border: 1px solid #c1dae9;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0e4b6b;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .tool-grid a:hover {
+      background: #cfe6f3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 40, 60, 0.08);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 2rem;
+      padding: 1.8rem 1rem 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5a7d90;
+    }
+
+    .site-footer a {
+      color: #1e6f9f;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-signature {
+      margin-top: 0.4rem;
+      color: #7b98a9;
+      font-size: 0.8rem;
+    }
+
     @media (max-width: 500px) {
       .calculator-card {
         padding: 1.8rem 1.2rem;
@@ -248,6 +478,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
       .input-row {
         gap: 0.4rem;
+      }
+      .content-section,
+      .related-tools {
+        padding: 1.5rem 1.2rem;
+        border-radius: 1.6rem;
+      }
+      .tool-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -273,93 +511,138 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-  <div class="calculator-card">
-    <h1>
-      <span>%</span> Percentage
-    </h1>
-    <div class="subhead">Quick & precise · three essential calculators</div>
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">Kelvintools</a>
+  </header>
 
-    <!-- 1. What is X% of Y? -->
-    <div class="section">
-      <div class="section-title">
-        <span class="icon">🔹</span> What is <span style="color:#1e6f9f;">X%</span> of Y?
-      </div>
-      <div class="input-row">
-        <span class="input-label">X</span>
-        <input type="number" id="percX" value="15" step="any" placeholder="Percentage">
-        <span class="equal-symbol">%</span>
-        <span class="input-label">Y</span>
-        <input type="number" id="numY" value="200" step="any" placeholder="Number">
-      </div>
-      <div class="result-badge">
-        <span class="result-label"><span>📌</span> Result</span>
-        <span class="result-value" id="result1">30</span>
-      </div>
-    </div>
+  <main>
+    <section class="calculator-card" aria-labelledby="calculator-heading">
+      <h1 id="calculator-heading">
+        <span>%</span> Percentage
+      </h1>
+      <p class="subhead">Quick &amp; precise · three essential percentage calculators</p>
 
-    <!-- 2. X is what % of Y? -->
-    <div class="section">
-      <div class="section-title">
-        <span class="icon">🔸</span> X is what % of Y?
-      </div>
-      <div class="input-row">
-        <span class="input-label">X</span>
-        <input type="number" id="partX" value="25" step="any" placeholder="Part">
-        <span class="input-label" style="min-width: auto;">of</span>
-        <input type="number" id="wholeY" value="200" step="any" placeholder="Whole">
-      </div>
-      <div class="result-badge">
-        <span class="result-label"><span>📌</span> Percentage</span>
-        <span class="result-value" id="result2">12.5%</span>
-      </div>
-    </div>
+      <!-- 1. What is X% of Y? -->
+      <article class="section" aria-labelledby="calc1-title">
+        <h2 class="section-title" id="calc1-title">
+          <span class="icon">🔹</span> What is <span style="color:#1e6f9f;">X%</span> of Y?
+        </h2>
+        <div class="input-row">
+          <label class="input-label" for="percX">X</label>
+          <input type="number" id="percX" value="15" step="any" placeholder="Percentage" aria-label="Percentage X">
+          <span class="equal-symbol">%</span>
+          <label class="input-label" for="numY">Y</label>
+          <input type="number" id="numY" value="200" step="any" placeholder="Number" aria-label="Number Y">
+        </div>
+        <div class="result-badge" aria-live="polite">
+          <span class="result-label"><span>📌</span> Result</span>
+          <output class="result-value" id="result1" for="percX numY">30</output>
+        </div>
+      </article>
 
-    <!-- 3. Percentage increase / decrease -->
-    <div class="section">
-      <div class="section-title">
-        <span class="icon">📈</span> Percentage increase / decrease
-      </div>
-      <div class="input-row">
-        <span class="input-label">From</span>
-        <input type="number" id="fromVal" value="80" step="any" placeholder="Original value">
-        <span class="input-label" style="min-width: auto;">→</span>
-        <input type="number" id="toVal" value="100" step="any" placeholder="New value">
-      </div>
-      <div class="result-badge">
-        <span class="result-label"><span>📌</span> Change</span>
-        <span class="result-value" id="result3">+25.0%</span>
-      </div>
-      <div class="small-note" style="margin-top: 0.8rem;">
-        <span>ⓘ</span> Positive = increase, negative = decrease
-      </div>
-    </div>
+      <!-- 2. X is what % of Y? -->
+      <article class="section" aria-labelledby="calc2-title">
+        <h2 class="section-title" id="calc2-title">
+          <span class="icon">🔸</span> X is what % of Y?
+        </h2>
+        <div class="input-row">
+          <label class="input-label" for="partX">X</label>
+          <input type="number" id="partX" value="25" step="any" placeholder="Part" aria-label="Part X">
+          <span class="input-label" style="min-width: auto;">of</span>
+          <label class="input-label" for="wholeY">Y</label>
+          <input type="number" id="wholeY" value="200" step="any" placeholder="Whole" aria-label="Whole Y">
+        </div>
+        <div class="result-badge" aria-live="polite">
+          <span class="result-label"><span>📌</span> Percentage</span>
+          <output class="result-value" id="result2" for="partX wholeY">12.5%</output>
+        </div>
+      </article>
 
-    <div class="signature">⚡ works offline · Cloudflare Pages ready</div>
-  </div>
+      <!-- 3. Percentage increase / decrease -->
+      <article class="section" aria-labelledby="calc3-title">
+        <h2 class="section-title" id="calc3-title">
+          <span class="icon">📈</span> Percentage increase / decrease
+        </h2>
+        <div class="input-row">
+          <label class="input-label" for="fromVal">From</label>
+          <input type="number" id="fromVal" value="80" step="any" placeholder="Original value" aria-label="Original value">
+          <span class="input-label" style="min-width: auto;">→</span>
+          <label class="input-label" for="toVal">To</label>
+          <input type="number" id="toVal" value="100" step="any" placeholder="New value" aria-label="New value">
+        </div>
+        <div class="result-badge" aria-live="polite">
+          <span class="result-label"><span>📌</span> Change</span>
+          <output class="result-value" id="result3" for="fromVal toVal">+25.0%</output>
+        </div>
+        <p class="small-note" style="margin-top: 0.8rem;">
+          <span>ⓘ</span> Positive = increase, negative = decrease
+        </p>
+      </article>
+
+      <p class="signature">⚡ works offline · Cloudflare Pages ready</p>
+    </section>
+
+    <!-- SEO / AEO content -->
+    <section class="content-section" aria-labelledby="about-percentage">
+      <h2 id="about-percentage">About this percentage calculator</h2>
+      <p>
+        This free online percentage calculator handles three of the most common percentage problems in one place:
+        finding a percentage of a number, working out what percentage one number is of another, and calculating
+        percentage increase or decrease. Results update instantly as you type — no button presses required.
+      </p>
+      <p>
+        To find <strong>what is X% of Y</strong>, multiply X by Y and divide by 100. To find <strong>what percent X is of Y</strong>,
+        divide X by Y and multiply by 100. For <strong>percentage increase or decrease</strong>, subtract the original value
+        from the new value, divide by the original value, and multiply by 100.
+      </p>
+    </section>
+
+    <!-- Related tools -->
+    <section class="related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Related tools you may find useful</h2>
+      <nav class="tool-grid" aria-label="Related Kelvintools tools">
+        <a href="https://kelvintools.app/discount-calculator/">Discount Percentage Calculator</a>
+        <a href="https://kelvintools.app/split-bill-calculator/">Split Bill Calculator</a>
+        <a href="https://kelvintools.app/gst-calculator/">GST Calculator</a>
+        <a href="https://kelvintools.app/currency-converter/">Currency Converter</a>
+        <a href="https://kelvintools.app/unit-converter/">Units Converter</a>
+        <a href="https://kelvintools.app/income-tax-calculator/">Income Tax Calculator</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </nav>
+    <p class="footer-signature">Made by Kelvin Lim, Singapore</p>
+  </footer>
 
   <script>
     (function() {
       // ----- get references -----
-      // calculator 1
       const percX = document.getElementById('percX');
       const numY = document.getElementById('numY');
       const result1 = document.getElementById('result1');
 
-      // calculator 2
       const partX = document.getElementById('partX');
       const wholeY = document.getElementById('wholeY');
       const result2 = document.getElementById('result2');
 
-      // calculator 3
       const fromVal = document.getElementById('fromVal');
       const toVal = document.getElementById('toVal');
       const result3 = document.getElementById('result3');
 
-      // ----- helper: safe parse float, return 0 if NaN/empty, but preserve sign -----
+      // ----- helper: safe parse float -----
       function parseNumberInput(inputEl) {
         const raw = inputEl.value.trim();
         if (raw === '') return 0;
@@ -369,43 +652,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // ----- update all three results -----
       function updateAll() {
-        // ---------- 1. What is X% of Y? ----------
+        // 1. What is X% of Y?
         const x1 = parseNumberInput(percX);
         const y1 = parseNumberInput(numY);
         const res1 = (x1 / 100) * y1;
-        // format: avoid long decimals, show up to 6 decimals, strip trailing zeros
         result1.textContent = formatNumber(res1, 6);
 
-        // ---------- 2. X is what % of Y? ----------
+        // 2. X is what % of Y?
         const x2 = parseNumberInput(partX);
         const y2 = parseNumberInput(wholeY);
         let res2;
         if (y2 === 0) {
-          res2 = (x2 === 0) ? 0 : NaN;   // 0/0 → 0 ; x/0 → Infinity/NaN? better show "∞" or "—"
+          res2 = (x2 === 0) ? 0 : NaN;
         } else {
           res2 = (x2 / y2) * 100;
         }
-        // format with % symbol
         if (y2 === 0) {
           if (x2 === 0) {
             result2.textContent = '0%';
           } else {
-            // division by zero: display as "∞" or "—"
             result2.textContent = (x2 > 0) ? '∞' : '-∞';
           }
         } else {
-          // round to max 6 decimals, trim
           result2.textContent = formatNumber(res2, 6) + '%';
         }
 
-        // ---------- 3. Percentage increase/decrease ----------
+        // 3. Percentage increase/decrease
         const from = parseNumberInput(fromVal);
         const to = parseNumberInput(toVal);
         let res3;
         if (from === 0) {
-          // if from = 0, percent change is undefined (or infinity if to != 0)
-          if (to === 0) res3 = 0; // 0 to 0 → 0% change
-          else res3 = NaN; // will be handled
+          if (to === 0) res3 = 0;
+          else res3 = NaN;
         } else {
           res3 = ((to - from) / from) * 100;
         }
@@ -417,9 +695,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             result3.textContent = (to > 0) ? '∞' : '-∞';
           }
         } else {
-          // format with sign, one decimal or up to 6? better show 1 decimal for readability
-          const formatted = formatNumber(res3, 2);  // 2 decimal places max
-          // add plus sign for positive if > 0
+          const formatted = formatNumber(res3, 2);
           const num = parseFloat(formatted);
           if (num > 0) {
             result3.textContent = '+' + formatted + '%';
@@ -431,21 +707,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       }
 
-      // ----- helper to format numbers: round to maxDecimals, strip trailing zeros, handle negative zero -----
+      // ----- helper to format numbers -----
       function formatNumber(value, maxDecimals = 6) {
         if (!isFinite(value)) {
           if (value === Infinity) return '∞';
           if (value === -Infinity) return '-∞';
           return '—';
         }
-        // avoid negative zero
         if (Object.is(value, -0)) value = 0;
 
-        // round to maxDecimals
         const rounded = Number(value.toFixed(maxDecimals));
-        // convert to string and remove trailing zeros
         let str = rounded.toString();
-        // if it contains decimal point, remove trailing zeros and possibly the dot
         if (str.includes('.')) {
           str = str.replace(/\.?0+$/, '');
         }
@@ -456,18 +728,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const allInputs = [percX, numY, partX, wholeY, fromVal, toVal];
       allInputs.forEach(input => {
         input.addEventListener('input', updateAll);
-        // optional: also update on change (e.g., after spinner)
         input.addEventListener('change', updateAll);
       });
 
-      // call once to initialize results based on default values
       updateAll();
 
-      // small extra: prevent wheel changing values on focused number inputs (nice UX)
+      // prevent wheel changing values on focused number inputs
       allInputs.forEach(input => {
         input.addEventListener('wheel', (e) => {
           if (document.activeElement === input) {
-            e.preventDefault(); // prevent accidental scroll changes
+            e.preventDefault();
           }
         }, { passive: false });
       });

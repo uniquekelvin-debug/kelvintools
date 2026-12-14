@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Resume Builder SG · Cloudflare Pages</title>
+  <title>AI Resume Builder SG · Kelvintools</title>
+  <meta name="description" content="Free AI Resume Builder for Singapore. Create a professional, ATS-friendly resume instantly. Made by Kelvin Lim, Singapore.">
+  <meta name="keywords" content="AI resume builder Singapore, free resume maker, ATS resume, Singapore job resume, Kelvintools">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/ai-resume-builder/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Resume Builder SG · Kelvintools">
+  <meta property="og:description" content="Free AI Resume Builder for Singapore. Create a professional, ATS-friendly resume instantly.">
+  <meta property="og:url" content="https://kelvintools.app/ai-resume-builder/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:locale" content="en_SG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Resume Builder SG · Kelvintools">
+  <meta name="twitter:description" content="Free AI Resume Builder for Singapore. Create a professional, ATS-friendly resume instantly.">
+
+  <!-- Geo tags (GEO) -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <!-- Font Awesome for icons (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <!-- Google Fonts: Inter -->
@@ -21,9 +52,40 @@
     body {
       background: #f3f6fc;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      flex-direction: column;
       min-height: 100vh;
+    }
+
+    .site-header {
+      background: #0b1e3a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-header a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-header a:hover {
+      opacity: 0.9;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
       padding: 2rem 1rem;
     }
 
@@ -407,6 +469,134 @@
       padding-top: 1rem;
     }
 
+    /* Related tools section */
+    .related-tools {
+      max-width: 1300px;
+      width: 100%;
+      margin: 2rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .related-tools h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0b1e3a;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .related-tools h2 i {
+      color: #3b6eff;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 12px -4px rgba(0,0,0,0.08);
+      border: 1px solid #e9eef4;
+      text-decoration: none;
+      color: #0b1e3a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,0.12);
+      border-color: #cddcff;
+    }
+
+    .tool-card i {
+      color: #3b6eff;
+      font-size: 1.1rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Site footer */
+    .site-footer {
+      background: #0b1e3a;
+      color: white;
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-contact {
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .footer-contact a {
+      color: #6c8cff;
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1300px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.8rem;
+      opacity: 0.7;
+      text-align: center;
+    }
+
     /* Toast notification */
     .toast {
       position: fixed;
@@ -445,6 +635,9 @@
       .header {
         padding: 1.25rem 1.5rem;
       }
+      .footer-inner {
+        flex-direction: column;
+      }
     }
 
     @media (max-width: 480px) {
@@ -458,133 +651,237 @@
         padding: 0.75rem 1rem;
         font-size: 0.85rem;
       }
+      .site-header {
+        padding: 0.75rem 1rem;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="builder-container">
-    <!-- Header -->
-    <div class="header">
-      <div class="logo-area">
-        <div class="logo-icon">
-          <i class="fas fa-file-alt"></i>
+  <!-- Site Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">
+      <i class="fas fa-tools"></i> Kelvintools
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="builder-container">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="logo-text">
+            <h1>AI Resume Builder <span class="ai-badge"><i class="fas fa-bolt"></i> AI</span></h1>
+            <span>Singapore edition · Smart & professional</span>
+          </div>
         </div>
-        <div class="logo-text">
-          <h1>AI Resume Builder <span class="ai-badge"><i class="fas fa-bolt"></i> AI</span></h1>
-          <span>Singapore edition · Smart & professional</span>
+        <div class="cloudflare-note">
+          <i class="fab fa-cloudflare"></i> Cloudflare Pages ready
         </div>
       </div>
-      <div class="cloudflare-note">
-        <i class="fab fa-cloudflare"></i> Cloudflare Pages ready
-      </div>
-    </div>
 
-    <!-- Main Panel -->
-    <div class="main-panel">
-      <!-- Editor Section -->
-      <div class="editor-section">
-        <div class="section-title">
-          <i class="fas fa-pen"></i> Edit your details
-        </div>
-
-        <div class="form-group">
-          <label>Full name (as per NRIC / Passport)</label>
-          <input type="text" id="fullName" placeholder="e.g., Tan Wei Ming" value="Tan Wei Ming">
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Job title</label>
-            <input type="text" id="jobTitle" placeholder="e.g., Product Manager" value="Senior Product Manager">
+      <!-- Main Panel -->
+      <div class="main-panel">
+        <!-- Editor Section -->
+        <div class="editor-section">
+          <div class="section-title">
+            <i class="fas fa-pen"></i> Edit your details
           </div>
+
           <div class="form-group">
-            <label>Email</label>
-            <input type="email" id="email" placeholder="weiming.tan@example.sg" value="weiming.tan@example.sg">
+            <label>Full name (as per NRIC / Passport)</label>
+            <input type="text" id="fullName" placeholder="e.g., Tan Wei Ming" value="Tan Wei Ming">
           </div>
-        </div>
 
-        <div class="form-row">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Job title</label>
+              <input type="text" id="jobTitle" placeholder="e.g., Product Manager" value="Senior Product Manager">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="weiming.tan@example.sg" value="weiming.tan@example.sg">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone (SG)</label>
+              <input type="text" id="phone" placeholder="+65 9123 4567" value="+65 9123 4567">
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="location" placeholder="Singapore" value="Singapore">
+            </div>
+          </div>
+
           <div class="form-group">
-            <label>Phone (SG)</label>
-            <input type="text" id="phone" placeholder="+65 9123 4567" value="+65 9123 4567">
+            <label>Professional summary</label>
+            <textarea id="summary" placeholder="Briefly describe your experience and goals...">Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors. Proven track record of launching successful digital products and leading cross-functional teams to deliver user-centric solutions that drive business growth.</textarea>
+            <button class="ai-enhance-btn" id="aiSummaryBtn"><i class="fas fa-magic"></i> AI enhance summary</button>
           </div>
+
           <div class="form-group">
-            <label>Location</label>
-            <input type="text" id="location" placeholder="Singapore" value="Singapore">
+            <label>Skills (comma separated)</label>
+            <textarea id="skills" placeholder="Product Strategy, Agile, Data Analytics, Stakeholder Management">Product Strategy, Agile, Data Analytics, Stakeholder Management, UI/UX, SQL, Jira, Confluence</textarea>
+            <button class="ai-enhance-btn" id="aiSkillsBtn"><i class="fas fa-magic"></i> AI suggest skills</button>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label>Professional summary</label>
-          <textarea id="summary" placeholder="Briefly describe your experience and goals...">Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors. Proven track record of launching successful digital products and leading cross-functional teams to deliver user-centric solutions that drive business growth.</textarea>
-          <button class="ai-enhance-btn" id="aiSummaryBtn"><i class="fas fa-magic"></i> AI enhance summary</button>
-        </div>
-
-        <div class="form-group">
-          <label>Skills (comma separated)</label>
-          <textarea id="skills" placeholder="Product Strategy, Agile, Data Analytics, Stakeholder Management">Product Strategy, Agile, Data Analytics, Stakeholder Management, UI/UX, SQL, Jira, Confluence</textarea>
-          <button class="ai-enhance-btn" id="aiSkillsBtn"><i class="fas fa-magic"></i> AI suggest skills</button>
-        </div>
-
-        <div class="form-group">
-          <label>Experience highlights</label>
-          <textarea id="experience" placeholder="Key achievements and roles...">• Lead Product Manager at FinTech SG (2021–Present): Launched mobile payments feature adopted by 200K+ users, increasing transaction volume by 45%.
+          <div class="form-group">
+            <label>Experience highlights</label>
+            <textarea id="experience" placeholder="Key achievements and roles...">• Lead Product Manager at FinTech SG (2021–Present): Launched mobile payments feature adopted by 200K+ users, increasing transaction volume by 45%.
 • Product Manager at E-Commerce Asia (2018–2021): Spearheaded regional expansion into Malaysia and Indonesia, driving 30% revenue growth.</textarea>
-          <button class="ai-enhance-btn" id="aiExperienceBtn"><i class="fas fa-magic"></i> AI enhance experience</button>
-        </div>
-
-        <div class="action-buttons">
-          <button class="btn btn-primary" id="generateBtn"><i class="fas fa-robot"></i> AI generate resume</button>
-          <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
-        </div>
-      </div>
-
-      <!-- Preview Section -->
-      <div class="preview-section">
-        <div class="preview-header">
-          <h2><i class="fas fa-eye"></i> Live preview</h2>
-          <button class="btn btn-download" id="downloadBtn"><i class="fas fa-download"></i> Download PDF</button>
-        </div>
-
-        <div class="resume-card" id="resumePreview">
-          <!-- Dynamic content will be rendered here -->
-          <div class="resume-name" id="previewName">Tan Wei Ming</div>
-          <div class="resume-title" id="previewTitle">Senior Product Manager</div>
-          <div class="resume-contact" id="previewContact">
-            <span><i class="fas fa-envelope"></i> weiming.tan@example.sg</span>
-            <span><i class="fas fa-phone"></i> +65 9123 4567</span>
-            <span><i class="fas fa-map-pin"></i> Singapore</span>
+            <button class="ai-enhance-btn" id="aiExperienceBtn"><i class="fas fa-magic"></i> AI enhance experience</button>
           </div>
-          <div class="resume-summary" id="previewSummary">
-            Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors...
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="generateBtn"><i class="fas fa-robot"></i> AI generate resume</button>
+            <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
           </div>
-          <div class="resume-section">
-            <div class="resume-section-title">Skills</div>
-            <div class="resume-skills" id="previewSkills">
-              <span class="skill-tag">Product Strategy</span>
-              <span class="skill-tag">Agile</span>
-              <span class="skill-tag">Data Analytics</span>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+          <div class="preview-header">
+            <h2><i class="fas fa-eye"></i> Live preview</h2>
+            <button class="btn btn-download" id="downloadBtn"><i class="fas fa-download"></i> Download PDF</button>
+          </div>
+
+          <div class="resume-card" id="resumePreview">
+            <div class="resume-name" id="previewName">Tan Wei Ming</div>
+            <div class="resume-title" id="previewTitle">Senior Product Manager</div>
+            <div class="resume-contact" id="previewContact">
+              <span><i class="fas fa-envelope"></i> weiming.tan@example.sg</span>
+              <span><i class="fas fa-phone"></i> +65 9123 4567</span>
+              <span><i class="fas fa-map-pin"></i> Singapore</span>
+            </div>
+            <div class="resume-summary" id="previewSummary">
+              Results-driven product manager with 8+ years of experience in Singapore's fintech and e-commerce sectors...
+            </div>
+            <div class="resume-section">
+              <div class="resume-section-title">Skills</div>
+              <div class="resume-skills" id="previewSkills">
+                <span class="skill-tag">Product Strategy</span>
+                <span class="skill-tag">Agile</span>
+                <span class="skill-tag">Data Analytics</span>
+              </div>
+            </div>
+            <div class="resume-section">
+              <div class="resume-section-title">Experience</div>
+              <div id="previewExperience" style="font-size: 0.9rem; line-height: 1.6; color: #2b3b55; white-space: pre-wrap;">
+                • Lead Product Manager at FinTech SG (2021–Present)...
+              </div>
             </div>
           </div>
-          <div class="resume-section">
-            <div class="resume-section-title">Experience</div>
-            <div id="previewExperience" style="font-size: 0.9rem; line-height: 1.6; color: #2b3b55; white-space: pre-wrap;">
-              • Lead Product Manager at FinTech SG (2021–Present)...
-            </div>
+          <div class="footer-note">
+            <i class="fas fa-cloud"></i> Ready for Cloudflare Pages — just save as index.html
           </div>
-        </div>
-        <div class="footer-note">
-          <i class="fas fa-cloud"></i> Ready for Cloudflare Pages — just save as index.html
         </div>
       </div>
     </div>
-  </div>
+
+    <!-- Related Tools -->
+    <section class="related-tools" aria-label="Related tools">
+      <h2><i class="fas fa-link"></i> Related tools you may like</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="https://kelvintools.app/ai-cover-letter/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-envelope-open-text"></i> AI Cover Letter Writer
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/ai-email-writer/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-paper-plane"></i> AI Email Writer
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/pdf-to-word-converter/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-word"></i> PDF to Word Converter
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/word-to-pdf/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-pdf"></i> Word to PDF Converter
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/invoice-generator/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-file-invoice"></i> Invoice Generator
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/ai-social-media-caption/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-hashtag"></i> AI Social Media Caption
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/passport-photo-maker/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-id-card"></i> Passport Photo Maker
+        </a>
+        <a class="tool-card" href="https://kelvintools.app/word-count/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-calculator"></i> Word Counter
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>Kelvintools</h3>
+        <p>Free online tools for everyday productivity.<br>Made by Kelvin Lim, Singapore.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+        <a href="https://kelvintools.app/terms/">Terms of Service</a>
+      </div>
+      <div class="footer-contact">
+        <p>Contact us:</p>
+        <p><a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></p>
+        <p>Made by Kelvin Lim, Singapore</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="currentYear"></span> Kelvintools. All rights reserved.
+    </div>
+  </footer>
 
   <!-- Toast -->
   <div class="toast" id="toast">✨ AI magic applied!</div>
 
+  <!-- Structured Data (JSON-LD) for AEO/SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Resume Builder SG",
+    "url": "https://kelvintools.app/ai-resume-builder/",
+    "description": "Free AI Resume Builder for Singapore. Create a professional, ATS-friendly resume instantly.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
   <script>
     (function() {
+      // Set current year in footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
       // DOM elements
       const fullNameInput = document.getElementById('fullName');
       const jobTitleInput = document.getElementById('jobTitle');
@@ -621,15 +918,12 @@
 
       // Update preview from inputs
       function updatePreview() {
-        // Name
         const name = fullNameInput.value.trim() || 'Your Name';
         previewName.textContent = name;
 
-        // Title
         const title = jobTitleInput.value.trim() || 'Professional Title';
         previewTitle.textContent = title;
 
-        // Contact
         const email = emailInput.value.trim();
         const phone = phoneInput.value.trim();
         const location = locationInput.value.trim();
@@ -640,13 +934,11 @@
         if (!contactHTML) contactHTML = '<span class="empty-placeholder"><i class="fas fa-info-circle"></i> Add contact info</span>';
         previewContact.innerHTML = contactHTML;
 
-        // Summary
         const summary = summaryInput.value.trim();
         previewSummary.textContent = summary || 'Your professional summary will appear here.';
         if (!summary) previewSummary.classList.add('empty-placeholder');
         else previewSummary.classList.remove('empty-placeholder');
 
-        // Skills
         const skillsRaw = skillsInput.value.trim();
         const skillsArray = skillsRaw.split(',').map(s => s.trim()).filter(s => s.length > 0);
         if (skillsArray.length > 0) {
@@ -655,14 +947,12 @@
           previewSkills.innerHTML = '<span class="empty-placeholder">No skills added yet.</span>';
         }
 
-        // Experience
         const experience = experienceInput.value.trim();
         previewExperience.textContent = experience || 'Your experience details will appear here.';
         if (!experience) previewExperience.classList.add('empty-placeholder');
         else previewExperience.classList.remove('empty-placeholder');
       }
 
-      // Simple escape for HTML (prevent XSS)
       function escapeHTML(str) {
         return str.replace(/[&<>"]/g, function(m) {
           if (m === '&') return '&amp;';
@@ -673,20 +963,17 @@
         });
       }
 
-      // AI magic simulation - summary (Singapore context)
       function enhanceSummary() {
         const current = summaryInput.value.trim();
         if (!current) {
           summaryInput.value = "Adaptable and results-oriented professional with extensive experience in Singapore's dynamic business environment. Skilled in cross-functional leadership, strategic planning, and driving digital transformation. Committed to delivering excellence and innovation in a fast-paced Asian market.";
         } else {
-          // Add some "AI" flair with Singapore context
           summaryInput.value = current + " Adept at navigating Singapore's multicultural business landscape, with a proven ability to build strong stakeholder relationships and drive measurable outcomes.";
         }
         updatePreview();
         showToast('✨ Summary enhanced for SG market');
       }
 
-      // AI magic - skills (Singapore relevant)
       function enhanceSkills() {
         const current = skillsInput.value.trim();
         const extraSkills = ['Cross-cultural Communication', 'Regional Market Knowledge (SEA)', 'Digital Transformation', 'Stakeholder Management', 'Data-driven Decision Making'];
@@ -705,7 +992,6 @@
         showToast('✨ Skills enhanced for Singapore roles');
       }
 
-      // AI magic - experience (Singapore context)
       function enhanceExperience() {
         const current = experienceInput.value.trim();
         if (!current) {
@@ -717,7 +1003,6 @@
         showToast('✨ Experience enhanced with SG context');
       }
 
-      // Reset all fields to Singapore defaults
       function resetToDefaults() {
         fullNameInput.value = 'Tan Wei Ming';
         jobTitleInput.value = 'Senior Product Manager';
@@ -731,23 +1016,19 @@
         showToast('↻ Reset to Singapore sample data');
       }
 
-      // Generate resume (simulate AI generation - populate with polished Singapore-context content)
       function generateAIResume() {
-        // Use current inputs, but if some are empty, fill with AI-generated placeholders
         if (!fullNameInput.value.trim()) fullNameInput.value = 'Lim Jia Hui';
         if (!jobTitleInput.value.trim()) jobTitleInput.value = 'Senior Software Engineer';
         if (!emailInput.value.trim()) emailInput.value = 'jiahui.lim@example.sg';
         if (!phoneInput.value.trim()) phoneInput.value = '+65 9876 5432';
         if (!locationInput.value.trim()) locationInput.value = 'Singapore';
 
-        // Enhance summary with AI style (Singapore context)
         if (!summaryInput.value.trim() || summaryInput.value.length < 30) {
           summaryInput.value = "Innovative software engineer with 7+ years of experience building scalable web applications in Singapore's tech ecosystem. Expert in JavaScript, React, and cloud architecture. Proven ability to lead projects from concept to deployment, consistently delivering high-quality solutions that exceed expectations in a fast-paced environment.";
         } else {
           summaryInput.value = summaryInput.value.trim() + ' Known for strong problem-solving skills and a collaborative approach, with experience working in Singapore\'s diverse and dynamic tech landscape.';
         }
 
-        // Enhance skills
         const skills = skillsInput.value.trim();
         if (!skills) {
           skillsInput.value = 'JavaScript, TypeScript, React, Node.js, Python, AWS, Docker, Kubernetes, GraphQL, Agile';
@@ -758,7 +1039,6 @@
           if (toAdd.length) skillsInput.value = skills + ', ' + toAdd.join(', ');
         }
 
-        // Enhance experience
         const exp = experienceInput.value.trim();
         if (!exp) {
           experienceInput.value = '• Senior Software Engineer at CloudScale SG (2021–Present): Led migration to microservices architecture, improving system reliability by 40%.\n• Software Engineer at DataFlow Asia (2018–2021): Developed RESTful APIs serving 1M+ requests daily across Southeast Asia.';
@@ -772,7 +1052,6 @@
         showToast('🤖 AI resume generated (Singapore context)');
       }
 
-      // Download resume as PDF (actually uses browser print for PDF)
       function downloadPDF() {
         const originalTitle = document.title;
         document.title = `${fullNameInput.value.trim() || 'resume'}_resume`;
@@ -804,7 +1083,8 @@
               box-shadow: none;
               border: none;
             }
-            .preview-header, .header, .editor-section, .footer-note, .action-buttons, .toast {
+            .preview-header, .header, .editor-section, .footer-note, .action-buttons, .toast,
+            .site-header, .site-footer, .related-tools {
               display: none !important;
             }
             .preview-section {
@@ -815,6 +1095,9 @@
               box-shadow: none;
               border-radius: 0;
               background: white;
+            }
+            .main-content {
+              padding: 0;
             }
           }
         `;
@@ -831,7 +1114,6 @@
         showToast('📄 Download ready (print to PDF)');
       }
 
-      // Attach event listeners
       function attachListeners() {
         const inputs = [fullNameInput, jobTitleInput, emailInput, phoneInput, locationInput, summaryInput, skillsInput, experienceInput];
         inputs.forEach(input => {
@@ -847,7 +1129,6 @@
         aiExperienceBtn.addEventListener('click', enhanceExperience);
       }
 
-      // Initial render
       updatePreview();
       attachListeners();
     })();

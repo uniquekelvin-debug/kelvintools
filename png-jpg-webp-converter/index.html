@@ -1,17 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
+<!-- Google Tag Manager (replaced with GTM-N49NS3L8) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
+})(window,document,'script','dataLayer','GTM-N49NS3L8');</script>
 <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PNG ↔ JPG ↔ WebP · converter</title>
+
+  <!-- SEO / GEO / AEO -->
+  <title>PNG ↔ JPG ↔ WebP Converter — Free, Private, Browser‑Based | Kelvintools</title>
+  <meta name="description" content="Convert PNG, JPG and WebP images instantly in your browser. No uploads, no sign‑up. 100% private, free online image converter by Kelvintools.">
+  <meta name="keywords" content="PNG to JPG, JPG to PNG, WebP converter, image converter, free online converter, browser image converter, Kelvintools">
+  <meta name="author" content="Kelvin Lim, Singapore">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kelvintools.app/png-jpg-webp-converter/">
+
+  <!-- Open Graph / social -->
+  <meta property="og:title" content="PNG ↔ JPG ↔ WebP Converter — Free & Private | Kelvintools">
+  <meta property="og:description" content="Convert images instantly in your browser. No uploads, no sign‑up. 100% private. Built by Kelvin Lim, Singapore.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/png-jpg-webp-converter/">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PNG ↔ JPG ↔ WebP Converter — Free & Private | Kelvintools">
+  <meta name="twitter:description" content="Convert images instantly in your browser. No uploads, no sign‑up. 100% private.">
+
+  <!-- Structured data for AEO / rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PNG ↔ JPG ↔ WebP Converter",
+    "url": "https://kelvintools.app/png-jpg-webp-converter/",
+    "description": "Free browser-based image converter for PNG, JPG and WebP. No uploads, 100% private.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
   <style>
     * {
       margin: 0;
@@ -26,8 +75,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      justify-content: flex-start;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* header */
+    .site-header {
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 1.2rem;
+    }
+
+    .site-header a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1e3a5f;
+      text-decoration: none;
+      background: rgba(255,255,255,0.6);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 4px 10px -6px rgba(0,0,0,0.1);
+      transition: background 0.2s ease;
+    }
+
+    .site-header a:hover {
+      background: rgba(255,255,255,0.95);
+    }
+
+    .site-header a span {
+      font-size: 1.3rem;
     }
 
     .card {
@@ -321,11 +401,119 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       to { transform: rotate(360deg); }
     }
 
-    .footer-note {
-      margin-top: 2rem;
-      text-align: center;
-      font-size: 0.75rem;
-      color: #8ea2b8;
+    /* related tools */
+    .related-tools {
+      max-width: 860px;
+      width: 100%;
+      margin-top: 2.5rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.12);
+    }
+
+    .related-tools h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e2b3c;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .tools-grid a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      color: #24405e;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(220, 232, 245, 0.9);
+      transition: all 0.15s ease;
+    }
+
+    .tools-grid a:hover {
+      background: #ffffff;
+      border-color: #9db9d8;
+      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+    }
+
+    .tools-grid a .arrow {
+      margin-left: auto;
+      opacity: 0.5;
+      font-size: 0.8rem;
+    }
+
+    /* footer */
+    .site-footer {
+      max-width: 860px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.8rem;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.1);
+      font-size: 0.85rem;
+      color: #4a5e73;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: #2c4c6e;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: #2c4c6e;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+      align-items: center;
+      color: #5c7490;
+      font-size: 0.8rem;
+    }
+
+    .footer-meta a {
+      color: #2c4c6e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-meta .sep {
+      opacity: 0.4;
     }
 
     /* responsive */
@@ -337,17 +525,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .convert-btn { width: 100%; }
       .result-section { flex-direction: column; align-items: stretch; }
       .download-btn { justify-content: center; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .related-tools { padding: 1.4rem 1.2rem 1.2rem; }
+      .site-footer { padding: 1.2rem 1.2rem; }
     }
   </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N49NS3L8"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" aria-label="Kelvintools homepage">
+      <span>🧰</span> Kelvintools
+    </a>
+  </header>
 
-  <div class="card">
+  <!-- Main card -->
+  <main class="card">
     <h1>
       🔄 PNG <span>↔</span> JPG <span>↔</span> WebP
     </h1>
@@ -392,11 +590,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- error -->
     <div id="errorMsg" class="error-msg hidden"></div>
-  </div>
+  </main>
 
-  <div class="footer-note">
-    PNG ↔ JPG ↔ WebP · all processing happens locally in your browser
-  </div>
+  <!-- Related tools -->
+  <section class="related-tools" aria-label="Related tools">
+    <h2>🔧 You might also like</h2>
+    <div class="tools-grid">
+      <a href="https://kelvintools.app/heic-to-jpg/">HEIC to JPG Converter <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/pdf-to-jpg/">PDF to JPG Converter <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/jpg-to-pdf/">JPG to PDF Converter <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/image-compressor/">Image Compressor <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/image-resize/">Image Resizer <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/background-remover/">Background Remover <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/pdf-merge/">PDF Merger <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/qr-code-generator/">QR Code Generator <span class="arrow">↗</span></a>
+      <a href="https://kelvintools.app/word-count/">Word Counter <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </div>
+    <div class="footer-meta">
+      <span>📧 <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
+      <span class="sep">·</span>
+      <span>Made by Kelvin Lim, Singapore</span>
+    </div>
+  </footer>
 
   <script>
     (function() {
@@ -633,8 +857,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           convertedSize.textContent = `${formatFileSize(blob.size)} · ${extension.toUpperCase()}`;
           resultSection.classList.remove('hidden');
           downloadBtn.disabled = false;
-
-          // Enable download button (already enabled)
         }, mimeType, quality);
       });
 
@@ -648,7 +870,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         // build download filename
         let baseName = 'image';
         if (currentFile && currentFile.name) {
-          // remove extension from original name
           baseName = currentFile.name.replace(/\.[^.]+$/, '');
         }
         const downloadName = `${baseName}_converted.${lastConvertedExtension}`;
@@ -665,8 +886,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
-      // ----- preload / initial state: no panel visible until file loaded -----
-      // hide result & conversion panel initially
+      // ----- initial state -----
       conversionPanel.classList.add('hidden');
       resultSection.classList.add('hidden');
       downloadBtn.disabled = true;
@@ -676,7 +896,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       document.querySelector('.format-btn[data-format="png"]').classList.add('active');
       selectedFormat = 'png';
 
-      // optional: handle drag&drop on entire page to prevent default
+      // prevent default drag&drop on entire page
       window.addEventListener('dragover', (e) => e.preventDefault());
       window.addEventListener('drop', (e) => e.preventDefault());
 

@@ -1,17 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PQQF4HHK');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager / Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tally Numbers by Column (with Preview)</title>
+  <title>Tally Numbers by Column (Excel, CSV & Image OCR) — Kelvintools</title>
+  <meta name="description" content="Free browser-based tool to tally, sum, and calculate column statistics (count, sum, average, min, max) from Excel (.xlsx, .xls), CSV files, or images using local OCR. 100% private—files never leave your device." />
+  <meta name="keywords" content="tally numbers by column, sum columns in image, excel column sum calculator, csv column statistics, OCR number counter, Kelvintools" />
+  <meta name="author" content="Kelvin Lim" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://kelvintools.app/webpage-tally-numbers/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kelvintools" />
+  <meta property="og:title" content="Tally Numbers by Column — Kelvintools" />
+  <meta property="og:description" content="Upload an Excel file, CSV, or screenshot/image to automatically detect columns and calculate sums, averages, min, and max right in your browser." />
+  <meta property="og:url" content="https://kelvintools.app/webpage-tally-numbers/" />
+  <meta property="og:locale" content="en_SG" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tally Numbers by Column — Kelvintools" />
+  <meta name="twitter:description" content="Instantly tally numbers by column from spreadsheets (.xlsx, .xls, .csv) or images (.jpg, .png) with side-by-side visual preview." />
+
+  <!-- Structured Data for SEO, GEO & AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kelvintools.app/webpage-tally-numbers/#app",
+        "name": "Tally Numbers by Column",
+        "url": "https://kelvintools.app/webpage-tally-numbers/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "SGD"
+        },
+        "description": "Free client-side web utility that extracts and tallies numbers by column from Excel (.xlsx, .xls), CSV files, and images (.jpg, .jpeg, .png) using OCR, displaying count, sum, average, minimum, and maximum values with an interactive visual preview.",
+        "featureList": [
+          "Tally numbers by column from XLSX, XLS, and CSV spreadsheets",
+          "Extract and cluster numbers into vertical columns from JPG and PNG images via OCR",
+          "Compute Count, Sum, Average, Minimum, Maximum, and Grand Total",
+          "Interactive column highlighting on both spreadsheet tables and image bounding boxes",
+          "100% client-side processing in the browser for complete data privacy"
+        ],
+        "creator": {
+          "@type": "Person",
+          "name": "Kelvin Lim",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "SG",
+            "addressLocality": "Singapore"
+          }
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Kelvintools",
+          "url": "https://kelvintools.app/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Kelvintools",
+            "item": "https://kelvintools.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tally Numbers by Column",
+            "item": "https://kelvintools.app/webpage-tally-numbers/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I tally numbers by column from an image or screenshot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload or drag and drop a .jpg, .jpeg, or .png image into the Tally Numbers by Column tool. Built-in browser OCR recognizes numeric values, groups them into vertical columns by horizontal coordinates, and calculates the count, sum, average, min, and max for each detected column."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats are supported for column tallying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool supports spreadsheet formats (.xlsx, .xls, .csv) with multi-sheet tab switching as well as image formats (.jpg, .jpeg, .png) using client-side optical character recognition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded spreadsheets and images sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All spreadsheet parsing and OCR processing happen locally inside your web browser. Your files never leave your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
@@ -20,11 +130,51 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: #f0f2f5; color: #1e1e1e;
       display: flex; flex-direction: column; align-items: center;
-      min-height: 100vh; padding: 2rem 1rem;
+      min-height: 100vh; padding: 0 1rem 2rem;
     }
+
+    /* Site Header */
+    .site-header {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 0;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .brand-link {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0b1b33;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .brand-link:hover { color: #2563eb; }
+    .brand-badge {
+      background: #0b1b33;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .header-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #475569;
+      text-decoration: none;
+    }
+    .header-nav a:hover { color: #0b1b33; text-decoration: underline; }
+
     .container { max-width: 1200px; width: 100%; }
-    h1 { font-size: 2rem; font-weight: 700; color: #0b1b33; letter-spacing: -0.02em; margin-bottom: 0.15rem; }
-    .subtitle { color: #5b6b7c; font-size: 1rem; margin-bottom: 2rem; }
+    h1 { font-size: 2rem; font-weight: 700; color: #0b1b33; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+    .subtitle { color: #5b6b7c; font-size: 1rem; margin-bottom: 1.75rem; }
     .card {
       background: #fff; border-radius: 18px; padding: 1.8rem;
       box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 1.5rem;
@@ -126,7 +276,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       cursor: pointer; margin-top: 1.25rem; transition: background 0.15s;
     }
     .btn-reset:hover { background: #f1f5f9; }
-    .footer-note { font-size: 0.8rem; color: #94a3b8; text-align: center; margin-top: 2rem; }
     .tab-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .tab-btn {
       background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569;
@@ -136,26 +285,155 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.8rem; color: #475569; }
     .legend-item { display: flex; align-items: center; gap: 0.3rem; }
     .empty-note { color: #94a3b8; font-size: 0.85rem; margin-top: 0.75rem; }
+
+    /* GEO / AEO Info & FAQ Section */
+    .info-section {
+      background: #fff; border-radius: 18px; padding: 1.8rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04); margin-bottom: 1.5rem;
+      border: 1px solid #e9ecf0;
+    }
+    .info-section h2 {
+      font-size: 1.25rem; font-weight: 700; color: #0b1b33; margin-bottom: 0.85rem;
+    }
+    .info-section p {
+      color: #475569; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .faq-item h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+    .faq-item p {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 0;
+      line-height: 1.55;
+    }
+
+    /* Related Tools */
+    .related-section {
+      background: #fff; border-radius: 18px; padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04); margin-bottom: 1.5rem;
+      border: 1px solid #e9ecf0;
+    }
+    .related-section h2 {
+      font-size: 1.15rem; font-weight: 700; color: #0b1b33; margin-bottom: 0.35rem;
+    }
+    .related-desc {
+      font-size: 0.88rem; color: #64748b; margin-bottom: 1.1rem;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+    .related-card {
+      display: block;
+      text-decoration: none;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      transition: all 0.18s ease;
+    }
+    .related-card:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .related-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .related-card-sub {
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+    .privacy-note {
+      color: #64748b;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .footer-links a {
+      color: #475569;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: #0b1b33;
+      text-decoration: underline;
+    }
+    .footer-credit {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+    .footer-credit a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .footer-credit a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQQF4HHK"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="brand-link" aria-label="Kelvintools Homepage">
+      <span class="brand-badge">KT</span>
+      <span>Kelvintools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <a href="https://kelvintools.app/">All Free Tools &rarr;</a>
+    </nav>
+  </header>
 
-  <div class="container">
+  <main class="container">
     <h1>Tally Numbers by Column</h1>
-    <p class="subtitle">Upload an Excel file or image — preview the source, see column tallies side by side.</p>
+    <p class="subtitle">Upload an Excel file, CSV, or image — preview the source and calculate column sums, averages, min, and max side by side.</p>
 
-    <div class="card">
-      <div class="dropzone" id="dropzone">
+    <section class="card" aria-label="Column Tally Tool">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload spreadsheet or image file">
         <p class="main-hint">📁 Click to upload or drag &amp; drop</p>
         <p class="file-hint">Supports .xlsx, .xls, .csv, .jpg, .jpeg, .png</p>
         <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.jpg,.jpeg,.png" />
       </div>
 
-      <div class="status-area">
+      <div class="status-area" aria-live="polite">
         <div id="status" class="status"></div>
         <div id="progress" class="progress"></div>
       </div>
@@ -200,10 +478,71 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <button class="btn-reset" id="resetBtn">Clear results</button>
       </div>
-    </div>
+    </section>
 
-    <p class="footer-note">All processing happens in your browser — files never leave your device.</p>
-  </div>
+    <section class="info-section" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading">How Tally Numbers by Column Works</h2>
+      <p>
+        <strong>Tally Numbers by Column</strong> is a fast, browser-based utility built for accountants, analysts, students, and everyday spreadsheet users. Whether you drop in a multi-sheet Excel workbook (<code>.xlsx</code>, <code>.xls</code>), a CSV file, or a screenshot/photo of a table (<code>.jpg</code>, <code>.png</code>), the tool automatically separates values into vertical columns and computes each column's <strong>Count, Sum, Average, Minimum, and Maximum</strong>.
+      </p>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>How does image column tallying work?</h3>
+          <p>Using local Tesseract OCR in your browser, the tool detects numeric tokens along with their bounding-box coordinates and clusters aligned numbers into columns automatically.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I inspect multi-sheet Excel files?</h3>
+          <p>Yes. Every worksheet tab appears automatically above the preview so you can switch sheets and review both individual sheet totals and the combined grand total.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is my financial or table data private?</h3>
+          <p>100% private. All spreadsheet parsing and OCR recognition run directly in your browser—your files are never uploaded to any external server.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="related-section" aria-labelledby="related-tools-heading">
+      <h2 id="related-tools-heading">Related Spreadsheet, OCR &amp; Math Tools</h2>
+      <p class="related-desc">Explore more free browser tools on Kelvintools for data analysis, OCR extraction, and quick calculations:</p>
+      <div class="related-grid">
+        <a class="related-card" href="https://kelvintools.app/sheet-sense/">
+          <div class="related-card-title">SheetSense</div>
+          <div class="related-card-sub">Analyze, explore, and summarize spreadsheet data right in your browser.</div>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/pdf-to-excel/">
+          <div class="related-card-title">PDF to Excel Converter</div>
+          <div class="related-card-sub">Extract tables and numeric columns from PDF files into Excel spreadsheets.</div>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/pdf-to-text-ocr/">
+          <div class="related-card-title">PDF to Text (OCR)</div>
+          <div class="related-card-sub">Convert scanned PDFs and documents into searchable, copyable text.</div>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/photo-analyzer/">
+          <div class="related-card-title">Photo Analyzer</div>
+          <div class="related-card-sub">Inspect images and extract visual insights or details quickly.</div>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/percentage-calculator/">
+          <div class="related-card-title">Percentage Calculator</div>
+          <div class="related-card-sub">Compute percentage increases, decreases, and ratios instantly.</div>
+        </a>
+        <a class="related-card" href="https://kelvintools.app/gst-calculator/">
+          <div class="related-card-title">GST Calculator</div>
+          <div class="related-card-sub">Calculate Singapore GST-inclusive and GST-exclusive totals with ease.</div>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p class="privacy-note">All processing happens in your browser — files never leave your device.</p>
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy</a>
+      <a href="https://kelvintools.app/terms/">Terms</a>
+      <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+    </nav>
+    <p class="footer-credit">Made by Kelvin Lim, Singapore &middot; <a href="https://kelvintools.app/">Kelvintools</a></p>
+  </footer>
 
   <script>
     (function() {
@@ -420,28 +759,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           };
         }
 
-        // --- NEW CLUSTERING ALGORITHM ---
+        // --- CLUSTERING ALGORITHM ---
         const sorted = tokens.slice().sort(function(a, b) { return a.xCenter - b.xCenter; });
         
         const clusters = [];
         let current = [sorted[0]];
-        // Use a fixed threshold based on token width (approx 0.5x the width of a number)
-        // But better: detect if the current token overlaps horizontally with the last one.
         
         for (let i = 1; i < sorted.length; i++) {
           const prev = current[current.length - 1];
           const curr = sorted[i];
           
-          // Calculate horizontal gap and overlap
           const gap = curr.x0 - prev.x1;
-          const overlap = prev.x1 - curr.x0;
-          
-          // Estimate token width (use average of prev and curr)
           const avgWidth = ((prev.x1 - prev.x0) + (curr.x1 - curr.x0)) / 2;
-          
-          // If the gap is larger than a small fraction of the token width, treat as new column
-          // If they overlap significantly, they are in the same column.
-          // We use a tiny positive threshold (e.g., 2% of avg width) to handle edge cases.
           const splitThreshold = Math.max(avgWidth * 0.05, 2); 
           
           if (gap > splitThreshold) {
@@ -453,7 +782,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         clusters.push(current);
 
-        // Sort clusters left-to-right based on average xCenter
         clusters.sort(function(a, b) {
           const ax = a.reduce(function(s, t) { return s + t.xCenter; }, 0) / a.length;
           const bx = b.reduce(function(s, t) { return s + t.xCenter; }, 0) / b.length;
@@ -787,6 +1115,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       dropzone.addEventListener('click', function(e) {
         if (e.target === fileInput) return;
         if (!isProcessing) fileInput.click();
+      });
+
+      dropzone.addEventListener('keydown', function(e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !isProcessing) {
+          e.preventDefault();
+          fileInput.click();
+        }
       });
 
       fileInput.addEventListener('change', function(e) {

@@ -78,8 +78,11 @@
   <!-- Main container -->
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 md:py-16">
 
-    <!-- Header / Brand -->
+    <!-- Header / Brand with link back to homepage -->
     <header class="text-center mb-10 md:mb-14">
+      <a href="https://kelvintools.app/" class="inline-block mb-6 text-sm font-semibold tracking-wide text-indigo-600 hover:text-indigo-800 transition">
+        ← Back to KelvinTools Home
+      </a>
       <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
         <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">AI Blog Title Generator</span>
       </h1>
@@ -169,13 +172,51 @@
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Related Tools (curated selection) -->
+    <section class="mt-12">
+      <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+        <span class="text-2xl">🧰</span> Related Tools You May Like
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="https://kelvintools.app/ai-youtube-title" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">AI YouTube Title Generator</h3>
+          <p class="text-sm text-slate-500 mt-1">Create click-worthy YouTube titles instantly.</p>
+        </a>
+        <a href="https://kelvintools.app/ai-article-outline" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">AI Article Outline Generator</h3>
+          <p class="text-sm text-slate-500 mt-1">Generate structured outlines for your blog posts.</p>
+        </a>
+        <a href="https://kelvintools.app/ai-email-writer" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">AI Email Writer</h3>
+          <p class="text-sm text-slate-500 mt-1">Draft professional emails in seconds.</p>
+        </a>
+        <a href="https://kelvintools.app/word-count/" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">Word Counter</h3>
+          <p class="text-sm text-slate-500 mt-1">Count words and characters for your content.</p>
+        </a>
+        <a href="https://kelvintools.app/text-case-converter/" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">Text Case Converter</h3>
+          <p class="text-sm text-slate-500 mt-1">Convert text to uppercase, lowercase, and more.</p>
+        </a>
+        <a href="https://kelvintools.app/ai-social-media-caption/" class="group block p-4 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-slate-800 group-hover:text-indigo-600 transition">AI Social Media Caption</h3>
+          <p class="text-sm text-slate-500 mt-1">Generate engaging captions for social posts.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer with required links and contact -->
     <footer class="mt-16 pt-8 border-t border-slate-200 text-center text-sm text-slate-500">
-      <div class="flex flex-col items-center gap-2">
+      <div class="flex flex-col items-center gap-3">
         <p class="flex items-center gap-2">
           <span>📧</span>
           <a href="mailto:hello@kelvintools.app" class="text-indigo-600 hover:text-indigo-800 underline underline-offset-2 transition">hello@kelvintools.app</a>
         </p>
+        <div class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          <a href="https://kelvintools.app/#about" class="hover:text-indigo-600 transition underline-offset-2 hover:underline">About</a>
+          <a href="https://kelvintools.app/privacy/" class="hover:text-indigo-600 transition underline-offset-2 hover:underline">Privacy Policy</a>
+          <a href="https://kelvintools.app/terms/" class="hover:text-indigo-600 transition underline-offset-2 hover:underline">Terms of Service</a>
+        </div>
         <p>Made by <span class="font-medium text-slate-700">Kelvin Lim</span>, Singapore</p>
         <p class="text-xs text-slate-400">&copy; 2025 KelvinTools. All rights reserved.</p>
       </div>

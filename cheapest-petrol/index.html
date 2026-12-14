@@ -3,9 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>⛽ Cheapest Petrol Station Finder · SG</title>
+  
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Cheapest Petrol Station Finder Singapore · Effective Price After Discounts | Kelvintools</title>
+  <meta name="description" content="Find the cheapest petrol station in Singapore for RON95, RON98, and diesel. Compare effective prices after credit card and loyalty discounts at Shell, Esso, Caltex, Cnergy, and Smart Energy. Real-time price comparison.">
+  <meta name="keywords" content="cheapest petrol Singapore, petrol price comparison, RON95 price, RON98 price, diesel price, Shell, Esso, Caltex, Cnergy, Smart Energy, petrol discounts Singapore, effective petrol price">
+  <meta name="author" content="Kelvin Lim">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://kelvintools.app/cheapest-petrol/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kelvintools.app/cheapest-petrol/">
+  <meta property="og:title" content="Cheapest Petrol Station Finder Singapore · Effective Price After Discounts">
+  <meta property="og:description" content="Compare effective petrol prices after credit card and loyalty discounts at Shell, Esso, Caltex, Cnergy, and Smart Energy in Singapore. Find the cheapest RON95, RON98, and diesel.">
+  <meta property="og:site_name" content="Kelvintools">
+  <meta property="og:locale" content="en_SG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cheapest Petrol Station Finder Singapore · Effective Price After Discounts">
+  <meta name="twitter:description" content="Compare effective petrol prices after credit card and loyalty discounts at Shell, Esso, Caltex, Cnergy, and Smart Energy in Singapore.">
+  <meta name="twitter:creator" content="@kelvintools">
+
+  <!-- Geo Tags -->
+  <meta name="geo.region" content="SG">
+  <meta name="geo.placename" content="Singapore">
+  <meta name="geo.position" content="1.3521;103.8198">
+  <meta name="ICBM" content="1.3521, 103.8198">
+
+  <!-- AEO / Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cheapest Petrol Station Finder Singapore",
+    "url": "https://kelvintools.app/cheapest-petrol/",
+    "description": "Compare effective petrol prices after credit card and loyalty discounts at Shell, Esso, Caltex, Cnergy, and Smart Energy in Singapore.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SGD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Kelvin Lim",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SG"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kelvintools",
+      "url": "https://kelvintools.app/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the cheapest petrol station in Singapore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Smart Energy and Cnergy typically offer the lowest listed prices for RON95 and diesel in Singapore. However, after credit card and loyalty discounts, stations like Shell, Esso, and Caltex can offer competitive effective prices. Use the calculator above to compare effective prices by fuel type."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the effective petrol price calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The effective price is the listed pump price minus any credit card discounts, loyalty program savings, and station-specific promotions. It represents the actual price you pay per litre after all stackable discounts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which credit cards offer the best petrol discounts in Singapore?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cards like UOB One, DBS Esso, HSBC Revolution, Citi Cashback, and Standard Chartered Smart Credit Card offer petrol discounts at specific stations. Shell GO+ and Esso Smiles loyalty programs can be stacked with credit card discounts for additional savings."
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- Font Awesome 6 (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
   <style>
     * {
       margin: 0;
@@ -18,11 +119,83 @@
       background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       padding: 1rem;
     }
 
+    /* ----- Header ----- */
+    .site-header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 0.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0, 20, 30, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0b2b3b;
+      letter-spacing: -0.02em;
+    }
+
+    .site-header .logo i {
+      color: #00a3b2;
+      font-size: 1.3rem;
+    }
+
+    .site-header .logo span {
+      color: #00a3b2;
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .site-header nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      color: #35637a;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .site-header nav a:hover {
+      color: #00a3b2;
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+        border-radius: 30px;
+        padding: 0.7rem 1rem;
+      }
+      .site-header nav {
+        gap: 0.8rem;
+      }
+      .site-header .logo {
+        font-size: 1rem;
+      }
+    }
+
+    /* ----- Finder Card ----- */
     .finder-card {
       max-width: 900px;
       width: 100%;
@@ -402,17 +575,143 @@
       display: block;
     }
 
-    .footer-note {
+    /* ----- Related Tools ----- */
+    .related-tools {
+      margin-top: 1.8rem;
+      border-top: 1px solid #d7e5ed;
+      padding-top: 1.2rem;
+    }
+
+    .related-tools h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0b2b3b;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .related-tools h2 i {
+      color: #00a3b2;
+      font-size: 0.9rem;
+    }
+
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d9e5ec;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #1e4b5e;
+      text-decoration: none;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .tool-link:hover {
+      background: #00a3b2;
+      border-color: #00a3b2;
+      color: white;
+    }
+
+    .tool-link i {
+      font-size: 0.7rem;
+      color: #00a3b2;
+    }
+
+    .tool-link:hover i {
+      color: white;
+    }
+
+    /* ----- Footer ----- */
+    .site-footer {
+      max-width: 900px;
+      width: 100%;
       margin-top: 1.5rem;
+      padding: 1.5rem 1.2rem 1.2rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #35637a;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-left a {
+      color: #007f8f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-left a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      color: #35637a;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.8rem;
+      transition: color 0.15s;
+    }
+
+    .footer-nav a:hover {
+      color: #00a3b2;
+    }
+
+    @media (max-width: 600px) {
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+      .footer-nav {
+        justify-content: center;
+        gap: 0.8rem;
+      }
+    }
+
+    .footer-note {
+      margin-top: 0;
       font-size: 0.7rem;
       text-align: center;
       color: #6b8d9e;
-      border-top: 1px solid #d7e5ed;
-      padding-top: 1rem;
+      padding-top: 0.8rem;
       display: flex;
       justify-content: center;
       gap: 1.2rem;
       flex-wrap: wrap;
+      border-top: 1px solid #d7e5ed;
+      width: 100%;
     }
 
     .footer-note i {
@@ -421,6 +720,20 @@
   </style>
 </head>
 <body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://kelvintools.app/" class="logo">
+      <i class="fas fa-tools"></i>
+      Kelvin<span>tools</span>
+    </a>
+    <nav>
+      <a href="https://kelvintools.app/">Home</a>
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/cheapest-petrol/">Petrol Finder</a>
+    </nav>
+  </header>
+
   <div class="finder-card">
     <h1>
       <i class="fas fa-gas-pump" style="color: #00a3b2;"></i>
@@ -460,13 +773,59 @@
       <!-- dynamic via JS -->
     </div>
 
-    <!-- footer -->
+    <!-- Related Tools -->
+    <div class="related-tools">
+      <h2><i class="fas fa-link"></i> Related Tools on Kelvintools</h2>
+      <div class="tools-grid">
+        <a href="https://kelvintools.app/gst-calculator/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-percent"></i> GST Calculator
+        </a>
+        <a href="https://kelvintools.app/currency-converter/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-exchange-alt"></i> Currency Converter
+        </a>
+        <a href="https://kelvintools.app/unit-converter/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-ruler"></i> Units Converter
+        </a>
+        <a href="https://kelvintools.app/sgd-to-myr/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-money-bill-wave"></i> SGD to MYR
+        </a>
+        <a href="https://kelvintools.app/percentage-calculator/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-calculator"></i> Percentage Calculator
+        </a>
+        <a href="https://kelvintools.app/split-bill-calculator/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-receipt"></i> Split Bill Calculator
+        </a>
+        <a href="https://kelvintools.app/compound-interest-and-savings-calculator/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-chart-line"></i> Compound Savings
+        </a>
+        <a href="https://kelvintools.app/cpf-take-home-pay-calculator/" class="tool-link" target="_blank" rel="noopener">
+          <i class="fas fa-wallet"></i> CPF Take-Home Pay
+        </a>
+      </div>
+    </div>
+
+    <!-- footer note inside card -->
     <div class="footer-note">
       <span><i class="fas fa-circle-check"></i> Effective price = listed – card discounts</span>
       <span><i class="fas fa-store"></i> Cnergy & Smart included</span>
       <span><i class="fas fa-credit-card"></i> UOB/Shell/Esso stack</span>
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span>&copy; 2025 Kelvintools · Made by Kelvin Lim, Singapore</span>
+      <span><i class="fas fa-envelope" style="color: #00a3b2; margin-right: 4px;"></i>
+        <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
+      </span>
+    </div>
+    <div class="footer-nav">
+      <a href="https://kelvintools.app/#about">About</a>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
+    </div>
+  </footer>
 
   <script>
     (function() {

@@ -3,11 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editable Quotation • Singapore Company</title>
+    <title>Editable Quotation Template | Free Online Quotation Maker | Kelvintools</title>
+    <meta name="description" content="Create professional editable quotations online for free. Fill in company details, items, prices, and terms. Download as PDF or email directly. Made by Kelvin Lim, Singapore.">
+    <meta name="keywords" content="editable quotation template, online quotation maker, free quotation tool, PDF quotation generator, Singapore quotation template">
+    <meta name="author" content="Kelvin Lim">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://kelvintools.app/quotation/">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Editable Quotation Template | Free Online Quotation Maker | Kelvintools">
+    <meta property="og:description" content="Create professional editable quotations online for free. Fill in company details, items, prices, and terms. Download as PDF or email directly.">
+    <meta property="og:url" content="https://kelvintools.app/quotation/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kelvintools">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Editable Quotation Template | Free Online Quotation Maker">
+    <meta name="twitter:description" content="Create professional editable quotations online for free. Download as PDF or email directly.">
+
+    <!-- Google Tag (GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N49NS3L8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <!-- Font Awesome 6 (free) for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- html2pdf.js for PDF generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Structured Data: WebApplication / SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Editable Quotation Template",
+      "url": "https://kelvintools.app/quotation/",
+      "description": "Free online editable quotation template. Create, edit, and download professional quotations as PDF. Email directly from the browser.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SGD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kelvin Lim",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "SG"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kelvintools",
+        "url": "https://kelvintools.app/"
+      }
+    }
+    </script>
+
+    <!-- FAQ Structured Data (AEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I create an editable quotation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simply click on any text field to edit it. You can change the company name, client details, line items, prices, and terms. Toggle between edit and view mode using the button at the top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download the quotation as a PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, click the 'Save as PDF' button to download your quotation as a high-quality PDF file, ready to send to clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this quotation template free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this editable quotation template is completely free to use. No sign-up required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I email the quotation directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, click the 'Email' button to open your default email client with a pre-filled summary. You can attach the PDF before sending."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Breadcrumb Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kelvintools.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Editable Quotation Template",
+          "item": "https://kelvintools.app/quotation/"
+        }
+      ]
+    }
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -429,7 +551,7 @@
                 display: block;
             }
 
-            .toolbar, .edit-hint, .action-bar, .note {
+            .toolbar, .edit-hint, .action-bar, .note, .site-header, .site-footer, .related-tools {
                 display: none !important;
             }
 
@@ -533,9 +655,233 @@
         .edit-mode .editable-input {
             display: inline;
         }
+
+        /* ========== NEW STYLES: header, footer, related tools ========== */
+        .site-header {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .site-header .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #0b2b4f;
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        .site-header .brand-link i {
+            color: #c8102e;
+            font-size: 1.8rem;
+        }
+
+        .site-header .brand-link:hover {
+            opacity: 0.85;
+        }
+
+        .site-header .header-nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .site-header .header-nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: 0.15s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .site-header .header-nav a:hover {
+            color: #c8102e;
+            border-bottom-color: #c8102e;
+        }
+
+        .site-footer {
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 40px;
+            padding: 28px 24px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 16px rgba(0, 20, 40, 0.06);
+            border: 1px solid #d9e4f0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #1d3f61;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: #c8102e;
+            text-decoration: underline;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            border-top: 1px solid #e4edf6;
+            padding-top: 16px;
+        }
+
+        .footer-contact a {
+            color: #0b2b4f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-contact a:hover {
+            color: #c8102e;
+            text-decoration: underline;
+        }
+
+        .footer-contact i {
+            color: #c8102e;
+            margin-right: 4px;
+        }
+
+        .related-tools {
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 36px;
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: 0 6px 16px rgba(0, 20, 40, 0.06);
+            border: 1px solid #d9e4f0;
+        }
+
+        .related-tools h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .related-tools h3 i {
+            color: #c8102e;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .tool-link {
+            display: block;
+            padding: 12px 16px;
+            background: #f9fcff;
+            border: 1px solid #dae6f2;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #1d3f61;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.18s;
+        }
+
+        .tool-link:hover {
+            background: #eef4fc;
+            border-color: #0b2b4f;
+            color: #0b2b4f;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px -4px #0b2b4f30;
+        }
+
+        .tool-link i {
+            color: #c8102e;
+            margin-right: 6px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .site-header .header-nav {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .footer-contact {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+                gap: 16px;
+            }
+
+            .related-tools {
+                padding: 20px 16px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
+
+<!-- ===== SITE HEADER ===== -->
+<header class="site-header">
+    <a href="https://kelvintools.app/" class="brand-link" aria-label="Kelvintools homepage">
+        <i class="fas fa-leaf" aria-hidden="true"></i>
+        Kelvintools
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+        <a href="https://kelvintools.app/">Home</a>
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy</a>
+        <a href="https://kelvintools.app/terms/">Terms</a>
+    </nav>
+</header>
 
 <div class="main-container">
 
@@ -546,23 +892,23 @@
             Editable Quotation Template
         </h2>
         <div class="toolbar-actions">
-            <button class="btn" id="toggleEditBtn">
+            <button class="btn" id="toggleEditBtn" aria-label="Toggle edit mode">
                 <i class="fas fa-pen"></i> <span id="editLabel">Edit Mode</span>
             </button>
-            <button class="btn btn-primary" id="savePdfBtn">
+            <button class="btn btn-primary" id="savePdfBtn" aria-label="Save quotation as PDF">
                 <i class="fas fa-file-pdf"></i> Save as PDF
             </button>
-            <button class="btn" id="emailBtn">
+            <button class="btn" id="emailBtn" aria-label="Email quotation">
                 <i class="fas fa-envelope"></i> Email
             </button>
-            <button class="btn" id="resetBtn">
+            <button class="btn" id="resetBtn" aria-label="Reset quotation to original">
                 <i class="fas fa-undo-alt"></i> Reset
             </button>
         </div>
     </div>
 
     <!-- Edit hint -->
-    <div class="edit-hint" id="editHint">
+    <div class="edit-hint" id="editHint" role="status">
         <i class="fas fa-lightbulb"></i>
         <span><strong>Edit mode is ON</strong> — click any text to edit. Company name, client, items, prices, and terms are all editable.</span>
     </div>
@@ -699,6 +1045,56 @@
     </div>
 
 </div>
+
+<!-- ===== RELATED TOOLS ===== -->
+<section class="related-tools" aria-label="Related tools">
+    <h3><i class="fas fa-tools"></i> You might also find these useful</h3>
+    <div class="tools-grid">
+        <a class="tool-link" href="https://kelvintools.app/invoice-generator/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-file-invoice-dollar"></i> Invoice Generator
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/quotation/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-file-signature"></i> Quotation Maker
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/word-to-pdf/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-file-word"></i> Word to PDF
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/jpg-to-pdf/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-file-image"></i> JPG to PDF
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/pdf-merge/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-object-group"></i> PDF Merger
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/sign-pdf/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-pen-fancy"></i> Sign PDF
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/word-count/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-calculator"></i> Word Counter
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/gst-calculator/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-percent"></i> GST Calculator
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/split-bill-calculator/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-users"></i> Split Bill Calculator
+        </a>
+        <a class="tool-link" href="https://kelvintools.app/ai-email-writer/" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-robot"></i> AI Email Writer
+        </a>
+    </div>
+</section>
+
+<!-- ===== SITE FOOTER ===== -->
+<footer class="site-footer">
+    <div class="footer-links">
+        <a href="https://kelvintools.app/#about">About</a>
+        <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+        <a href="https://kelvintools.app/terms/">Terms of Service</a>
+    </div>
+    <div class="footer-contact">
+        <span><i class="fas fa-envelope"></i> <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a></span>
+        <span><i class="fas fa-user"></i> Made by Kelvin Lim, Singapore</span>
+    </div>
+</footer>
 
 <script>
     (function() {
@@ -847,11 +1243,7 @@
 
         // ============================
         //  AUTO-UPDATE AMOUNTS WHEN QTY/PRICE CHANGES
-        //  (optional convenience — but we'll keep it simple, since contenteditable)
         // ============================
-        // We'll add a simple blur handler to recalc row amount when qty or rate changes.
-        // This is a nice-to-have for accuracy.
-
         function recalcAll() {
             const rows = document.querySelectorAll('#tableBody tr');
             let subtotalNum = 0;
@@ -937,19 +1329,13 @@
             }, 50);
         };
 
-        // Also recalc on blur of amount? Not needed.
-        // But ensure initial calculation on page load (in case)
+        // Ensure initial calculation on page load
         setTimeout(recalcAll, 200);
 
         // ============================
         //  SET INITIAL MODE
         // ============================
         setEditMode(true);
-
-        // ============================
-        //  BONUS: Add new row button? Not required, but could be useful.
-        //  We'll skip to keep it simple.
-        // ============================
     })();
 </script>
 </body>

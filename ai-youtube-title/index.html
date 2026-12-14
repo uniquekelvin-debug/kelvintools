@@ -434,6 +434,72 @@
       margin-bottom: 0;
     }
 
+    /* Related tools */
+    .related-tools {
+      margin-top: 1.5rem;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.03);
+      width: 100%;
+    }
+
+    .related-tools h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .related-grid a {
+      display: block;
+      padding: 0.6rem 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .related-grid a:hover {
+      background: #eef2f7;
+      border-color: #94a3b8;
+    }
+
+    /* Site header */
+    .site-header {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .site-header a {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .site-header a:hover {
+      text-decoration: underline;
+    }
+
     /* Footer */
     .site-footer {
       width: 100%;
@@ -461,6 +527,16 @@
       justify-content: center;
       align-items: center;
       gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
     }
 
     .footer-sep {
@@ -491,6 +567,10 @@
       .card-input {
         position: static;
       }
+
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Accessibility */
@@ -507,6 +587,10 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <a href="https://kelvintools.app/">Kelvin Tools</a>
+  </header>
+
   <div class="page-wrapper">
     <header class="hero">
       <span class="badge">✨ AI‑powered · Free · No sign‑up</span>
@@ -567,6 +651,21 @@
       <p>Our AI analyses your topic and instantly generates 5 unique, high‑converting YouTube titles. Choose a style to fine‑tune the output. Copy any title with one click.</p>
       <p><strong>Why use an AI title generator?</strong> Great titles increase click‑through rates, watch time, and search visibility. This tool is free, fast, and requires no login.</p>
     </section>
+
+    <!-- Related tools -->
+    <section class="related-tools" aria-labelledby="related-heading">
+      <h3 id="related-heading">🔗 Related Tools</h3>
+      <div class="related-grid">
+        <a href="https://kelvintools.app/ai-youtube-description">AI YouTube Description Generator</a>
+        <a href="https://kelvintools.app/ai-blog-title-generator">AI Blog Title Generator</a>
+        <a href="https://kelvintools.app/ai-article-outline">AI Article Outline Generator</a>
+        <a href="https://kelvintools.app/ai-product-description">AI Product Description Writer</a>
+        <a href="https://kelvintools.app/ai-social-media-caption">AI Social Media Caption</a>
+        <a href="https://kelvintools.app/thumbnail-generator">Thumbnail Generator</a>
+        <a href="https://kelvintools.app/word-count">Word Counter</a>
+        <a href="https://kelvintools.app/text-case-converter">Text Case Converter</a>
+      </div>
+    </section>
   </div>
 
   <footer class="site-footer">
@@ -576,6 +675,13 @@
       <a href="mailto:hello@kelvintools.app">hello@kelvintools.app</a>
       <span class="footer-sep">·</span>
       <span>Made by Kelvin Lim, Singapore 🇸🇬</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://kelvintools.app/#about">About</a>
+      <span class="footer-sep">·</span>
+      <a href="https://kelvintools.app/privacy/">Privacy Policy</a>
+      <span class="footer-sep">·</span>
+      <a href="https://kelvintools.app/terms/">Terms of Use</a>
     </div>
   </footer>
 
